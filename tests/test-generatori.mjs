@@ -32,7 +32,7 @@ assert.ok(admin.includes('data-gen-up'), 'Admin must support generator ordering'
 assert.ok(admin.includes('data-gen-del'), 'Admin must support generator removal');
 assert.equal((admin.match(/id="genNew"/g)||[]).length, 1, 'Admin must have a single Add Generator control');
 assert.equal((admin.match(/id="v-generators"/g)||[]).length, 1, 'Admin must not duplicate Generator Studio views');
-assert.ok(sitemap.includes('https://www.inglydesign.it/generatori.html'), 'Generator Studio must be in sitemap');
+assert.ok(sitemap.includes('https://inglydesign.it/generatori.html'), 'Generator Studio must be in sitemap');
 assert.ok(data.GENERATORI.some(g => g.id === 'cuttle-templates' && g.modulo === 'link-esterno'), 'Cuttle must remain a clearly external link');
 assert.ok(data.GENERATORI.some(g => g.id === 'makorix-reference' && g.modulo === 'link-esterno'), 'Makorix must be labelled as an external reference');
 assert.ok(html.includes('https://cuttle.xyz/templates'), 'Cuttle catalog link must point to the official site');

@@ -22,15 +22,20 @@ indirizzi, ogni pagina ha il suo indirizzo canonico e i dati strutturati.
    > In alternativa, se preferisci il metodo «tag HTML», mandami il codice
    > `google-site-verification` (è pubblico, non è una password) e lo metto io nel sito.
 4. Menu **Sitemap** → scrivi `sitemap.xml` → «Invia».
+   L'indirizzo vero del sito è **`https://inglydesign.it/`** (senza «www», pagine con la barra finale):
+   è quello che GitHub Pages serve; `www.inglydesign.it` rimanda lì. Dal 29/11/2026 canonical,
+   sitemap e dati strutturati usano questa forma. Se la sitemap era stata inviata come
+   `https://www.inglydesign.it/sitemap.xml`, inviala di nuovo come `https://inglydesign.it/sitemap.xml`
+   (la vecchia si può lasciare o rimuovere).
 5. Menu **Controllo URL** → incolla una alla volta e premi «Richiedi indicizzazione»:
-   - `https://www.inglydesign.it/`
-   - `https://www.inglydesign.it/xtool/`
-   - `https://www.inglydesign.it/assistenza-xtool-palermo/`
-   - `https://www.inglydesign.it/academy`
-   - `https://www.inglydesign.it/macchine`
-   - `https://www.inglydesign.it/shop`
-   - `https://www.inglydesign.it/stampa-3d`
-   - `https://www.inglydesign.it/collezioni/natale`
+   - `https://inglydesign.it/`
+   - `https://inglydesign.it/xtool/`
+   - `https://inglydesign.it/assistenza-xtool-palermo/`
+   - `https://inglydesign.it/academy/`
+   - `https://inglydesign.it/macchine/`
+   - `https://inglydesign.it/shop/`
+   - `https://inglydesign.it/stampa-3d/`
+   - `https://inglydesign.it/collezioni/natale/`
 6. Dopo 2–3 giorni guarda **Rendimento** (ricerche e clic) e **Pagine** (cosa è indicizzato).
    Mandami uno screenshot: sistemo io quello che Google segnala.
 
@@ -63,7 +68,7 @@ Scegli dall'elenco di Google; i nomi qui sotto sono indicativi.
 
 ### Contatti
 - Telefono: **+39 329 690 4627**
-- Sito web: `https://www.inglydesign.it/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+- Sito web: `https://inglydesign.it/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
   (il codice finale serve a riconoscere chi arriva da Maps nelle statistiche)
 - Link per appuntamenti: `https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima`
 - Messaggi / WhatsApp: attivali e collega il +39 329 690 4627.
@@ -88,7 +93,7 @@ Scegli dall'elenco di Google; i nomi qui sotto sono indicativi.
 | Assistenza xTool | Installazione, manutenzione e riparazione, in Italia ed Europa. |
 
 ### Prodotti
-Aggiungi 6–10 prodotti con foto, prendendoli dallo shop. Ogni prodotto ha il link alla sua scheda `https://www.inglydesign.it/product/<numero>/`.
+Aggiungi 6–10 prodotti con foto, prendendoli dallo shop. Ogni prodotto ha il link alla sua scheda `https://inglydesign.it/product/<numero>/`.
 Consigliati: mappa topografica in legno, orologio albero della vita, portachiavi in pelle, targa festa della mamma, cake topper, lampada litofania.
 
 ### Foto (le più importanti per Maps)
@@ -106,10 +111,10 @@ Poi carica 2–3 foto nuove ogni settimana: Google premia i profili attivi.
 - Gestito da [DA TE: se vuoi, «Identifica come attività…»]
 
 ### Primi 4 post (uno a settimana)
-1. **Offerta / Natale:** «Regali di Natale personalizzati incisi al laser: ordina entro il 9 dicembre. Nome, dedica o foto su legno, plexiglass e pelle.» → pulsante «Ordina online» → `https://www.inglydesign.it/collezioni/natale`
+1. **Offerta / Natale:** «Regali di Natale personalizzati incisi al laser: ordina entro il 9 dicembre. Nome, dedica o foto su legno, plexiglass e pelle.» → pulsante «Ordina online» → `https://inglydesign.it/collezioni/natale/`
 2. **Demo xTool:** «Prova le xTool prima di comprarle: demo gratuita a Palermo o online con un xTool Squad Pro Hub.» → «Prenota» → link demo
-3. **Corsi:** «Un corso per ogni xTool: dal primo avvio al primo pezzo da vendere, in laboratorio o online.» → `https://www.inglydesign.it/academy`
-4. **Stampa 3D:** «Dalla tua foto a una lampada litofania, dal tuo file a un pezzo stampato in 3D.» → `https://www.inglydesign.it/stampa-3d`
+3. **Corsi:** «Un corso per ogni xTool: dal primo avvio al primo pezzo da vendere, in laboratorio o online.» → `https://inglydesign.it/academy/`
+4. **Stampa 3D:** «Dalla tua foto a una lampada litofania, dal tuo file a un pezzo stampato in 3D.» → `https://inglydesign.it/stampa-3d/`
 
 ### Domande e risposte (pubblicale tu e rispondi subito)
 - **Fate demo delle macchine xTool?** Sì, gratuite, a Palermo o online. Si prenotano dal nostro profilo host xTool o su WhatsApp.

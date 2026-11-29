@@ -17,6 +17,7 @@ import * as PR from './prezzi.js';
 import * as LAB from './lab.js';
 import { applicaCatalogo } from './catalogo-stato.js';
 import * as CL from './collezioni.js';
+import { dominio, normalizzaLink } from './indirizzo-vero.js';
 
 const copia = x => JSON.parse(JSON.stringify(x == null ? null : x));
 
@@ -30,7 +31,7 @@ export function generaSito(dati, guscio){
   const DLAB = { MATERIALI: dati.materiali || {}, TECNOLOGIE: dati.tecnologie || {}, MACCHINE: dati.macchine || {}, IMMAGINI_MACCHINE: dati.immaginiMacchine || {}, CORSI: dati.corsi || {}, CONFIG: cfg, PRODUCTS: prodotti };
 
   const S = cfg.seo || {};
-  const base = String(S.dominio || 'https://www.inglydesign.it').replace(/\/+$/, '');
+  const base = dominio(S);
   const azienda = S.azienda || 'INGLY DESIGN';
   const L = 'it';
   const T = k => (testi[L] && testi[L][k]) || '';
@@ -246,7 +247,7 @@ export function generaSito(dati, guscio){
                : paginaSito(voce.pagina);
     if(!/<h1>/.test(html)) problemi.push(voce.file + ': manca il titolo principale');
     if(html.includes('<title></title>')) problemi.push(voce.file + ': titolo vuoto');
-    pagine[voce.file] = html;
+    pagine[voce.file] = normalizzaLink(html, base);   /* indirizzo vero: senza www, barra finale */
   }
   return { pagine, problemi, prodotti, verticali };
 }

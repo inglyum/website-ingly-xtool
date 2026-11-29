@@ -118,7 +118,7 @@ console.log('\n=== 9. Una sola entità azienda (niente doppioni) ===');
    in uno dei due senza allineare l'altro, fallisce subito. */
 import { readFileSync } from 'node:fs';
 const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const idAtteso = 'https://www.inglydesign.it' + S.ID.org;
+const idAtteso = 'https://inglydesign.it' + S.ID.org;
 /* Read JSON-LD as JSON, not by searching for a particular whitespace style. */
 const blockStart=indexHtml.indexOf('<script type="application/ld+json" id="ld-statico">');
 const jsonStart=indexHtml.indexOf('>',blockStart)+1;

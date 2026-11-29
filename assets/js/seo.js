@@ -9,9 +9,10 @@ import * as LAB from './lab.js';
 import * as VERT from './verticali.js';
 import * as PR from './prezzi.js';
 import * as CL from './collezioni.js';
+import { dominio, conBarra, normalizzaLink } from './indirizzo-vero.js';
 const { CONFIG } = window.INGLY;
 const S = CONFIG.seo || {};
-const base = () => (S.dominio || location.origin).replace(/\/+$/,'');
+const base = () => S.dominio ? dominio(S) : location.origin.replace(/\/+$/,'');
 const abs = p => base() + '/' + String(p||'').replace(/^\/+/,'');
 
 const set = (sel, attr, val) => {
@@ -24,7 +25,7 @@ const set = (sel, attr, val) => {
 const jsonld = (id,obj) => {
   let s=document.getElementById(id);
   if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id=id; document.head.appendChild(s) }
-  s.textContent=JSON.stringify(obj);
+  s.textContent=normalizzaLink(JSON.stringify(obj), base());
 };
 
 /* dati strutturati fissi: chi è INGLY (aiuta Google a mostrare il brand) */
@@ -173,12 +174,12 @@ export function updateSeo(page, L, T, product){
      Il router usa la History API con percorsi puliti: il canonico deve
      rispecchiarli, e per il prodotto includere l'id, altrimenti tutte le schede
      dichiarano lo stesso canonico e Google ne indicizza una sola. */
-  const url = page==='home' ? base()+'/'
+  const url = conBarra(page==='home' ? base()+'/'
             : scheda        ? base()+'/'+scheda.sezione+'/'+scheda.e.id
             : raccolta      ? base()+'/collezioni/'+CL.rifDi(raccolta)+'/'
             : vert          ? VERT.indirizzo(vert, base())
             : isProd        ? base()+'/product/'+product.id+'/'
-            :                 base()+'/'+page;
+            :                 base()+'/'+page);
   const img = isProd ? abs((CONFIG.cartellaImmagini||'img/')+product.id+'.webp') : abs(S.immagineSocial||'assets/images/og-image.jpg');
 
   document.title = title;

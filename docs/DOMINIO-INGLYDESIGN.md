@@ -1,5 +1,12 @@
 # Collegare il dominio inglydesign.it — guida passo passo
 
+> **Aggiornamento 29/11/2026 — com'è oggi.** Il file `CNAME` dice `inglydesign.it`: GitHub Pages
+> serve il sito **senza www** (`https://inglydesign.it/…/`, cartelle con la barra finale) e
+> `www.inglydesign.it` rimanda lì. Canonical, sitemap, dati strutturati e `llms.txt` dichiarano
+> questa forma (regola unica in `assets/js/indirizzo-vero.js`). Il resto di questa guida descrive
+> la scelta originale «con www»: **non cambiare** il Custom domain senza aggiornare anche
+> `indirizzo-vero.js` e `config.seo.dominio`, altrimenti Google torna a vedere due versioni.
+
 Obiettivo: il sito si apre su **https://www.inglydesign.it**, e chi scrive **inglydesign.it**
 (senza «www») viene portato lì da solo. Tutto il sito (canonical, sitemap, dati per Google)
 dichiara già `https://www.inglydesign.it`, quindi si usa la versione **con www**.

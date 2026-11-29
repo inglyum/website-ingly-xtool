@@ -49,7 +49,7 @@
     const ctx = contesto(p);
     const t = ENG.titoloProdotto(p, seo(), ctx);
     const d = ENG.descrizioneProdotto(p, seo(), ctx);
-    const dom = (seo().dominio || 'https://www.inglydesign.it').replace(/\/+$/, '');
+    const dom = (seo().dominio || 'https://inglydesign.it').replace(/\/+$/, '');
     const problemi = ENG.diagnosi(t, d);
 
     const colore = n => n > ENG.LIMITI.titoloMax ? 'var(--warn)' : 'var(--ok)';

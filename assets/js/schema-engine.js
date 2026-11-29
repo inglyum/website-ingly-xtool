@@ -62,7 +62,7 @@ export function organizzazione(cfg = {}, opt = {}){
     },
     /* orari veri (config.seo.orari, dal profilo host xTool): su appuntamento */
     openingHoursSpecification: orariSchema(s.orari),
-    sameAs: [...social, s.googleBusiness].filter(u => u && /^https?:\/\//.test(u)),
+    sameAs: [...social, s.googleBusiness, ...(Array.isArray(s.profili) ? s.profili : [])].filter(u => u && /^https?:\/\//.test(u)),
   });
 }
 

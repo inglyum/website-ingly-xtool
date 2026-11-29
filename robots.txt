@@ -2,4 +2,20 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
+# Motori di ricerca AI: benvenuti (scheda riassuntiva in /llms.txt)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /admin.html
+
 Sitemap: https://www.inglydesign.it/sitemap.xml

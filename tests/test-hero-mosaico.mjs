@@ -42,9 +42,9 @@ const hero = home.slice(home.indexOf('id="rs3d"'), home.indexOf('class="signatur
 t('logo INGLY, badge xTool Authorized Service Centre e foto dell\'host nell\'hero', /hero-firma__logo" src="assets\/images\/ingly-logo\.svg"/.test(hero) && /xtool-asc-trasparente/.test(hero) && /giuseppe-inglima-host-480\.webp/.test(hero) && /href="#host"/.test(hero));
 t('porte verso Mondo xTool e Assistenza xTool (tutta Italia ed Europa)', /href="xtool\/"/.test(hero) && /href="assistenza-xtool-palermo\/"[^]*in tutta Italia e in Europa/.test(hero));
 t('titolo dell\'home: «Ispiriamo la creazione.» (Admin → slogan) e copia nella pagina', cfg.slogan.it === 'Ispiriamo la **creazione.**' && cfg.slogan.en === 'We inspire **creation.**' && /data-parola="creazione\."/.test(hero));
-t('badge Pro Hub come livello xTool Squad, non come voto', /class="xsquad xsquad--mini"[^]*Pro Hub[^]*fill="none"/.test(hero) && !/Pro Hub <i aria-hidden="true">★★/.test(home));
+t('etichetta «Pro Hub ★★» come sul profilo ufficiale xTool', /class="iprohub iprohub--mini">Pro Hub ★★<\/span>/.test(hero));
 const card = home.slice(home.indexOf('id="host"'), home.indexOf('</article>', home.indexOf('id="host"')));
-t('profilo: badge Pro Hub collegato al profilo ufficiale, spiegazione del livello, zone Italia ed Europa', /<a class="xsquad" href="https:\/\/support\.xtool\.com\/demo-room\/host-instruction\?id=2528/.test(card) && /ihost__livello">Pro Hub è il livello più completo della rete ufficiale xTool Squad/.test(card) && /<dd>Italia ed Europa<\/dd>/.test(card) && !/aria-label="2 stelle"/.test(card));
+t('profilo: badge Pro Hub collegato al profilo ufficiale, spiegazione del livello, zone Italia ed Europa', /<a class="iprohub" href="https:\/\/support\.xtool\.com\/demo-room\/host-instruction\?id=2528/.test(card) && /ihost__livello">Pro Hub è il livello più completo della rete ufficiale xTool Squad/.test(card) && /<dd>Italia ed Europa<\/dd>/.test(card) && !/aria-label="2 stelle"/.test(card));
 t('titolo modificabile dal pannello invariato (#heroH1)', (hero.match(/id="heroH1"/g) || []).length === 1);
 t('firma e porte nella griglia dell\'hero, prima del modulo', /grid-template-areas:"\. s" "b s" "t s" "p s" "x s" "f s" "\. s"/.test(css) && /grid-template-areas:"b" "t" "p" "x" "s" "f"/.test(css));
 const diz = readFileSync('assets/js/lingua-statica.js', 'utf8');

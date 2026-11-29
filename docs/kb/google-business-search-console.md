@@ -11,7 +11,7 @@ I testi sono pronti da copiare. I punti segnati **[DA TE]** li sa solo il titola
 Il sito è già pronto: `robots.txt` indica la sitemap, la sitemap ha 89
 indirizzi, ogni pagina ha il suo indirizzo canonico e i dati strutturati.
 
-1. Apri <https://search.google.com/search-console> con **inglydesign@gmail.com**.
+1. Apri <https://search.google.com/search-console> con lo stesso account Google della scheda Business.
 2. «Aggiungi proprietà» → scegli **Dominio** (non «Prefisso URL») e scrivi `inglydesign.it`.
    Così copri www, senza www, http e https in un colpo solo.
 3. Google ti mostra un record **TXT**. Il dominio passa da Cloudflare:
@@ -38,7 +38,7 @@ indirizzi, ogni pagina ha il suo indirizzo canonico e i dati strutturati.
 
 ## 2. Google Business Profile (30 minuti + verifica Google)
 
-Apri <https://business.google.com> con **inglydesign@gmail.com** → «Aggiungi attività».
+Apri <https://business.google.com> con l'account Google che gestisce già la scheda (quella con le prime recensioni): **non creare una scheda nuova**, completa quella esistente.
 
 ### Nome
 **INGLY DESIGN**
@@ -46,9 +46,8 @@ Solo il nome vero. Google penalizza parole aggiunte come «xTool Palermo laser»
 le parole chiave vanno in categorie, descrizione e servizi.
 
 ### Tipo di attività
-- **[DA TE]** I clienti vengono in laboratorio (demo, ritiri)?
-  - **Sì, su appuntamento:** inserisci l'indirizzo. Google lo mostra sulla mappa: è la scelta più forte per Palermo.
-  - **Non vuoi l'indirizzo pubblico:** scegli «Attività con area di servizio» e nascondi l'indirizzo.
+- I clienti vengono in laboratorio **su appuntamento**: inserisci l'indirizzo del laboratorio
+  (Google lo mostra sulla mappa: è la scelta più forte per Palermo) e aggiungi anche le aree servite.
 - **Aree servite** (massimo 20): Palermo, Provincia di Palermo, Catania, Messina, Trapani, Agrigento, Siracusa, Ragusa, Caltanissetta, Enna, Sicilia, Reggio Calabria, Cosenza, Catanzaro, Calabria, Napoli, Roma, Milano, Italia.
 
 ### Categorie
@@ -68,8 +67,8 @@ Scegli dall'elenco di Google; i nomi qui sotto sono indicativi.
   (il codice finale serve a riconoscere chi arriva da Maps nelle statistiche)
 - Link per appuntamenti: `https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima`
 - Messaggi / WhatsApp: attivali e collega il +39 329 690 4627.
-- **Orari [DA TE]:** consiglio di indicarli come «su appuntamento» con fasce reali
-  (es. lun–ven 9:30–13:00 / 15:30–19:30, sab 9:30–13:00).
+- **Orari** (gli stessi del profilo host xTool): lunedì–sabato **8:00–12:00** e **14:00–18:00**, domenica chiuso.
+  Attiva anche l'attributo «Su appuntamento».
 
 ### Descrizione (incolla così, circa 690 caratteri su 750)
 > INGLY DESIGN è un laboratorio di incisione e taglio laser a Palermo. Realizziamo regali personalizzati, targhe, insegne, gadget aziendali e oggetti su misura in legno, plexiglass, metallo, pelle, vetro e tessuto, con stampa UV e stampa 3D nello stesso laboratorio.
@@ -105,7 +104,6 @@ Poi carica 2–3 foto nuove ogni settimana: Google premia i profili attivi.
 - Su appuntamento
 - Servizi online
 - Gestito da [DA TE: se vuoi, «Identifica come attività…»]
-- Pagamenti accettati: [DA TE]
 
 ### Primi 4 post (uno a settimana)
 1. **Offerta / Natale:** «Regali di Natale personalizzati incisi al laser: ordina entro il 9 dicembre. Nome, dedica o foto su legno, plexiglass e pelle.» → pulsante «Ordina online» → `https://www.inglydesign.it/collezioni/natale`

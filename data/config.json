@@ -87,6 +87,12 @@
   "regione": "Sicilia",
   "paese": "IT",
   "telefono": "+393296904627",
+  "orari": [
+   {"giorni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "apre": "08:00", "chiude": "12:00"},
+   {"giorni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "apre": "14:00", "chiude": "18:00"}
+  ],
+  "suAppuntamento": true,
+  "googleBusiness": "",
   "keywords": "assistenza xTool Palermo, centro assistenza xTool Sicilia, riparazione laser xTool, xTool Squad Palermo, xTool Palermo, incisione laser Palermo, taglio laser Palermo, stampa UV Palermo, regali personalizzati Palermo, gadget aziendali Sicilia",
   "template": {},
   "robots": {}

@@ -60,8 +60,19 @@ export function organizzazione(cfg = {}, opt = {}){
       addressRegion: s.regione || '',
       addressCountry: s.paese || 'IT',
     },
-    sameAs: social.filter(u => u && /^https?:\/\//.test(u)),
+    /* orari veri (config.seo.orari, dal profilo host xTool): su appuntamento */
+    openingHoursSpecification: orariSchema(s.orari),
+    sameAs: [...social, s.googleBusiness].filter(u => u && /^https?:\/\//.test(u)),
   });
+}
+
+/** Orari in formato schema.org da config.seo.orari = [{giorni:[…], apre:'08:00', chiude:'12:00'}]. */
+export function orariSchema(orari){
+  const GIORNI = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  return (Array.isArray(orari) ? orari : [])
+    .filter(o => o && /^\d{2}:\d{2}$/.test(o.apre) && /^\d{2}:\d{2}$/.test(o.chiude) && Array.isArray(o.giorni))
+    .map(o => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: o.giorni.filter(g => GIORNI.includes(g)), opens: o.apre, closes: o.chiude }))
+    .filter(o => o.dayOfWeek.length);
 }
 
 /* IL SITO + la ricerca interna.

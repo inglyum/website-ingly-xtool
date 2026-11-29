@@ -9,6 +9,8 @@ execFileSync(process.execPath, ['scripts/legal-pages.mjs'], { stdio: 'inherit' }
 /* e la pagina «Centro assistenza xTool a Palermo» */
 execFileSync(process.execPath, ['scripts/assistenza-xtool.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/mondo-xtool.mjs'], { stdio: 'inherit' });
+/* llms.txt: la scheda per i motori di ricerca AI, dai dati */
+execFileSync(process.execPath, ['scripts/llms-txt.mjs'], { stdio: 'inherit' });
 import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, readFileSync, writeFileSync } from 'fs';
 
 const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
@@ -102,7 +104,7 @@ await build({ entryPoints:['assets/js/app.js'], bundle:true, minify:true, format
   footer:{ js:'}' } });
 
 rmSync('dist',{recursive:true,force:true}); mkdirSync('dist',{recursive:true});
-for (const f of ['index.html','admin.html','robots.txt','sitemap.xml','manifest.webmanifest','favicon','assets/images','data','README.md','img'].filter(f=>existsSync(f)))
+for (const f of ['index.html','admin.html','robots.txt','llms.txt','sitemap.xml','manifest.webmanifest','favicon','assets/images','data','README.md','img'].filter(f=>existsSync(f)))
   cpSync(f,'dist/'+f,{recursive:true});
 await build({ entryPoints:['assets/js/app.js'], bundle:true, minify:true, format:'esm', target:'es2018', outfile:'dist/assets/js/app.js' });
 cpSync('assets/js/app.fallback.js','dist/assets/js/app.fallback.js');

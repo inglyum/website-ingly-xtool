@@ -18,6 +18,7 @@
    Uso: node scripts/assistenza-xtool.mjs            (genera)
         node scripts/assistenza-xtool.mjs --verifica (controlla che sia aggiornata) */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { orariSchema } from '../assets/js/schema-engine.js';
 
 export const FILE = 'assistenza-xtool-palermo/index.html';
 const cfg = JSON.parse(readFileSync('data/config.json', 'utf8'));
@@ -82,6 +83,7 @@ const schema = {
         { '@type': 'Country', name: 'Italia' },
         { '@type': 'Place', name: 'Europa' }
       ],
+      openingHoursSpecification: orariSchema(cfg.seo && cfg.seo.orari),
       brand: { '@type': 'Brand', name: 'xTool' },
       knowsAbout: ['xTool', 'incisione laser', 'taglio laser', 'laser CO2', 'laser a fibra', 'laser MOPA', 'stampa UV'],
       makesOffer: ['Demo delle macchine xTool prima dell\'acquisto', 'Test sui materiali con le impostazioni consigliate', 'Formazione sull\'uso delle macchine xTool', 'Installazione e messa in servizio di macchine xTool', 'Manutenzione e riparazione di macchine xTool']

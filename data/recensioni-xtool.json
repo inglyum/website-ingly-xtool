@@ -3,11 +3,12 @@
   "fonte": {
     "nome": "Profilo host xTool Squad su xTool Support",
     "url": "https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima",
-    "lettoIl": "2026-11-28"
+    "lettoIl": "2026-11-29"
   },
+  "profilo": { "media": 5.0, "totale": 13, "livello": "Pro Hub ★★", "lettoIl": "2026-11-29", "_nota": "Totale e media come li mostra il profilo ufficiale: alcune valutazioni non hanno testo." },
   "recensioni": [
     { "nome": "Vincenzo P.", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Esperienza top con Giuseppe per l'acquisto della mia X TL. Mi ha seguito passo passo, mi ha spiegato ogni cosa all'istante, senza fretta e senza farmi sentire domande stupide. Tutto trasparente, tutto…", "evidenza": true },
-    { "nome": "Mariano C.", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Persona davvero competente, sa come consigliarti su cosa fare in base alle tue esigenze ed è molto cordiale e cordiale" },
+    { "nome": "Mariano C.", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Persona davvero competente, sa come consigliarti su cosa fare in base alle tue esigenze ed è molto cordiale e simpatico" },
     { "nome": "Antonio Giovanni M.", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Molto gentile e disponibile a mostrarmi tutte le funzionalità dell'Xtool, ero titubante ma grazie a lui ho subito deciso che era il prodotto giusto per me!", "evidenza": true },
     { "nome": "Alessio P.", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Servizio impeccabile esperienza da consigliare a tutti delucidazioni e demo prodotto interessante" },
     { "nome": "Luigi", "voto": 5, "servizio": "Demo del prodotto", "mese": "2026-11", "testo": "Host molto preparato e disponibile. Tutti i dubbi e le richieste sono stati affrontati con professionalità. Complimenti!" },

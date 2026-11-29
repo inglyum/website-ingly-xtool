@@ -11619,3 +11619,20 @@ a.xsquad:focus-visible{outline:2px solid #03d403;outline-offset:3px}
 @keyframes inastro-scorri{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.inastro__binario{animation:none;width:auto}.inastro__lista{flex-wrap:wrap;justify-content:center;row-gap:6px}.inastro__lista[aria-hidden]{display:none}.inastro{-webkit-mask-image:none;mask-image:none}}
 :root[data-mode][data-mode] #page-home > .inastro{order:1}
+
+/* ============================================================
+   ETICHETTA «Pro Hub ★★» — identica a quella del profilo ufficiale
+   xTool Support (29/11/2026): pillola viola #7C3AED su viola al 10%,
+   13px, accanto al nome. Le stelle sono il livello, non un voto.
+   ============================================================ */
+.ihost__testa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ihost__testa h3{margin:0!important}
+.iprohub{display:inline-block;padding:2px 10px;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0;white-space:nowrap;
+ color:#7C3AED!important;background:rgba(124,58,237,.1);text-decoration:none!important;vertical-align:middle}
+a.iprohub:hover{background:rgba(124,58,237,.16)}
+a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
+.iprohub--mini{font-size:12px;line-height:16px;padding:2px 8px;margin-top:4px}
+:root[data-mode="dark"] .iprohub{color:#c4a5ff!important;background:rgba(124,58,237,.24)}
+:root[data-mode][data-mode] :is(#page-home,main,body) .iprohub{border-radius:9999px!important}
+:root[data-mode][data-mode] :is(#page-home,main) .ihost .ihost__testa a.iprohub,
+:root[data-mode][data-mode] #page-home .hero-firma .iprohub{border-radius:9999px!important}

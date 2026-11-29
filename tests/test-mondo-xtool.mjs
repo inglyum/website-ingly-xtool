@@ -26,7 +26,7 @@ t('dati strutturati: attività locale, elenco macchine, FAQ, percorso', ['LocalB
 const biz = (ld['@graph'] || [])[0] || {};
 t('zone servite: Palermo, Catania, Messina, Sicilia, Calabria, Italia, Europa', ['Palermo', 'Catania', 'Messina', 'Sicilia', 'Calabria', 'Italia', 'Europa'].every(n => JSON.stringify(biz.areaServed || []).includes(n)));
 t('H1 e testi: anche tutta Italia ed Europa', /<h1>[^<]*Italia[^<]*Europa/.test(h) && /<dd>Italia ed Europa<\/dd>/.test(h));
-t('badge Pro Hub: livello xTool Squad spiegato, non un voto a stelle', /class="xsquad"[^]*Pro Hub/.test(h) && /Pro Hub è il livello più completo/.test(h) && /Cosa vuol dire Pro Hub\?/.test(h) && !/aria-label="2 stelle"/.test(h));
+t('Pro Hub: livello xTool Squad spiegato', /class="iprohub"[^]*Pro Hub ★★/.test(h) && /Pro Hub è il livello più completo/.test(h) && /Cosa vuol dire Pro Hub\?/.test(h) && !/aria-label="2 stelle"/.test(h));
 t('i corsi come Course nel catalogo', (biz.hasOfferCatalog && biz.hasOfferCatalog.itemListElement || []).length === corsi.length && corsi.length > 0);
 t('nella sitemap', /<loc>https:\/\/www\.inglydesign\.it\/xtool\/?<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')));
 
@@ -45,7 +45,8 @@ t('fonte dichiarata: profilo host ufficiale', /support\.xtool\.com\/demo-room\/h
 t('ogni recensione con nome, voto 1–5, testo e mese', rec.length > 0 && rec.every(r => r.nome && r.testo && r.voto >= 1 && r.voto <= 5 && /^\d{4}-\d{2}$/.test(r.mese)));
 t('nomi ridotti: mai un cognome intero', rec.every(r => !/^[A-Za-zÀ-ÿ]+ [A-Za-zÀ-ÿ]{2,}$/.test(r.nome) || /^Cliente /.test(r.nome)));
 t('tutte nella pagina Mondo xTool, testo identico', rec.every(r => h.includes(escH(r.testo))));
-t('il numero e la media scritti corrispondono ai dati', h.includes(rec.length + ' recensioni') && h.includes((rec.reduce((a, r) => a + r.voto, 0) / rec.length).toFixed(1).replace('.', ',') + ' su 5'));
+const totale = Math.max((REC.profilo && REC.profilo.totale) || 0, rec.length), mediaP = (REC.profilo && REC.profilo.media) || rec.reduce((a, r) => a + r.voto, 0) / rec.length;
+t('il numero e la media scritti corrispondono al profilo ufficiale', h.includes(totale + ' recensioni') && h.includes(mediaP.toFixed(1).replace('.', ',') + ' su 5') && totale >= rec.length);
 const home = readFileSync('index.html', 'utf8');
 const citate = [...home.matchAll(/<figure class="ilab-rec">[^]*?<blockquote>([^<]*)<\/blockquote>/g)].map(m => m[1]);
 t('in home solo recensioni presenti nei dati', citate.length > 0 && citate.every(q => rec.some(r => r.testo.replace(/&/g, '&amp;') === q)));
@@ -56,7 +57,9 @@ const homeH = readFileSync('index.html', 'utf8');
 t('foto dell\'host presente in due misure', existsSync('img/giuseppe-inglima-host-480.webp') && existsSync('img/giuseppe-inglima-host.webp'));
 t('profilo in home e nella pagina Mondo xTool', /id="host"[^]*Giuseppe Inglima/.test(homeH) && /id="host"[^]*Giuseppe Inglima/.test(h));
 t('Google: la persona collegata all\'attività', /"@type":"Person"[^]*"name":"Giuseppe Inglima"[^]*"worksFor"/.test(h));
-t('nel profilo il numero di recensioni corrisponde ai dati', new RegExp('id="host"[^]*?' + rec.length + ' recensioni').test(homeH));
+t('nel profilo il numero di recensioni corrisponde al profilo ufficiale', new RegExp('id="host"[^]*?' + totale + ' recensioni').test(homeH));
+t('etichetta «Pro Hub ★★» come sul profilo ufficiale, accanto al nome', /<h3 id="ihostNome">Giuseppe Inglima<\/h3><a class="iprohub"[^>]*>Pro Hub ★★<\/a>/.test(homeH) && /<h3 id="ihostNome">Giuseppe Inglima<\/h3><a class="iprohub"[^>]*>Pro Hub ★★<\/a>/.test(h) && /\.iprohub\{[^}]*color:#7C3AED/.test(readFileSync('assets/css/restyle-2026.css', 'utf8')));
+t('orari su appuntamento nei dati per Google (lun–sab 8–12, 14–18)', /"openingHoursSpecification":\[\{"@type":"OpeningHoursSpecification","dayOfWeek":\["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"\],"opens":"08:00","closes":"12:00"\}/.test(h));
 
 console.log('\n=== COLLEGAMENTI INTERNI ===');
 t('dalla home (blocco Lab)', /href="xtool\/"/.test(readFileSync('index.html', 'utf8')));

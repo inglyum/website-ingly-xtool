@@ -17,6 +17,7 @@
    Uso: node scripts/mondo-xtool.mjs            (genera)
         node scripts/mondo-xtool.mjs --verifica (controlla che sia aggiornata) */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { orariSchema } from '../assets/js/schema-engine.js';
 
 export const FILE = 'xtool/index.html';
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
@@ -24,7 +25,11 @@ const cfg = J('data/config.json'), mac = J('data/macchine.json'), cor = J('data/
 /* recensioni vere dal profilo host xTool (data/recensioni-xtool.json): mai nei dati strutturati */
 const REC = existsSync('data/recensioni-xtool.json') ? J('data/recensioni-xtool.json') : { recensioni: [] };
 const recensioni = (REC.recensioni || []).filter(r => r && r.testo && Number(r.voto) >= 1 && Number(r.voto) <= 5);
-const media = recensioni.length ? recensioni.reduce((a, r) => a + Number(r.voto), 0) / recensioni.length : 0;
+const mediaTesti = recensioni.length ? recensioni.reduce((a, r) => a + Number(r.voto), 0) / recensioni.length : 0;
+/* totale e media come li mostra il profilo ufficiale (alcune valutazioni non hanno testo) */
+const PROF = REC.profilo || {};
+const totale = Math.max(Number(PROF.totale) || 0, recensioni.length);
+const media = Number(PROF.media) || mediaTesti;
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const mese = m => { const x = /^(\d{4})-(\d{2})$/.exec(m || ''); return x ? MESI[+x[2] - 1] + ' ' + x[1] : ''; };
 const STELLA = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
@@ -62,7 +67,6 @@ const CALABRIA = ['Reggio Calabria', 'Cosenza', 'Catanzaro', 'Crotone', 'Vibo Va
 /* 2026-11-28, indicazione del titolare: non solo Sicilia e Calabria, ma tutta Italia e l'Europa */
 const ITALIA = ['Roma', 'Milano', 'Napoli', 'Torino', 'Bologna', 'Firenze', 'Bari', 'Venezia'];
 const EUROPA = ['Malta', 'Spagna', 'Francia', 'Germania', 'Svizzera', 'Austria'];
-const STELLA_VUOTA = '<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M10 2.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.6l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg>';
 
 const SERVIZI = [
   ['Demo gratuita', 'Vedi la macchina lavorare su un tuo pezzo, in laboratorio a Palermo oppure online, prima di scegliere. Si prenota dalla Demo Room di xTool Support.'],
@@ -98,6 +102,7 @@ const schema = {
       address: { '@type': 'PostalAddress', addressLocality: 'Palermo', addressRegion: 'Sicilia', addressCountry: 'IT' },
       areaServed: [...['Palermo', 'Catania', 'Messina', 'Reggio Calabria'].map(n => ({ '@type': 'City', name: n })),
         { '@type': 'AdministrativeArea', name: 'Sicilia' }, { '@type': 'AdministrativeArea', name: 'Calabria' }, { '@type': 'Country', name: 'Italia' }, { '@type': 'Place', name: 'Europa' }],
+      openingHoursSpecification: orariSchema(cfg.seo && cfg.seo.orari),
       brand: { '@type': 'Brand', name: 'xTool' },
       knowsAbout: ['xTool', 'xTool Studio', 'incisione laser', 'taglio laser', 'laser CO2', 'laser a diodo', 'stampa UV', 'Print & Cut'],
       makesOffer: SERVIZI.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n + ' xTool', description: d, areaServed: ['Sicilia', 'Calabria', 'Italia', 'Europa'] } })),
@@ -196,7 +201,7 @@ export function genera() {
  <nav aria-label="Percorso" style="font-size:14px;margin-bottom:14px"><a href="./">Home</a> / Mondo xTool</nav>
  <h1>xTool a Palermo, in Sicilia, in Calabria, in tutta Italia e in Europa: demo gratuite, corsi e assistenza</h1>
  <p class="mx-lead">INGLY DESIGN è host di <a href="${SQUAD}" target="_blank" rel="noopener noreferrer">xTool Squad</a>, il programma ufficiale di xTool. Nel nostro laboratorio di Palermo lavoriamo ogni giorno con ${inLab.length} macchine xTool: puoi provarle gratis, imparare a usarle con un corso pratico e avere un’assistenza vicina prima e dopo l’acquisto.</p>
- ${recensioni.length ? `<p class="mx-voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · <a href="xtool/#recensioni">${recensioni.length} recensioni</a> dei clienti delle demo, sul profilo host ufficiale xTool</p>` : ''}
+ ${recensioni.length ? `<p class="mx-voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · <a href="xtool/#recensioni">${totale} recensioni</a> dei clienti delle demo, sul profilo host ufficiale xTool</p>` : ''}
  <div class="mx-cta">
   <a class="btn btn-primary" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Prenota una demo gratuita</a>
   <a class="btn btn-ghost" href="${esc(waDemo)}" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
@@ -207,15 +212,15 @@ export function genera() {
  <article class="ihost" id="host" aria-labelledby="ihostNome">
   <img class="ihost__foto" src="img/giuseppe-inglima-host-480.webp" srcset="img/giuseppe-inglima-host-480.webp 480w, img/giuseppe-inglima-host.webp 960w" sizes="(max-width: 640px) 168px, 220px" width="480" height="503" alt="Giuseppe Inglima, host xTool Squad Pro Hub, INGLY DESIGN Palermo" decoding="async">
   <div class="ihost__testo">
-   <p class="ihost__badge"><a class="xsquad" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer" aria-label="xTool Squad Pro Hub, livello due stelle: profilo ufficiale su xTool Support"><span class="xsquad__marchio">xTool <b>Squad</b></span><span class="xsquad__livello">Pro Hub <span class="xsquad__stelle">${STELLA_VUOTA.repeat(2)}</span></span></a></p>
+   <div class="ihost__testa"><h3 id="ihostNome">Giuseppe Inglima</h3><a class="iprohub" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer" title="Livello ufficiale xTool Squad: vedi il profilo su xTool Support">${esc(PROF.livello || 'Pro Hub ★★')}</a></div>
+   <p class="ihost__ruolo">Host ufficiale xTool Squad · Fondatore di INGLY DESIGN · Palermo</p>
    <p class="ihost__livello">Pro Hub è il livello più completo della rete ufficiale xTool Squad: demo, manutenzione, installazione, soluzioni per aziende ed eventi.</p>
-   <h3 id="ihostNome">Giuseppe Inglima</h3>
-   <p class="ihost__ruolo">Fondatore di INGLY DESIGN · Palermo</p>
-   ${recensioni.length ? `<p class="ihost__voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · <a href="xtool/#recensioni">${recensioni.length} recensioni</a> sul profilo host xTool</p>` : ''}
+   ${recensioni.length ? `<p class="ihost__voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · <a href="xtool/#recensioni">${totale} recensioni</a> sul profilo host xTool</p>` : ''}
    <p class="ihost__bio">Lavoro ogni giorno con le macchine xTool nel laboratorio INGLY DESIGN: le uso per produrre, le faccio provare in demo gratuita e insegno a usarle, dal primo avvio al primo pezzo da vendere. Seguo clienti in tutta Italia e in Europa: dal vivo a Palermo, online ovunque.</p>
    <dl class="ihost__fatti">
     <div><dt>Macchine in laboratorio</dt><dd>${inLab.length} xTool</dd></div>
     <div><dt>Demo</dt><dd>Gratuite, dal vivo o online</dd></div>
+    <div><dt>Orari</dt><dd>Lun–sab 8–12 · 14–18, su appuntamento</dd></div>
     <div><dt>Corsi</dt><dd>Uno per ogni macchina</dd></div>
     <div><dt>Zone</dt><dd>Italia ed Europa</dd></div>
    </dl>
@@ -266,7 +271,7 @@ export function genera() {
  <ul class="mx-zone">${gamma.map(m => `<li><a href="macchine/${esc(m.id)}">${esc(it(m.n))}</a></li>`).join('')}</ul>
 
  <h2 id="recensioni">Cosa dicono i clienti delle demo</h2>
- ${recensioni.length ? `<p class="mx-voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · ${recensioni.length} recensioni sul nostro profilo di host nel sito ufficiale xTool Support. Le riportiamo come le hanno scritte i clienti.</p>
+ ${recensioni.length ? `<p class="mx-voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · ${totale} recensioni sul nostro profilo di host nel sito ufficiale xTool Support. Le riportiamo come le hanno scritte i clienti.</p>
  <ul class="mx-recensioni">
   ${recensioni.map(r => `<li><figure><div class="mx-rec-testa">${stelle(Number(r.voto))}<span>${esc(r.servizio || 'Demo')}</span></div><blockquote>${esc(r.testo)}</blockquote><figcaption><b>${esc(r.nome)}</b>${mese(r.mese) ? ' · ' + esc(mese(r.mese)) : ''}</figcaption></figure></li>`).join('\n  ')}
  </ul>` : ''}

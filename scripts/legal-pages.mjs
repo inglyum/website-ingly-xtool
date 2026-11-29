@@ -16,6 +16,7 @@
    Uso: node scripts/legal-pages.mjs            (genera)
         node scripts/legal-pages.mjs --verifica (controlla che siano aggiornate) */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { normalizzaLink } from '../assets/js/indirizzo-vero.js';
 
 const cfg = JSON.parse(readFileSync('data/config.json', 'utf8'));
 const man = JSON.parse(readFileSync('assets/css/ingly.manifest.json', 'utf8'));
@@ -176,7 +177,7 @@ const pagina = p => `<!DOCTYPE html>
 </html>
 `;
 
-export function genera() { return PAGINE.map(p => ({ file: `legale/${p.slug}/index.html`, html: pagina(p) })); }
+export function genera() { return PAGINE.map(p => ({ file: `legale/${p.slug}/index.html`, html: normalizzaLink(pagina(p)) })); }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const verifica = process.argv.includes('--verifica');

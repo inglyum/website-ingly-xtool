@@ -19,6 +19,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import * as PRE from '../assets/js/prerender-engine.js';
 import * as LAB from '../assets/js/lab.js';
+import { dominio, conBarra } from '../assets/js/indirizzo-vero.js';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const ROOT  = join(__dir, '..');
@@ -43,7 +44,7 @@ const versioneDati = JSON.parse(readFileSync(join(ROOT,'data/version.json'),'utf
 const DATA_LASTMOD = typeof versioneDati.updated === 'string' && /^\d{4}-\d{2}-\d{2}/.test(versioneDati.updated)
   ? versioneDati.updated.slice(0,10) : OGGI;
 
-const BASE = ((config.seo && config.seo.dominio) || 'https://www.inglydesign.it').replace(/\/+$/,'');
+const BASE = dominio(config.seo);
 
 /* Quanto spesso cambia e quanto conta, per tipo di pagina. Il catalogo si
    muove di continuo, «chi siamo» quasi mai: dirlo evita che il crawler
@@ -65,11 +66,12 @@ const REGOLE = {
 };
 
 /* Indirizzo pubblico di una pagina generata:
-   'index.html' → '/', 'shop/index.html' → '/shop', 'product/7/index.html' → '/product/7/' */
+   'index.html' → '/', 'shop/index.html' → '/shop/', 'generatori.html' → '/generatori.html'
+   (cartelle con la barra finale, come le serve GitHub Pages; i file senza) */
 const indirizzo = file => {
   if(file === 'index.html') return BASE + '/';
   const dir = file.replace(/\/index\.html$/, '');
-  return BASE + '/' + dir + (dir.startsWith('product/') ? '/' : '');
+  return conBarra(BASE + '/' + dir);
 };
 
 /* lastmod stabile legato all'ultima revisione dei dati del sito.

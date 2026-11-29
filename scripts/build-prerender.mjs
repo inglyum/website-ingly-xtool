@@ -30,7 +30,7 @@ const cont  = leggi('data/content.json');
 const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 const S    = cfg.seo || {};
-const base = String(S.dominio || 'https://www.inglydesign.it').replace(/\/+$/, '');
+const base = String(S.dominio || 'https://inglydesign.it').replace(/\/+$/, '');
 const cartella = cfg.cartellaImmagini || 'img/';
 const MATN = cont.MATN || {};
 

@@ -6,6 +6,7 @@
    a ogni build: niente da aggiornare a mano. `--verifica` controlla che il
    file pubblicato sia allineato ai dati. */
 import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { dominio, conBarra, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
 const cfg = J('data/config.json');
@@ -16,14 +17,14 @@ const collezioni = (J('data/collezioni.json').collezioni || []).filter(c => c.st
 const mappa = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
 const REC = existsSync('data/recensioni-xtool.json') ? J('data/recensioni-xtool.json') : {};
 const s = cfg.seo || {};
-const dom = (s.dominio || 'https://www.inglydesign.it').replace(/\/+$/, '');
+const dom = dominio(s);
 const it = v => (v && typeof v === 'object') ? (v.it || v.en || '') : String(v || '');
 const tel = '+39 329 690 4627';
 const profilo = (s.profili || []).find(u => /support\.xtool\.com/.test(u)) || 'https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima';
 
 const inLab = (mac.catalogo || []).filter(m => m.inOfficina && m.stato !== 'archiviato');
 const corsi = (cor.corsi || []).filter(c => c.stato === 'pubblicato');
-const coll = collezioni.filter(c => mappa.includes('<loc>' + dom + '/collezioni/' + c.slug + '</loc>'));
+const coll = collezioni.filter(c => mappa.includes('<loc>' + conBarra(dom + '/collezioni/' + c.slug) + '</loc>'));
 const P = REC.profilo || {};
 const totale = Math.max(Number(P.totale) || 0, (REC.recensioni || []).length);
 const GIORNI = { Monday: 'lun', Tuesday: 'mar', Wednesday: 'mer', Thursday: 'gio', Friday: 'ven', Saturday: 'sab', Sunday: 'dom' };
@@ -92,7 +93,7 @@ Telefono e WhatsApp ${tel} · ${cfg.email || 'inglydesign@gmail.com'} · ${dom}/
 `;
 }
 
-const out = genera();
+const out = normalizzaLink(genera(), dom);
 if (process.argv.includes('--verifica')) {
   const ora = existsSync('llms.txt') ? readFileSync('llms.txt', 'utf8') : '';
   if (ora !== out) { console.error('✖ llms.txt non allineato ai dati: esegui node scripts/llms-txt.mjs'); process.exit(1); }

@@ -19,7 +19,7 @@ t('titolo con xTool, Sicilia, demo, corsi, assistenza e Palermo', /xTool/.test(t
 const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
 t('descrizione tra 120 e 160 caratteri', desc.length >= 120 && desc.length <= 160);
 t('un solo H1 con le città e le regioni', (h.match(/<h1>/g) || []).length === 1 && /<h1>[^<]*Palermo[^<]*Sicilia[^<]*Calabria/.test(h));
-t('indirizzo canonico /xtool/', /<link rel="canonical" href="https:\/\/www\.inglydesign\.it\/xtool\/">/.test(h));
+t('indirizzo canonico /xtool/', /<link rel="canonical" href="https:\/\/inglydesign\.it\/xtool\/">/.test(h));
 const ld = JSON.parse((h.match(/<script type="application\/ld\+json">([^]*?)<\/script>/) || [])[1] || '{}');
 const tipi = (ld['@graph'] || []).map(x => [].concat(x['@type']).join('+'));
 t('dati strutturati: attività locale, elenco macchine, FAQ, percorso', ['LocalBusiness+ProfessionalService', 'ItemList', 'FAQPage', 'BreadcrumbList'].every(x => tipi.includes(x)));
@@ -28,7 +28,7 @@ t('zone servite: Palermo, Catania, Messina, Sicilia, Calabria, Italia, Europa', 
 t('H1 e testi: anche tutta Italia ed Europa', /<h1>[^<]*Italia[^<]*Europa/.test(h) && /<dd>Italia ed Europa<\/dd>/.test(h));
 t('Pro Hub: livello xTool Squad spiegato', /class="iprohub"[^]*Pro Hub ★★/.test(h) && /Pro Hub è il livello più completo/.test(h) && /Cosa vuol dire Pro Hub\?/.test(h) && !/aria-label="2 stelle"/.test(h));
 t('i corsi come Course nel catalogo', (biz.hasOfferCatalog && biz.hasOfferCatalog.itemListElement || []).length === corsi.length && corsi.length > 0);
-t('nella sitemap', /<loc>https:\/\/www\.inglydesign\.it\/xtool\/?<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')));
+t('nella sitemap', /<loc>https:\/\/inglydesign\.it\/xtool\/?<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')));
 
 console.log('\n=== CONTENUTI ===');
 t('ogni macchina in laboratorio con scheda e demo', inLab.every(m => h.includes('href="macchine/' + m.id + '"')));

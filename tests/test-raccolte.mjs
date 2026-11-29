@@ -32,14 +32,14 @@ t('una pagina per ogni raccolta con prodotti', pubbl.every(c => existsSync(`coll
 t('nessuna pagina per raccolte vuote', cartelle.every(d => pubbl.some(c => CL.rifDi(c) === d)), cartelle.join());
 const mat = existsSync('collezioni/matrimonio/index.html') ? readFileSync('collezioni/matrimonio/index.html', 'utf8') : '';
 t('titolo per Google della raccolta', /<title>Matrimonio: segnaposto, bomboniere e cake topper incisi al laser \| INGLY DESIGN<\/title>/.test(mat));
-t('canonico della pagina di raccolta', /rel="canonical" href="https:\/\/www\.inglydesign\.it\/collezioni\/matrimonio"/.test(mat));
+t('canonico della pagina di raccolta', /rel="canonical" href="https:\/\/inglydesign\.it\/collezioni\/matrimonio\/"/.test(mat));
 t('un solo titolo principale, con il nome della raccolta', (mat.match(/<h1>/g) || []).length === 1 && /<h1>Matrimonio<\/h1>/.test(mat));
-t('collega i prodotti e le altre occasioni', /\/product\/\d+\//.test(mat) && /\/collezioni\/nascita-battesimo"/.test(mat));
+t('collega i prodotti e le altre occasioni', /\/product\/\d+\//.test(mat) && /\/collezioni\/nascita-battesimo\/"/.test(mat));
 t('dati strutturati CollectionPage e percorso', /"@type":"CollectionPage"/.test(mat) && /"@type":"BreadcrumbList"/.test(mat));
 t('la base dei link relativi risale di due livelli', /<base href="\.\.\/\.\.\/">/.test(mat));
 const sitemap = readFileSync('sitemap.xml', 'utf8');
-t('le raccolte sono nella sitemap', pubbl.every(c => sitemap.includes('/collezioni/' + CL.rifDi(c) + '</loc>')));
-t('il catalogo statico collega le raccolte', /\/collezioni\/matrimonio"/.test(readFileSync('shop/index.html', 'utf8')));
+t('le raccolte sono nella sitemap', pubbl.every(c => sitemap.includes('/collezioni/' + CL.rifDi(c) + '/</loc>')));
+t('il catalogo statico collega le raccolte', /\/collezioni\/matrimonio\/"/.test(readFileSync('shop/index.html', 'utf8')));
 
 console.log('\n=== SITO: ROTTE E GRAFICA ===');
 const nav = readFileSync('assets/js/navigation.js', 'utf8');

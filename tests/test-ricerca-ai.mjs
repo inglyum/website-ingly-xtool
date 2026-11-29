@@ -21,7 +21,7 @@ t(!/xTool F1\]/.test(L), 'F1 non è tra le macchine del laboratorio');
 t(!/mrgiuseppe/i.test(L), 'nessuna email personale');
 
 const mappa = readFileSync('sitemap.xml', 'utf8');
-const link = [...L.matchAll(/\]\((https:\/\/www\.inglydesign\.it[^)]*)\)/g)].map(m => m[1]);
+const link = [...L.matchAll(/\]\((https:\/\/inglydesign\.it[^)]*)\)/g)].map(m => m[1]);
 t(link.length > 30, 'llms.txt ha i link alle pagine principali');
 const fuori = link.filter(u => !mappa.includes('<loc>' + u.replace(/\/$/, '') + '</loc>') && !mappa.includes('<loc>' + u + '</loc>'));
 t(!fuori.length, 'ogni link di llms.txt è una pagina della sitemap: ' + fuori.join(', '));
@@ -31,7 +31,7 @@ for (const b of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Googl
   t(new RegExp('User-agent: ' + b + '\\n').test(R), 'robots.txt apre a ' + b);
 const gruppi = R.split(/\n\s*\n/).filter(g => /User-agent:/.test(g));
 t(gruppi.every(g => /Disallow: \/admin\.html/.test(g)), 'ogni gruppo di robots.txt chiude admin.html');
-t(/Sitemap: https:\/\/www\.inglydesign\.it\/sitemap\.xml/.test(R), 'robots.txt indica la sitemap');
+t(/Sitemap: https:\/\/inglydesign\.it\/sitemap\.xml/.test(R), 'robots.txt indica la sitemap');
 
 const B = readFileSync('scripts/build.mjs', 'utf8');
 t(B.includes("scripts/llms-txt.mjs") && B.includes("'llms.txt'"), 'la build rigenera e copia llms.txt');

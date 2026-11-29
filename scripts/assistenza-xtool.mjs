@@ -19,13 +19,14 @@
         node scripts/assistenza-xtool.mjs --verifica (controlla che sia aggiornata) */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { orariSchema } from '../assets/js/schema-engine.js';
+import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 
 export const FILE = 'assistenza-xtool-palermo/index.html';
 const cfg = JSON.parse(readFileSync('data/config.json', 'utf8'));
 const mac = JSON.parse(readFileSync('data/macchine.json', 'utf8'));
 const man = JSON.parse(readFileSync('assets/css/ingly.manifest.json', 'utf8'));
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const dom = String((cfg.seo && cfg.seo.dominio) || 'https://www.inglydesign.it').replace(/\/+$/, '');
+const dom = dominio(cfg.seo);
 const url = dom + '/assistenza-xtool-palermo/';
 const tel = String((cfg.datiLegali && cfg.datiLegali.telefono) || '+39 329 690 4627');
 const email = String(cfg.email || 'inglydesign@gmail.com');
@@ -214,7 +215,7 @@ export function genera() {
 `;
 }
 
-const html = genera();
+const html = normalizzaLink(genera(), dom);
 if (process.argv.includes('--verifica')) {
   if (!existsSync(FILE) || readFileSync(FILE, 'utf8') !== html) { console.error('✖ ' + FILE + ' non aggiornata: node scripts/assistenza-xtool.mjs'); process.exit(1); }
   console.log('✔ ' + FILE + ' aggiornata');

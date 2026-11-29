@@ -80,7 +80,7 @@ if (existsSync('business/ristoranti/index.html')) {
   check('il titolo parla del settore, non del sito',
     /<title>[^<]*Menu QR/i.test(html), (html.match(/<title>[^<]*<\/title>/) || [''])[0]);
   check('il canonico è quello della pagina di settore',
-    /rel="canonical" href="https?:\/\/[^"]+\/business\/ristoranti"/.test(html));
+    /rel="canonical" href="https?:\/\/[^"]+\/business\/ristoranti\/"/.test(html));
   /* il motivo per cui la pagina esiste: testo vero, non un guscio vuoto */
   const corpo = (html.match(/<div id="prerender"[\s\S]*?<\/div>/) || [''])[0];
   check('contiene testo leggibile, non un guscio vuoto',
@@ -108,7 +108,7 @@ else {
   check('nessun indirizzo con il cancelletto', hash.length === 0, hash.slice(0, 2).join(' '));
   check(APERTO ? 'le schede prodotto sono dichiarate' : 'catalogo in aggiornamento: nessuna scheda in sitemap', loc.some(u => /\/product\/\d+\/$/.test(u)) === APERTO,
     loc.filter(u => u.includes('/product/')).length + ' schede');
-  check('il catalogo è dichiarato', loc.some(u => /\/shop$/.test(u)));
+  check('il catalogo è dichiarato', loc.some(u => /\/shop\/$/.test(u)));
   /* ogni indirizzo deve corrispondere a un file che esiste davvero */
   const rotti = loc.filter(u => {
     const p = u.replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '');

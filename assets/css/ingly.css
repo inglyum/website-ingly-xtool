@@ -11687,3 +11687,15 @@ a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
    dall'HTML; l'animazione «pagein» (opacità 0 → 1) resta per i cambi di
    pagina, dove dà fluidità (classe aggiunta da navigation.js). */
 html:not(.pagina-cambiata) .page.active{animation:none}
+
+/* VETRO SOLO DOVE SERVE (2026-11-30, «dal pc si blocca»).
+   Misurato con Chrome su 1440×900 (scorrimento della Home): 8 fotogrammi al
+   secondo con il vetro sfocato (backdrop-filter) su schede, pulsanti ed
+   etichette dentro le pagine, 30 senza; 59 con anche il mosaico e la luce
+   fermi in background. Ogni elemento «vetro» va ricalcolato a ogni
+   fotogramma, e sopra uno sfondo liscio la sfocatura non si vede comunque.
+   Resta il vetro su barra in alto, menu, finestre e popup (fuori da <main>),
+   dove dietro c'è davvero qualcosa da sfocare. */
+main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* apertura della Home fuori dallo schermo: mosaico e velature in pausa (effetti-pro.js) */
+:root.hero-fuori .hmosaico,:root.hero-fuori .hmosaico-velo::before{animation-play-state:paused}

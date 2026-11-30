@@ -53,6 +53,21 @@ const build = readFileSync('scripts/build.mjs', 'utf8');
 check('il build scrive la lista in 404.html', /FINE-ROTTE/.test(build));
 check('il build si ferma se il segnaposto sparisce', /manca il segnaposto/.test(build));
 
+/* 2026-11-30: su inglydesign.it un indirizzo inesistente ricaricava la pagina
+   all'infinito (/x/ → /x/?p=/ → 404 → /x/?p=/ …). Si esegue lo script vero. */
+const script404 = q404.match(/<script>([\s\S]*?)<\/script>/)[1];
+const dove404 = (host, pathname, search = '') => {
+  let dest = null;
+  const window = { location: { origin: 'https://' + host, hostname: host, pathname, search, replace: u => { dest = u; } } };
+  new Function('window', script404)(window);
+  return dest;
+};
+check('404: indirizzo inesistente sul dominio → Home, non una cartella', dove404('inglydesign.it', '/pagina-vecchia/') === 'https://inglydesign.it/?p=%2Fpagina-vecchia');
+check('404: già arrivati da un redirect (?p=) → ci si ferma, niente giro infinito', dove404('inglydesign.it', '/pagina-vecchia/', '?p=%2F') === null);
+check('404: anteprima *.github.io conserva la cartella del repository', dove404('inglyum.github.io', '/website-ingly-xtool/shop') === 'https://inglyum.github.io/website-ingly-xtool/?p=%2Fshop');
+check('404: un file mancante resta un 404 vero', dove404('inglydesign.it', '/img/nessuna.webp') === null);
+check('404: la pagina ha un link alla Home se il redirect non parte', /href="\/"/.test(q404));
+
 console.log('\n=== NESSUN LINK INTERNO ASSOLUTO ===');
 /* un href="/shop" esce dal sito quando il sito sta in una sottocartella */
 const idx = readFileSync('index.html', 'utf8');

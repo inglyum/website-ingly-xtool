@@ -52,5 +52,11 @@ t(/id="exitPopProdImg"[^>]*loading="lazy"/.test(H), 'popup d\'uscita: la foto de
 const PJ = readFileSync('assets/js/products.js', 'utf8');
 t(/class="pimgph" src="\$\{src\}"\$\{set\}/.test(PJ) && /variantsOf\(raw\)/.test(PJ), 'scheda prodotto: foto grande con le varianti 400/800 che esistono (regola 2)');
 
+/* 7. fluidità su PC (2026-11-30): niente vetro sfocato sui contenuti delle
+   pagine (8 → 22 fotogrammi al secondo sulla Home), mosaico in pausa fuori schermo */
+t(/main \.page \*\{-webkit-backdrop-filter:none!important;backdrop-filter:none!important\}/.test(CSS), 'vetro sfocato solo su barra, menu e popup, non su schede e pulsanti');
+const FX = readFileSync('assets/js/effetti-pro.js', 'utf8');
+t(/hero-fuori/.test(FX) && /:root\.hero-fuori \.hmosaico[^{]*\{animation-play-state:paused\}/.test(CSS), 'mosaico e luce in pausa quando l\'apertura non si vede');
+
 console.log(`\n=========== VELOCITÀ: ${ok} passati, ${ko} falliti ===========`);
 if (ko) process.exit(1);

@@ -1313,6 +1313,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <section class="view" id="v-seoai"></section>
 
+  <!-- ============ REGIA: GOOGLE, AI E MARKETING (assets/js/admin/regia-panel.js) ============ -->
+  <section class="view" id="v-regia"></section>
+
   <!-- ============ PUBBLICA ============ -->
   <section class="view" id="v-pub">
     <div id="pubCheck"></div>
@@ -2196,7 +2199,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
 /* ---------- navigazione ---------- */
 /* Menu in 4 gruppi (prima 6 gruppi e 27 voci sparse). L'ordine segue il lavoro
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
-const NAV=[['Inizio',[['dash','📊','Dashboard'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
+const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
  ['Pagine del sito',[['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
@@ -6906,6 +6909,7 @@ $('seoAiGen').onclick=async()=>{
 (async()=>{renderPipe();const ok=await loadAll();if(ok){go('dash');if(token())scanRepo().catch(()=>{})}else go('set')})();
 </script>
 <script src="assets/js/admin/seo-engine-panel.js"></script>
+<script src="assets/js/admin/regia-panel.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
      riga di comando) reso disponibile allo script principale come MD. Gli

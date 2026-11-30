@@ -45,6 +45,8 @@ const tel = String((cfg.datiLegali && cfg.datiLegali.telefono) || '+39 329 690 4
 const email = String(cfg.email || 'inglydesign@gmail.com');
 const wa = String(cfg.whatsapp || 'https://wa.me/393296904627').split('?')[0];
 const waDemo = wa + '?text=' + encodeURIComponent('Ciao INGLY DESIGN, vorrei prenotare una demo gratuita xTool. Macchina: … Cosa vorrei realizzare: …');
+/* link «Lascia una recensione su Google» dall'Admin (config.seo.recensioneGoogle) */
+const recGoogle = (u => /^https:\/\/(g\.page|search\.google\.com|www\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(u) ? u : '')(String((cfg.seo && cfg.seo.recensioneGoogle) || '').trim());
 const prenota = String((cfg.demo && cfg.demo.bookingUrl) || 'https://support.xtool.com/demo-room/host-instruction?id=2528');
 const SQUAD = 'https://support.xtool.com/xtool-squad';
 const SHOP = 'https://www.xtool.eu/';
@@ -277,7 +279,7 @@ export function genera() {
   ${recensioni.map(r => `<li><figure><div class="mx-rec-testa">${stelle(Number(r.voto))}<span>${esc(r.servizio || 'Demo')}</span></div><blockquote>${esc(r.testo)}</blockquote><figcaption><b>${esc(r.nome)}</b>${mese(r.mese) ? ' · ' + esc(mese(r.mese)) : ''}</figcaption></figure></li>`).join('\n  ')}
  </ul>` : ''}
  <div class="mx-box"><p style="margin:0 0 12px">Le recensioni sono pubblicate sul nostro profilo di host nel sito di assistenza ufficiale xTool, dove si prenotano anche le demo: le può lasciare solo chi ha prenotato un servizio.</p>
- <a class="btn btn-ghost" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Leggi tutte le recensioni su xTool Support</a></div>
+ <a class="btn btn-ghost" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Leggi tutte le recensioni su xTool Support</a>${recGoogle ? ` <a class="btn btn-ghost" href="${esc(recGoogle)}" target="_blank" rel="noopener noreferrer">Lascia una recensione su Google</a>` : ''}</div>
 
  <h2>Domande frequenti</h2>
  <div class="mx-faq">

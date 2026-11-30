@@ -148,21 +148,18 @@ export function renderInstagramFeed(containerId){
     <p class="ig-fallback">${L==='en'?'Follow':'Segui'} <a href="${igUrl}" target="_blank" rel="noopener">@${handle}</a> ${L==='en'?'on Instagram for our latest creations.':'su Instagram per le ultime creazioni.'}</p>`;
 }
 
-/* ---------- GOOGLE REVIEWS (Places embed — nessun token richiesto) ---------- */
-export function renderGoogleReviews(containerId){
-  const el=document.getElementById(containerId);
-  if(!el) return;
-  /* Placeholder con CTA a Google My Business */
-  const stars='⭐'.repeat(5);
-  el.innerHTML=`
-    <div class="grev-widget reveal">
-      <div class="grev-header">
-        <span class="grev-stars">${stars}</span>
-        <span class="grev-score">4,9 / 5</span>
-        <span class="grev-count">(47 recensioni Google)</span>
-      </div>
-      <a href="https://g.page/r/inglydesign/review" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px">
-        Lascia una recensione su Google →
-      </a>
-    </div>`;
+/* ---------- RECENSIONI GOOGLE ----------
+   Pulsante «Lascia una recensione su Google» con il link vero della scheda
+   (Admin → config.seo.recensioneGoogle). Nessun voto o numero di recensioni
+   scritto a mano (prima qui c erano voto e totale inventati).
+   Link vuoto o non valido = pulsante nascosto. */
+export function linkRecensioneGoogle(cfg){
+  const u=String((cfg&&cfg.seo&&cfg.seo.recensioneGoogle)||'').trim();
+  return /^https:\/\/(g\.page|search\.google\.com|www\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(u)?u:'';
+}
+export function applicaRecensioneGoogle(cfg,doc=document){
+  const u=linkRecensioneGoogle(cfg);
+  doc.querySelectorAll('[data-recensione-google]').forEach(a=>{
+    if(u){a.href=u;a.hidden=false}else{a.hidden=true}
+  });
 }

@@ -41,5 +41,21 @@ t(Array.isArray(cfg.seo.profili) && cfg.seo.profili.some(u => u.includes('suppor
 const pag = readFileSync('about/index.html', 'utf8');
 t(/"sameAs":\[[^\]]*support\.xtool\.com\/demo-room\/host-instruction/.test(pag), 'sameAs nelle pagine con il profilo host xTool');
 
+/* scheda Google: link vero, pulsante recensione, niente numeri inventati */
+t(/^https:\/\/g\.page\/r\/[\w-]+$/.test(cfg.seo.googleBusiness), 'config.seo.googleBusiness è il link della scheda Google');
+t(/^https:\/\/g\.page\/r\/[\w-]+\/review$/.test(cfg.seo.recensioneGoogle), 'config.seo.recensioneGoogle è il link per le recensioni');
+t(pag.includes('"' + cfg.seo.googleBusiness + '"'), 'sameAs collega la scheda Google');
+const homeHtml = readFileSync('index.html', 'utf8');
+t(new RegExp('data-recensione-google href="' + cfg.seo.recensioneGoogle.replace(/[.\/]/g, '\\$&') + '"').test(homeHtml), 'home: pulsante «Lascia una recensione su Google»');
+t(readFileSync('xtool/index.html', 'utf8').includes('href="' + cfg.seo.recensioneGoogle + '"'), 'Mondo xTool: pulsante recensione Google');
+const soc = readFileSync('assets/js/social.js', 'utf8');
+t(!/47 recensioni|4,9 \/ 5|g\.page\/r\/inglydesign/.test(soc), 'nessun voto o numero di recensioni inventato');
+t(L.includes(cfg.seo.googleBusiness), 'llms.txt cita la scheda Google');
+const { linkRecensioneGoogle } = await import('../assets/js/social.js').catch(() => ({}));
+if (linkRecensioneGoogle) {
+  t(linkRecensioneGoogle({ seo: { recensioneGoogle: 'javascript:alert(1)' } }) === '', 'un link non Google viene scartato');
+  t(linkRecensioneGoogle({ seo: { recensioneGoogle: cfg.seo.recensioneGoogle } }) === cfg.seo.recensioneGoogle, 'il link vero passa');
+}
+
 console.log(`ricerca AI: ${ok} ok, ${ko} errori`);
 if (ko) process.exit(1);

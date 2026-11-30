@@ -184,6 +184,7 @@ export const DIZIONARIO = {
   'Pressa per trasferimenti su tessuto': 'Heat press for fabric transfers',
   'Il nostro profilo di host è pubblicato sul sito di assistenza xTool: lì trovi i servizi che offriamo e le recensioni dei clienti, scritte sulla piattaforma ufficiale.': 'Our host profile is published on the xTool support site: there you will find the services we offer and customer reviews, written on the official platform.',
   'Profilo e recensioni su xTool': 'Profile and reviews on xTool',
+  'Lascia una recensione su Google': 'Leave us a Google review',
   'Tipo di richiesta': 'Request type',
   'Email': 'Email',
 

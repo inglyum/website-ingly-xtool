@@ -92,7 +92,8 @@
    {"giorni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "apre": "14:00", "chiude": "18:00"}
   ],
   "suAppuntamento": true,
-  "googleBusiness": "",
+  "googleBusiness": "https://g.page/r/CfYMQi6JPsQgEAE",
+  "recensioneGoogle": "https://g.page/r/CfYMQi6JPsQgEAE/review",
   "profili": ["https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima"],
   "keywords": "assistenza xTool Palermo, centro assistenza xTool Sicilia, riparazione laser xTool, xTool Squad Palermo, xTool Palermo, incisione laser Palermo, taglio laser Palermo, stampa UV Palermo, regali personalizzati Palermo, gadget aziendali Sicilia",
   "template": {},

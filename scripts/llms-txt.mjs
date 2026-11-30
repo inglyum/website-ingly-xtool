@@ -46,7 +46,7 @@ export function genera() {
 - Sito: ${dom}/
 - Zone servite: Palermo, Catania, Messina, tutta la Sicilia, Calabria, tutta Italia ed Europa (online e con spedizione)
 - Profilo host ufficiale xTool Squad (Pro Hub ★★, ${totale} recensioni, media ${(Number(P.media) || 5).toFixed(1)} su 5): ${profilo}
-- Produzione dei pezzi personalizzati: in genere 7 giorni lavorativi dall'approvazione della bozza
+${s.googleBusiness ? `- Scheda Google (Maps e recensioni): ${s.googleBusiness}\n` : ''}- Produzione dei pezzi personalizzati: in genere 7 giorni lavorativi dall'approvazione della bozza
 
 ## xTool: demo, corsi e assistenza
 Pro Hub è il livello più completo di xTool Squad, il programma ufficiale di xTool con cui gli host locali offrono demo, test sui materiali, formazione, installazione e assistenza. Macchine xTool su cui INGLY DESIGN offre demo gratuita (a Palermo o online), corso e assistenza:

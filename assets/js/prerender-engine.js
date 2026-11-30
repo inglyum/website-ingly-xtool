@@ -113,6 +113,26 @@ export function componi(guscio, opt = {}){
              .replace('class="page" id="page-' + pagina + '"', 'class="page active" id="page-' + pagina + '"');
   }
 
+  /* La foto della targa nell'apertura della Home è il contenuto principale
+     solo sulla Home: lì si chiede subito (fetchpriority high); nelle altre
+     pagine, dove è nascosta, torna «lazy» e non si scarica (2026-11-30). */
+  if(pagina && pagina !== 'home'){
+    out = out.replace('class="rs3d-stage__foto" ', 'class="rs3d-stage__foto" loading="lazy" ')
+             .replace(/(<img class="rs3d-stage__foto" loading="lazy" [^>]*?) loading="eager" fetchpriority="high"/, '$1');
+    /* Le foto della Home (mosaico, ritratto, xTool: 19 file, ~450 KB) senza
+       «lazy» si scaricavano anche nelle pagine dove la Home è nascosta,
+       rubando banda alla foto principale (misurato su /product/2/). Con
+       «lazy» dentro una sezione nascosta il browser non le chiede finché
+       la Home non si apre davvero. */
+    const ini = out.indexOf('id="page-home"');
+    const fine = ini < 0 ? -1 : out.indexOf('<section class="page', ini);
+    if(ini >= 0 && fine > ini){
+      out = out.slice(0, ini) +
+            out.slice(ini, fine).replace(/<img(?![^>]*\sloading=)(?![^>]*fetchpriority="high")\s/g, '<img loading="lazy" ') +
+            out.slice(fine);
+    }
+  }
+
   /* Una pagina in /product/7/ è due livelli sotto la radice: senza correzione
      tutti i percorsi relativi puntano nel posto sbagliato.
      Si risolve con un solo tag <base>, non riscrivendo gli attributi uno per

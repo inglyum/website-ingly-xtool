@@ -40,7 +40,11 @@ export function htmlMosaico(lista, mv) {
   let h = '';
   for (let i = 0; i < TESSERE; i++) {
     const p = lista[i % lista.length];
-    h += '<span class="hmosaico__t"><img src="' + piccola(p, mv) + '" alt="" width="400" height="500" decoding="async"' + (i < 16 ? '' : ' loading="lazy"') + '></span>';
+    /* 2026-11-30: tutte «lazy» e a priorità bassa. È uno sfondo velato: prima
+       le prime 16 (~390 KB) partivano subito e rubavano banda alla foto
+       principale, ai caratteri e al codice. Quelle sullo schermo si scaricano
+       lo stesso appena la pagina è disegnata. */
+    h += '<span class="hmosaico__t"><img src="' + piccola(p, mv) + '" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span>';
   }
   return h;
 }

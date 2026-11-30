@@ -313,7 +313,9 @@
 :root[data-mode][data-mode] .rs3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;opacity:0;
  touch-action:pan-y;cursor:grab;transition:opacity .9s cubic-bezier(.16,1,.3,1)}
 :root[data-mode][data-mode] .rs3d-stage.rs3d--presa canvas{cursor:grabbing}
-:root.gl[data-mode] .rs3d-stage:not(.rs3d--foto) .rs3d-stage__foto{opacity:0}
+/* 2026-11-30: la foto resta finché il 3D non è davvero pronto (prima il riquadro restava vuoto in attesa) */
+:root.gl[data-mode] .rs3d-stage.rs3d--vivo .rs3d-stage__foto{opacity:0}
+:root[data-mode][data-mode] .rs3d-stage__foto{transition:opacity .45s ease}
 :root[data-mode][data-mode] .rs3d-stage.rs3d--vivo canvas{opacity:1}
 :root[data-mode][data-mode] .rs3d-stage.rs3d--foto canvas{display:none}
 :root[data-mode][data-mode] .rs3d-stage__cap{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -1420,3 +1422,18 @@ a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
  color:var(--rs-ink,#1b1712);background:color-mix(in srgb,var(--rs-bg,#f6f1e8) 90%,transparent);
  border:1px solid color-mix(in srgb,var(--rs-ink,#1b1712) 12%,transparent)}
 :root[data-mode][data-mode] #ppMain .pp-indicativa{border-radius:10px!important}
+
+/* TARGA 3D SU RICHIESTA (2026-11-30, assets/js/incisione-3d.js): pulsante sulla foto */
+.rs3d-stage .rs3d-play{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);z-index:4;
+ padding:12px 20px;border:1px solid color-mix(in srgb,var(--rs-ink,#1b1712) 16%,transparent);border-radius:999px;
+ background:color-mix(in srgb,var(--rs-bg,#f6f1e8) 90%,transparent);color:var(--rs-ink,#1b1712);
+ font:600 15px/1.2 inherit;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 30px -14px rgba(0,0,0,.45);
+ backdrop-filter:blur(6px);transition:opacity .3s ease,transform .3s ease}
+:root[data-mode][data-mode] .rs3d-stage .rs3d-play{border-radius:999px!important}
+.rs3d-stage .rs3d-play:hover,.rs3d-stage .rs3d-play:focus-visible{transform:translateX(-50%) translateY(-2px)}
+.rs3d-stage.rs3d--avvio .rs3d-play,.rs3d-stage.rs3d--vivo .rs3d-play,.rs3d-stage.rs3d--foto .rs3d-play{opacity:0;pointer-events:none}
+
+/* PRIMO INGRESSO SENZA DISSOLVENZA (2026-11-30): la pagina arriva già pronta
+   dall'HTML; l'animazione «pagein» (opacità 0 → 1) resta per i cambi di
+   pagina, dove dà fluidità (classe aggiunta da navigation.js). */
+html:not(.pagina-cambiata) .page.active{animation:none}

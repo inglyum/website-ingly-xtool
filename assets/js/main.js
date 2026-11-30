@@ -207,10 +207,13 @@ function translateInline(){
 /* ---- i18n ---- */
 function applyI18n(){
   document.documentElement.lang=L;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=D[L][el.dataset.i18n];if(v!==undefined)el.innerHTML=v});
-  document.querySelectorAll('[data-ph]').forEach(el=>{const v=D[L][el.dataset.ph];if(v!==undefined)el.placeholder=v});
-  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const v=D[L][el.dataset.i18nAlt];if(v!==undefined)el.alt=v});
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=D[L][el.dataset.i18nAria];if(v!==undefined)el.setAttribute('aria-label',v)});
+  /* 2026-11-30: si scrive solo se il testo cambia davvero. Riscrivere tutto a
+     ogni avvio rifaceva il DOM di centinaia di elementi e, per il browser, il
+     testo principale «ricompariva» (Lighthouse: LCP spostato da 1,3 a 3,4 s). */
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=D[L][el.dataset.i18n];if(v!==undefined&&el.innerHTML!==v)el.innerHTML=v});
+  document.querySelectorAll('[data-ph]').forEach(el=>{const v=D[L][el.dataset.ph];if(v!==undefined&&el.placeholder!==v)el.placeholder=v});
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const v=D[L][el.dataset.i18nAlt];if(v!==undefined&&el.alt!==v)el.alt=v});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=D[L][el.dataset.i18nAria];if(v!==undefined&&el.getAttribute('aria-label')!==v)el.setAttribute('aria-label',v)});
   renderTitoloHero();
   translateInline();
   $('langIT').classList.toggle('on',L==='it');
@@ -766,7 +769,7 @@ function renderMat(){const g=$('matGrid');if(!g)return;
     const lm=lab.find(x=>x&&x.id===MAT_LAB_ID[String(m[0]).toLowerCase()]);
     const foto=lm&&/^img\/[\w/.-]+\.(webp|jpg|jpeg|png)$/i.test(String(lm.img||''))?lm.img:'';
     const nome=escHtml(L==='it'?m[0]:m[1]);
-    const media=foto?`<div class="sw2 sw2--foto"><img src="${escHtml(foto)}" alt="${nome}" loading="lazy" decoding="async" width="400" height="300"></div>`
+    const media=foto?`<div class="sw2 sw2--foto"><img src="${escHtml(foto)}"${u.srcsetFor(foto)} alt="${nome}" loading="lazy" decoding="async" width="400" height="300"></div>`
       :`<div class="sw2" style="background:linear-gradient(140deg,${m[2]})">${u.icon(MAT_ICON[m[0]]||'materiali','')}</div>`;
     const corpo=`${media}<b>${nome}</b><span>${escHtml(m[3][L])}</span>`;
     return lm?`<a class="matcard reveal" href="${BASE.replace(/\/+$/,'')}/materiali/${escHtml(lm.id)}">${corpo}</a>`:`<div class="matcard reveal">${corpo}</div>`;
@@ -778,7 +781,7 @@ const tile=(g)=>{
   const idx=(window.INGLY.PORT||[]).indexOf(g);
   const hasProj=g[5]&&typeof g[5]==='object'&&Object.keys(g[5]).length>0;
   const inner=`<figure class="gtile${img?' gtile--photo':''}${hasProj?' gtile--proj':''}" data-pi="${idx}" style="background:linear-gradient(140deg,${g[2]})">`
-    +(img?`<img src="${img+(img.includes("?")?"":"?v="+((window.INGLY&&window.INGLY.__v)||0))}" alt="${(g[1][L]||'').replace(/"/g,'')}" loading="lazy" class="gimg"${(window.INGLY.FOCAL&&window.INGLY.FOCAL[img])?` style="object-position:${window.INGLY.FOCAL[img]}"`:""}>`
+    +(img?`<img src="${img+(img.includes("?")?"":"?v="+((window.INGLY&&window.INGLY.__v)||0))}"${u.srcsetFor(img)} alt="${(g[1][L]||'').replace(/"/g,'')}" loading="lazy" class="gimg"${(window.INGLY.FOCAL&&window.INGLY.FOCAL[img])?` style="object-position:${window.INGLY.FOCAL[img]}"`:""}>`
         :`<div class="ph-badge" aria-hidden="true">${g[0]}</div>`)
     +`<figcaption class="lbl">${g[1][L]}${hasProj?' <span class="proj-hint">Vedi il progetto →</span>':''}</figcaption></figure>`;
   /* con link: la foto apre lo zoom, la freccia ↗ porta a Instagram (due azioni distinte) */

@@ -148,6 +148,8 @@ export function genera() {
 <meta property="og:image" content="${esc(dom)}/assets/images/og-image.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
 <script>(function(){try{var m=localStorage.getItem("ingly_mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m;var a=localStorage.getItem("ingly_atmo");if(a&&/^[a-z]+$/.test(a)&&a!=="aurora")document.documentElement.setAttribute("data-atmosfera",a)}catch(e){}})();</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/ingly.min.css?v=${man.v}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <style>

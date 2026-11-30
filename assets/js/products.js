@@ -933,8 +933,14 @@ function renderGalFrame(){
   /* Nessuna foto disponibile: lascia visibile l'icona/gradiente del materiale,
      senza <img src=""> o zoom che si apre sul nulla. */
   const caption = L==='it' ? 'Foto del prodotto non disponibile' : 'Product photo unavailable';
+  /* 2026-11-30: la foto grande usava sempre l'originale (fino a 180 KB anche
+     sul telefono). Ora sceglie la variante 400/800 che esiste (regola 2) e la
+     prima foto si chiede con priorità alta: è il contenuto principale. */
+  const raw=src.replace(/\?.*$/,'');
+  const ws=variantsOf(raw);
+  const set=ws.length?` srcset="${ws.map(w=>imgV(raw.replace(/\.webp$/,'-'+w+'.webp'))+' '+w+'w').join(', ')}, ${src} 1600w" sizes="(max-width:820px) 92vw, 560px"`:'';
   art.innerHTML = artIcona(cur) + (src
-    ? `<img class="pimgph" src="${src}" alt="${esc(cur.n[L]||cur.n.it)}" loading="eager" onerror="this.remove()">`+
+    ? `<img class="pimgph" src="${src}"${set} alt="${esc(cur.n[L]||cur.n.it)}" loading="eager"${galIdx===0?' fetchpriority="high"':''} onerror="this.remove()">`+
       `<span class="pp-zoomhint">${icon('search')} ${T('zoomHint')||'Clicca per ingrandire'}</span>`+
       ((cur.imgIndicativa&&galIdx===0)?`<span class="pp-indicativa">${T('imgIndicativaLunga')||'Immagine indicativa: ogni pezzo è realizzato su misura e ti mandiamo la bozza da approvare.'}</span>`:'')
     : `<span class="pp-photo-label">${caption}</span>`);

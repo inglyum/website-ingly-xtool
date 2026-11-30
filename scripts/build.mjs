@@ -25,6 +25,15 @@ const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
   const nuovo = '<div class="hmosaico" id="heroMosaico" aria-hidden="true" data-firma="' + lista.join('|') + '"' + (lista.length ? '' : ' hidden') + '>' + htmlMosaico(lista.length ? lista : [], mv) + '</div><div class="hmosaico-velo"';
   if (re.test(h)) { const out = h.replace(re, lista.length ? nuovo : nuovo.replace(/>[^]*<\/div><div class="hmosaico-velo"$/, '></div><div class="hmosaico-velo"')); if (out !== h) writeFileSync('index.html', out); }
 }
+/* foto responsive nelle pagine statiche: srcset dalle varianti che esistono (regola 2) */
+{
+  const { rendiResponsive, larghezzaWebp } = await import('../assets/js/img-responsive.js');
+  const MV = J('content').MV || {};
+  for (const f of ['index.html', 'generatori.html', 'litofania.html', 'prova-incisione.html', 'print-cut.html'].filter(existsSync)) {
+    const h = readFileSync(f, 'utf8'); const r = rendiResponsive(h, MV, x => existsSync(x), x => existsSync(x) ? larghezzaWebp(readFileSync(x)) : 0);
+    if (r.html !== h) { writeFileSync(f, r.html); console.log('  ' + f + ': ' + r.cambiate + ' foto responsive'); }
+  }
+}
 const cfg=J('config'), D=J('texts'), SOC=J('social'), P=J('products'), CATS=J('categories'), C=J('content');
 /* Il Lab viaggia con la riserva: senza, su file:// o quando i JSON non si
    caricano le sezioni Materiali/Tecnologie/Macchine sparirebbero in silenzio

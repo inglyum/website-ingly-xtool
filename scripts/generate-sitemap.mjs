@@ -17,9 +17,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import * as PRE from '../assets/js/prerender-engine.js';
-import * as LAB from '../assets/js/lab.js';
-import { dominio, conBarra } from '../assets/js/indirizzo-vero.js';
+import { dominio } from '../assets/js/indirizzo-vero.js';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const ROOT  = join(__dir, '..');
@@ -45,96 +43,34 @@ const DATA_LASTMOD = typeof versioneDati.updated === 'string' && /^\d{4}-\d{2}-\
   ? versioneDati.updated.slice(0,10) : OGGI;
 
 const BASE = dominio(config.seo);
-
-/* Quanto spesso cambia e quanto conta, per tipo di pagina. Il catalogo si
-   muove di continuo, «chi siamo» quasi mai: dirlo evita che il crawler
-   sprechi passaggi sulle pagine ferme. */
-const REGOLE = {
-  home:      ['weekly',  '1.0'],
-  assistenza: ['monthly', '0.9'],
-  verticale: ['monthly', '0.8'],
-  collezione: ['weekly', '0.8'],
-  shop:      ['weekly',  '0.9'],
-  digital:   ['weekly',  '0.8'],
-  business:  ['monthly', '0.8'],
-  portfolio: ['monthly', '0.7'],
-  faq:       ['monthly', '0.7'],
-  quote:     ['monthly', '0.6'],
-  about:     ['yearly',  '0.5'],
-  product:   ['monthly', '0.6'],
-  tool:      ['monthly', '0.7'],
-};
-
-/* Indirizzo pubblico di una pagina generata:
-   'index.html' → '/', 'shop/index.html' → '/shop/', 'generatori.html' → '/generatori.html'
-   (cartelle con la barra finale, come le serve GitHub Pages; i file senza) */
-const indirizzo = file => {
-  if(file === 'index.html') return BASE + '/';
-  const dir = file.replace(/\/index\.html$/, '');
-  return conBarra(BASE + '/' + dir);
-};
+/* stesso generatore dell'Admin (assets/js/sitemap-sito.js): le due sitemap
+   non possono più divergere */
+const SM = await import('../assets/js/sitemap-sito.js');
 
 /* lastmod stabile legato all'ultima revisione dei dati del sito.
    L'orario del filesystem cambia a ogni checkout GitHub Actions e non è una
-   data editoriale affidabile. Se manca il file, la pagina viene scartata prima
-   che questa funzione venga usata. */
-const modificata = file => existsSync(join(ROOT,file)) ? DATA_LASTMOD : OGGI;
-
-/* Il Lab genera pagine vere quanto le altre: se restassero fuori dalla
-   sitemap esisterebbero sul disco e non verrebbero dichiarate a nessuno.
-   L'elenco si chiede a lab.js, lo stesso che le genera, perché le due liste
-   non possano divergere. */
-const DLAB = {
-  MATERIALI: JSON.parse(readFileSync(join(ROOT, 'data/materiali.json'), 'utf8')),
-  TECNOLOGIE: JSON.parse(readFileSync(join(ROOT, 'data/tecnologie.json'), 'utf8')),
-  MACCHINE: JSON.parse(readFileSync(join(ROOT, 'data/macchine.json'), 'utf8')),
-  CORSI: JSON.parse(readFileSync(join(ROOT, 'data/corsi.json'), 'utf8')),
-  CONFIG: config,
-  PRODUCTS: prodotti
-};
-const CL = await import('../assets/js/collezioni.js');
-const DCOLL = { P: prodotti, COLLEZIONI: JSON.parse(readFileSync(join(ROOT,'data/collezioni.json'),'utf8')) };
-const pagine = [
-  ...PRE.elenco({ prodotti, verticali: contenuti.VERTICALI || [] }),
-  /* raccolte per occasione e per oggetto: le pagine che rispondono a
-     «segnaposto matrimonio» o «targhe personalizzate» */
-  ...CL.pubblicate(DCOLL).map(c => ({ file: 'collezioni/' + CL.rifDi(c) + '/index.html', pagina: 'collezione', id: c.id })),
-  ...LAB.elencoPagine(DLAB).map(v => ({ file: v.file, pagina: 'lab', id: v.id })),
-  /* Strumento autonomo: il Generator Studio è una pagina HTML indipendente,
-     non una rotta SPA, quindi entra nella sitemap con il suo file reale. */
-  { file: 'generatori.html', pagina: 'tool', id: 'generatori' },
-  { file: 'print-cut.html', pagina: 'tool', id: 'print-cut' },
-  { file: 'prova-incisione.html', pagina: 'tool', id: 'prova-incisione' },
-  { file: 'litofania.html', pagina: 'tool', id: 'litofania' },
-  /* pagina locale per chi cerca assistenza xTool a Palermo / in Sicilia */
-  { file: 'assistenza-xtool-palermo/index.html', pagina: 'assistenza', id: 'assistenza-xtool' },
-  /* pagina pilastro «Mondo xTool»: macchine, demo, corsi, assistenza (2026-11-28) */
-  { file: 'xtool/index.html', pagina: 'assistenza', id: 'mondo-xtool' }
-/* Forniture: in sitemap solo se l'interruttore dell'Admin è acceso */
-].filter(v => v.file !== 'forniture/index.html' || (contenuti.FORNITURE && contenuti.FORNITURE.attivo === true));
-const mancanti = [];
-const righe = [];
-
-for(const voce of pagine){
-  if(!existsSync(join(ROOT, voce.file))){
-    /* manca una pagina attesa: il prerender non è stato eseguito dopo
-       l'ultima modifica ai dati */
-    mancanti.push(voce.file);
-    continue;
-  }
-  const [freq, pri] = REGOLE[voce.pagina] || ['monthly','0.5'];
-  righe.push(` <url><loc>${indirizzo(voce.file)}</loc><lastmod>${modificata(voce.file)}</lastmod>` +
-             `<changefreq>${freq}</changefreq><priority>${pri}</priority></url>`);
-}
+   data editoriale affidabile. */
+const voci = SM.vociSitemap({
+  prodotti,
+  contenuti,
+  collezioni: JSON.parse(readFileSync(join(ROOT,'data/collezioni.json'),'utf8')),
+  lab: {
+    MATERIALI: JSON.parse(readFileSync(join(ROOT, 'data/materiali.json'), 'utf8')),
+    TECNOLOGIE: JSON.parse(readFileSync(join(ROOT, 'data/tecnologie.json'), 'utf8')),
+    MACCHINE: JSON.parse(readFileSync(join(ROOT, 'data/macchine.json'), 'utf8')),
+    CORSI: JSON.parse(readFileSync(join(ROOT, 'data/corsi.json'), 'utf8')),
+    CONFIG: config,
+  },
+});
+/* manca una pagina attesa sul disco: il prerender non è stato eseguito dopo
+   l'ultima modifica ai dati */
+const { xml, righe, mancanti } = SM.xmlSitemap(voci, { base: BASE, lastmod: DATA_LASTMOD, esiste: f => existsSync(join(ROOT, f)) });
+const robots = SM.robotsTxt(BASE);
 
 /* Le pagine filtrate del catalogo (/shop?cat=casa) restano fuori di proposito:
    GitHub Pages serve sempre lo stesso file per qualunque query, quindi
    dichiararle significherebbe presentare a Google tredici indirizzi diversi
    con contenuto identico. Il filtro è comodo per chi naviga, non una pagina. */
-
-const xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-             ...righe, '</urlset>', ''].join('\n');
 
 /* Rete di sicurezza: se un indirizzo con il cancelletto rientrasse da qualche
    parte, la sitemap tornerebbe a dichiarare una pagina sola. Meglio fermare
@@ -160,9 +96,16 @@ if(SOLO_VERIFICA){
     console.error('    Esegui: node scripts/generate-sitemap.mjs');
     process.exit(1);
   }
+  const robotsAttuale = existsSync(join(ROOT,'robots.txt')) ? readFileSync(join(ROOT,'robots.txt'),'utf8') : '';
+  if(robotsAttuale !== robots){
+    console.error('\n  ✖ robots.txt non è quello generato (assets/js/sitemap-sito.js).');
+    console.error('    Esegui: node scripts/generate-sitemap.mjs');
+    process.exit(1);
+  }
   console.log(`✔ sitemap.xml allineata — ${righe.length} indirizzi, nessuno con '#'`);
 } else {
   writeFileSync(join(ROOT,'sitemap.xml'), xml, 'utf8');
-  const nProd = pagine.filter(v => v.pagina === 'product').length;
+  writeFileSync(join(ROOT,'robots.txt'), robots, 'utf8');
+  const nProd = voci.filter(v => v.pagina === 'product' && existsSync(join(ROOT, v.file))).length;
   console.log(`sitemap.xml — ${righe.length} indirizzi puliti (${nProd} prodotti, ${righe.length-nProd-1} pagine, 1 home)`);
 }

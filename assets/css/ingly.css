@@ -11240,7 +11240,7 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 :root[data-mode="dark"][data-mode][data-mode] body::after{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;
  background:radial-gradient(38% 32% at 30% 35%,rgba(var(--au-g1),.22),transparent 70%),
  radial-gradient(30% 28% at 72% 62%,rgba(var(--au-g2),.14),transparent 70%);
- filter:blur(30px);animation:au-deriva 38s ease-in-out infinite alternate;will-change:transform}
+ }
 @keyframes au-deriva{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(3%,2%,0) scale(1.06)}100%{transform:translate3d(5%,-3%,0) scale(1.02)}}
 :root[data-mode="dark"][data-mode][data-mode] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.055;mix-blend-mode:overlay;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -11295,11 +11295,9 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 }
 
 /* ============================================================
-   EFFETTI PRO — sfondo vivo (WebGL) e titoli incisi dal laser
-   (assets/js/effetti-pro.js). Senza JS o WebGL resta tutto com'è sopra.
+   EFFETTI PRO — luce viva nell'apertura e titoli incisi dal laser
+   (assets/js/effetti-pro.js). Senza JS resta tutto com'è sopra.
    ============================================================ */
-#fxSfondo{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
-:root.fx-sfondo[data-mode="dark"][data-mode][data-mode] body::after{display:none!important}
 /* titolo in attesa del laser: nascosto solo finché è fuori schermo */
 :root[data-mode] h2.lz-pronto{position:relative;--lz:0;--lzg:0;
  clip-path:inset(-70% calc((1 - var(--lz)) * (100% + 44px) - 44px) -70% -4%);
@@ -11419,7 +11417,7 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 :root[data-mode="light"][data-mode][data-mode] body::after{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;
  background:radial-gradient(38% 32% at 30% 35%,rgba(var(--au-g1),.13),transparent 70%),
  radial-gradient(30% 28% at 72% 62%,rgba(var(--au-g2),.12),transparent 70%);
- filter:blur(30px);animation:au-deriva 38s ease-in-out infinite alternate;will-change:transform}
+ }
 :root[data-mode="light"][data-mode][data-mode] :is(.page,.page .sec,.page section,main,.ingly-photographic-lab){background-color:transparent!important;background-image:none!important}
 :root[data-mode="light"][data-mode][data-mode] header#nav.nav{background:rgba(247,242,234,.62)!important;background:color-mix(in srgb,var(--rs-bg) 64%,transparent)!important;
  backdrop-filter:blur(20px) saturate(1.6)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6)!important;
@@ -11456,7 +11454,6 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 :root[data-mode="light"][data-mode][data-mode] #page-shop :is(button.scoll,button.chip){border-radius:999px!important;background:var(--au-glass)!important;border:1px solid var(--au-line)!important}
 :root[data-mode="light"][data-mode][data-mode] #page-shop :is(button.scoll,button.chip,button.scp):is(.on,[aria-pressed="true"]){background:rgba(var(--au-acc-rgb),.14)!important;border-color:rgba(var(--au-acc-rgb),.6)!important;color:var(--rs-ink)!important}
 :root[data-mode="light"][data-mode][data-mode] body .page :is(h1,.h1) :is(em,.hl,.engrave){background:linear-gradient(90deg,#8a5a1e,#b0621c)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
-:root.fx-sfondo[data-mode="light"][data-mode][data-mode] body::after{display:none!important}
 @media (prefers-reduced-motion:reduce){
  :root[data-mode="light"][data-mode][data-mode] body::after{animation:none!important}
  :root[data-mode="light"][data-mode][data-mode] :is(.pcard,.btn,.ingly-machine-photo,.machine-explore-card){transition:none!important;transform:none!important}
@@ -11469,12 +11466,12 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
    ============================================================ */
 :root[data-mode][data-mode] #page-home .signature-hero.rs3d{position:relative!important;overflow:hidden!important;overflow:clip!important;isolation:isolate!important}
 .hmosaico{position:absolute;inset:-22% -14%;z-index:-2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);
- transform:rotate(-8deg) scale(1.06);pointer-events:none;animation:hm-scorri 70s ease-in-out infinite alternate;will-change:transform}
+ transform:rotate(-8deg) scale(1.06);pointer-events:none;animation:hm-scorri 46s ease-in-out infinite alternate;will-change:transform}
 .hmosaico[hidden],.hmosaico[hidden]+.hmosaico-velo{display:none}
 .hmosaico__t{display:block;aspect-ratio:4/5;overflow:hidden;background:#fff}
 .hmosaico__t:nth-child(even){transform:translateY(-34%)}
 .hmosaico__t img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes hm-scorri{from{transform:rotate(-8deg) scale(1.06) translate3d(0,0,0)}to{transform:rotate(-8deg) scale(1.06) translate3d(-3%,-7%,0)}}
+@keyframes hm-scorri{from{transform:rotate(-8deg) scale(1.06) translate3d(1.5%,3%,0)}to{transform:rotate(-8deg) scale(1.06) translate3d(-3.5%,-9%,0)}}
 .hmosaico-velo{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
  radial-gradient(75% 70% at 32% 42%,color-mix(in srgb,var(--rs-bg) 90%,transparent),color-mix(in srgb,var(--rs-bg) 64%,transparent) 72%),
  linear-gradient(180deg,color-mix(in srgb,var(--rs-bg) 30%,transparent) 0%,color-mix(in srgb,var(--rs-bg) 55%,transparent) 70%,var(--rs-bg) 100%)}
@@ -11482,7 +11479,7 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
  radial-gradient(75% 70% at 32% 42%,color-mix(in srgb,var(--rs-bg) 86%,transparent),color-mix(in srgb,var(--rs-bg) 66%,transparent) 72%),
  linear-gradient(180deg,color-mix(in srgb,var(--rs-bg) 30%,transparent) 0%,color-mix(in srgb,var(--rs-bg) 55%,transparent) 70%,var(--rs-bg) 100%)}
 :root[data-mode][data-mode] #page-home .hmosaico .hmosaico__t{border-radius:22px!important;box-shadow:0 14px 34px -20px rgba(0,0,0,.55)!important}
-@media(max-width:980px){.hmosaico{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:640px){.hmosaico{grid-template-columns:repeat(5,minmax(0,1fr));inset:-10% -30%}}
+@media(max-width:980px){.hmosaico{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:640px){.hmosaico{grid-template-columns:repeat(5,minmax(0,1fr));inset:-24% -36%}}
 @media (prefers-reduced-motion:reduce){.hmosaico{animation:none}}
 
 .hero-firma{display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px;margin:0 0 20px}
@@ -11636,3 +11633,22 @@ a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
 :root[data-mode][data-mode] :is(#page-home,main,body) .iprohub{border-radius:9999px!important}
 :root[data-mode][data-mode] :is(#page-home,main) .ihost .ihost__testa a.iprohub,
 :root[data-mode][data-mode] #page-home .hero-firma .iprohub{border-radius:9999px!important}
+
+/* ============================================================
+   LUCE VIVA NELL'APERTURA (2026-11-30, assets/js/effetti-pro.js)
+   Sostituisce lo sfondo WebGL a tutto schermo, che bloccava lo scorrimento
+   e restava coperto dalle sezioni. Solo transform/opacity: la scheda
+   grafica le anima da sola, la pagina non lavora.
+   ============================================================ */
+:root.fx-luce .hmosaico-velo::before{content:"";position:absolute;inset:-35% -45%;pointer-events:none;
+ background:radial-gradient(34% 30% at 32% 38%,color-mix(in srgb,var(--rs-gold) 22%,transparent),transparent 70%),
+ radial-gradient(28% 26% at 70% 66%,color-mix(in srgb,var(--rs-gold) 16%,transparent),transparent 70%);
+ animation:fx-luce-giro 19s ease-in-out infinite alternate;will-change:transform}
+:root.fx-luce[data-mode="dark"] .hmosaico-velo::before{background:radial-gradient(34% 30% at 32% 38%,color-mix(in srgb,var(--rs-gold) 34%,transparent),transparent 70%),
+ radial-gradient(28% 26% at 70% 66%,color-mix(in srgb,var(--rs-gold) 24%,transparent),transparent 70%)}
+:root.fx-luce .hmosaico-velo::after{content:"";position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--rs-gold) 26%,transparent),transparent);
+ transform:translate3d(var(--lx,0px),var(--ly,0px),0);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .7s ease;will-change:transform,opacity}
+:root.fx-luce .hmosaico-velo.fx-lampada::after{opacity:1}
+@keyframes fx-luce-giro{from{transform:translate3d(-7%,-5%,0) rotate(-4deg)}to{transform:translate3d(7%,6%,0) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){:root.fx-luce .hmosaico-velo::before{animation:none}:root.fx-luce .hmosaico-velo::after{display:none}}

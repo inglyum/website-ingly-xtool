@@ -94,6 +94,58 @@
     </div>`;
   }
 
+  /* ---------- 2b. orari (dati per Google e per le AI) ---------- */
+  const GIORNI = [['Monday', 'lun'], ['Tuesday', 'mar'], ['Wednesday', 'mer'], ['Thursday', 'gio'], ['Friday', 'ven'], ['Saturday', 'sab'], ['Sunday', 'dom']];
+  const ORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+  function orari(){
+    const O = (seo().orari || []);
+    const giorni = new Set((O[0] && O[0].giorni) || []);
+    const f = i => O[i] || { apre: '', chiude: '' };
+    return `<div class="card"><h3>🕘 Orari e appuntamenti</h3>
+      <p class="hint" style="margin-bottom:8px">Gli orari che il sito dichiara a Google (dati strutturati) e alle AI (llms.txt). Tienili uguali a Google Business e al profilo host xTool.</p>
+      <div class="rg-giorni">${GIORNI.map(([en, it]) => `<label class="rg-voce" style="border:0;padding:2px 8px 2px 0;display:inline-flex"><input type="checkbox" data-rg-giorno="${en}" ${giorni.has(en) ? 'checked' : ''}> ${it}</label>`).join('')}</div>
+      <div class="row c2" style="margin-top:8px">
+        <div><label>Mattina</label><div style="display:flex;gap:6px;align-items:center"><input type="time" id="rg_a1" value="${e(f(0).apre)}"> – <input type="time" id="rg_c1" value="${e(f(0).chiude)}"></div></div>
+        <div><label>Pomeriggio (vuoto = orario continuato)</label><div style="display:flex;gap:6px;align-items:center"><input type="time" id="rg_a2" value="${e(f(1).apre)}"> – <input type="time" id="rg_c2" value="${e(f(1).chiude)}"></div></div>
+      </div>
+      <label class="rg-voce" style="border:0"><input type="checkbox" id="rg_app" ${seo().suAppuntamento ? 'checked' : ''}> <span>Si riceve solo su appuntamento</span></label>
+      <div class="hint" id="rg_orari_stato"></div>
+    </div>`;
+  }
+  function salvaOrari(){
+    const giorni = GIORNI.map(([en]) => en).filter(en => { const c = document.querySelector('[data-rg-giorno="' + en + '"]'); return c && c.checked; });
+    const v = id => (document.getElementById(id) || {}).value || '';
+    const blocchi = [[v('rg_a1'), v('rg_c1')], [v('rg_a2'), v('rg_c2')]].filter(([a, c]) => a || c);
+    const stato = document.getElementById('rg_orari_stato');
+    const male = blocchi.find(([a, c]) => !ORA.test(a) || !ORA.test(c) || a >= c);
+    if(!giorni.length || !blocchi.length || male){ if(stato) stato.innerHTML = '<span style="color:var(--warn)">⚠ Servono almeno un giorno e un orario valido (apertura prima della chiusura): non salvato.</span>'; return }
+    seo().orari = blocchi.map(([a, c]) => ({ giorni, apre: a, chiude: c }));
+    seo().suAppuntamento = !!(document.getElementById('rg_app') || {}).checked;
+    markDirty();
+    if(stato) stato.innerHTML = '<span style="color:var(--ok)">✔ Salvato in bozza: va online con «Pubblica».</span>';
+  }
+
+  /* ---------- 2c. cosa si comanda da qui ---------- */
+  const MAPPA = [
+    ['Prodotti, prezzi, categorie, raccolte', 'prod', true],
+    ['Foto (Media Library), mosaico e immagini del menu', 'media', true],
+    ['Testi italiano e inglese, FAQ', 'texts', true],
+    ['Macchine, materiali, tecnologie, corsi (Lab)', 'lab', true],
+    ['Home: immagine principale, temi, sfondi', 'hero', true],
+    ['SEO: titoli, descrizioni, dati per Google', 'seo', true],
+    ['Scheda Google, recensioni, orari (qui sopra)', '', true],
+    ['Sitemap, robots.txt, scheda per le AI, pagine per Google: rigenerati a ogni «Pubblica»', 'pub', true],
+    ['Pagine «Mondo xTool» e «Assistenza xTool»: si aggiornano quando Claude ricostruisce il sito', '', false],
+    ['Recensioni del profilo host xTool (13) e box host della home: le aggiorna Claude dal profilo ufficiale', '', false],
+    ['Firma dell\'apertura (loghi, Pro Hub), nastro xTool: modifiche di grafica, con Claude', '', false],
+  ];
+  function mappa(){
+    return `<div class="card"><h3>🗺 Cosa comandi da qui</h3>
+      ${MAPPA.map(([t, v, ok]) => `<div class="rg-voce" style="cursor:default"><span>${ok ? '✅' : '🛠'}</span><span>${e(t)}</span>${v ? `<button class="btn sm" data-go="${e(v)}" style="margin-left:auto">Apri →</button>` : ''}</div>`).join('')}
+      <p class="hint" style="margin-top:8px">✅ = lo cambi tu dall'Admin e va online con «Pubblica». 🛠 = chiedilo a Claude (vedi «Comandi per Claude» qui sotto).</p>
+    </div>`;
+  }
+
   /* ---------- 3. controllo dal vivo ---------- */
   function controllo(){
     return `<div class="card"><h3>🩺 Controllo dal vivo per Google e AI <button class="btn sm sp" id="rg_check">▶ Controlla ora</button></h3>
@@ -219,7 +271,7 @@
   function render(){
     const v = document.getElementById('v-' + VIEW_ID);
     if(!v || !S || !S.CONFIG) return;
-    v.innerHTML = STILE + strumenti() + recensioni() + controllo() + piano() + comandi();
+    v.innerHTML = STILE + strumenti() + recensioni() + orari() + mappa() + controllo() + piano() + comandi();
 
     const salvaLink = (id, chiave) => {
       const el = document.getElementById(id); if(!el) return;
@@ -232,6 +284,7 @@
     salvaLink('rg_gb', 'googleBusiness');
     salvaLink('rg_rev', 'recensioneGoogle');
 
+    v.querySelectorAll('[data-rg-giorno],#rg_a1,#rg_c1,#rg_a2,#rg_c2,#rg_app').forEach(el => el.onchange = salvaOrari);
     const bc = document.getElementById('rg_copia');
     if(bc) bc.onclick = () => copia(messaggioRecensione(), 'Messaggio copiato');
     const bk = document.getElementById('rg_check');

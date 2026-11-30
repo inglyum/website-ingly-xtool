@@ -54,7 +54,7 @@ t('italiano e inglese completi (stesse chiavi)', (() => { const m = litUi.match(
 t('al preventivo con foto e anteprima (materiale stampa 3D)', /materiale: 'PLA\/PETG \(3D\)'/.test(litUi) && /quote\/\?da=litofania/.test(litUi));
 const gen = readFileSync('generatori.html', 'utf8');
 t('nel Generator Studio, categoria Stampa 3D', /id:'litofania',modulo:'link-interno'/.test(gen) && gen.includes("'litofania.html']") && gen.includes("'Stampa 3D':'3D printing'"));
-t('nella sitemap', readFileSync('scripts/generate-sitemap.mjs', 'utf8').includes("file: 'litofania.html'") && readFileSync('sitemap.xml', 'utf8').includes('/litofania.html'));
+t('nella sitemap', readFileSync('assets/js/sitemap-sito.js', 'utf8').includes("file: 'litofania.html'") && readFileSync('sitemap.xml', 'utf8').includes('/litofania.html'));
 
 console.log('\n=== PAGINA STAMPA 3D ===');
 const D = S3.dati({});

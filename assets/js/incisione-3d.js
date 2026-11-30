@@ -407,7 +407,9 @@
   };
   Scena.prototype.sveglia = function () { this.ultimaAttivita = this.tempo; if (this.onSveglia) this.onSveglia(); };
   Scena.prototype.dimensiona = function () {
-    var r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.6 : 2);
+    /* misura tenuta da un ResizeObserver: leggere getBoundingClientRect a ogni
+       fotogramma costringeva il browser a ricalcolare la pagina 60 volte al secondo */
+    var r = this.misura || this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.4 : 2);
     var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
     if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
     this.asp = r.width / Math.max(1, r.height);
@@ -618,13 +620,25 @@
       scena = null;
     }
 
-    var visibile = false, raf = 0, ultimo = 0, partito = false;
+    var visibile = false, raf = 0, ultimo = 0, partito = false, disegnato = 0;
+    /* a riposo (nessuno la tocca, il laser ha finito) la targa ondeggia appena:
+       basta ridisegnarla 24 volte al secondo invece di 60 (2026-11-30) */
+    var RIPOSO = 1000 / 24;
+    /* sul telefono (2026-11-30, misurato con CPU 4× più lenta): 30 fotogrammi
+       al secondo mentre incide, e a lavoro finito la scena si FERMA (riparte
+       al primo tocco o quando si scrive un nome): niente batteria consumata
+       per un ondeggiamento che sullo schermo piccolo non si nota */
+    var PASSO = mobile ? 1000 / 30 : 0;
     function ciclo(t) {
       raf = 0;
       if (!scena || !visibile || document.hidden) return;
+      var vivo = scena.vivo();
+      var lim = vivo ? PASSO : RIPOSO;
+      if (!ridotto && disegnato && lim && t - disegnato < lim) { raf = requestAnimationFrame(ciclo); return; }
+      disegnato = t;
       var dt = ultimo ? Math.min(0.05, (t - ultimo) / 1000) : 0.016; ultimo = t;
       scena.dimensiona(); scena.passo(dt); scena.disegna();
-      if (scena.vivo() || !ridotto) raf = requestAnimationFrame(ciclo);
+      if (vivo || (!ridotto && !mobile)) raf = requestAnimationFrame(ciclo);
       else ultimo = 0;
     }
     function vai() { if (!raf && scena && visibile && !document.hidden) { ultimo = 0; raf = requestAnimationFrame(ciclo); } }
@@ -635,6 +649,12 @@
         scena = new Scena(cv, { font: "'Assistant', system-ui, sans-serif", fermo: ridotto, mobile: mobile });
       } catch (e) { fallisci(e); return; }
       scena.onSveglia = vai;
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(function (v) {
+          var c = v[0] && v[0].contentRect; if (!scena || !c) return;
+          scena.misura = { width: c.width, height: c.height }; scena.sveglia();
+        }).observe(cv);
+      }
       scena.onFine = function () { stage.classList.add('rs3d--finito'); };
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fallisci(new Error('contesto perso')); });
       var m = matScelto(); scena.materiale(m ? m.value : 'legno');

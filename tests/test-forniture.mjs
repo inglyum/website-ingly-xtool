@@ -50,7 +50,7 @@ t('spenta: fuori dalla sitemap, pagina statica non indicizzata', !/\/forniture<\
 t('nel sito spenta resta un messaggio e il link al catalogo, non una pagina vuota', /Questa sezione al momento non è disponibile/.test(readFileSync('assets/js/forniture-ui.js', 'utf8')) && /\[data-forn-link\]/.test(readFileSync('assets/js/forniture-ui.js', 'utf8')));
 t('il piè di pagina ha la voce, nascosta finché la sezione è spenta', /<a href="forniture" data-nav="forniture" data-forn-link hidden>/.test(readFileSync('index.html', 'utf8')));
 t('Google non indicizza la pagina spenta neanche nel sito', /page==='forniture'\)\{const F=\(window\.INGLY\|\|\{\}\)\.FORNITURE;if\(!\(F&&F\.attivo===true\)\)set\('meta\[name="robots"\]','content','noindex, follow'\)/.test(readFileSync('assets/js/seo.js', 'utf8')));
-t('le due sitemap (script e Admin) seguono l\'interruttore', /FORNITURE\.attivo === true\)\)/.test(readFileSync('scripts/generate-sitemap.mjs', 'utf8')) && /forniture\/index\.html'\|\|\(S\.C&&S\.C\.FORNITURE&&S\.C\.FORNITURE\.attivo===true\)/.test(readFileSync('admin.html', 'utf8')));
+t('le due sitemap (script e Admin) seguono l\'interruttore', /FORNITURE\.attivo === true\)\)/.test(readFileSync('assets/js/sitemap-sito.js', 'utf8')) && /SM\.vociSitemap\(/.test(readFileSync('admin.html', 'utf8')) && /SM\.vociSitemap\(/.test(readFileSync('scripts/generate-sitemap.mjs', 'utf8')));
 t('nessun prezzo scritto a mano (cambia ogni giorno sui negozi)', D.articoli.every(a => a.price === undefined && a.prezzo === undefined));
 const matLab = JSON.parse(readFileSync('data/materiali.json', 'utf8')).materiali.map(m => m.id);
 t('i materiali citati esistono nel Lab', D.articoli.every(a => (a.materiali || []).every(m => matLab.includes(m))));

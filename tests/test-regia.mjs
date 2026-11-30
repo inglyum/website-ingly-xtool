@@ -16,6 +16,8 @@ t(/fetch\(path/.test(R) && !/fetch\(['"]https?:/.test(R), 'il controllo dal vivo
 t(/rel="noopener noreferrer"/.test(R), 'link esterni con noopener');
 t(/linkGoogle\(val\)/.test(R), 'i link Google modificati vengono validati');
 
+t(/function salvaOrari\(\)/.test(R) && /a >= c/.test(R) && /seo\(\)\.orari = blocchi/.test(R), 'orari modificabili, con controllo apertura < chiusura');
+t(/Cosa comandi da qui/.test(R) && /data-go=/.test(R), 'mappa di cosa si comanda dall\'Admin');
 const skill = [...R.matchAll(/\['[^']+', '([a-z0-9, -]+)', '/g)].flatMap(m => m[1].split(',').map(s => s.trim()));
 t(skill.length >= 15, 'comandi per Claude con le skill (' + skill.length + ')');
 const mancanti = skill.filter(s => !existsSync('.claude/skills/' + s + '/SKILL.md'));

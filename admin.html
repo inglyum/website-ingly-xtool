@@ -5957,40 +5957,29 @@ $('pubGo').onclick=async()=>{
       pagine del prerender e del Lab, più il file standalone Generator Studio.
       In precedenza il CMS ricreava una sitemap ridotta e faceva sparire tutte
       le pagine di materiali, tecnologie e macchine al primo aggiornamento dati. */
-   const [PRE_SITEMAP,LAB_SITEMAP]=await Promise.all([
-     import('./assets/js/prerender-engine.js'),import('./assets/js/lab.js')
-   ]);
+   /* 2026-11-30: sitemap, robots.txt e llms.txt nascono dagli STESSI
+      generatori della build (assets/js/sitemap-sito.js, llms-sito.js).
+      La copia che stava qui era rimasta indietro: a ogni «Pubblica» toglieva
+      la barra finale agli indirizzi, i motori AI da robots.txt e tre pagine
+      dalla sitemap, disfacendo il lavoro per Google e per le AI. */
+   const SM=await import('./assets/js/sitemap-sito.js');
+   const base=SM.base(S.CONFIG.seo);
    /* stesso filtro del sito: niente prodotti nascosti, di categorie spente o con il catalogo in aggiornamento */
    const VISIBILI_SITEMAP=JSON.parse(JSON.stringify(S.P||[]));
    (await import('./assets/js/catalogo-stato.js')).applicaCatalogo({CONFIG:JSON.parse(JSON.stringify(S.CONFIG)),CATS:JSON.parse(JSON.stringify(S.CATS||[])),P:VISIBILI_SITEMAP,MV:(S.C&&S.C.MV)||null});
-   const sitemapPages=[
-     ...PRE_SITEMAP.elenco({prodotti:VISIBILI_SITEMAP,verticali:(S.C&&S.C.VERTICALI)||[]}),
-     ...await (async()=>{const CLS=await import('./assets/js/collezioni.js');const DC={P:VISIBILI_SITEMAP,COLLEZIONI:S.COLL||{collezioni:[]}};
-       return CLS.pubblicate(DC).map(c=>({file:'collezioni/'+CLS.rifDi(c)+'/index.html',pagina:'collezione',id:c.id}))})(),
-     ...LAB_SITEMAP.elencoPagine({MATERIALI:S.MAT,TECNOLOGIE:S.TEC,MACCHINE:S.MAC,CORSI:S.COR,CONFIG:S.CONFIG,PRODUCTS:S.P||[]})
-       .map(v=>({file:v.file,pagina:'lab',id:v.id})),
-     {file:'generatori.html',pagina:'tool',id:'generatori'},
-     {file:'print-cut.html',pagina:'tool',id:'print-cut'},
-     {file:'assistenza-xtool-palermo/index.html',pagina:'assistenza',id:'assistenza-xtool'}
-   ].filter(v=>v.file!=='forniture/index.html'||(S.C&&S.C.FORNITURE&&S.C.FORNITURE.attivo===true));
-   const sitemapRules={
-     home:['weekly','1.0'],shop:['weekly','0.9'],digital:['weekly','0.8'],collezione:['weekly','0.8'],
-     business:['monthly','0.8'],portfolio:['monthly','0.7'],faq:['monthly','0.7'],
-     quote:['monthly','0.6'],about:['yearly','0.5'],product:['monthly','0.6'],
-     verticale:['monthly','0.8'],tool:['monthly','0.7'],assistenza:['monthly','0.9']
-   };
-   const urls=sitemapPages.map(v=>{
-     const file=String(v.file||'');
-     const dir=file.replace(/\/index\.html$/,'');
-     let u=file==='index.html'?'/':'/'+dir.replace(/^\/+/,'');
-     if(dir.startsWith('product/'))u+='/';
-     const rule=sitemapRules[v.pagina]||['monthly','0.5'];
-     return [u,rule[1],rule[0]];
-   });
-   files['sitemap.xml']={text:'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    +urls.map(([u,pr,cf])=>' <url><loc>'+dom+u+'</loc><lastmod>'+day+'</lastmod><changefreq>'+cf+'</changefreq><priority>'+pr+'</priority></url>').join('\n')
-    +'\n</urlset>\n'};
-   files['robots.txt']={text:'User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: '+dom+'/sitemap.xml\n'}
+   const voci=SM.vociSitemap({prodotti:VISIBILI_SITEMAP,contenuti:S.C||{},collezioni:S.COLL||{collezioni:[]},
+     lab:{MATERIALI:S.MAT,TECNOLOGIE:S.TEC,MACCHINE:S.MAC,CORSI:S.COR,CONFIG:S.CONFIG}});
+   const sitemapXml=SM.xmlSitemap(voci,{base,lastmod:day}).xml;
+   files['sitemap.xml']={text:sitemapXml};
+   files['robots.txt']={text:SM.robotsTxt(base)};
+   /* scheda per le AI: le recensioni xTool non sono nei dati che l'Admin modifica, si leggono al volo */
+   try{
+    let REC={};
+    try{REC=await gh(`/contents/data/recensioni-xtool.json?ref=${SET.branch}`,{headers:{Accept:'application/vnd.github.raw+json'}})}
+    catch(_){const r=await fetch('data/recensioni-xtool.json?t='+Date.now(),{cache:'no-store'});if(r.ok)REC=await r.json()}
+    const {generaLlms}=await import('./assets/js/llms-sito.js');
+    files['llms.txt']={text:generaLlms({cfg:S.CONFIG,mac:S.MAC||{},cor:S.COR||{},collezioniJson:S.COLL||{collezioni:[]},REC:REC||{},sitemap:sitemapXml})};
+   }catch(e){console.warn('[INGLY] llms.txt non rigenerato:',e)}
    }
    /* PAGINE STATICHE — FUORI dal blocco del dominio.
       Erano generate solo se era impostato un dominio SEO: senza, le pagine già

@@ -1,4 +1,4 @@
-/* Effetti pro (2026-11-27): sfondo vivo WebGL e titoli incisi dal laser.
+/* Effetti pro (2026-11-27, rivisti il 2026-11-30): luce viva nell'apertura e titoli incisi dal laser.
    Controlla che restino sicuri: niente sezioni invisibili, niente animazioni
    sulle immagini, rispetto di «riduci movimento», GSAP locale e con licenza. */
 import { readFileSync, existsSync } from 'node:fs';
@@ -8,14 +8,15 @@ const js = readFileSync('assets/js/effetti-pro.js', 'utf8');
 const css = readFileSync('assets/css/restyle-2026.css', 'utf8');
 const fx = css.slice(css.indexOf('EFFETTI PRO'));
 
-console.log('\n=== SFONDO VIVO ===');
-t('in chiaro e in scuro, mai con «riduci movimento»', /if \(SF \|\| riduci\(\)\) return;/.test(js) && /uniform float lm/.test(js) && /gl\.uniform1f\(U\.lm, scuro\(\) \? 0 : 1\)/.test(js));
-t('mezza risoluzione e al massimo 30 fotogrammi al secondo', /\.5/.test(js) && /1000 \/ \(tocco \? 20 : 30\)/.test(js));
-t('fermo quando la scheda non è visibile', /document\.hidden/.test(js));
-t('senza WebGL non succede niente (resta lo sfondo CSS)', /if \(!gl\) return;/.test(js));
-t('i colori arrivano dall\'atmosfera di stagione', /--au-g1/.test(js) && /data-atmosfera/.test(js));
-t('canvas dietro ai contenuti e non cliccabile', /#fxSfondo\{[^}]*z-index:-1;pointer-events:none/.test(fx));
-
+console.log('\n=== LUCE VIVA (2026-11-30: niente più WebGL a tutto schermo) ===');
+t('nessuno sfondo WebGL a tutto schermo (bloccava lo scorrimento ed era coperto dalle sezioni)', !/getContext\('webgl'/.test(js) && !/#fxSfondo\{/.test(css));
+t('la tela vecchia, se presente in cache, viene tolta', /getElementById\('fxSfondo'\)/.test(js) && /classList\.remove\('fx-sfondo'\)/.test(js));
+t('la luce sta nell\'apertura, dove si vede', /querySelector\('#page-home \.hmosaico-velo'\)/.test(js) && /:root\.fx-luce \.hmosaico-velo::before\{/.test(css));
+t('solo transform/opacity nelle animazioni della luce', /@keyframes fx-luce-giro\{from\{transform:[^}]*\}to\{transform:[^}]*\}\}/.test(css));
+t('lampada solo col mouse, mai sui telefoni', /pointer:coarse/.test(js) && /fx-lampada/.test(js));
+t('«riduci movimento»: luce ferma e lampada spenta', /if \(riduci\(\)\) fermaLuce\(\); else avviaLuce\(\);/.test(js) && /prefers-reduced-motion:reduce\)\{:root\.fx-luce \.hmosaico-velo::before\{animation:none\}/.test(css));
+t('sfondo di pagina fermo e senza sfocatura (era coperto e costava)', !/body::after\{[^}]*filter:blur\(30px\);animation:au-deriva/.test(css));
+t('il mosaico si muove davvero (prima 70 s per pochi pixel)', /animation:hm-scorri 46s/.test(css) && /translate3d\(-3\.5%,-9%,0\)/.test(css));
 console.log('\n=== TITOLI INCISI ===');
 t('si nascondono solo titoli fuori schermo', /r\.top < alt \* \.9\) \{ el\.classList\.add\('lz-fatto'\); return; \}/.test(js));
 t('se GSAP non arriva il titolo torna visibile', /\.catch\(\(\) => mostra\(el\)\)/.test(js));

@@ -49,7 +49,7 @@ assert.ok(page.includes('id="cutDownload"')&&page.includes('id="printDownload"')
 assert.ok(ui.includes("import {alphaMask,padMask,dilate,traceOutlines,cutSvg}"));
 assert.ok(studio.includes("modulo==='link-interno'")&&studio.includes("const PAGINE_INTERNE=['print-cut.html'")&&studio.includes('location.assign(item.url)'));
 assert.ok(catalogue.some(t=>t.id==='print-cut'&&t.url==='print-cut.html'));
-assert.ok(readFileSync('scripts/generate-sitemap.mjs','utf8').includes("file: 'print-cut.html'"));
+assert.ok(readFileSync('assets/js/sitemap-sito.js','utf8').includes("file: 'print-cut.html'"));
 // UI regression: an invalid replacement upload must not resurrect the previous
 // cut job when parameters change. Mock Canvas only; no external image/file IO.
 const dom=new JSDOM(page,{url:'https://inglyum.github.io/website-ingly-xtool/print-cut.html'});

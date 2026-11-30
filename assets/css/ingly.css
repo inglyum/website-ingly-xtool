@@ -11652,3 +11652,21 @@ a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
 :root.fx-luce .hmosaico-velo.fx-lampada::after{opacity:1}
 @keyframes fx-luce-giro{from{transform:translate3d(-7%,-5%,0) rotate(-4deg)}to{transform:translate3d(7%,6%,0) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){:root.fx-luce .hmosaico-velo::before{animation:none}:root.fx-luce .hmosaico-velo::after{display:none}}
+
+/* ============================================================
+   IMMAGINE INDICATIVA (2026-11-30): prodotti con foto principale creata con
+   AI (products.json → imgIndicativa: true). Etichetta onesta e discreta,
+   sulla scheda e sulla foto grande; sparisce quando arriva la foto vera.
+   ============================================================ */
+.pimg{position:relative}
+.pimg .pindic{position:absolute;left:10px;bottom:10px;z-index:3;pointer-events:none;
+ padding:3px 9px;border-radius:999px;font-size:11px;line-height:16px;letter-spacing:.02em;
+ color:var(--rs-ink,#1b1712);background:color-mix(in srgb,var(--rs-bg,#f6f1e8) 86%,transparent);
+ border:1px solid color-mix(in srgb,var(--rs-ink,#1b1712) 14%,transparent);backdrop-filter:blur(6px)}
+:root[data-mode][data-mode] .pimg .pindic{border-radius:999px!important}
+#ppMain{position:relative}
+#ppMain .pp-indicativa{position:absolute;left:12px;top:12px;max-width:min(72%,420px);z-index:3;pointer-events:none;
+ padding:7px 12px;border-radius:10px;font-size:12.5px;line-height:1.4;
+ color:var(--rs-ink,#1b1712);background:color-mix(in srgb,var(--rs-bg,#f6f1e8) 90%,transparent);
+ border:1px solid color-mix(in srgb,var(--rs-ink,#1b1712) 12%,transparent)}
+:root[data-mode][data-mode] #ppMain .pp-indicativa{border-radius:10px!important}

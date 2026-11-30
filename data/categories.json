@@ -451,9 +451,23 @@
       }
     ],
     "icon": "3d",
-    "img": "",
+    "img": "img/cat-stampa-3d.webp",
     "big": "",
-    "bg": "linear-gradient(150deg,#e9f3f6,#cfe3ea)"
+    "bg": "linear-gradient(150deg,#e9f3f6,#cfe3ea)",
+    "assetKind": "ingly-original",
+    "isDemo": false,
+    "replaceable": true,
+    "altIT": "Lampada Luna stampata in 3D da INGLY DESIGN, accesa: il rilievo dei crateri illuminato da dietro.",
+    "altEN": "Moon lamp 3D printed by INGLY DESIGN, lit from behind to reveal the relief of the craters.",
+    "imageMeta": {
+      "width": 1200,
+      "height": 800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "objectFit": "cover"
+    }
   },
   {
     "id": "digitale",

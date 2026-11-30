@@ -3017,7 +3017,8 @@
       "it": "Stampa incorniciata personalizzata con la tua canzone o playlist. Sulla cornice è inciso il codice Spotify: chi la riceve lo scansiona con l'app e ascolta il brano quando vuole. Un regalo per una persona cara, la famiglia o gli amici.",
       "en": "A personalised framed print with your song or playlist. The Spotify code is engraved on the frame: scan it with the app to play the track any time. A gift for someone close, family or friends."
     },
-    "personalizzabile": true
+    "personalizzabile": true,
+    "img": "img/93.webp"
   },
   {
     "id": 95,

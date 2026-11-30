@@ -2992,6 +2992,10 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
    <input type="checkbox" id="ep_hidden" style="width:18px;height:18px;accent-color:var(--err)" ${p.hidden?'checked':''}>
    <span><b>Prodotto nascosto</b> — non appare nel catalogo né nei filtri (utile per bozze o prodotti esauriti)</span>
   </label>
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px">
+   <input type="checkbox" id="ep_indic" style="width:18px;height:18px;accent-color:var(--warn)" ${p.imgIndicativa?'checked':''}>
+   <span><b>Foto principale indicativa</b> (creata con AI) — sul sito compare l'etichetta «Immagine indicativa». Toglila quando carichi la foto vera.</span>
+  </label>
   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:4px">
    <input type="checkbox" id="ep_person" style="width:18px;height:18px;accent-color:var(--ok)" ${p.personalizzabile?'checked':''}>
    <span><b>Si personalizza</b> — il cliente può metterci un nome, una data, un logo</span>
@@ -3053,6 +3057,9 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
      sarebbe rumore in 97 righe di dati corretti */
   const per=$('ep_person');
   if(per){ if(per.checked) fresh.personalizzabile=true; else delete fresh.personalizzabile; }
+  /* foto indicativa (AI): l'etichetta resta finché non c'è la foto vera */
+  const ind=$('ep_indic');
+  if(ind){ if(ind.checked) fresh.imgIndicativa=true; else delete fresh.imgIndicativa; }
   /* campo di personalizzazione nella scheda: etichetta, lunghezza, obbligo */
   {const et=$('ep_persEt'),mx=$('ep_persMax'),ob=$('ep_persObb');
    if(et){const v=et.value.trim();if(v){fresh.persEtichetta=Object.assign({},fresh.persEtichetta,{it:v});}else delete fresh.persEtichetta;}

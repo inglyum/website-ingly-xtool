@@ -17,6 +17,7 @@ import * as CL from './collezioni.js';
 import { statoCatalogo } from './catalogo-stato.js';
 import { applicaAtmosfera } from './atmosfere.js';
 import { applicaMosaico } from './hero-mosaico.js';
+import { applicaRecensioneGoogle } from './social.js';
 const { MAT_ART, MATN, CATS, P, DIG, CONFIG } = window.INGLY;
 
 /* Con l'interruttore dei prezzi spento ogni cifra diventa «Prezzo su
@@ -73,6 +74,7 @@ export function applyThemeAccent(){
   try { applicaAtmosfera(CONFIG, root); } catch (e) { console.error('[INGLY] atmosfera', e); }
   /* mosaico di foto dietro al titolo della home (Admin → Temi e sfondi) */
   try { applicaMosaico(CONFIG); } catch (e) { console.error('[INGLY] mosaico', e); }
+  try { applicaRecensioneGoogle(CONFIG); } catch (e) { console.error('[INGLY] recensione Google', e); }
   /* Il tema stagionale può cambiare artwork e decorazioni, mai l'identità.
      La palette principale resta INGLY: blu notte, blu luce, oro champagne.
      Questo evita che Halloween/Natale o una campagna cambino il colore di

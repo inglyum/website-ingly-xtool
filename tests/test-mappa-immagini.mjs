@@ -2,6 +2,8 @@
    suo posto, con l'immagine attuale, e la si cambia da lì. */
 import { readFileSync } from 'fs';
 import * as M from '../assets/js/admin/mappa-immagini-dati.js';
+import { visibilita } from '../assets/js/catalogo-stato.js';
+import * as TZ from '../assets/js/admin/testi-zone.js';
 
 let ok = 0, ko = 0;
 const t = (c, m) => { if (c) { ok++; console.log('  ✔ ' + m); } else { ko++; console.log('  ✖ ' + m); } };
@@ -70,6 +72,32 @@ t(/mpConferma/.test(U) && /Ora<\/figcaption>/.test(U) && /Nuova ·/.test(U), 'co
 t(/addEventListener\('drop'/.test(U), 'si può trascinare una foto sulla scheda');
 t(/compare anche in/.test(U), 'avviso se lo stesso file è usato in altri posti');
 t(!/fetch\([^)]*api\.github/.test(U) && !/token/i.test(U), 'nessuna chiamata a GitHub né token nel modulo');
+
+console.log('\n=== Prodotti: quelli che lo Shop mostra davvero ===');
+const PV = J('products'), V = visibilita({ P: PV, CATS: J('categories'), CONFIG: J('config'), MV: C.MV });
+const online = [...V.values()].filter(v => v.online).length;
+t(online > 0 && online < PV.length, 'il pannello conta i prodotti online come lo Shop (' + online + ' su ' + PV.length + ')');
+t([...V.values()].filter(v => !v.online).every(v => ['Manca la foto', 'Nascosto da te', 'Categoria spenta', 'Catalogo in aggiornamento'].includes(v.motivo)), 'ogni prodotto non visibile ha il suo motivo');
+t(PV.filter(p => !p.hidden).length === J('products').filter(p => !p.hidden).length, 'il calcolo non modifica i dati veri');
+const senzaImg = J('products'); const p2 = senzaImg.find(p => p.id === 2); delete p2.img;
+t(visibilita({ P: senzaImg, CATS: J('categories'), CONFIG: J('config'), MV: C.MV }).get(2).online === false, 'senza p.img il sito nasconde il prodotto (per questo il pannello non lo cancella più)');
+t(!/delete p\.img/.test(A), 'il pannello non cancella mai p.img caricando una foto');
+t(/data-pvista="griglia"/.test(A) && /pcarta-foto/.test(A) && /data-pfilt="online"/.test(A), 'Prodotti: vista «Vetrina» con foto e filtro «online nello Shop»');
+t(/<option value="online" selected>Online nello Shop<\/option>/.test(A), 'Prodotti apre sui prodotti online');
+t(/ep-stato/.test(A) && /🖼 Foto del prodotto/.test(A), 'scheda prodotto: stato e foto in cima');
+
+console.log('\n=== Testi divisi per zona ===');
+const TX = J('texts');
+const gr = TZ.perZona(Object.keys(TX.it));
+t(!gr.some(g => g.id === 'altro'), 'ogni testo del sito trova la sua zona (' + Object.keys(TX.it).length + ')');
+t(TZ.zonaDi('heroH1') === 'apertura' && TZ.zonaDi('crtH') === 'carrello' && TZ.zonaDi('ftDesc') === 'footer', 'zone giuste per apertura, carrello, piè di pagina');
+t(TZ.testoVisibile('<span class="w">Ciao</span> <b>mondo</b>') === 'Ciao mondo', 'il testo si mostra senza codice HTML');
+t(/id="tZone"/.test(A) && /window\.TESTI_ZONE = TZ/.test(A), 'sezione Testi collegata alle zone');
+
+console.log('\n=== «Cosa vuoi cambiare oggi?» ===');
+const HB = readFileSync('assets/js/admin/hub-sito.js', 'utf8');
+t(/id="dashSito"/.test(A) && /hub-sito\.js/.test(A), 'riquadri in cima alla Dashboard');
+t(['prod', 'mappa', 'texts', 'bg', 'hero', 'cats', 'themes', 'contacts', 'pub'].every(v => HB.includes("id: '" + v + "'")), 'prodotti, immagini, testi, sfondo, Home, categorie, temi, contatti, pubblica');
 
 console.log(`\n=========== IMMAGINI DEL SITO: ${ok} passati, ${ko} falliti ===========`);
 if (ko) process.exit(1);

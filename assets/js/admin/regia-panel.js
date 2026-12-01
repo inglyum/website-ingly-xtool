@@ -21,9 +21,11 @@
   'use strict';
 
   const VIEW_ID = 'regia';
+  /* In lettura non si crea nulla nei dati: aprire la Regia segnava «1 modifica
+     in bozza» (un campo vuoto creato solo guardando). Si crea scrivendo. */
   const seo   = () => (S.CONFIG.seo   = S.CONFIG.seo   || {});
-  const regia = () => (S.CONFIG.regia = S.CONFIG.regia || {});
-  const fatto = () => (regia().fatto  = regia().fatto  || {});
+  const fattoLettura = () => ((S.CONFIG.regia && S.CONFIG.regia.fatto) || {});
+  const fattoScrittura = () => { S.CONFIG.regia = S.CONFIG.regia || {}; return (S.CONFIG.regia.fatto = S.CONFIG.regia.fatto || {}); };
   const e = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
 
   const DOMINIO = 'https://inglydesign.it';
@@ -215,7 +217,7 @@
     ]],
   ];
   function piano(){
-    const F = fatto();
+    const F = fattoLettura();
     const tot = PIANO.reduce((n, [, v]) => n + v.length, 0);
     const fatti = PIANO.reduce((n, [, v]) => n + v.filter(([id]) => F[id]).length, 0);
     return `<div class="card"><h3>✅ Piano di lavoro Google e AI <span class="hint" style="font-weight:400">${fatti}/${tot} fatti</span></h3>
@@ -291,7 +293,7 @@
     if(bk) bk.onclick = eseguiControllo;
     v.querySelectorAll('[data-rg-copia]').forEach(b => b.onclick = () => copia(COMANDI[+b.dataset.rgCopia][2], 'Comando copiato: incollalo in Claude Code'));
     v.querySelectorAll('[data-rg-fatto]').forEach(cb => cb.onchange = () => {
-      const F = fatto(), id = cb.dataset.rgFatto;
+      const F = fattoScrittura(), id = cb.dataset.rgFatto;
       if(cb.checked) F[id] = new Date().toISOString().slice(0, 10); else delete F[id];
       markDirty(); render();
     });

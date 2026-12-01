@@ -1,21 +1,23 @@
-/* ============ SEZIONE BUSINESS, VISIVA ============
+/* ============ BUSINESS E CORSI DI GRUPPO, VISIVI ============
    Richiesta del titolare (01/12/2026): «nella pagina Business manca, nel
    pannello, la parte per modificare, aggiungere e sostituire le immagini; e
    servono riquadri per i corsi, le macchine e le attività di gruppo
-   (INGLY Creatività: scuole, gruppi, piccoli progetti insieme)».
+   (scuole, gruppi, piccoli progetti insieme)» — questi ultimi sono CORSI:
+   stanno nella pagina Corsi, non in Business.
 
-   In cima alla «Sezione Business» del pannello:
-   1. 🖼 Immagini della pagina: la foto grande in alto, i servizi, i settori.
-      Ognuna con l'immagine ATTUALE; ⇄ Sostituisci (o trascina), 📚 Libreria,
-      ↺ torna all'illustrazione. Confronto «Ora / Nuova» come in «Immagini del sito».
-   2. 👥 INGLY Creatività: la sezione delle attività di gruppo. Accesa/spenta,
-      titolo e testo, e i riquadri (foto, icona, titolo, testo IT/EN):
-      aggiungi, sostituisci la foto, togli, sposta, elimina.
-   Tutto resta in bozza finché non si preme «Pubblica».
+   1. Sezione Business → 🖼 Immagini della pagina: foto grande in alto,
+      servizi, settori. Ognuna con l'immagine ATTUALE; ⇄ Sostituisci (o
+      trascina), 📚 Libreria, ↺ torna all'illustrazione.
+   2. Materiali, macchine, corsi → «👥 Corsi di gruppo e scuole»: la sezione
+      «Creare insieme» della pagina Corsi. Accesa/spenta, titolo e testo, e i
+      riquadri (foto, icona, titolo, testo IT/EN): aggiungi, sostituisci la
+      foto, togli, sposta, elimina.
+   Confronto «Ora / Nuova» come in «Immagini del sito». Tutto resta in bozza
+   finché non si preme «Pubblica».
 
    Script classico: usa le globali dell'Admin (S, esc, markDirty, toast, modal,
-   closeModal, imgPreviewSrc, LIVE, VIEW, go) e window.BUSINESS_MOD,
-   window.__inglyMappa. */
+   closeModal, imgPreviewSrc, LIVE, VIEW, LABTAB, renderLab, go) e
+   window.BUSINESS_MOD, window.CORSI_GRUPPO_MOD, window.__inglyMappa. */
 (function(){
   'use strict';
   const e = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
@@ -25,12 +27,13 @@
   const valida = p => typeof p === 'string' && /^img\/[\w\-./]+\.(webp|jpe?g|png)$/i.test(p) && !p.includes('..');
   const bozza = p => !!p && typeof MEDIA !== 'undefined' && Array.isArray(MEDIA) && MEDIA.some(m => m.path === p);
   const M = () => window.BUSINESS_MOD;
+  const G = () => window.CORSI_GRUPPO_MOD;
 
-  /* la sezione «INGLY Creatività»: si legge quella dei dati o quella di base;
+  /* la sezione «Creare insieme» (pagina Corsi): si legge quella dei dati o quella di base;
      la si aggancia ai dati solo quando si scrive (niente modifiche fantasma) */
-  function attLettura(){ return (S.C && S.C.ATTIVITA) || (M() ? M().ATTIVITA_BASE : { schede: [] }); }
+  function attLettura(){ return (S.C && S.C.ATTIVITA) || (G() ? G().ATTIVITA_BASE : { schede: [] }); }
   function attScrittura(){
-    if(!S.C.ATTIVITA) S.C.ATTIVITA = JSON.parse(JSON.stringify(M().ATTIVITA_BASE));
+    if(!S.C.ATTIVITA) S.C.ATTIVITA = JSON.parse(JSON.stringify(G().ATTIVITA_BASE));
     if(!Array.isArray(S.C.ATTIVITA.schede)) S.C.ATTIVITA.schede = [];
     return S.C.ATTIVITA;
   }
@@ -120,15 +123,15 @@
   }
 
   function htmlAttivita(){
-    const m = M(); if(!m) return '';
+    if(!G()) return '';
     const A = attLettura(), schede = Array.isArray(A.schede) ? A.schede : [];
     const on = A.attivo !== false;
     const campo = (k, l, testo) => testo
       ? `<textarea data-bz-att="${k},${l}" rows="3">${e((A[k] && A[k][l]) || '')}</textarea>`
       : `<input type="text" data-bz-att="${k},${l}" value="${e((A[k] && A[k][l]) || '')}">`;
-    return `<div class="card" id="bzAttivita"><h3>👥 INGLY Creatività · corsi di gruppo, scuole, gruppi <span class="chip${on ? ' laser' : ''}">${on ? 'sul sito' : 'nascosta'}</span>
+    return `<div class="card" id="bzAttivita"><h3>👥 Corsi di gruppo e scuole · «Creare insieme» <span class="chip${on ? ' laser' : ''}">${on ? 'sul sito' : 'nascosta'}</span>
         <span class="sp"></span><button type="button" class="btn sm pri" id="bzAttNuova">＋ Aggiungi riquadro</button></h3>
-      <p class="hint" style="line-height:1.6">La sezione «Creare insieme» della pagina Business: un riquadro per ogni attività, con la sua foto. Ogni riquadro ha il pulsante «Chiedi su WhatsApp» con il suo nome già scritto nel messaggio.</p>
+      <p class="hint" style="line-height:1.6">La sezione «Creare insieme» della pagina <a href="${e(sito('academy'))}" target="_blank" rel="noopener">Corsi</a>: un riquadro per ogni attività (corsi di gruppo, scuole, gruppi, macchine), con la sua foto. Ogni riquadro ha il pulsante «Chiedi su WhatsApp» con il suo nome già scritto nel messaggio. Tutto resta in bozza finché non premi <b>🚀 Pubblica</b>.</p>
       <label class="bz-check" style="margin-top:8px"><input type="checkbox" id="bzAttOn" ${on ? 'checked' : ''}> Mostra la sezione sul sito</label>
       <div class="row c2" style="margin-top:8px"><div><label>Titolo IT</label>${campo('titolo', 'it')}</div><div><label>Title EN</label>${campo('titolo', 'en')}</div></div>
       <div class="row c2"><div><label>Testo IT <span class="hint">— sotto il titolo</span></label>${campo('sottotitolo', 'it', true)}</div><div><label>Text EN</label>${campo('sottotitolo', 'en', true)}</div></div>
@@ -159,14 +162,31 @@
   }
 
   /* ---------- disegno e azioni ---------- */
+  /* Sezione Business: solo le immagini della pagina Business */
   function render(){
     const box = document.getElementById('bizFoto'); if(!box || typeof S === 'undefined' || !S.C) return;
     if(!M()){ box.innerHTML = '<div class="card hint">Caricamento…</div>'; setTimeout(() => { if(typeof VIEW !== 'undefined' && VIEW === 'biz') render(); }, 150); return; }
     stile();
-    box.innerHTML = htmlFoto() + htmlAttivita();
+    box.innerHTML = htmlFoto() + `<div class="card hint">👥 Corsi di gruppo, scuole e gruppi («Creare insieme») stanno nella pagina <b>Corsi</b>: li modifichi in <a href="#" id="bzVaiCorsi">Materiali, macchine, corsi → Corsi di gruppo e scuole</a>.</div>`;
     collega(box);
+    const v = document.getElementById('bzVaiCorsi');
+    if(v) v.onclick = ev => { ev.preventDefault(); try{ LABTAB = 'gruppi'; }catch(_){} go('lab'); };
   }
-  function ridisegna(){ if(typeof VIEW !== 'undefined' && VIEW === 'biz'){ const y = window.scrollY; render(); window.scrollTo(0, y); } }
+  /* Materiali, macchine, corsi → «Corsi di gruppo e scuole» */
+  function renderAttivita(B){
+    if(!B || typeof S === 'undefined' || !S.C) return;
+    if(!G()){ B.innerHTML = '<div class="card hint">Caricamento…</div>'; setTimeout(() => { if(inCorsi()) renderLab(); }, 150); return; }
+    stile();
+    B.innerHTML = htmlAttivita();
+    collega(B);
+  }
+  const inCorsi = () => typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof LABTAB !== 'undefined' && LABTAB === 'gruppi';
+  function ridisegna(){
+    const y = window.scrollY;
+    if(typeof VIEW !== 'undefined' && VIEW === 'biz') render();
+    else if(inCorsi() && typeof renderLab === 'function') renderLab();
+    window.scrollTo(0, y);
+  }
   const apri = (chiave, azione, file) => {
     if(!window.__inglyMappa){ toast('Il pannello sta ancora caricando: riprova tra un attimo'); return; }
     window.__inglyMappa.apri(chiave, azione, { dopo: ridisegna, file });
@@ -241,6 +261,6 @@
     }
     if(typeof VIEW !== 'undefined' && VIEW === 'biz') render();
   }
-  window.__inglyBusiness = { render };
+  window.__inglyBusiness = { render, renderAttivita };
   if(document.readyState === 'loading') addEventListener('DOMContentLoaded', aggancia); else aggancia();
 })();

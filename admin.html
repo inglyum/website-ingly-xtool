@@ -1080,7 +1080,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   <!-- ============ LAB: MATERIALI, TECNOLOGIE, MACCHINE, CORSI ============ -->
   <section class="view" id="v-lab">
     <div class="searchrow">
-      <span class="hint">Le sezioni del Lab. Qui cambi le foto e i testi dei materiali, ne aggiungi o ne togli, i prezzi, le macchine, i corsi e il link della demo: il sito li legge, non sono scritti nel codice.</span>
+      <span class="hint">Le sezioni del Lab. Qui cambi le foto e i testi dei materiali, ne aggiungi o ne togli, i prezzi, le macchine, i corsi (anche quelli di gruppo e per le scuole) e il link della demo: il sito li legge, non sono scritti nel codice.</span>
     </div>
     <div class="searchrow" id="labTabs" style="gap:6px">
       <button class="btn sm pri" data-labtab="mat">🧱 Materiali: foto, testi, aggiungi, rimuovi</button>
@@ -1089,6 +1089,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <button class="btn sm" data-labtab="matpro">🧩 Materiali: scheda completa (avanzate)</button>
       <button class="btn sm" data-labtab="macpro">📸 Macchine xTool: foto, aggiungi, rimuovi</button>
       <button class="btn sm" data-labtab="cor">🎓 Corsi</button>
+      <button class="btn sm" data-labtab="gruppi">👥 Corsi di gruppo e scuole</button>
       <button class="btn sm" data-labtab="aree">🖼 Aree Academy (foto e testi)</button>
       <button class="btn sm" data-labtab="demo">📅 Demo gratuita</button>
     </div>
@@ -2217,7 +2218,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
- ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Business e attività di gruppo'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
+ ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
 /* Telefono: il menu laterale diventa un pannello che si apre con «☰ Menu»,
@@ -5337,6 +5338,7 @@ function renderLab(){
  if(LABTAB==='matpro')return labEditorMateriali(B);
  if(LABTAB==='macpro')return labEditorMacchine(B);
  if(LABTAB==='cor')return labCorsi(B);
+ if(LABTAB==='gruppi'){if(window.__inglyBusiness)return window.__inglyBusiness.renderAttivita(B);B.innerHTML='<div class="card hint">Caricamento…</div>';return}
  if(LABTAB==='demo')return labDemo(B);
  if(LABTAB==='aree')return labAree(B);
 }
@@ -7013,8 +7015,11 @@ $('seoAiGen').onclick=async()=>{
   window.MATERIALI_DATI = MATD;   /* Lab → Materiali: foto, aggiungi, elimina */
   if(typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof renderLab === 'function' && typeof S !== 'undefined' && S.MAT) renderLab();
   import * as BZM from './assets/js/business-ui.js';
-  window.BUSINESS_MOD = BZM;   /* Business: illustrazioni di partenza, «INGLY Creatività» di base */
+  window.BUSINESS_MOD = BZM;   /* Business: illustrazioni di partenza */
+  import * as CGM from './assets/js/corsi-gruppo.js';
+  window.CORSI_GRUPPO_MOD = CGM;   /* pagina Corsi: «Creare insieme» di base */
   if(typeof VIEW !== 'undefined' && VIEW === 'biz' && window.__inglyBusiness) window.__inglyBusiness.render();
+  if(typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof LABTAB !== 'undefined' && LABTAB === 'gruppi' && typeof renderLab === 'function') renderLab();
   import { MOSAICO_BASE } from './assets/js/hero-mosaico.js';
   import { IMMAGINI_MENU, FAMIGLIE } from './assets/js/nav-ia.js';
   window.MAPPA_MOD = { MOSAICO_BASE, IMMAGINI_MENU, FAMIGLIE };

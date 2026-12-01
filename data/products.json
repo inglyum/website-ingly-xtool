@@ -434,7 +434,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 11,
@@ -499,7 +500,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 13,
@@ -531,7 +533,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 14,
@@ -589,7 +592,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 16,
@@ -621,7 +625,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 17,
@@ -699,7 +704,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 19,
@@ -735,7 +741,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 20,
@@ -932,7 +939,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 25,
@@ -964,7 +972,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 26,

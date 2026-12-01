@@ -68,11 +68,16 @@ export function fotoDisponibili(x = {}) {
 const escapeAlt = s => String(s == null ? '' : s)
   .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
   .replace(/</g,'&lt;').replace(/>/g,'&gt;');
-export const imgTag = x => {
+/* `pos`: posizione della scheda nella griglia dello Shop. Le prime quattro
+   sono quelle che si vedono subito (anche sul telefono): si chiedono senza
+   «lazy», le prime due con priorità alta (2026-12-01, contenuto principale
+   dello Shop). Le altre restano «lazy». */
+export const imgTag = (x, pos = 99) => {
   const src = fotoDisponibili(x)[0];
   if (!src) return ''; /* gradiente e icona esistenti, non una foto inventata */
   const alt = x.n?.[L] || x.n?.it || x.n?.en || '';
-  return `<img class="pimgph" src="${imgV(src)}"${srcsetFor(src)}${focalOf(src)} alt="${escapeAlt(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`;
+  const carica = pos < 2 ? 'loading="eager" fetchpriority="high"' : pos < 4 ? 'loading="eager"' : 'loading="lazy"';
+  return `<img class="pimgph" src="${imgV(src)}"${srcsetFor(src)}${focalOf(src)} alt="${escapeAlt(alt)}" ${carica} decoding="async" onerror="this.remove()">`;
 };
 
 let toastT;

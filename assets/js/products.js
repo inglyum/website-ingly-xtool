@@ -174,11 +174,18 @@ export function titoloBreve(t){
   if(s.length>48&&s.includes(' - ')) s=s.split(' - ')[0].trim();
   return s;
 }
-export function card(x){const a=matArt(x.mat);
-  const foto=imgTag(x);
+/* le prime foto dello Shop si chiedono subito solo se lo Shop si vede: su
+   una scheda prodotto la griglia (nascosta) rubava banda alla foto grande */
+const shopAperto=()=>!!document.querySelector('#page-shop.active');
+export function card(x,pos){const a=matArt(x.mat);
+  const foto=imgTag(x,typeof pos==='number'?pos:99);
   /* la seconda foto vera del prodotto, se c'è: compare al passaggio del mouse.
      Classe diversa da .pimgph (regola 1: niente animation sulle foto prodotto) */
-  const alt2=fotoDisponibili(x)[1];
+  /* 2026-12-01: solo con il mouse. Su telefono e tablet il passaggio del
+     mouse non esiste: la seconda foto si scaricava (una per scheda) senza
+     essere mai vista, rubando banda alle foto principali dello Shop. */
+  const conMouse=typeof matchMedia==='function'&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const alt2=conMouse?fotoDisponibili(x)[1]:null;
   const foto2=alt2?`<img class="pimg-alt" src="${imgV(alt2)}"${srcsetFor(alt2)}${focalOf(alt2)} alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">`:'';
   return `<article class="pcard reveal in" data-component="product-card" data-action="open-product" data-id="${x.id}">
     <button type="button" class="pcard-open" aria-label="${L==='it'?'Apri prodotto':'Open product'}: ${esc(x.n[L]||x.n.it)}" data-action="open-product" data-id="${x.id}"></button>
@@ -233,7 +240,7 @@ export function renderPersonalizza(){
     ).join('');
 
     const mostrati=perCat?items.filter(x=>x.cat===perCat):items;
-    grid.innerHTML=mostrati.map(card).join('');
+    grid.innerHTML=mostrati.map(x=>card(x)).join('');
 
     /* Quello che non è in catalogo si chiede: è la parte di «personalizza»
        che un catalogo non può coprire, e il modulo esiste e recapita. */
@@ -318,7 +325,7 @@ export function renderColl(){
   ).join('');
 
   const c=CL.trova(collCur,window.INGLY);
-  grid.innerHTML=CL.prodottiDi(c,window.INGLY).slice(0,4).map(card).join('');
+  grid.innerHTML=CL.prodottiDi(c,window.INGLY).slice(0,4).map(x=>card(x)).join('');
 }
 
 /* ---- shop ---- */
@@ -671,7 +678,7 @@ export function renderShop(){
   renderBarraFiltri(res.length);
   renderShopIntro();
   $('resN').textContent=res.length;
-  $('shopGrid').innerHTML=res.length?res.map(card).join(''):`<div class="empty">
+  $('shopGrid').innerHTML=res.length?res.map((x,i)=>card(x,shopAperto()?i:99)).join(''):`<div class="empty">
     <div class="empty-ill"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M19 19l-4.3-4.3"/><path d="M7.5 10h5" opacity=".5"/></svg></div>
     <b>${T('empT')}</b>${T('empS')}</div>`;
   renderRV();
@@ -916,7 +923,7 @@ export function renderPP(){
   const rel=[...manual,...auto].slice(0,6);
   const rs=$('relSec');
   if(rs) rs.style.display=rel.length?'':'none';
-  $('relGrid').innerHTML=rel.map(card).join('');
+  $('relGrid').innerHTML=rel.map(x=>card(x)).join('');
 }
 
 function renderGalFrame(){

@@ -188,7 +188,12 @@ try {
             if(await trigger.count()&&await trigger.isVisible()){
               await trigger.click();
               /* il pannello si apre al giro successivo: senza attesa a volte si leggeva «null» */
-              await page.waitForSelector('.ia-pannello:not([hidden])',{timeout:3000}).catch(()=>{});
+              await page.waitForSelector('.ia-pannello:not([hidden])',{timeout:3000}).catch(async()=>{
+                /* un secondo clic se il primo è arrivato mentre la pagina si assestava
+                   (verificato a parte: 12 aperture su 12, col clic e senza hover) */
+                await trigger.click().catch(()=>{});
+                await page.waitForSelector('.ia-pannello:not([hidden])',{timeout:3000}).catch(()=>{});
+              });
               const surface=await page.evaluate(()=>{
                 const panel=document.querySelector('.ia-pannello:not([hidden])');
                 if(!panel)return null;

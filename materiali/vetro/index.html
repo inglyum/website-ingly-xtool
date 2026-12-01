@@ -132,7 +132,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=38b86af548">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=fe8b6c6241">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -1567,7 +1567,7 @@ setTimeout(function(){
   <div class="dr-items" id="wishItems"></div>
   <div class="dr-foot" id="wishFoot" style="display:none">
     <div class="wish-pts" id="wishPts"></div>
-    <button class="btn btn-primary btn--block" data-action="wish-to-cart">🛒 Aggiungi tutto al carrello</button>
+    <button class="btn btn-primary btn--block" data-action="wish-to-cart"><svg class="ic-svg" aria-hidden="true" focusable="false"><use href="assets/icons/ingly-icons.svg#ic-cart"></use></svg> <span>Aggiungi tutto al carrello</span></button>
   </div>
 </aside>
 

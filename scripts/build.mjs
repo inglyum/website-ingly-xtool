@@ -33,6 +33,10 @@ const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
     const h = readFileSync(f, 'utf8'); const r = rendiResponsive(h, MV, x => existsSync(x), x => existsSync(x) ? larghezzaWebp(readFileSync(x)) : 0);
     if (r.html !== h) { writeFileSync(f, r.html); console.log('  ' + f + ': ' + r.cambiate + ' foto responsive'); }
   }
+  /* index.html è la Home: le foto delle altre sezioni (nascoste) «lazy» */
+  const { lazyFuoriPagina } = await import('../assets/js/prerender-engine.js');
+  const hi = readFileSync('index.html', 'utf8'), lo = lazyFuoriPagina(hi);
+  if (lo !== hi) { writeFileSync('index.html', lo); console.log('  index.html: foto delle sezioni nascoste in «lazy»'); }
 }
 const cfg=J('config'), D=J('texts'), SOC=J('social'), P=J('products'), CATS=J('categories'), C=J('content');
 /* Il Lab viaggia con la riserva: senza, su file:// o quando i JSON non si

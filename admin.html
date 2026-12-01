@@ -547,7 +547,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   </section>
 
   <!-- ============ MEDIA ============ -->
+  <!-- ============ IMMAGINI DEL SITO: ogni immagine al suo posto (assets/js/admin/mappa-immagini.js) ============ -->
+  <section class="view" id="v-mappa"></section>
+
   <section class="view" id="v-media">
+    <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:var(--laser)"><div style="flex:1 1 260px"><b>🗺 Vuoi vedere ogni immagine al suo posto?</b><div class="hint">In «Immagini del sito» trovi Home, menu, prodotti, categorie e tutto il resto con la foto attuale: la cambi con un clic o trascinandoci sopra un file.</div></div><button type="button" class="btn pri" data-go="mappa">Apri «Immagini del sito» →</button></div>
     <div class="card"><h3>📥 Carica immagini <span class="chip laser sp">compressione automatica → WEBP</span></h3>
       <p class="hint" style="line-height:1.65;margin:6px 0 16px">
         <b>Centro immagini INGLY:</b> puoi sostituire in un clic i visual dimostrativi di Home, prodotti,
@@ -2201,7 +2205,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
- ['Pagine del sito',[['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
+ ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
 /* Telefono: il menu laterale diventa un pannello che si apre con «☰ Menu»,
@@ -3659,24 +3663,18 @@ $('mCancel').onclick=()=>{STAGE_TMP=[];$('mAssign').style.display='none'};
 async function addToGallery(p,proc){p.gallery=p.gallery||[];let n=1,path;
  do{path='img/'+p.id+'-g'+n+'.'+proc.ext;n++}while(p.gallery.includes(path)||MEDIA.some(m=>m.path===path)||(mediaInventory()||[]).includes(path.slice(4)));
  await stageFile(path,proc);p.gallery.push(path);return path}
-$('mDoAssign').onclick=async()=>{
- const overwrites=STAGE_TMP.filter(s=>{
-  if(!s.dest?.startsWith('p:')||!['main','both'].includes(s.slot||'main'))return false;
-  const path='img/'+s.dest.slice(2)+'.'+s.proc.ext;
-  return (mediaInventory()||[]).includes(path.slice(4)) || MEDIA.some(m=>m.path===path);
- });
- const matches=STAGE_TMP.filter(s=>s.auto&&s.dest?.startsWith('p:'));
- if((overwrites.length||matches.length)&&!confirm(
-  (overwrites.length?'Attenzione: '+overwrites.length+' fotografie esistenti verranno sostituite.\\n':'')+
-  (matches.length?'Associazioni suggerite dal nome: '+matches.length+'. Confermi la corrispondenza visiva?\\n':'')+
-  'Le modifiche resteranno in bozza finché non premi Pubblica. Procedere?'))return;
- let n=0;
- for(const s of STAGE_TMP){const dest=s.dest||'free',slot=s.slot||'main';
-  if(dest.startsWith('p:')){const p=S.P.find(x=>x.id===+dest.slice(2));if(!p)continue;
+/* Applica UNA immagine elaborata alla sua destinazione (prodotto, categoria,
+   portfolio, materiale, macchina, digitale, corso, hero, chi siamo, libreria).
+   Usata dal caricamento della Media Library e dalla mappa «Immagini del sito»
+   (assets/js/admin/mappa-immagini.js): una sola logica, nessuna copia.
+   Restituisce false se l'elemento di destinazione non esiste più. */
+async function applicaDestinazione(s){const dest=s.dest||'free',slot=s.slot||'main';
+
+  if(dest.startsWith('p:')){const p=S.P.find(x=>x.id===+dest.slice(2));if(!p)return false;
    if(slot==='main'||slot==='both'){const path='img/'+p.id+'.'+s.proc.ext;await stageWithVariants(path,s.proc);
     if(s.proc.ext!=='webp')p.img=path;else delete p.img}
    if(slot==='gal'||slot==='both')await addToGallery(p,s.proc);
-  }else if(dest.startsWith('c:')){const cat=S.CATS.find(x=>x.id===dest.slice(2));if(!cat)continue;
+  }else if(dest.startsWith('c:')){const cat=S.CATS.find(x=>x.id===dest.slice(2));if(!cat)return false;
    const path='img/cat-'+cat.id+'.'+s.proc.ext;await stageWithVariants(path,s.proc);
    const {recordOwnerUpload}=await import('./assets/js/admin/media-provenance.mjs');
    recordOwnerUpload(cat,path,{type:'Categoria'});
@@ -3690,28 +3688,28 @@ $('mDoAssign').onclick=async()=>{
    S.C.PORT.push(t);
    const i=S.C.PORT.length-1;
    const path='img/port-'+(i+1)+'.'+s.proc.ext;await stageWithVariants(path,s.proc);t[3]=path;
-  }else if(dest.startsWith('t:')){const i=+dest.slice(2),t=S.C.PORT[i];if(!t)continue;
+  }else if(dest.startsWith('t:')){const i=+dest.slice(2),t=S.C.PORT[i];if(!t)return false;
    const path='img/port-'+(i+1)+'.'+s.proc.ext;await stageWithVariants(path,s.proc);t[3]=path;
   }else if(dest.startsWith('m:')){
-   const mat=(S.MAT&&S.MAT.materiali||[]).find(x=>x.id===dest.slice(2));if(!mat)continue;
+   const mat=(S.MAT&&S.MAT.materiali||[]).find(x=>x.id===dest.slice(2));if(!mat)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    const {recordOwnerUpload}=await import('./assets/js/admin/media-provenance.mjs');
    recordOwnerUpload(mat,path,{type:'Materiale'});
   }else if(dest.startsWith('x:')){
-   const machine=(S.IMGMAC&&S.IMGMAC.macchine||[]).find(x=>x.id===dest.slice(2));if(!machine)continue;
+   const machine=(S.IMGMAC&&S.IMGMAC.macchine||[]).find(x=>x.id===dest.slice(2));if(!machine)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    machine.file=path;machine.tipoAsset='ingly-original';machine.assetKind='ingly-original';
    machine.sostituibile=true;machine.replaceable=true;machine.immagineRemotaVerificata=false;
    machine.licenza={stato:'consentito',titolare:'INGLY DESIGN',prova:'Immagine caricata dal titolare tramite Media Library'};
    machine.alt={it:machine.modello+' — foto caricata da INGLY DESIGN',en:machine.modello+' — photo provided by INGLY DESIGN'};
   }else if(dest.startsWith('d:')){
-   const dig=(S.DIGI&&S.DIGI.bundle||[]).find(x=>String(x.id)===dest.slice(2));if(!dig)continue;
+   const dig=(S.DIGI&&S.DIGI.bundle||[]).find(x=>String(x.id)===dest.slice(2));if(!dig)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    dig.img=path;dig.assetKind='ingly-original';dig.replaceable=true;
    dig.altIT='Anteprima grafica del file '+(dig.n?.it||dig.id);
    dig.altEN='Digital file preview '+(dig.n?.en||dig.id);
   }else if(dest.startsWith('a:')){
-   const c=(S.COR&&S.COR.corsi||[]).find(x=>String(x.id)===dest.slice(2));if(!c)continue;
+   const c=(S.COR&&S.COR.corsi||[]).find(x=>String(x.id)===dest.slice(2));if(!c)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    c.img=path;c.assetKind='ingly-original';c.replaceable=true;
   }else if(dest==='hero'){
@@ -3727,6 +3725,20 @@ $('mDoAssign').onclick=async()=>{
       «→ img/…» mostrata prima di premere direbbe una bugia */
    const path=MEDIA_DEST.percorso('free',{ext:s.proc.ext,nomeFile:s.name,occupati:MEDIA.map(m=>m.path)});
    await stageFile(path,s.proc)}
+ return true}
+$('mDoAssign').onclick=async()=>{
+ const overwrites=STAGE_TMP.filter(s=>{
+  if(!s.dest?.startsWith('p:')||!['main','both'].includes(s.slot||'main'))return false;
+  const path='img/'+s.dest.slice(2)+'.'+s.proc.ext;
+  return (mediaInventory()||[]).includes(path.slice(4)) || MEDIA.some(m=>m.path===path);
+ });
+ const matches=STAGE_TMP.filter(s=>s.auto&&s.dest?.startsWith('p:'));
+ if((overwrites.length||matches.length)&&!confirm(
+  (overwrites.length?'Attenzione: '+overwrites.length+' fotografie esistenti verranno sostituite.\\n':'')+
+  (matches.length?'Associazioni suggerite dal nome: '+matches.length+'. Confermi la corrispondenza visiva?\\n':'')+
+  'Le modifiche resteranno in bozza finché non premi Pubblica. Procedere?'))return;
+ let n=0;
+ for(const s of STAGE_TMP){if(!(await applicaDestinazione(s)))continue;
   n++}
  STAGE_TMP=[];$('mAssign').style.display='none';markDirty();renderMedia();
  toast(n+' immagini assegnate ✔ — sono nella coda di pubblicazione')};
@@ -6906,6 +6918,7 @@ $('seoAiGen').onclick=async()=>{
 </script>
 <script src="assets/js/admin/seo-engine-panel.js"></script>
 <script src="assets/js/admin/regia-panel.js"></script>
+<script src="assets/js/admin/mappa-immagini.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
      riga di comando) reso disponibile allo script principale come MD. Gli
@@ -6916,6 +6929,11 @@ $('seoAiGen').onclick=async()=>{
   window.MEDIA_DEST = MD;   /* «MD» è già usato nell'Admin per le date */
   import * as AB from './assets/js/admin/abbina-foto.js';
   window.ABBINA = AB;       /* abbinamento automatico foto → prodotto */
+  import * as MAPPA from './assets/js/admin/mappa-immagini-dati.js';
+  window.MAPPA_DATI = MAPPA;   /* «Immagini del sito»: ogni immagine al suo posto */
+  import { MOSAICO_BASE } from './assets/js/hero-mosaico.js';
+  import { IMMAGINI_MENU, FAMIGLIE } from './assets/js/nav-ia.js';
+  window.MAPPA_MOD = { MOSAICO_BASE, IMMAGINI_MENU, FAMIGLIE };
   import * as PQ from './assets/js/admin/photo-worklist.js';
   window.PHOTO_QUEUE = PQ;
   if(typeof renderPhotoWorklist === 'function') renderPhotoWorklist();

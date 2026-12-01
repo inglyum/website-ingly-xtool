@@ -456,7 +456,7 @@
    {
     "id": "corsi-di-gruppo",
     "icona": "🎓",
-    "img": "",
+    "img": "img/attivita-corsi-di-gruppo.webp",
     "titolo": {
      "it": "Corsi di gruppo",
      "en": "Group courses"
@@ -469,7 +469,7 @@
    {
     "id": "scuole",
     "icona": "🏫",
-    "img": "",
+    "img": "img/attivita-scuole.webp",
     "titolo": {
      "it": "Creatività per le scuole",
      "en": "Creativity for schools"
@@ -482,7 +482,7 @@
    {
     "id": "gruppi",
     "icona": "🤝",
-    "img": "",
+    "img": "img/attivita-gruppi.webp",
     "titolo": {
      "it": "Gruppi, associazioni e aziende",
      "en": "Groups, associations and companies"
@@ -495,7 +495,7 @@
    {
     "id": "macchine",
     "icona": "◇",
-    "img": "",
+    "img": "img/attivita-macchine.webp",
     "titolo": {
      "it": "Le macchine al lavoro",
      "en": "The machines at work"
@@ -4045,6 +4045,22 @@
    800
   ],
   "img/business-servizio-1-2.webp": [
+   400,
+   800
+  ],
+  "img/attivita-corsi-di-gruppo.webp": [
+   400,
+   800
+  ],
+  "img/attivita-scuole.webp": [
+   400,
+   800
+  ],
+  "img/attivita-gruppi.webp": [
+   400,
+   800
+  ],
+  "img/attivita-macchine.webp": [
    400,
    800
   ]

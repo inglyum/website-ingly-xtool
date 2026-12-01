@@ -82,8 +82,12 @@ try {
               !!document.querySelector('#mPhotoQueue .photo-queue-row'), undefined, {timeout:10000});
           }
           if (route.name === 'product-without-photo') {
-            await page.waitForFunction(() => !!document.querySelector('#page-shop.active, #page-product.active'),
+            /* stato finale: o lo Shop (prodotto nascosto) o una scheda con il nome
+               già scritto; prima si misurava a metà del passaggio verso lo Shop */
+            await page.waitForFunction(() => !!document.querySelector('#page-shop.active') ||
+              (!!document.querySelector('#page-product.active') && !!document.querySelector('#ppName')?.textContent?.trim()),
               undefined, { timeout: 12000 });
+            await page.waitForTimeout(800);
           } else if (route.name.startsWith('product-')) {
             await page.waitForFunction(() => !!document.querySelector('#page-product.active') &&
               !!document.querySelector('#ppName')?.textContent?.trim(), undefined, { timeout: 12000 });
@@ -183,6 +187,8 @@ try {
             const trigger=page.locator('.ia-freccia[data-apri]').first();
             if(await trigger.count()&&await trigger.isVisible()){
               await trigger.click();
+              /* il pannello si apre al giro successivo: senza attesa a volte si leggeva «null» */
+              await page.waitForSelector('.ia-pannello:not([hidden])',{timeout:3000}).catch(()=>{});
               const surface=await page.evaluate(()=>{
                 const panel=document.querySelector('.ia-pannello:not([hidden])');
                 if(!panel)return null;

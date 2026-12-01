@@ -374,7 +374,8 @@
    {
     "it": "Studi, uffici e attività: targhe in plexi, legno e metallo con posa inclusa.",
     "en": "Offices and businesses: plexi, wood and metal plaques."
-   }
+   },
+   "img/business-servizio-1-2.webp"
   ],
   [
    "🎁",
@@ -385,7 +386,8 @@
    {
     "it": "Penne, borracce, portachiavi e kit onboarding con il tuo logo.",
     "en": "Pens, bottles, keychains and onboarding kits with your logo."
-   }
+   },
+   "img/business-servizio-2.webp"
   ],
   [
    "📱",
@@ -396,7 +398,8 @@
    {
     "it": "Menu QR in plexi/legno e branding coordinato per locali.",
     "en": "Plexi/wood QR menus and coordinated branding."
-   }
+   },
+   "img/business-servizio-3.webp"
   ],
   [
    "🏭",
@@ -407,7 +410,8 @@
    {
     "it": "La tua produzione sui nostri laser: capacità, qualità, riservatezza.",
     "en": "Your production on our lasers: capacity, quality, confidentiality."
-   }
+   },
+   "img/business-servizio-4.webp"
   ],
   [
    "⚙️",
@@ -418,7 +422,8 @@
    {
     "it": "Marcature tecniche, serial, QR e tracciabilità su metallo.",
     "en": "Technical marking, serials, QR and traceability on metal."
-   }
+   },
+   "img/business-servizio-5.webp"
   ],
   [
    "🧪",
@@ -429,7 +434,8 @@
    {
     "it": "Dal file al prototipo in 48h, iterazioni rapide.",
     "en": "From file to prototype in 48h, fast iterations."
-   }
+   },
+   "img/business-servizio-6.webp"
   ]
  ],
  "ATTIVITA": {
@@ -3997,6 +4003,50 @@
   ],
   "img/25.webp": [
    400
+  ],
+  "img/business-servizio-2.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-3.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-4.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-5.webp": [
+   400,
+   800
+  ],
+  "img/business-ristoranti.webp": [
+   400,
+   800
+  ],
+  "img/business-uffici-studi.webp": [
+   400,
+   800
+  ],
+  "img/business-hotel.webp": [
+   400,
+   800
+  ],
+  "img/business-eventi-aziendali.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-1.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-6.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-1-2.webp": [
+   400,
+   800
   ]
  },
  "FOCAL": {
@@ -4241,7 +4291,8 @@
       "en": "Yes, with electronic invoicing. In the quote form we ask for company name and VAT number."
      }
     ]
-   ]
+   ],
+   "img": "img/business-ristoranti.webp"
   },
   {
    "id": "uffici-studi",
@@ -4352,7 +4403,8 @@
       "en": "An office plaque starts at €42. Price depends on material, size and number of lines: send us the text and we tell you right away."
      }
     ]
-   ]
+   ],
+   "img": "img/business-uffici-studi.webp"
   },
   {
    "id": "hotel",
@@ -4451,7 +4503,8 @@
       "en": "It grows with quantity. From 30 rooms up the unit price changes considerably: send us the exact number in the quote."
      }
     ]
-   ]
+   ],
+   "img": "img/business-hotel.webp"
   },
   {
    "id": "eventi-aziendali",
@@ -4554,7 +4607,8 @@
       "en": "Yes. Send the logo in vector format (SVG, PDF or AI) and your brand guidelines: we prepare a proof before production."
      }
     ]
-   ]
+   ],
+   "img": "img/business-eventi-aziendali.webp"
   }
  ],
  "_DIG": "I file digitali sono stati spostati in data/digitale.json, dove ogni bundle dichiara anche cosa contiene, su che macchina funziona, con che licenza e come arriva al cliente. Il sito ricava DIG da quel file: qui non va rimesso, o le due liste divergono.",

@@ -1449,3 +1449,43 @@ html:not(.pagina-cambiata) .page.active{animation:none}
 main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* apertura della Home fuori dallo schermo: mosaico e velature in pausa (effetti-pro.js) */
 :root.hero-fuori .hmosaico,:root.hero-fuori .hmosaico-velo::before{animation-play-state:paused}
+
+/* SCHEDA PRODOTTO SUL TELEFONO (2026-12-01, stress test): la barra fissa
+   «Richiedi il prezzo / Aggiungi» (.stickybuy, in basso) finiva SOTTO la
+   barra di navigazione (.atelier-mobile-dock, z-index più alto): si
+   intravedeva il nome del prodotto e il pulsante non si poteva premere.
+   Mentre la barra d'acquisto è attiva si mostra solo lei: una barra alla
+   volta, come nei negozi online. Il pulsante WhatsApp resta sopra (84px). */
+@media (max-width: 940px){
+  body.on-product:has(.stickybuy:not([inert])) .atelier-mobile-dock{display:none!important} /* vince il display:grid!important del dock */
+}
+/* la barra d'acquisto segue il tema (era sempre blu notte, anche nel tema chiaro) */
+:root[data-mode][data-mode] .stickybuy{background:color-mix(in srgb,var(--rs-bg) 92%,transparent);color:var(--rs-ink);border-top:1px solid var(--rs-line);box-shadow:0 -10px 30px -18px rgba(0,0,0,.35)}
+:root[data-mode][data-mode] .stickybuy .sb-i b{color:var(--rs-ink)}
+:root[data-mode][data-mode] .stickybuy .sb-i span{color:color-mix(in srgb,var(--rs-ink) 62%,transparent)}
+/* vecchia regola che forzava il testo bianco (pensata per la barra scura) */
+:root[data-mode][data-mode] #sbPrice{color:var(--rs-ink)!important}
+:root[data-mode][data-mode] #sbName{color:color-mix(in srgb,var(--rs-ink) 62%,transparent)!important}
+
+/* SOCIAL NEL PIÈ DI PAGINA (2026-12-01, controllo grafico): le icone erano
+   15 px dentro riquadri da 28 px, spostate a sinistra (il riquadro tornava
+   «block» per una regola successiva) e difficili da toccare col dito.
+   Ora pulsanti da 40 px con l'icona centrata, come nel menu del telefono. */
+:root[data-mode][data-mode] .ft-col--brand .socials{display:flex;flex-wrap:wrap;gap:8px}
+:root[data-mode][data-mode] .ft-col--brand .socials a{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;
+ border-radius:12px;border:1px solid var(--rs-line);color:var(--rs-ink);background:color-mix(in srgb,var(--rs-bg) 70%,transparent)}
+:root[data-mode][data-mode] .ft-col--brand .socials a:hover{color:var(--rs-gold,#b07a2c);border-color:currentColor}
+:root[data-mode][data-mode] .ft-col--brand .socials svg{width:18px;height:18px}
+/* «Chi siamo»: il pulsante «Guarda il video» deve stare SOPRA la foto, in
+   basso a sinistra. Una regola dei pulsanti (.btn{position:relative}) lo
+   spingeva sotto l'immagine, fuori dal riquadro tagliato: non si vedeva. */
+:root[data-mode][data-mode] .about-media--link .about-media__link{position:absolute;left:20px;bottom:20px;z-index:2}
+
+/* MENU LATERALE DEL TELEFONO (2026-12-01): nel tema scuro era trasparente
+   (86%) e dietro si leggevano le scritte della pagina. Fondo pieno nei due
+   temi; il pulsante «Richiedi un preventivo» ha una linea sopra, così la
+   lista che scorre non sembra tagliata a metà. */
+:root[data-mode][data-mode] #mm.mobile-menu{background:var(--rs-bg)!important}
+:root[data-mode][data-mode] #mm .dr-fondo{border-top:1px solid var(--rs-line);padding-top:14px}
+/* filtri: «Collezioni» compariva due volte (titolo del gruppo + etichetta davanti ai bottoni) */
+:root[data-mode][data-mode] .fgroup--coll .scoll-et{display:none}

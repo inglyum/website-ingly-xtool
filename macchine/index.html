@@ -132,7 +132,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=fe8b6c6241">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=b5f1e3f6ed">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -1189,6 +1189,8 @@ setTimeout(function(){
          Stanno sotto Business e non in un ramo separato, così l'autorità
          della sezione resta una sola. -->
     <div class="vert-strip" id="vertStrip"></div>
+    <!-- INGLY Creatività: corsi di gruppo, scuole, gruppi (dati: content.json → ATTIVITA) -->
+    <div id="bizGruppi"></div>
   </div>
   <!-- riempita quando l'indirizzo è /business/<settore> -->
   <div class="wrap" id="vertPage" hidden></div>

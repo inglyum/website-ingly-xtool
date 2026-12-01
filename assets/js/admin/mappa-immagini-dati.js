@@ -13,6 +13,8 @@
    - mosaico  → la n-esima foto del mosaico dietro il titolo della Home
    - menu     → la foto di una voce del menu
    - sponsor  → il logo di uno sponsor
+   - bizhero / biz / vert / att → pagina Business: foto in alto, servizi,
+                settori, riquadri «INGLY Creatività» (attività di gruppo)
    - fissa    → un'immagine scritta nella pagina (logo, ritratto…): si cambia
                 sostituendo il file con lo stesso nome
 
@@ -24,6 +26,7 @@ export const ZONE = [
   { id: 'prodotti',  icona: '📦', titolo: 'Prodotti',            aiuto: 'Foto principale e gallery di ogni prodotto' },
   { id: 'categorie', icona: '🗂', titolo: 'Categorie',           aiuto: 'Copertina di ogni categoria dello Shop' },
   { id: 'portfolio', icona: '🏆', titolo: 'Portfolio',           aiuto: 'I lavori realizzati' },
+  { id: 'business',  icona: '🏢', titolo: 'Business e attività di gruppo', aiuto: 'Foto in alto, servizi, settori, corsi di gruppo, scuole' },
   { id: 'materiali', icona: '🪵', titolo: 'Materiali',           aiuto: 'Le foto del Material Lab' },
   { id: 'macchine',  icona: '◇',  titolo: 'Macchine xTool',      aiuto: 'Foto delle macchine (ufficiali o tue)' },
   { id: 'digitali',  icona: '💾', titolo: 'File digitali',       aiuto: 'Copertine dei file in vendita' },
@@ -31,6 +34,8 @@ export const ZONE = [
   { id: 'sponsor',   icona: '🤝', titolo: 'Sponsor',             aiuto: 'Loghi di partner e sponsor' },
   { id: 'fisse',     icona: '📌', titolo: 'Immagini fisse',      aiuto: 'Logo, ritratto e foto scritte nella pagina: si sostituisce il file' },
 ];
+
+import { ILLUSTRAZIONI_SERVIZI, ILLUSTRAZIONI_SETTORI, HERO_BASE } from '../business-ui.js';
 
 const valido = p => typeof p === 'string' && /^(img|assets\/images)\/[\w\-./]+\.(webp|jpe?g|png|svg)$/i.test(p) && !p.includes('..');
 const remoto = p => typeof p === 'string' && /^https:\/\//i.test(p);
@@ -54,6 +59,7 @@ export function slotDelSito(D = {}) {
   const {
     P = [], CATS = [], PORT = [], CONFIG = {}, MAT = [], MAC = [], DIG = [], COR = [],
     SPONSORS = [], MOSAICO_BASE = [], IMMAGINI_MENU = {}, FAMIGLIE = [], FISSE = [], esiste,
+    BIZ = [], VERT = [], ATT = null,
   } = D;
   const out = [];
   const add = (zona, s) => {
@@ -101,6 +107,22 @@ export function slotDelSito(D = {}) {
   /* --- Portfolio --- */
   PORT.forEach((t, i) => add('portfolio', { chiave: 't:' + i, tipo: 'dest', dest: 't:' + i,
     titolo: 'Lavoro ' + (i + 1) + ' · ' + it(t && t[1]), sotto: 'Portfolio', path: (t && t[3]) || '', pagina: 'portfolio/' }));
+
+  /* --- Business: foto in alto, servizi, settori, attività di gruppo --- */
+  add('business', { chiave: 'bizhero', tipo: 'bizhero', titolo: 'Business · foto in alto',
+    sotto: valido(CONFIG.bizHero) ? 'Scelta da te' : 'Ora: foto dimostrativa', path: valido(CONFIG.bizHero) ? CONFIG.bizHero : HERO_BASE,
+    pagina: 'business', indicativa: !valido(CONFIG.bizHero) });
+  BIZ.forEach((b, i) => { if (!Array.isArray(b)) return; const ill = ILLUSTRAZIONI_SERVIZI[i];
+    add('business', { chiave: 'biz:' + i, tipo: 'biz', indice: i, titolo: 'Servizio · ' + (it(b[1]) || (i + 1)),
+      sotto: valido(b[3]) ? 'Foto tua' : 'Ora: illustrazione', path: valido(b[3]) ? b[3] : (ill ? 'assets/images/business-editorial/' + ill + '.svg' : ''),
+      pagina: 'business', indicativa: !valido(b[3]), logo: !valido(b[3]) }); });
+  VERT.forEach(v => { if (!v || !/^[a-z0-9-]+$/.test(String(v.id || ''))) return; const ill = ILLUSTRAZIONI_SETTORI.includes(v.id);
+    add('business', { chiave: 'vert:' + v.id, tipo: 'vert', id: v.id, titolo: 'Settore · ' + (it(v.n) || v.id),
+      sotto: valido(v.img) ? 'Foto tua' : 'Ora: illustrazione', path: valido(v.img) ? v.img : (ill ? 'assets/images/business-editorial/' + v.id + '.svg' : ''),
+      pagina: 'business/' + v.id, indicativa: !valido(v.img), logo: !valido(v.img), nascosto: v.attivo === false }); });
+  ((ATT && Array.isArray(ATT.schede)) ? ATT.schede : []).forEach((a, i) => { if (!a) return;
+    add('business', { chiave: 'att:' + i, tipo: 'att', indice: i, titolo: 'Attività · ' + (it(a.titolo) || (i + 1)),
+      sotto: 'INGLY Creatività (gruppi, scuole, corsi)', path: valido(a.img) ? a.img : '', pagina: 'business', idAtt: a.id }); });
 
   /* --- Materiali --- */
   MAT.forEach(m => add('materiali', { chiave: 'm:' + m.id, tipo: 'dest', dest: 'm:' + m.id,
@@ -167,6 +189,10 @@ export function percorsoNuovo(slot, ext = 'webp', occupati = []) {
   if (slot.tipo === 'mosaico') return usa('img/mosaico-' + (slot.indice + 1));
   if (slot.tipo === 'menu') return usa('img/menu-' + String(slot.id).replace(/[^a-z0-9-]/gi, ''));
   if (slot.tipo === 'sponsor') return usa('img/sponsor-' + (slot.indice + 1));
+  if (slot.tipo === 'bizhero') return usa('img/business-foto');
+  if (slot.tipo === 'biz') return usa('img/business-servizio-' + (slot.indice + 1));
+  if (slot.tipo === 'vert') return usa('img/business-' + String(slot.id).replace(/[^a-z0-9-]/gi, ''));
+  if (slot.tipo === 'att') return usa('img/attivita-' + String(slot.idAtt || slot.indice + 1).replace(/[^a-z0-9-]/gi, ''));
   /* galleria e immagini fisse: stesso nome, si sostituisce il file */
   if (slot.tipo === 'galleria' || slot.tipo === 'fissa') return slot.path;
   return '';
@@ -196,6 +222,20 @@ export function collega(D, slot, path) {
   if (slot.tipo === 'sponsor') {
     const s = SPONSORS[slot.indice]; if (!s) throw new Error('Sponsor non trovato');
     s.logo = path; return 'Logo di ' + (s.nome || 'sponsor') + ' → ' + path;
+  }
+  if (slot.tipo === 'bizhero') { if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)'); CONFIG.bizHero = path; return 'Business, foto in alto → ' + path; }
+  if (slot.tipo === 'biz') {
+    const b = (D.BIZ || [])[slot.indice]; if (!Array.isArray(b)) throw new Error('Servizio non trovato');
+    if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)');
+    while (b.length < 3) b.push({ it: '', en: '' }); b[3] = path; return 'Servizio «' + it(b[1]) + '» → ' + path;
+  }
+  if (slot.tipo === 'vert') { const v = (D.VERT || []).find(x => x && x.id === slot.id); if (!v) throw new Error('Settore non trovato');
+    if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)'); v.img = path; return 'Settore «' + it(v.n) + '» → ' + path; }
+  if (slot.tipo === 'att') {
+    const A = D.ATT; const a = A && Array.isArray(A.schede) ? A.schede[slot.indice] : null; if (!a) throw new Error('Riquadro non trovato');
+    if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)');
+    if (typeof D.ATT_ATTACCA === 'function') D.ATT_ATTACCA();
+    a.img = path; return 'Attività «' + it(a.titolo) + '» → ' + path;
   }
   if (slot.tipo === 'fissa') throw new Error('Le immagini fisse si cambiano caricando un file nuovo');
   const d = String(slot.dest || '');

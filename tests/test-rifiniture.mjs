@@ -32,5 +32,11 @@ t(/pos < 2 \? 'loading="eager" fetchpriority="high"'/.test(UT) && /res\.map\(\(x
   'Shop: le prime foto si chiedono subito, le prime due con priorità alta');
 t(!/\.map\(card\)/.test(PJ), 'altre griglie (correlati, raccolte): nessuna priorità alta per errore');
 
+console.log('\n=== Preferiti e carrello ===');
+t(/:is\(\.wish-item,\.ditem\) \.di-img\{position:relative;overflow:hidden\}/.test(CSS),
+  'la foto di un prodotto salvato resta nella sua miniatura (prima copriva tutto il pannello e non si chiudeva)');
+const WJ = readFileSync('assets/js/wishlist.js', 'utf8');
+t(!/\+🛒/.test(WJ) && /icon\('cart'/.test(WJ), 'preferiti: icona del carrello del sito, non l\'emoji');
+
 console.log(`\n=========== RIFINITURE: ${ok} passati, ${ko} falliti ===========`);
 if (ko) process.exit(1);

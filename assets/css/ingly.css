@@ -11739,3 +11739,14 @@ main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importa
 :root[data-mode][data-mode] #mm .dr-fondo{border-top:1px solid var(--rs-line);padding-top:14px}
 /* filtri: «Collezioni» compariva due volte (titolo del gruppo + etichetta davanti ai bottoni) */
 :root[data-mode][data-mode] .fgroup--coll .scoll-et{display:none}
+
+/* PREFERITI E CARRELLO (2026-12-01, stress test): con un prodotto salvato
+   la sua foto (la stessa delle schede, «position:absolute; inset:0»)
+   non trovava un contenitore posizionato e copriva TUTTO il pannello,
+   pulsante di chiusura compreso: il pannello non si chiudeva più.
+   Il riquadro della miniatura diventa il contenitore della foto. */
+:root[data-mode][data-mode] :is(.wish-item,.ditem) .di-img{position:relative;overflow:hidden}
+:root[data-mode][data-mode] :is(.wish-item,.ditem) .di-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* preferiti: «+ carrello» con l'icona del sito invece dell'emoji */
+:root[data-mode][data-mode] .wish-carrello{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;min-height:36px}
+:root[data-mode][data-mode] .wish-carrello .ic-svg,[data-action="wish-to-cart"] .ic-svg{width:18px;height:18px}

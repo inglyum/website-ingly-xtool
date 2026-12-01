@@ -103,6 +103,7 @@ export const DIZIONARIO = {
   'Chiudi proposta di installazione': 'Dismiss the install prompt',
   '📲 Aggiungi INGLY alla schermata home': '📲 Add INGLY to your home screen',
   '🛒 Aggiungi tutto al carrello': '🛒 Add everything to the cart',
+  'Aggiungi tutto al carrello': 'Add everything to the cart',
   'Scheda progetto': 'Project details',
   'Vedi il progetto →': 'See the project →',
   'Esplora tutti i materiali ↗': 'Explore all materials ↗',

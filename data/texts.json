@@ -255,7 +255,10 @@
     "ppTrust1": "Bozza da approvare prima della produzione",
     "ppTrust2": "Realizzato nel nostro laboratorio a Palermo",
     "ppTrust3": "Rispondiamo su WhatsApp o via email",
-    "fCollH": "Collezioni"
+    "fCollH": "Collezioni",
+    "imgIndicativa": "Immagine indicativa",
+    "imgIndicativaLunga": "Immagine indicativa: ogni pezzo è realizzato su misura e ti mandiamo la bozza da approvare.",
+    "rs3dPlay": "▶ Guarda l'incisione in 3D"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -513,7 +516,10 @@
     "ppTrust1": "Proof to approve before production",
     "ppTrust2": "Made in our Palermo workshop",
     "ppTrust3": "We reply on WhatsApp or by email",
-    "fCollH": "Collections"
+    "fCollH": "Collections",
+    "imgIndicativa": "Illustrative image",
+    "imgIndicativaLunga": "Illustrative image: every piece is made to order and we send you a proof to approve.",
+    "rs3dPlay": "▶ Watch the 3D engraving"
   },
   "wOpen": {
     "it": "Apri Wishlist",

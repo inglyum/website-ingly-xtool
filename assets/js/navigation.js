@@ -124,6 +124,9 @@ export function show(page){
   const next=document.getElementById('page-'+page);
   if(!next) return;
   const cur=document.querySelector('.page.active');
+  /* l'animazione di entrata vale per i cambi di pagina, non per il primo
+     ingresso: lì partiva da opacità 0 e ritardava il contenuto (2026-11-30) */
+  if(cur&&cur!==next)document.documentElement.classList.add('pagina-cambiata');
   if(_leaveTimer){clearTimeout(_leaveTimer);_leaveTimer=null;
     document.querySelectorAll('.page.leaving').forEach(x=>x.classList.remove('leaving'));}
 

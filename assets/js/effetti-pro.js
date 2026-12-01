@@ -36,6 +36,15 @@ function avviaLuce() {
   const velo = document.querySelector('#page-home .hmosaico-velo');
   if (!velo) return;
   document.documentElement.classList.add('fx-luce');
+  /* 2026-11-30: mosaico e velature si fermano quando l'apertura esce dallo
+     schermo (classe hero-fuori): il browser smette di ridisegnarle mentre
+     si legge il resto della pagina. Tornano a muoversi quando si risale. */
+  if (!avviaLuce.io && 'IntersectionObserver' in window && velo.parentElement) {
+    avviaLuce.io = new IntersectionObserver(v => {
+      document.documentElement.classList.toggle('hero-fuori', !v[v.length - 1].isIntersecting);
+    });
+    avviaLuce.io.observe(velo.parentElement);
+  }
   if (matchMedia('(pointer:coarse)').matches || !velo.parentElement) { LUCE = { velo }; return; }
   const hero = velo.parentElement;
   let raf = 0, ev = null;

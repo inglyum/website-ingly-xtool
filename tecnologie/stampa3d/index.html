@@ -60,7 +60,7 @@ html.ingly-boot-pending #prerender{position:absolute!important;width:1px;height:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!-- 2026-11-30: tolti Inter/Playfair e DM Serif/Manrope: scaricati ma mai disegnati (il sito usa Assistant, ospitato qui) -->
 
 
 <!-- LA BASE DEL DOCUMENTO, SEMPRE E PRIMA DI TUTTO.
@@ -104,7 +104,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
       /* Cache Storage è condiviso dall'intera origin: non cancellare dati
          di un'altra PWA ospitata su github.io. */
       var stale=keys.filter(function(k){
-        return /^ingly-v\d+-(?:assets|data|img)$/.test(k) & k.indexOf(CACHE_WANT)!==0;
+        return /^ingly-v\d+-(?:assets|data|img)$/.test(k) && k.indexOf(CACHE_WANT)!==0;
       });
       if(!stale.length)return;                            /* già aggiornato: non fare nulla */
       sessionStorage.setItem(FLAG,'1');
@@ -120,7 +120,6 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
   }catch(e){}
 })();</script>
 <!-- Preload critical assets -->
-<link rel="preload" as="fetch" href="data/products.json" crossorigin>
 <link rel="modulepreload" href="assets/js/app.js">
 <link rel="modulepreload" href="assets/js/data-loader.js">
 <link rel="modulepreload" href="assets/js/main.js">
@@ -130,12 +129,10 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 
 <script defer src="assets/js/artwork.js"></script>
 <!-- Un solo foglio: i 22 sorgenti in assets/css/ uniti in ordine da scripts/css-bundle.mjs -->
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=5141234561">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=38b86af548">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -321,15 +318,15 @@ setTimeout(function(){
   <div class="hero signature-hero rs3d" id="rs3d">
     <div class="hero-bg"><div class="grid-lines"></div><div class="blob b1"></div><div class="blob b2"></div></div>
     <!-- Mosaico di foto dietro al titolo: si cambia da Admin → Temi e sfondi (CONFIG.heroMosaico) -->
-    <div class="hmosaico" id="heroMosaico" aria-hidden="true" data-firma="img/port-1.webp|img/xtool-c1-uso.webp|img/port-22.webp|img/port-10.webp|img/xtool-m2.webp|img/port-5.webp|img/21.webp|img/cat-custom.webp|img/port-14.webp|img/xtool-x1-prodotto.webp|img/2.webp|img/port-3.webp|img/proj-1-1.webp|img/xtool-o1-uv.webp|img/6.webp|img/port-4.webp|img/3.webp|img/xtool-f2.webp|img/8.webp|img/port-6.webp|img/4.webp|img/port-13.webp|img/93.webp|img/port-18.webp|img/5.webp|img/xtool-p3.webp|img/port-20.webp|img/14.webp|img/proj-1-2.webp|img/xtool-wonderpress.webp|img/port-19.webp|img/7.webp"><span class="hmosaico__t"><img src="img/port-1-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/xtool-c1-uso.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-22-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-10-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/xtool-m2.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-5-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/21-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/cat-custom-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-14-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/xtool-x1-prodotto.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/2-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-3-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/proj-1-1-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/xtool-o1-uv.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/6-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/port-4-400.webp" alt="" width="400" height="500" decoding="async"></span><span class="hmosaico__t"><img src="img/3-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/xtool-f2.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/8-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/port-6-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/4-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/port-13-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/93-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/port-18-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/5-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/xtool-p3.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/port-20-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/14-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/proj-1-2-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/xtool-wonderpress.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/port-19-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span><span class="hmosaico__t"><img src="img/7-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span></div><div class="hmosaico-velo" aria-hidden="true"></div>
+    <div class="hmosaico" id="heroMosaico" aria-hidden="true" data-firma="img/port-1.webp|img/xtool-c1-uso.webp|img/port-22.webp|img/port-10.webp|img/xtool-m2.webp|img/port-5.webp|img/21.webp|img/cat-custom.webp|img/port-14.webp|img/xtool-x1-prodotto.webp|img/2.webp|img/port-3.webp|img/proj-1-1.webp|img/xtool-o1-uv.webp|img/6.webp|img/port-4.webp|img/3.webp|img/xtool-f2.webp|img/8.webp|img/port-6.webp|img/4.webp|img/port-13.webp|img/93.webp|img/port-18.webp|img/5.webp|img/xtool-p3.webp|img/port-20.webp|img/port-12.webp|img/proj-1-2.webp|img/xtool-wonderpress.webp|img/port-19.webp|img/7.webp"><span class="hmosaico__t"><img src="img/port-1-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-c1-uso.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-22-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-10-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-m2.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-5-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/21-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/cat-custom-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-14-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-x1-prodotto.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/2-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-3-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/proj-1-1-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-o1-uv.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/6-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-4-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/3-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-f2.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/8-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-6-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/4-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-13-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/93-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-18-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/5-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-p3.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-20-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-12-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/proj-1-2-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/xtool-wonderpress.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/port-19-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span><span class="hmosaico__t"><img src="img/7-400.webp" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span></div><div class="hmosaico-velo" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="signature-hero-copy">
         <div class="hero-firma">
           <img class="hero-firma__logo" src="assets/images/ingly-logo.svg" alt="INGLY DESIGN" width="500" height="500" fetchpriority="high">
           <span class="hero-firma__x" aria-hidden="true">×</span>
-          <a class="hero-firma__asc" href="assistenza-xtool-palermo/" aria-label="xTool Authorized Service Centre: assistenza xTool a Palermo"><img src="assets/images/xtool-asc-trasparente-320.webp" alt="xTool Authorized Service Centre" width="320" height="276"></a>
+          <a class="hero-firma__asc" href="assistenza-xtool-palermo/" aria-label="xTool Authorized Service Centre: assistenza xTool a Palermo"><img loading="lazy" src="assets/images/xtool-asc-trasparente-320.webp" alt="xTool Authorized Service Centre" width="320" height="276"></a>
           <a class="hero-firma__host" href="#host">
-            <img src="img/giuseppe-inglima-host-480.webp" alt="Giuseppe Inglima, host xTool Squad" width="480" height="503">
+            <img loading="lazy" src="img/giuseppe-inglima-host-480.webp" alt="Giuseppe Inglima, host xTool Squad" width="480" height="503">
             <span><b>Giuseppe Inglima</b><small>Host ufficiale xTool Squad</small><span class="iprohub iprohub--mini">Pro Hub ★★</span></span>
           </a>
         </div>
@@ -363,7 +360,7 @@ setTimeout(function(){
         <p class="signature-hero-assurance"><span class="signature-hero-assurance__line" aria-hidden="true"></span><span data-sig-it="Il tuo progetto, realizzato con cura in Italia." data-sig-en="Your project, crafted with care in Italy.">Il tuo progetto, realizzato con cura in Italia.</span></p>
       </div>
       <figure class="rs3d-stage" id="rs3dStage">
-        <img class="rs3d-stage__foto" src="img/proj-1-1.webp" alt="Mappa di Palermo incisa e tagliata al laser su legno, con il mare in blu: un lavoro INGLY DESIGN" data-i18n-alt="heroImgAlt" width="1600" height="1200" decoding="async">
+        <img class="rs3d-stage__foto" loading="lazy" src="img/proj-1-1.webp" srcset="img/proj-1-1-400.webp 400w, img/proj-1-1-800.webp 800w, img/proj-1-1.webp 1600w" sizes="(max-width: 640px) 92vw, 50vw" alt="Mappa di Palermo incisa e tagliata al laser su legno, con il mare in blu: un lavoro INGLY DESIGN" data-i18n-alt="heroImgAlt" width="1600" height="1200" decoding="async">
         <canvas id="rs3dCanvas" role="img" aria-label="Anteprima 3D della targa che viene incisa dal laser. Trascina per ruotarla." data-i18n-aria="rs3dAria"></canvas>
         <figcaption class="rs3d-stage__cap"><span data-i18n="rs3dNote">Anteprima indicativa · trascina per ruotare</span><button type="button" id="rs3dReplay" data-i18n="rs3dReplay">Incidi di nuovo</button></figcaption>
       </figure>
@@ -421,32 +418,32 @@ setTimeout(function(){
       </div>
       <div class="maison-worlds__grid">
         <a class="maison-world" href="shop" data-nav="shop">
-          <img src="img/material-legno.webp" alt="Vere tavole in legno di quercia: fotografia di repertorio, non un prodotto INGLY" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/material-legno.webp" srcset="img/material-legno-400.webp 400w, img/material-legno-800.webp 800w, img/material-legno.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Vere tavole in legno di quercia: fotografia di repertorio, non un prodotto INGLY" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Legno" data-maison-en="Wood">Legno</strong><small data-maison-it="Calore naturale, dettagli incisi" data-maison-en="Natural warmth, engraved detail">Calore naturale, dettagli incisi</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
         <a class="maison-world" href="shop" data-nav="shop">
-          <img src="img/material-plexiglass.webp" alt="Applicazione con lastre in acrilico: fotografia di repertorio, non un prodotto INGLY" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/material-plexiglass.webp" srcset="img/material-plexiglass-400.webp 400w, img/material-plexiglass-800.webp 800w, img/material-plexiglass.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Applicazione con lastre in acrilico: fotografia di repertorio, non un prodotto INGLY" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Acrilico" data-maison-en="Acrylic">Acrilico</strong><small data-maison-it="Luce, trasparenza, emozione" data-maison-en="Light, clarity, emotion">Luce, trasparenza, emozione</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
         <a class="maison-world" href="shop" data-nav="shop">
-          <img src="img/material-metallo.webp" alt="Superficie metallica: fotografia di repertorio, non una lavorazione INGLY" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/material-metallo.webp" srcset="img/material-metallo-400.webp 400w, img/material-metallo-800.webp 800w, img/material-metallo.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Superficie metallica: fotografia di repertorio, non una lavorazione INGLY" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Metallo" data-maison-en="Metal">Metallo</strong><small data-maison-it="Dettagli che restano" data-maison-en="Details made to last">Dettagli che restano</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
         <a class="maison-world" href="tecnologie" data-nav="tecnologie">
-          <img src="img/cat-tecnologie.webp" alt="Laser in lavorazione: fotografia di repertorio, non una realizzazione INGLY" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/cat-tecnologie.webp" srcset="img/cat-tecnologie-400.webp 400w, img/cat-tecnologie-800.webp 800w, img/cat-tecnologie.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Laser in lavorazione: fotografia di repertorio, non una realizzazione INGLY" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Stampa UV" data-maison-en="UV Printing">Stampa UV</strong><small data-maison-it="Colore per le tue idee" data-maison-en="Colour for your ideas">Colore per le tue idee</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
         <a class="maison-world" href="stampa-3d" data-nav="stampa-3d">
-          <img src="img/material-pla.webp" alt="Bobine reali di filamento PLA per stampa 3D, fotografia di repertorio" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/material-pla.webp" srcset="img/material-pla-400.webp 400w, img/material-pla-800.webp 800w, img/material-pla.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Bobine reali di filamento PLA per stampa 3D, fotografia di repertorio" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Stampa 3D" data-maison-en="3D Printing">Stampa 3D</strong><small data-maison-it="Dall'idea al volume" data-maison-en="From idea to object">Dall'idea al volume</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
         <a class="maison-world" href="shop" data-nav="shop">
-          <img src="img/cat-eventi.webp" alt="Segnaposto reale per eventi: fotografia di repertorio, non una realizzazione INGLY" width="570" height="420" loading="lazy" decoding="async">
+          <img src="img/cat-eventi.webp" srcset="img/cat-eventi-400.webp 400w, img/cat-eventi-800.webp 800w, img/cat-eventi.webp 1200w" sizes="(max-width: 640px) 92vw, 570px" alt="Segnaposto reale per eventi: fotografia di repertorio, non una realizzazione INGLY" width="570" height="420" loading="lazy" decoding="async">
           <span class="maison-world__shade" aria-hidden="true"></span>
           <span class="maison-world__content"><strong data-maison-it="Regali unici" data-maison-en="Unique Gifts">Regali unici</strong><small data-maison-it="Un pensiero per ogni occasione" data-maison-en="A thoughtful gift for every occasion">Un pensiero per ogni occasione</small><span class="maison-world__arrow" aria-hidden="true">↗</span></span>
         </a>
@@ -527,7 +524,7 @@ setTimeout(function(){
       <div class="ingly-photographic-lab__grid">
         <a href="macchine" data-nav="macchine" class="ingly-machine-photo ingly-machine-photo--lead">
           <span class="ingly-machine-photo__media">
-            <img src="https://cdn.shopify.com/s/files/1/0467/7985/9095/files/mk-guanwang_us_pc_p3_1219-5482_e4bbd1a7-6988-4465-b4de-e7be5b75330f.webp?v=1778491125" alt="Fotografia ufficiale xTool P3, macchina laser CO2 professionale" width="760" height="580" fetchpriority="low" decoding="async" onerror="this.onerror=null;this.src='assets/images/xtool-lab-default.svg';this.alt='';var c=this.nextElementSibling;if(c)c.hidden=true">
+            <img src="https://cdn.shopify.com/s/files/1/0467/7985/9095/files/mk-guanwang_us_pc_p3_1219-5482_e4bbd1a7-6988-4465-b4de-e7be5b75330f.webp?v=1778491125" alt="Fotografia ufficiale xTool P3, macchina laser CO2 professionale" width="760" height="580" loading="lazy" fetchpriority="low" decoding="async" onerror="this.onerror=null;this.src='assets/images/xtool-lab-default.svg';this.alt='';var c=this.nextElementSibling;if(c)c.hidden=true">
             <span class="ingly-machine-photo__source">Foto ufficiale xTool</span>
           </span>
           <span class="ingly-machine-photo__meta">
@@ -702,15 +699,15 @@ setTimeout(function(){
         <a class="ingly-material-all" href="materiali" data-nav="materiali">Esplora tutti i materiali ↗</a>
       </div>
       <div class="ingly-material-grid">
-      <a class="ingly-material-tile" href="materiali/legno" aria-label="Esplora il materiale Legno"><img src="img/3.webp" alt="Esempio fotografico dimostrativo per Legno; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Legno</strong><small>Rovere, noce, betulla</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/plexiglass" aria-label="Esplora il materiale Plexiglass"><img src="img/5.webp" alt="Esempio fotografico dimostrativo per Plexiglass; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Plexiglass</strong><small>Trasparente, colato, specchiato</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/metallo" aria-label="Esplora il materiale Metallo"><img src="img/17.webp" alt="Esempio fotografico dimostrativo per Metallo; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Metallo</strong><small>Acciaio, alluminio, ottone</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/pelle" aria-label="Esplora il materiale Pelle"><img src="img/cat-accessori.webp" alt="Esempio fotografico dimostrativo per Pelle; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Pelle</strong><small>Pelle e similpelle</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/vetro" aria-label="Esplora il materiale Vetro"><img src="img/14.webp" alt="Esempio fotografico dimostrativo per Vetro; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Vetro</strong><small>Bicchieri, bottiglie, lastre</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/bamboo" aria-label="Esplora il materiale Bambù"><img src="img/cat-casa.webp" alt="Esempio fotografico dimostrativo per Bambù; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Bambù</strong><small>Fibra naturale e calore</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/mdf" aria-label="Esplora il materiale MDF e compensato"><img src="img/8.webp" alt="Esempio fotografico dimostrativo per MDF e compensato; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>MDF e compensato</strong><small>Pannelli e prototipi</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/pla" aria-label="Esplora il materiale PLA e PETG"><img src="img/2.webp" alt="Esempio fotografico dimostrativo per PLA e PETG; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>PLA e PETG</strong><small>Oggetti e stampa 3D</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
-      <a class="ingly-material-tile" href="materiali/tessuto" aria-label="Esplora il materiale Tessuto"><img src="img/cat-b2b.webp" alt="Esempio fotografico dimostrativo per Tessuto; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Tessuto</strong><small>Cotone e poliestere</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/legno" aria-label="Esplora il materiale Legno"><img src="img/3.webp" srcset="img/3-400.webp 400w, img/3-800.webp 800w, img/3.webp 1401w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Legno; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Legno</strong><small>Rovere, noce, betulla</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/plexiglass" aria-label="Esplora il materiale Plexiglass"><img src="img/5.webp" srcset="img/5-400.webp 400w, img/5-800.webp 800w, img/5.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Plexiglass; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Plexiglass</strong><small>Trasparente, colato, specchiato</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/metallo" aria-label="Esplora il materiale Metallo"><img src="img/17.webp" srcset="img/17-400.webp 400w, img/17-800.webp 800w, img/17.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Metallo; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Metallo</strong><small>Acciaio, alluminio, ottone</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/pelle" aria-label="Esplora il materiale Pelle"><img src="img/cat-accessori.webp" srcset="img/cat-accessori-400.webp 400w, img/cat-accessori-800.webp 800w, img/cat-accessori.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Pelle; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Pelle</strong><small>Pelle e similpelle</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/vetro" aria-label="Esplora il materiale Vetro"><img src="img/material-vetro.webp" srcset="img/material-vetro-400.webp 400w, img/material-vetro-800.webp 800w, img/material-vetro.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Vetro; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Vetro</strong><small>Bicchieri, bottiglie, lastre</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/bamboo" aria-label="Esplora il materiale Bambù"><img src="img/cat-casa.webp" srcset="img/cat-casa-400.webp 400w, img/cat-casa-800.webp 800w, img/cat-casa.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Bambù; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Bambù</strong><small>Fibra naturale e calore</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/mdf" aria-label="Esplora il materiale MDF e compensato"><img src="img/8.webp" srcset="img/8-400.webp 400w, img/8-800.webp 800w, img/8.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per MDF e compensato; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>MDF e compensato</strong><small>Pannelli e prototipi</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/pla" aria-label="Esplora il materiale PLA e PETG"><img src="img/2.webp" srcset="img/2-400.webp 400w, img/2-800.webp 800w, img/2.webp 1122w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per PLA e PETG; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>PLA e PETG</strong><small>Oggetti e stampa 3D</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
+      <a class="ingly-material-tile" href="materiali/tessuto" aria-label="Esplora il materiale Tessuto"><img src="img/cat-b2b.webp" srcset="img/cat-b2b-400.webp 400w, img/cat-b2b-800.webp 800w, img/cat-b2b.webp 1200w" sizes="(max-width: 640px) 92vw, 800px" alt="Esempio fotografico dimostrativo per Tessuto; non un campione certificato" loading="lazy" decoding="async" width="800" height="520"><span class="ingly-material-tile__body"><strong>Tessuto</strong><small>Cotone e poliestere</small><span class="ingly-material-tile__arrow" aria-hidden="true">↗</span></span></a>
       </div>
     </div>
   </section>
@@ -913,7 +910,7 @@ setTimeout(function(){
       <button type="button" class="ingly-commerce-spot ingly-commerce-spot--gadgets"
               data-action="go-shop" data-arg="b2b">
         <span class="ingly-commerce-spot__image">
-          <img src="img/cat-b2b.webp" alt="Immagine editoriale della categoria aziendale" width="680" height="440" loading="lazy">
+          <img src="img/cat-b2b.webp" srcset="img/cat-b2b-400.webp 400w, img/cat-b2b-800.webp 800w, img/cat-b2b.webp 1200w" sizes="(max-width: 640px) 92vw, 680px" alt="Immagine editoriale della categoria aziendale" width="680" height="440" loading="lazy">
         </span>
         <span class="ingly-commerce-spot__content">
           <span class="ingly-commerce-spot__number">01 / BUSINESS</span>
@@ -925,7 +922,7 @@ setTimeout(function(){
       <button type="button" class="ingly-commerce-spot ingly-commerce-spot--accessories"
               data-action="go-shop" data-arg="accessori">
         <span class="ingly-commerce-spot__image">
-          <img src="img/cat-accessori.webp" alt="Immagine editoriale della categoria accessori" width="680" height="440" loading="lazy">
+          <img src="img/cat-accessori.webp" srcset="img/cat-accessori-400.webp 400w, img/cat-accessori-800.webp 800w, img/cat-accessori.webp 1200w" sizes="(max-width: 640px) 92vw, 680px" alt="Immagine editoriale della categoria accessori" width="680" height="440" loading="lazy">
         </span>
         <span class="ingly-commerce-spot__content">
           <span class="ingly-commerce-spot__number">02 / PERSONAL</span>
@@ -1188,7 +1185,7 @@ setTimeout(function(){
     <!-- chi arriva da qui è un'azienda: il modulo si apre già nella sua forma -->
     <div class="hero-ctas"><button class="btn btn-primary magnetic" data-action="go" data-arg="quote" data-search="tipo=azienda"><span data-i18n="bizCta1">Richiedi preventivo</span> <span class="arr">→</span></button><a class="btn btn-ghost magnetic" href="materiali" data-nav="materiali" data-i18n="bizCta2">Esplora i materiali</a></div>
         <figure class="signature-b2b-visual">
-      <img src="img/cat-b2b.webp" alt="Esempio illustrativo di personalizzazioni per aziende: prodotti e branding realizzabili su richiesta" loading="lazy" decoding="async" width="900" height="630">
+      <img src="img/cat-b2b.webp" srcset="img/cat-b2b-400.webp 400w, img/cat-b2b-800.webp 800w, img/cat-b2b.webp 1200w" sizes="(max-width: 640px) 92vw, 900px" alt="Esempio illustrativo di personalizzazioni per aziende: prodotti e branding realizzabili su richiesta" loading="lazy" decoding="async" width="900" height="630">
       <figcaption>Soluzioni aziendali · immagine dimostrativa</figcaption>
     </figure>
     <div class="b2b-cards" id="bizCards"></div>
@@ -1636,10 +1633,10 @@ setTimeout(function(){
   window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault(); deferredPrompt=e;
     const bar=document.getElementById('pwaBar');
-    if(bar & !sessionStorage.getItem('ingly_pwa_x')) bar.hidden=false;
+    if(bar && !sessionStorage.getItem('ingly_pwa_x')) bar.hidden=false;
   });
   document.addEventListener('click',e=>{
-    if(e.target.id==='pwaInstall' & deferredPrompt){
+    if(e.target.id==='pwaInstall' && deferredPrompt){
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('pwaBar').hidden=true; });
     }
@@ -1661,7 +1658,9 @@ setTimeout(function(){
    (Impostazioni → Statistiche): finché è vuoto NON viene caricato niente,
    nessuna richiesta a terzi e nessun peso in più. */
 (function(){
-  fetch('data/config.json?v='+Date.now()).then(function(r){return r.json()}).then(function(c){
+  /* 2026-11-30: usa i dati già caricati dal sito (evento ingly:site-data-ready)
+     invece di riscaricare config.json con un indirizzo sempre nuovo */
+  new Promise(function(ok){var I=window.INGLY;if(I&&I.CONFIG)return ok(I.CONFIG);window.addEventListener('ingly:site-data-ready',function(e){ok((e.detail&&e.detail.CONFIG)||(window.INGLY||{}).CONFIG||{})},{once:true})}).then(function(c){
     var t=((c.analytics||{}).cloudflare||'').trim();
     if(!t) return;
     var s=document.createElement('script');
@@ -1679,7 +1678,7 @@ setTimeout(function(){
     <div style="position:relative;z-index:1">
       <button id="exitClose" aria-label="Chiudi" class="ingly-offer-close">✕</button>
       <div id="exitPopProd" class="ingly-offer-product" style="display:none">
-        <img id="exitPopProdImg" alt="" class="ingly-offer-product-photo">
+        <img id="exitPopProdImg" alt="" class="ingly-offer-product-photo" loading="lazy" decoding="async">
         <div id="exitPopProdName" class="ingly-offer-product-name"></div>
         <div id="exitPopProdPrice" class="ingly-offer-price"></div>
       </div>
@@ -1700,9 +1699,9 @@ setTimeout(function(){
 <script>
 (function(){
   /* Carica config e inizializza il popup solo se attivo */
-  const V='?v='+Date.now();
-  fetch('data/config.json'+V)
-    .then(r=>r.json())
+  /* dati e versione già caricati dal sito: niente download doppi (2026-11-30) */
+  const V='?v='+((window.INGLY&&window.INGLY.__v)||'');
+  new Promise(ok=>{const I=window.INGLY;if(I&&I.CONFIG)return ok(I.CONFIG);window.addEventListener('ingly:site-data-ready',e=>ok((e.detail&&e.detail.CONFIG)||(window.INGLY||{}).CONFIG||{}),{once:true})})
     .then(async cfg=>{
       const ep=cfg.exitPopup;
       if(!ep||!ep.attivo)return;
@@ -1719,7 +1718,7 @@ setTimeout(function(){
       /* Theme determines popup surface; CMS image is shown in a separate media layer. */
       inner.style.background='';
       const bgEl=document.getElementById('exitPopBgImg');
-      if(tipo==='immagine'&ep.bgImage){bgEl.style.backgroundImage='url('+ep.bgImage+')';bgEl.style.display='block';}
+      if(tipo==='immagine'&&ep.bgImage){bgEl.style.backgroundImage='url('+ep.bgImage+')';bgEl.style.display='block';}
       else bgEl.style.display='none';
 
       /* Lo sconto lo decide l'Admin: percentuale oppure importo fisso. */
@@ -1727,12 +1726,12 @@ setTimeout(function(){
       const scontato=pz=>n>0?(ep.scontoTipo==='euro'?Math.max(0,pz-n):pz*(1-n/100)):null;
 
       let prodNome='';
-      if(tipo==='prodotto'&ep.prodotto){
+      if(tipo==='prodotto'&&ep.prodotto){
         try{
-          const prods=await fetch('data/products.json'+V).then(r=>r.json());
+          const prods=(window.INGLY&&window.INGLY.P)||await fetch('data/products.json'+V).then(r=>r.json());
           const pr=(prods||[]).find(x=>x.id===Number(ep.prodotto));
           if(pr){
-            prodNome=(pr.n&(pr.n[lang]||pr.n.it))||'';
+            prodNome=(pr.n&&(pr.n[lang]||pr.n.it))||'';
             const img=document.getElementById('exitPopProdImg');
             img.src=(pr.img||((cfg.cartellaImmagini||'img/')+pr.id+'.webp'));
             img.alt=prodNome;
@@ -1773,7 +1772,7 @@ setTimeout(function(){
           const fatto=()=>{const e=btnCode.querySelector('span:last-child');
             e.textContent='✓ copiato';setTimeout(()=>{e.textContent='⧉ copia'},1800)};
           try{
-            if(navigator.clipboard&navigator.clipboard.writeText) navigator.clipboard.writeText(codice).then(fatto,()=>{});
+            if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(codice).then(fatto,()=>{});
             else fatto();
           }catch(e){fatto()}
         };
@@ -1792,7 +1791,7 @@ setTimeout(function(){
       document.getElementById('exitWaBtn').href='https://wa.me/'+waNum+'?text='+encodeURIComponent(lang==='it'?testoIT:testoEN);
       /* logica mostra/nascondi */
       const storageKey='ingly_exit_shown';
-      if(ep.mostraSoloUnaVolta&sessionStorage.getItem(storageKey))return;
+      if(ep.mostraSoloUnaVolta&&sessionStorage.getItem(storageKey))return;
       let shown=false;
       let priorFocus=null;
       function show(){
@@ -1810,7 +1809,7 @@ setTimeout(function(){
       const p=document.getElementById('exitPopup');
       const dismiss=()=>{
         p.style.display='none';
-        if(priorFocus&typeof priorFocus.focus==='function')priorFocus.focus();
+        if(priorFocus&&typeof priorFocus.focus==='function')priorFocus.focus();
       };
       document.getElementById('exitClose').onclick=dismiss;
       p.addEventListener('click',e=>{if(e.target===p)dismiss()});
@@ -1821,8 +1820,8 @@ setTimeout(function(){
           .filter(el=>el.getClientRects().length);
         if(!focusable.length)return;
         const first=focusable[0],last=focusable[focusable.length-1];
-        if(e.shiftKey&document.activeElement===first){e.preventDefault();last.focus()}
-        else if(!e.shiftKey&document.activeElement===last){e.preventDefault();first.focus()}
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
       });
     })
     .catch(()=>{});

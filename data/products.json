@@ -401,7 +401,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 10,
@@ -433,7 +434,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 11,
@@ -465,7 +467,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 12,
@@ -497,7 +500,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 13,
@@ -529,7 +533,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 14,
@@ -542,7 +547,6 @@
     "mat": "Vetro",
     "price": 36,
     "icon": "💎",
-    "img": "img/14.webp",
     "desc": {
       "it": "Per un anniversario da ricordare: una targa in vetro temprato con i vostri nomi, la data e un messaggio, incisi al laser e montati su una base in legno.\n\nPerché piace\n• L’incisione nel vetro resta nitida e non si consuma.\n• Il testo è tutto vostro: nomi, data e dedica.\n• Sulla base in legno sta in piedi su un mobile o una mensola.\n\nCome si personalizza\n1. Scrivi i nomi, la data e il messaggio.\n2. Ti mandiamo la bozza da approvare.\n3. Lo realizziamo in 7 giorni lavorativi e lo spediamo in tutta Italia.\n\nDettagli\nMateriali: vetro temprato, base in legno.",
       "en": "For an anniversary to remember: a tempered glass plaque with your names, date and a message, laser engraved and set on a wooden base.\n\nWhy choose it\n• Engraving in glass stays sharp and does not wear off.\n• The text is entirely yours: names, date and dedication.\n• The wooden base lets it stand on a shelf or sideboard.\n\nHow to personalise it\n1. Give us the names, the date and the message.\n2. We send you a proof to approve.\n3. We make it in 7 working days and ship it across Italy.\n\nDetails\nMaterials: tempered glass, wooden base."
@@ -588,7 +592,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 16,
@@ -620,7 +625,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 17,
@@ -698,7 +704,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 19,
@@ -734,7 +741,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 20,
@@ -931,7 +939,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 25,
@@ -963,7 +972,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 26,
@@ -1027,7 +1037,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 28,
@@ -1789,7 +1800,8 @@
     ],
     "prod": 7,
     "hidden": false,
-    "personalizzabile": true
+    "personalizzabile": true,
+    "imgIndicativa": true
   },
   {
     "id": 51,
@@ -3017,7 +3029,8 @@
       "it": "Stampa incorniciata personalizzata con la tua canzone o playlist. Sulla cornice è inciso il codice Spotify: chi la riceve lo scansiona con l'app e ascolta il brano quando vuole. Un regalo per una persona cara, la famiglia o gli amici.",
       "en": "A personalised framed print with your song or playlist. The Spotify code is engraved on the frame: scan it with the app to play the track any time. A gift for someone close, family or friends."
     },
-    "personalizzabile": true
+    "personalizzabile": true,
+    "img": "img/93.webp"
   },
   {
     "id": 95,

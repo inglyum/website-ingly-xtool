@@ -17,7 +17,10 @@ assert(html.includes('Josefin+Sans'),'Josefin Sans must be loaded');
 assert(css.includes('Josefin Sans'),'Josefin typography must be applied');
 assert(config.exitPopup && config.exitPopup.codice,'Existing configurable discount must remain');
 assert(admin.includes('sPopSave')&&admin.includes('sPopActive'),'Offer Admin controls remain');
-assert(html.includes("fetch('data/config.json'+V)"),'Popup must read CMS configuration');
+/* 2026-11-30: il popup legge la configurazione dell'Admin dai dati già caricati
+   dal sito (evento ingly:site-data-ready), senza riscaricare config.json */
+assert(html.includes("window.addEventListener('ingly:site-data-ready',e=>ok((e.detail&&e.detail.CONFIG)")&&html.includes('const ep=cfg.exitPopup;'),'Popup must read CMS configuration');
+assert(!/fetch\('data\/config\.json'\+V\)|fetch\('data\/config\.json\?v='\+Date\.now\(\)\)/.test(html),'No duplicate uncacheable config downloads');
 assert(html.includes("data-wa-keep"),'WhatsApp offer message must survive');
 assert(d.querySelector('#page-personalizza #inglyParametric'),'Personalization generator must remain');
 assert(d.querySelector('#page-personalizza #inglyGeneratorDownload'),'SVG download workflow must remain');

@@ -16,12 +16,12 @@ assert.equal(esiste('https://example.org/remote-image.webp'),true,'External sour
 assert.equal(esiste(''),false,'Empty src never counts as a photo');
 assert.equal(esiste('img/../oops.webp'),false,'Invalid/missing local entry rejected');
 
-const gallery=fotoDisponibili({id:9,img:'img/9.webp',gallery:['img/1.webp','img/1.webp','img/888.webp']});
+const gallery=fotoDisponibili({id:999990,img:'img/999990.webp',gallery:['img/1.webp','img/1.webp','img/888.webp']});
 assert.deepEqual(gallery,['img/1.webp'],'A real gallery shot replaces absent primary; no duplicates');
-assert.deepEqual(fotoDisponibili({id:9,img:'img/9.webp',gallery:[]}),[],'No broken image tags for unphotographed products');
-assert.ok(!imgTag({id:9,img:'img/9.webp',n:{it:'No photo'}}),'Missing media never emits img');
+assert.deepEqual(fotoDisponibili({id:999990,img:'img/999990.webp',gallery:[]}),[],'No broken image tags for unphotographed products');
+assert.ok(!imgTag({id:999990,img:'img/999990.webp',n:{it:'No photo'}}),'Missing media never emits img');
 
-const fallback=imgTag({id:9,img:'img/9.webp',gallery:['img/1.webp'],n:{it:'Etichetta & "speciale"'}});
+const fallback=imgTag({id:999990,img:'img/999990.webp',gallery:['img/1.webp'],n:{it:'Etichetta & "speciale"'}});
 assert.match(fallback,/src="img\/1.webp\?v=5"/,'Gallery shot used for shop card');
 assert.match(fallback,/alt="Etichetta &amp; &quot;speciale&quot;"/,'Product title escaped for accessibility');
 assert.match(fallback,/onerror="this.remove\(\)"/,'Unexpected image loading failure handled');

@@ -17,7 +17,7 @@ export const MOSAICO_BASE = [
   'img/proj-1-1.webp', 'img/xtool-o1-uv.webp', 'img/6.webp', 'img/port-4.webp',
   'img/3.webp', 'img/xtool-f2.webp', 'img/8.webp', 'img/port-6.webp',
   'img/4.webp', 'img/port-13.webp', 'img/93.webp', 'img/port-18.webp',
-  'img/5.webp', 'img/xtool-p3.webp', 'img/port-20.webp', 'img/14.webp',
+  'img/5.webp', 'img/xtool-p3.webp', 'img/port-20.webp', 'img/port-12.webp',
   'img/proj-1-2.webp', 'img/xtool-wonderpress.webp', 'img/port-19.webp', 'img/7.webp'
 ];
 export const TESSERE = 32;
@@ -40,7 +40,11 @@ export function htmlMosaico(lista, mv) {
   let h = '';
   for (let i = 0; i < TESSERE; i++) {
     const p = lista[i % lista.length];
-    h += '<span class="hmosaico__t"><img src="' + piccola(p, mv) + '" alt="" width="400" height="500" decoding="async"' + (i < 16 ? '' : ' loading="lazy"') + '></span>';
+    /* 2026-11-30: tutte «lazy» e a priorità bassa. È uno sfondo velato: prima
+       le prime 16 (~390 KB) partivano subito e rubavano banda alla foto
+       principale, ai caratteri e al codice. Quelle sullo schermo si scaricano
+       lo stesso appena la pagina è disegnata. */
+    h += '<span class="hmosaico__t"><img src="' + piccola(p, mv) + '" alt="" width="400" height="500" decoding="async" loading="lazy" fetchpriority="low"></span>';
   }
   return h;
 }

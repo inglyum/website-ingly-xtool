@@ -27,9 +27,17 @@
      /materiali veniva preso per il nome della cartella d'installazione e
      la richiesta finiva sulla home. */
   var PAGES=/*ROTTE*/["home","shop","personalizza","materiali","digital","academy","macchine","business","tecnologie","stampa-3d","demo","portfolio","about","faq","forniture","quote","product"]/*FINE-ROTTE*/;
+  /* 2026-11-30 — giro anti-loop. Prima, su inglydesign.it, un indirizzo che
+     non esiste (/pagina-vecchia/) veniva preso per la cartella
+     d'installazione: redirect a /pagina-vecchia/?p=/ → di nuovo 404 → di
+     nuovo redirect, all'infinito. Ora:
+     - la cartella d'installazione esiste solo sulle anteprime *.github.io;
+     - se siamo già arrivati qui da un redirect (?p=) ci si ferma e si
+       mostra il messaggio con il link alla Home. */
+  if(/(^|[?&])p=/.test(search)) return;
   var seg=path.replace(/^\/+/,'').split('/');
   var base='/';
-  if(seg[0] && PAGES.indexOf(seg[0])===-1){ base='/'+seg[0]+'/'; seg=seg.slice(1); }
+  if(/\.github\.io$/i.test(loc.hostname) && seg[0] && PAGES.indexOf(seg[0])===-1){ base='/'+seg[0]+'/'; seg=seg.slice(1); }
   path='/'+seg.join('/');
   // Rimuovi il trailing slash
   path=path.replace(/\/$/,'') || '/';
@@ -39,5 +47,11 @@
 })();
 </script>
 </head>
-<body></body>
+<body style="font-family:system-ui,sans-serif;background:#f6f1e9;color:#1d1a16;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center">
+<main style="padding:24px">
+<h1 style="font-size:1.6rem">Pagina non trovata</h1>
+<p>L'indirizzo che hai aperto non esiste più o è scritto male. · This page does not exist.</p>
+<p><a href="/" style="color:#9a5b12;font-weight:600">Torna alla Home di INGLY DESIGN</a> · <a href="/shop/" style="color:#9a5b12">Shop</a></p>
+</main>
+</body>
 </html>

@@ -106,6 +106,14 @@ if(SOLO_VERIFICA){
 } else {
   writeFileSync(join(ROOT,'sitemap.xml'), xml, 'utf8');
   writeFileSync(join(ROOT,'robots.txt'), robots, 'utf8');
+  /* llms.txt cita solo pagine della sitemap: si rigenera subito dopo, così
+     non resta mai indietro di un passo (2026-11-30) */
+  const { generaLlms } = await import('../assets/js/llms-sito.js');
+  const J = f => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
+  writeFileSync(join(ROOT, 'llms.txt'), generaLlms({
+    cfg: config, mac: J('data/macchine.json'), cor: J('data/corsi.json'), collezioniJson: J('data/collezioni.json'),
+    REC: existsSync(join(ROOT, 'data/recensioni-xtool.json')) ? J('data/recensioni-xtool.json') : {}, sitemap: xml,
+  }), 'utf8');
   const nProd = voci.filter(v => v.pagina === 'product' && existsSync(join(ROOT, v.file))).length;
   console.log(`sitemap.xml — ${righe.length} indirizzi puliti (${nProd} prodotti, ${righe.length-nProd-1} pagine, 1 home)`);
 }

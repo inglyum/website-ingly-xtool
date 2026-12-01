@@ -185,7 +185,7 @@ export function card(x){const a=matArt(x.mat);
     <div class="pimg" style="background:${a.bg}">
       ${x.tag?`<span class="ptag ${x.tag==='Limited'?'y':x.tag==='B2B'?'b':''}">${x.tag}</span>`:''}
       <button class="wish ${lsWish().has(x.id)?'on':''}" aria-label="Wishlist" data-action="wish" data-id="${x.id}"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 2-3.2 2-5a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 1.8.5 3.5 2 5l7 7z"/></svg></button>
-      <div class="art">${artIcona(x)}</div>${foto}${foto2}${stockBadge(x)}
+      <div class="art">${artIcona(x)}</div>${foto}${foto2}${stockBadge(x)}${(x.imgIndicativa&&foto)?`<span class="pindic">${T('imgIndicativa')||'Immagine indicativa'}</span>`:''}
       ${(x.stock===0||!prezziVisibili())?'':`<button class="qadd" data-action="quick-add" data-id="${x.id}">+ ${eur(x.price)}</button>`}
     </div>
     <div class="pbody"><span class="mat">${(MATN[x.mat]&&MATN[x.mat][L])||x.mat|| (L==='it'?'Materiale da definire':'Material to be confirmed')} · ${((CATS.find(c=>c.id===x.cat)||{}).n||{})[L]||''}</span><h3 title="${esc(x.n[L])}">${titoloBreve(x.n[L])}</h3>
@@ -933,9 +933,16 @@ function renderGalFrame(){
   /* Nessuna foto disponibile: lascia visibile l'icona/gradiente del materiale,
      senza <img src=""> o zoom che si apre sul nulla. */
   const caption = L==='it' ? 'Foto del prodotto non disponibile' : 'Product photo unavailable';
+  /* 2026-11-30: la foto grande usava sempre l'originale (fino a 180 KB anche
+     sul telefono). Ora sceglie la variante 400/800 che esiste (regola 2) e la
+     prima foto si chiede con priorità alta: è il contenuto principale. */
+  const raw=src.replace(/\?.*$/,'');
+  const ws=variantsOf(raw);
+  const set=ws.length?` srcset="${ws.map(w=>imgV(raw.replace(/\.webp$/,'-'+w+'.webp'))+' '+w+'w').join(', ')}, ${src} 1600w" sizes="(max-width:820px) 92vw, 560px"`:'';
   art.innerHTML = artIcona(cur) + (src
-    ? `<img class="pimgph" src="${src}" alt="${esc(cur.n[L]||cur.n.it)}" loading="eager" onerror="this.remove()">`+
-      `<span class="pp-zoomhint">${icon('search')} ${T('zoomHint')||'Clicca per ingrandire'}</span>`
+    ? `<img class="pimgph" src="${src}"${set} alt="${esc(cur.n[L]||cur.n.it)}" loading="eager"${galIdx===0?' fetchpriority="high"':''} onerror="this.remove()">`+
+      `<span class="pp-zoomhint">${icon('search')} ${T('zoomHint')||'Clicca per ingrandire'}</span>`+
+      ((cur.imgIndicativa&&galIdx===0)?`<span class="pp-indicativa">${T('imgIndicativaLunga')||'Immagine indicativa: ogni pezzo è realizzato su misura e ti mandiamo la bozza da approvare.'}</span>`:'')
     : `<span class="pp-photo-label">${caption}</span>`);
   /* sincronizza thumbnail */
   document.querySelectorAll('#ppThumbs .thumb').forEach((el,i)=>{el.classList.toggle('on',i===galIdx);el.setAttribute('aria-pressed',String(i===galIdx));});

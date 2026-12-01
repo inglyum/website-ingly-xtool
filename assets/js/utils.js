@@ -25,7 +25,10 @@ export const srcsetFor = src => {
   if (!ws.length) return '';
   const parts = ws.map(w => `${imgV(src.replace(/\.webp$/, '-' + w + '.webp'))} ${w}w`);
   parts.push(`${imgV(src)} 1600w`);
-  return ` srcset="${parts.join(', ')}" sizes="(max-width:640px) 92vw, (max-width:1100px) 46vw, 30vw"`;
+  /* larghezze misurate il 2026-11-30 (schede prodotto, raccolte): ~45% dello
+     schermo fino a 900 px, ~30% fino a 1100, poi ~230 px. Prima «92vw» faceva
+     scaricare ai telefoni ad alta densità la foto originale per ogni scheda. */
+  return ` srcset="${parts.join(', ')}" sizes="(max-width:900px) 46vw, (max-width:1100px) 31vw, 240px"`;
 };
 export const focalOf = src => { const f = window.INGLY && window.INGLY.FOCAL; const v = f && f[src];
   return v ? ` style="object-position:${v}"` : ''; };

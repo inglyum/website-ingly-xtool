@@ -704,13 +704,37 @@
     cv.addEventListener('pointerup', lascia); cv.addEventListener('pointercancel', lascia);
     cv.addEventListener('pointerleave', function () { if (scena && !drag) { scena.rot.hx = 0; scena.rot.hy = 0; scena.sveglia(); } });
 
-    /* parte solo quando l'apertura è sullo schermo; si ferma quando esce */
+    /* 2026-11-30 — PARTE SOLO QUANDO SERVE. Misurato con Lighthouse (telefono):
+       avviata da sola al caricamento la scena costava ~50 s di lavoro del
+       processore simulato, il testo della home compariva dopo 6,2 s e il resto
+       della pagina (animazioni comprese) restava bloccato. Ora finché nessuno
+       la chiede si vede la foto di un lavoro vero; il 3D parte con il pulsante,
+       toccando o puntando il riquadro, o scrivendo il nome da incidere. */
+    var voluto = false;
+    function chiedi() {
+      if (voluto || stage.classList.contains('rs3d--foto')) return;
+      voluto = true; stage.classList.add('rs3d--avvio');
+      if (visibile) { crea(); vai(); }
+    }
+    if (document.documentElement.classList.contains('gl') && !stage.querySelector('.rs3d-play')) {
+      var play = document.createElement('button');
+      play.type = 'button'; play.className = 'rs3d-play';
+      play.textContent = testo('rs3dPlay', '▶ Guarda l\'incisione in 3D', '▶ Watch the 3D engraving');
+      play.addEventListener('click', chiedi);
+      stage.appendChild(play);
+    }
+    stage.addEventListener('pointerdown', chiedi);
+    stage.addEventListener('mouseenter', chiedi);
+    inp.addEventListener('focus', chiedi);
+    form.addEventListener('change', chiedi);
+    if (rif) rif.addEventListener('click', chiedi);
+    /* si disegna solo quando l'apertura è sullo schermo; si ferma quando esce */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (ents) {
         visibile = ents[0].isIntersecting;
-        if (visibile) { crea(); vai(); }
+        if (visibile && voluto) { crea(); vai(); }
       }, { rootMargin: '120px' }).observe(stage);
-    } else { visibile = true; crea(); vai(); }
+    } else { visibile = true; }
     document.addEventListener('visibilitychange', vai);
     window.addEventListener('resize', function () { if (scena) scena.sveglia(); }, { passive: true });
   }

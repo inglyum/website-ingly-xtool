@@ -13,6 +13,14 @@ import { readFileSync } from 'node:fs';
    non esistono: si controlla lo shop, che mostra il pannello dedicato */
 const CFG = JSON.parse(readFileSync('data/config.json', 'utf8'));
 const CATALOGO_APERTO = !(CFG.catalogo && CFG.catalogo.stato === 'aggiornamento');
+/* Il prodotto «senza foto» si sceglie dai dati, non a mano: il #9 di prima ha
+   ricevuto la sua foto il 30/11 e il controllo falliva senza un vero errore.
+   Dal 2026-11 un prodotto senza foto non si mostra (catalogo-stato.js: foto
+   assente dalla mappa MV → nascosto) e il suo indirizzo porta allo Shop:
+   il controllo verifica proprio questo, senza immagini rotte. */
+const MV = JSON.parse(readFileSync('data/content.json', 'utf8')).MV || {};
+const SENZA_FOTO = JSON.parse(readFileSync('data/products.json', 'utf8'))
+  .find(p => !p.hidden && !(p.img && (/^https:\/\//i.test(p.img) || MV[p.img])));
 
 const root = process.env.INGLY_TEST_URL || 'http://127.0.0.1:8080';
 const out = process.env.INGLY_VISUAL_OUTPUT || 'artifacts/visual-audit';
@@ -26,8 +34,8 @@ const routes = [
   ...(CATALOGO_APERTO ? [
     /* il #1 è nascosto da novembre 2026 (marchio altrui): si usa il #2, foto vera */
     { name: 'product-with-photo', path: '/product/2/' },
-    { name: 'product-without-photo', path: '/product/9/' },
   ] : []),
+  ...(CATALOGO_APERTO && SENZA_FOTO ? [{ name: 'product-without-photo', path: '/?p=%2Fproduct%2F' + SENZA_FOTO.id }]  /* forma in cui 404.html inoltra un indirizzo senza pagina statica */ : []),
 ];
 const widths = [320, 390, 768, 1440];
 const modes = ['dark', 'light'];
@@ -73,7 +81,14 @@ try {
             await page.waitForFunction(() => !!document.querySelector('#v-media.on') &&
               !!document.querySelector('#mPhotoQueue .photo-queue-row'), undefined, {timeout:10000});
           }
-          if (route.name.startsWith('product-')) {
+          if (route.name === 'product-without-photo') {
+            /* stato finale: o lo Shop (prodotto nascosto) o una scheda con il nome
+               già scritto; prima si misurava a metà del passaggio verso lo Shop */
+            await page.waitForFunction(() => !!document.querySelector('#page-shop.active') ||
+              (!!document.querySelector('#page-product.active') && !!document.querySelector('#ppName')?.textContent?.trim()),
+              undefined, { timeout: 12000 });
+            await page.waitForTimeout(800);
+          } else if (route.name.startsWith('product-')) {
             await page.waitForFunction(() => !!document.querySelector('#page-product.active') &&
               !!document.querySelector('#ppName')?.textContent?.trim(), undefined, { timeout: 12000 });
           }
@@ -109,6 +124,7 @@ try {
               titleRight: visible(title) ? titleRect?.right : null,
               titleLeft: visible(title) ? titleRect?.left : null,
               titleVisible: visible(title),
+              productPageActive: !!document.querySelector('#page-product.active'),
               productImages: document.querySelectorAll('#ppArt img.pimgph').length,
               productImageSrc: document.querySelector('#ppArt img.pimgph')?.getAttribute('src') ?? null,
               productMissingLabel: !!document.querySelector('#ppArt .pp-photo-label'),
@@ -159,7 +175,7 @@ try {
             if (metrics.productImages < 1 || !metrics.productImageSrc || metrics.productMissingLabel)
               problems.push('existing product photograph missing in detail view');
           }
-          if (route.name === 'product-without-photo') {
+          if (route.name === 'product-without-photo' && metrics.productPageActive) {
             if (metrics.productImages !== 0 || !metrics.productMissingLabel || metrics.productGalleryArrowsVisible)
               problems.push('unphotographed product uses a broken image or unusable gallery controls');
           }
@@ -171,6 +187,8 @@ try {
             const trigger=page.locator('.ia-freccia[data-apri]').first();
             if(await trigger.count()&&await trigger.isVisible()){
               await trigger.click();
+              /* il pannello si apre al giro successivo: senza attesa a volte si leggeva «null» */
+              await page.waitForSelector('.ia-pannello:not([hidden])',{timeout:3000}).catch(()=>{});
               const surface=await page.evaluate(()=>{
                 const panel=document.querySelector('.ia-pannello:not([hidden])');
                 if(!panel)return null;

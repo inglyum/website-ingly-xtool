@@ -13,8 +13,8 @@
    - mosaico  → la n-esima foto del mosaico dietro il titolo della Home
    - menu     → la foto di una voce del menu
    - sponsor  → il logo di uno sponsor
-   - bizhero / biz / vert / att → pagina Business: foto in alto, servizi,
-                settori, riquadri «INGLY Creatività» (attività di gruppo)
+   - bizhero / biz / vert → pagina Business: foto in alto, servizi, settori
+   - att      → pagina Corsi: riquadri «Creare insieme» (corsi di gruppo, scuole)
    - fissa    → un'immagine scritta nella pagina (logo, ritratto…): si cambia
                 sostituendo il file con lo stesso nome
 
@@ -26,7 +26,7 @@ export const ZONE = [
   { id: 'prodotti',  icona: '📦', titolo: 'Prodotti',            aiuto: 'Foto principale e gallery di ogni prodotto' },
   { id: 'categorie', icona: '🗂', titolo: 'Categorie',           aiuto: 'Copertina di ogni categoria dello Shop' },
   { id: 'portfolio', icona: '🏆', titolo: 'Portfolio',           aiuto: 'I lavori realizzati' },
-  { id: 'business',  icona: '🏢', titolo: 'Business e attività di gruppo', aiuto: 'Foto in alto, servizi, settori, corsi di gruppo, scuole' },
+  { id: 'business',  icona: '🏢', titolo: 'Business',            aiuto: 'Foto in alto, servizi, settori' },
   { id: 'materiali', icona: '🪵', titolo: 'Materiali',           aiuto: 'Le foto del Material Lab' },
   { id: 'macchine',  icona: '◇',  titolo: 'Macchine xTool',      aiuto: 'Foto delle macchine (ufficiali o tue)' },
   { id: 'digitali',  icona: '💾', titolo: 'File digitali',       aiuto: 'Copertine dei file in vendita' },
@@ -108,7 +108,7 @@ export function slotDelSito(D = {}) {
   PORT.forEach((t, i) => add('portfolio', { chiave: 't:' + i, tipo: 'dest', dest: 't:' + i,
     titolo: 'Lavoro ' + (i + 1) + ' · ' + it(t && t[1]), sotto: 'Portfolio', path: (t && t[3]) || '', pagina: 'portfolio/' }));
 
-  /* --- Business: foto in alto, servizi, settori, attività di gruppo --- */
+  /* --- Business: foto in alto, servizi, settori --- */
   add('business', { chiave: 'bizhero', tipo: 'bizhero', titolo: 'Business · foto in alto',
     sotto: valido(CONFIG.bizHero) ? 'Scelta da te' : 'Ora: foto dimostrativa', path: valido(CONFIG.bizHero) ? CONFIG.bizHero : HERO_BASE,
     pagina: 'business', indicativa: !valido(CONFIG.bizHero) });
@@ -120,9 +120,6 @@ export function slotDelSito(D = {}) {
     add('business', { chiave: 'vert:' + v.id, tipo: 'vert', id: v.id, titolo: 'Settore · ' + (it(v.n) || v.id),
       sotto: valido(v.img) ? 'Foto tua' : 'Ora: illustrazione', path: valido(v.img) ? v.img : (ill ? 'assets/images/business-editorial/' + v.id + '.svg' : ''),
       pagina: 'business/' + v.id, indicativa: !valido(v.img), logo: !valido(v.img), nascosto: v.attivo === false }); });
-  ((ATT && Array.isArray(ATT.schede)) ? ATT.schede : []).forEach((a, i) => { if (!a) return;
-    add('business', { chiave: 'att:' + i, tipo: 'att', indice: i, titolo: 'Attività · ' + (it(a.titolo) || (i + 1)),
-      sotto: 'INGLY Creatività (gruppi, scuole, corsi)', path: valido(a.img) ? a.img : '', pagina: 'business', idAtt: a.id }); });
 
   /* --- Materiali --- */
   MAT.forEach(m => add('materiali', { chiave: 'm:' + m.id, tipo: 'dest', dest: 'm:' + m.id,
@@ -137,6 +134,10 @@ export function slotDelSito(D = {}) {
   /* --- Digitali e corsi --- */
   DIG.forEach(d => add('digitali', { chiave: 'd:' + d.id, tipo: 'dest', dest: 'd:' + d.id,
     titolo: it(d.n) || String(d.id), sotto: 'Copertina file digitale', path: d.img || '', pagina: 'digital/' }));
+  /* «Creare insieme» nella pagina Corsi: corsi di gruppo, scuole, gruppi */
+  ((ATT && Array.isArray(ATT.schede)) ? ATT.schede : []).forEach((a, i) => { if (!a) return;
+    add('corsi', { chiave: 'att:' + i, tipo: 'att', indice: i, titolo: 'Creare insieme · ' + (it(a.titolo) || (i + 1)),
+      sotto: 'Corsi di gruppo, scuole, gruppi', path: valido(a.img) ? a.img : '', pagina: 'academy', idAtt: a.id }); });
   COR.forEach(c => add('corsi', { chiave: 'a:' + c.id, tipo: 'dest', dest: 'a:' + c.id,
     titolo: it(c.n) || String(c.id), sotto: c.img ? 'Copertina del corso' : 'Ora usa un\'immagine automatica',
     path: c.img || '', pagina: 'academy/' + c.id, automatica: !c.img }));

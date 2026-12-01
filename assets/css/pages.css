@@ -2192,12 +2192,12 @@ footer a:hover{color:var(--blue-hi)}
 :root[data-mode="dark"] .ingly-service-centre__badge{background:linear-gradient(145deg,#f5f8f9,#e8eef6)}
 @media(max-width:640px){.ingly-footer-signature{gap:14px}.ingly-footer-signature img{width:72px}.ingly-service-centre__badge{padding:12px}}
 
-/* ===== INGLY Creatività: corsi di gruppo, scuole, gruppi (pagina Business, 2026-12-01) =====
-   Riquadri con le foto scelte nel pannello (Sezione Business). Senza foto:
+/* ===== «Creare insieme»: corsi di gruppo, scuole, gruppi (pagina Corsi, 2026-12-01) =====
+   Riquadri con le foto scelte nel pannello (Corsi di gruppo e scuole). Senza foto:
    un fondo sfumato con l'icona, mai un buco. Nessuna animazione sulle img. */
-#page-business>.phero>#bizGruppi{grid-column:1/-1;min-width:0}
-#page-business>.phero>#bizGruppi:empty{display:none}
-#page-business .ingly-gruppi{margin-top:clamp(48px,7vw,96px)}
+#page-academy>.phero>#academyGruppi{grid-column:1/-1;min-width:0}
+#academyGruppi:empty{display:none}
+.ingly-gruppi{margin-top:clamp(48px,7vw,96px)}
 .ingly-gruppi__head{max-width:720px}
 .ingly-gruppi__head h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:var(--lh-tight);margin:10px 0 12px}
 .ingly-gruppi__head p{color:var(--ink-soft);line-height:1.6;margin:0}

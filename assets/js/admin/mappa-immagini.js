@@ -35,7 +35,7 @@
   }
   function datiVivi(){
     const M = window.MAPPA_MOD || {};
-    const att = (S.C && S.C.ATTIVITA) || (window.BUSINESS_MOD ? JSON.parse(JSON.stringify(window.BUSINESS_MOD.ATTIVITA_BASE)) : null);
+    const att = (S.C && S.C.ATTIVITA) || (window.CORSI_GRUPPO_MOD ? JSON.parse(JSON.stringify(window.CORSI_GRUPPO_MOD.ATTIVITA_BASE)) : null);
     return {
       P: S.P || [], CATS: S.CATS || [], PORT: (S.C && S.C.PORT) || [], CONFIG: S.CONFIG || {},
       MAT: (S.MAT && S.MAT.materiali) || [], MAC: (S.IMGMAC && S.IMGMAC.macchine) || [],
@@ -43,8 +43,8 @@
       SPONSORS: (S.C && S.C.SPONSORS && S.C.SPONSORS.lista) || [],
       MOSAICO_BASE: M.MOSAICO_BASE || [], IMMAGINI_MENU: M.IMMAGINI_MENU || {}, FAMIGLIE: M.FAMIGLIE || [],
       FISSE: stato.fisse, esiste,
-      /* pagina Business: servizi, settori, «INGLY Creatività» (se la sezione non è
-         ancora nei dati si parte da quella di base e la si aggancia solo scrivendo) */
+      /* pagina Business (servizi, settori) e «Creare insieme» nella pagina Corsi (se la
+         sezione non è ancora nei dati si parte da quella di base e la si aggancia solo scrivendo) */
       BIZ: (S.C && S.C.BIZ) || [], VERT: (S.C && S.C.VERTICALI) || [], ATT: att,
       ATT_ATTACCA: () => { if(S.C && !S.C.ATTIVITA) S.C.ATTIVITA = att; },
     };
@@ -246,7 +246,7 @@
     }
     const path = window.MAPPA_DATI.percorsoNuovo(s, ext, (MEDIA || []).map(m => m.path));
     const frasi = { galleria: 'Sostituisce questa foto della gallery (stesso file)', fissa: 'Sostituisce il file nella pagina (stesso nome, ovunque sia usato)',
-      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', bizhero: 'Diventa la foto grande in alto della pagina Business', biz: 'Diventa la foto di questo servizio Business', vert: 'Diventa la foto di questo settore', att: 'Diventa la foto di questo riquadro (attività di gruppo)', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
+      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', bizhero: 'Diventa la foto grande in alto della pagina Business', biz: 'Diventa la foto di questo servizio Business', vert: 'Diventa la foto di questo settore', att: 'Diventa la foto di questo riquadro (Corsi · Creare insieme)', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
     return { path, frase: frasi[s.tipo] || '' };
   }
   function galleriaEsistente(s){

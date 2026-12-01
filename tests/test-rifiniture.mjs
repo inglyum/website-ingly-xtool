@@ -11,8 +11,8 @@ const PJ = readFileSync('assets/js/products.js', 'utf8');
 const UT = readFileSync('assets/js/utils.js', 'utf8');
 
 console.log('\n=== Scheda prodotto sul telefono ===');
-t(/body\.on-product:has\(\.stickybuy:not\(\[inert\]\)\) \.atelier-mobile-dock\{display:none!important\}/.test(CSS),
-  'la barra «Richiedi il prezzo» non finisce più sotto la barra di navigazione');
+t(/body\.on-product \.stickybuy\{bottom:calc\(max\(10px, env\(safe-area-inset-bottom\)\) \+ 74px\)/.test(CSS) && !/on-product:has\(\.stickybuy/.test(CSS),
+  'la barra «Richiedi il prezzo» sta sopra la barra di navigazione, che resta (Carrello, Tema, WhatsApp)');
 t(/#sbPrice\{color:var\(--rs-ink\)!important\}/.test(CSS) && /\.stickybuy\{background:color-mix\(in srgb,var\(--rs-bg\)/.test(CSS),
   'la barra d\'acquisto segue il tema (prima testo bianco anche nel tema chiaro)');
 
@@ -22,7 +22,7 @@ t(/\.ft-col--brand \.socials a\{display:inline-grid;place-items:center;width:40p
   'social nel piè di pagina: pulsanti da 40 px con icona centrata');
 t(/#mm\.mobile-menu\{background:var\(--rs-bg\)!important\}/.test(CSS), 'menu laterale del telefono con fondo pieno (niente scritte in trasparenza)');
 t(/\.fgroup--coll \.scoll-et\{display:none\}/.test(CSS), 'filtri: «Collezioni» scritto una volta sola');
-t(MIN.includes('stickybuy:not([inert])') && MIN.includes('#mm.mobile-menu{background:var(--rs-bg)!important}'),
+t(MIN.includes('body.on-product .stickybuy{bottom:calc(') && MIN.includes('#mm.mobile-menu{background:var(--rs-bg)!important}'),
   'le correzioni sono nel CSS pubblicato (ingly.min.css)');
 
 console.log('\n=== Shop più leggero ===');

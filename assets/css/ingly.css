@@ -11704,10 +11704,15 @@ main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importa
    «Richiedi il prezzo / Aggiungi» (.stickybuy, in basso) finiva SOTTO la
    barra di navigazione (.atelier-mobile-dock, z-index più alto): si
    intravedeva il nome del prodotto e il pulsante non si poteva premere.
-   Mentre la barra d'acquisto è attiva si mostra solo lei: una barra alla
-   volta, come nei negozi online. Il pulsante WhatsApp resta sopra (84px). */
-@media (max-width: 940px){
-  body.on-product:has(.stickybuy:not([inert])) .atelier-mobile-dock{display:none!important} /* vince il display:grid!important del dock */
+   Restano tutte e due (la barra di navigazione porta Carrello, Tema e
+   WhatsApp, e il test della tastiera la usa): quella d'acquisto sale
+   sopra, il pulsante WhatsApp sopra di lei, e la pagina lascia lo spazio.
+   La barra di navigazione c'è solo fino a 640 px (riga «641–1024» più su). */
+@media (max-width: 640px){
+  :root[data-mode][data-mode] body.on-product .stickybuy{bottom:calc(max(10px, env(safe-area-inset-bottom)) + 74px);left:10px;right:10px;border-radius:18px;border:1px solid var(--rs-line)}
+  :root[data-mode][data-mode] body.on-product .wa-fab{bottom:calc(max(10px, env(safe-area-inset-bottom)) + 150px)}
+  :root[data-mode][data-mode] body.on-product main{padding-bottom:160px}
+  :root[data-mode][data-mode] body.on-product .stickybuy .btn{white-space:nowrap;padding:12px 14px;flex:0 0 auto}
 }
 /* la barra d'acquisto segue il tema (era sempre blu notte, anche nel tema chiaro) */
 :root[data-mode][data-mode] .stickybuy{background:color-mix(in srgb,var(--rs-bg) 92%,transparent);color:var(--rs-ink);border-top:1px solid var(--rs-line);box-shadow:0 -10px 30px -18px rgba(0,0,0,.35)}

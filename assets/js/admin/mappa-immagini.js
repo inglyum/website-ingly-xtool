@@ -20,6 +20,8 @@
   const VIEW_ID = 'mappa';
   const e = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
   const stato = { vista: 'tutte', testo: '', aperte: new Set(['home', 'prodotti']), fisse: [] };
+  /* chi ha aperto la sostituzione da un'altra sezione (es. Lab → Materiali) la ridisegna dopo */
+  let DOPO = null;
 
   /* ---------- dati ---------- */
   const inBozza = p => !!p && (MEDIA || []).some(m => m.path === p);
@@ -33,6 +35,7 @@
   }
   function datiVivi(){
     const M = window.MAPPA_MOD || {};
+    const att = (S.C && S.C.ATTIVITA) || (window.BUSINESS_MOD ? JSON.parse(JSON.stringify(window.BUSINESS_MOD.ATTIVITA_BASE)) : null);
     return {
       P: S.P || [], CATS: S.CATS || [], PORT: (S.C && S.C.PORT) || [], CONFIG: S.CONFIG || {},
       MAT: (S.MAT && S.MAT.materiali) || [], MAC: (S.IMGMAC && S.IMGMAC.macchine) || [],
@@ -40,6 +43,10 @@
       SPONSORS: (S.C && S.C.SPONSORS && S.C.SPONSORS.lista) || [],
       MOSAICO_BASE: M.MOSAICO_BASE || [], IMMAGINI_MENU: M.IMMAGINI_MENU || {}, FAMIGLIE: M.FAMIGLIE || [],
       FISSE: stato.fisse, esiste,
+      /* pagina Business: servizi, settori, «INGLY Creatività» (se la sezione non è
+         ancora nei dati si parte da quella di base e la si aggancia solo scrivendo) */
+      BIZ: (S.C && S.C.BIZ) || [], VERT: (S.C && S.C.VERTICALI) || [], ATT: att,
+      ATT_ATTACCA: () => { if(S.C && !S.C.ATTIVITA) S.C.ATTIVITA = att; },
     };
   }
   const src = p => {
@@ -195,8 +202,7 @@
         <summary>${z.icona} ${e(z.titolo)} <span class="n">${qui.length} · ${e(z.aiuto)}</span></summary>
         <div class="mp-griglia">${qui.map(s => carta(s, SLOT.indexOf(s))).join('')}</div>
       </details>`;
-    }).join('') || '<div class="card"><p class="hint">Nessuna immagine con questi filtri.</p></div>'}
-    <input type="file" id="mpFile" accept="image/*,.svg" hidden>`;
+    }).join('') || '<div class="card"><p class="hint">Nessuna immagine con questi filtri.</p></div>'}`;
     collegaEventi(box);
   }
 
@@ -207,6 +213,7 @@
     const scan = document.getElementById('mpScan');
     if(scan) scan.onclick = async () => { if(typeof scanRepo === 'function'){ await scanRepo(); render(); } };
     box.querySelectorAll('details[data-mp-zona]').forEach(d => d.addEventListener('toggle', () => { d.open ? stato.aperte.add(d.dataset.mpZona) : stato.aperte.delete(d.dataset.mpZona); }));
+    box.querySelectorAll('[data-mp-sost], [data-mp-gal], [data-mp-lib], [data-mp-zoom]').forEach(b => b.addEventListener('click', () => { DOPO = null; }, true));
     box.querySelectorAll('[data-mp-sost]').forEach(b => b.onclick = () => scegliFile(SLOT[+b.dataset.mpSost], 'main'));
     box.querySelectorAll('[data-mp-gal]').forEach(b => b.onclick = () => scegliFile(SLOT[+b.dataset.mpGal], 'gal'));
     box.querySelectorAll('[data-mp-lib]').forEach(b => b.onclick = () => libreria(SLOT[+b.dataset.mpLib]));
@@ -216,13 +223,18 @@
       const s = SLOT[+c.dataset.mp]; if(!s || !s.modificabile) return;
       c.addEventListener('dragover', ev => { ev.preventDefault(); c.classList.add('drag'); });
       c.addEventListener('dragleave', () => c.classList.remove('drag'));
-      c.addEventListener('drop', ev => { ev.preventDefault(); c.classList.remove('drag'); const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if(f) prepara(s, f, 'main'); });
+      c.addEventListener('drop', ev => { ev.preventDefault(); c.classList.remove('drag'); DOPO = null; const f = ev.dataTransfer.files && ev.dataTransfer.files[0]; if(f) prepara(s, f, 'main'); });
     });
   }
 
   /* ---------- sostituzione ---------- */
+  function inputFile(){
+    let inp = document.getElementById('mpFile');
+    if(!inp){ inp = document.createElement('input'); inp.type = 'file'; inp.id = 'mpFile'; inp.accept = 'image/*,.svg'; inp.hidden = true; document.body.appendChild(inp); }
+    return inp;
+  }
   function scegliFile(s, ruolo){
-    const inp = document.getElementById('mpFile'); if(!inp || !s) return;
+    const inp = inputFile(); if(!s) return;
     inp.value = '';
     inp.onchange = () => { const f = inp.files && inp.files[0]; if(f) prepara(s, f, ruolo); };
     inp.click();
@@ -234,7 +246,7 @@
     }
     const path = window.MAPPA_DATI.percorsoNuovo(s, ext, (MEDIA || []).map(m => m.path));
     const frasi = { galleria: 'Sostituisce questa foto della gallery (stesso file)', fissa: 'Sostituisce il file nella pagina (stesso nome, ovunque sia usato)',
-      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
+      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', bizhero: 'Diventa la foto grande in alto della pagina Business', biz: 'Diventa la foto di questo servizio Business', vert: 'Diventa la foto di questo settore', att: 'Diventa la foto di questo riquadro (attività di gruppo)', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
     return { path, frase: frasi[s.tipo] || '' };
   }
   function galleriaEsistente(s){
@@ -273,7 +285,7 @@
       const b = document.getElementById('mpConferma'); b.disabled = true; b.textContent = 'Applico…';
       try{
         await applica(s, proc, file.name, ruolo);
-        closeModal(); markDirty(); render();
+        closeModal(); markDirty(); aggiorna();
         toast('✔ Immagine cambiata — in bozza, pubblica quando vuoi');
       }catch(err){ b.disabled = false; b.textContent = '✔ Usa la nuova immagine'; toast('Non riuscito: ' + (err.message || err)); }
     };
@@ -304,7 +316,7 @@
       const p = b.dataset.mpScegli;
       try{
         const frase = window.MAPPA_DATI.collega(datiVivi(), s, p);
-        closeModal(); markDirty(); render(); toast('✔ ' + frase + ' (in bozza)');
+        closeModal(); markDirty(); aggiorna(); toast('✔ ' + frase + ' (in bozza)');
       }catch(err){ toast(err.message || String(err)); }
     });
     lega();
@@ -333,9 +345,36 @@
       const p = (S.P || []).find(x => x.id === s.prodotto);
       if(!p || !Array.isArray(p.gallery)) return;
       if(!confirm('Togliere questa foto dalla gallery del prodotto #' + p.id + '? Il file resta nella libreria.')) return;
-      p.gallery.splice(s.indice, 1); closeModal(); markDirty(); render(); toast('Foto tolta dalla gallery (in bozza)');
+      p.gallery.splice(s.indice, 1); closeModal(); markDirty(); aggiorna(); toast('Foto tolta dalla gallery (in bozza)');
     };
     document.getElementById('mpZChiudi').onclick = () => closeModal();
+  }
+
+  function aggiorna(){
+    render();
+    const f = DOPO; DOPO = null;
+    if(typeof f === 'function') try{ f(); }catch(err){ console.error('[INGLY] dopo', err); }
+  }
+
+  /* ---------- da altre sezioni del pannello ----------
+     apri('m:legno', 'sostituisci' | 'libreria' | 'zoom', { dopo, file })
+     Stesso confronto «Ora / Nuova» e stessa logica della pagina «Immagini del sito». */
+  async function slotPer(chiave){
+    if(!window.MAPPA_DATI) throw new Error('Il pannello sta ancora caricando: riprova tra un attimo');
+    SLOT = window.MAPPA_DATI.slotDelSito(datiVivi());
+    return SLOT.find(x => x.chiave === chiave) || null;
+  }
+  async function apri(chiave, azione, opz = {}){
+    try{
+      const s = await slotPer(chiave);
+      if(!s) throw new Error('Posto non trovato: ' + chiave);
+      stile(); /* il confronto «Ora / Nuova» e la libreria usano gli stili di questo pannello */
+      DOPO = typeof opz.dopo === 'function' ? opz.dopo : null;
+      if(azione === 'libreria') return libreria(s);
+      if(azione === 'zoom') return zoom(s);
+      if(opz.file) return prepara(s, opz.file, 'main');
+      return scegliFile(s, 'main');
+    }catch(err){ toast(err.message || String(err)); }
   }
 
   /* ---------- aggancio a go() ---------- */
@@ -350,6 +389,6 @@
       return r;
     };
   }
-  window.__inglyMappa = { render, stato };
+  window.__inglyMappa = { render, stato, apri };
   if(document.readyState === 'loading') addEventListener('DOMContentLoaded', aggancia); else aggancia();
 })();

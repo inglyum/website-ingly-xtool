@@ -1080,13 +1080,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   <!-- ============ LAB: MATERIALI, TECNOLOGIE, MACCHINE, CORSI ============ -->
   <section class="view" id="v-lab">
     <div class="searchrow">
-      <span class="hint">Le quattro sezioni del Lab. Qui si cambiano i testi, i prezzi dei materiali, i corsi e il link della demo: il sito li legge, non sono scritti nel codice.</span>
+      <span class="hint">Le sezioni del Lab. Qui cambi le foto e i testi dei materiali, ne aggiungi o ne togli, i prezzi, le macchine, i corsi e il link della demo: il sito li legge, non sono scritti nel codice.</span>
     </div>
     <div class="searchrow" id="labTabs" style="gap:6px">
-      <button class="btn sm pri" data-labtab="mat">🧱 Materiali</button>
+      <button class="btn sm pri" data-labtab="mat">🧱 Materiali: foto, testi, aggiungi, rimuovi</button>
       <button class="btn sm" data-labtab="tec">⚡ Tecnologie</button>
       <button class="btn sm" data-labtab="mac">🛠 Macchine</button>
-      <button class="btn sm" data-labtab="matpro">📸 Materiali: foto, aggiungi, rimuovi</button>
+      <button class="btn sm" data-labtab="matpro">🧩 Materiali: scheda completa (avanzate)</button>
       <button class="btn sm" data-labtab="macpro">📸 Macchine xTool: foto, aggiungi, rimuovi</button>
       <button class="btn sm" data-labtab="cor">🎓 Corsi</button>
       <button class="btn sm" data-labtab="aree">🖼 Aree Academy (foto e testi)</button>
@@ -1163,6 +1163,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <!-- ============ BUSINESS ============ -->
   <section class="view" id="v-biz">
+    <!-- immagini della pagina e «INGLY Creatività» (assets/js/admin/business-pannello.js) -->
+    <div id="bizFoto"></div>
     <div class="card"><h3>🏢 Titoli della sezione Business</h3>
       <div class="hint">È la sezione «Ingly Business — Il tuo brand, marcato per sempre».</div>
       <div id="bizTexts"></div>
@@ -2215,7 +2217,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
- ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
+ ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Business e attività di gruppo'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
 /* Telefono: il menu laterale diventa un pannello che si apre con «☰ Menu»,
@@ -5340,8 +5342,10 @@ function renderLab(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-labtab]');if(!b)return;LABTAB=b.dataset.labtab;renderLab()});
 
-/* ---- materiali: testi, e soprattutto i prezzi delle varianti ---- */
+/* ---- materiali: foto, testi e prezzi, in vista (assets/js/admin/materiali-pannello.js).
+   Sotto, la versione solo-testi resta come riserva se lo script non c'è. ---- */
 function labMateriali(B){
+ if(window.__inglyMateriali)return window.__inglyMateriali.render(B);
  const L=(S.MAT.materiali=S.MAT.materiali||[]);
  B.innerHTML=L.map((m,i)=>{
   const v=m.vendita||{varianti:[]};
@@ -6983,6 +6987,8 @@ $('seoAiGen').onclick=async()=>{
 <script src="assets/js/admin/seo-engine-panel.js"></script>
 <script src="assets/js/admin/regia-panel.js"></script>
 <script src="assets/js/admin/mappa-immagini.js"></script>
+<script src="assets/js/admin/materiali-pannello.js"></script>
+<script src="assets/js/admin/business-pannello.js"></script>
 <script src="assets/js/admin/hub-sito.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
@@ -7003,6 +7009,12 @@ $('seoAiGen').onclick=async()=>{
   if(typeof VIEW !== 'undefined' && VIEW === 'texts' && typeof renderTexts === 'function') renderTexts();
   import * as MAPPA from './assets/js/admin/mappa-immagini-dati.js';
   window.MAPPA_DATI = MAPPA;   /* «Immagini del sito»: ogni immagine al suo posto */
+  import * as MATD from './assets/js/admin/materiali-dati.js';
+  window.MATERIALI_DATI = MATD;   /* Lab → Materiali: foto, aggiungi, elimina */
+  if(typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof renderLab === 'function' && typeof S !== 'undefined' && S.MAT) renderLab();
+  import * as BZM from './assets/js/business-ui.js';
+  window.BUSINESS_MOD = BZM;   /* Business: illustrazioni di partenza, «INGLY Creatività» di base */
+  if(typeof VIEW !== 'undefined' && VIEW === 'biz' && window.__inglyBusiness) window.__inglyBusiness.render();
   import { MOSAICO_BASE } from './assets/js/hero-mosaico.js';
   import { IMMAGINI_MENU, FAMIGLIE } from './assets/js/nav-ia.js';
   window.MAPPA_MOD = { MOSAICO_BASE, IMMAGINI_MENU, FAMIGLIE };

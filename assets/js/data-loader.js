@@ -44,6 +44,10 @@ function healData(e){
     if(!e.MV||Array.isArray(e.MV)||typeof e.MV!=='object')e.MV={};
     e.FOCAL=(e.FOCAL&&typeof e.FOCAL==='object'&&!Array.isArray(e.FOCAL))?e.FOCAL:{};
     ['PORT','TECH','BIZ','FAQS','REVIEWS','STEPS','MATERIALS','DIG'].forEach(k=>{if(!Array.isArray(e[k]))e[k]=[]});
+    /* servizi Business: la foto (4° campo) è facoltativa; una riga rotta non deve rompere la pagina */
+    e.BIZ=e.BIZ.filter(b=>Array.isArray(b)&&b[1]&&typeof b[1]==='object').map(b=>{if(!b[2]||typeof b[2]!=='object')b[2]={it:'',en:''};return b});
+    /* INGLY Creatività (attività di gruppo): oggetto o niente */
+    if(e.ATTIVITA!==undefined&&(!e.ATTIVITA||typeof e.ATTIVITA!=='object'||Array.isArray(e.ATTIVITA))){heal.push('ATTIVITA non valida -> base');delete e.ATTIVITA}
     /* I file digitali hanno una casa sola: data/digitale.json. `DIG` resta
        perché il carrello e la riserva legacy lo leggono, ma da qui in poi è
        una VISTA di quel file, non una seconda lista da tenere allineata a

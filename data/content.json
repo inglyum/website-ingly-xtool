@@ -432,6 +432,75 @@
    }
   ]
  ],
+ "ATTIVITA": {
+  "attivo": true,
+  "eyebrow": {
+   "it": "INGLY Creatività",
+   "en": "INGLY Creativity"
+  },
+  "titolo": {
+   "it": "Creare insieme.",
+   "en": "Making things together."
+  },
+  "sottotitolo": {
+   "it": "Corsi di gruppo, laboratori per le scuole e attività per gruppi: piccoli progetti da pensare e realizzare insieme, con le macchine del nostro laboratorio. Date, programma e numero di partecipanti li concordiamo con te.",
+   "en": "Group courses, school workshops and group activities: small projects to design and make together, with the machines in our workshop. Dates, programme and group size are agreed with you."
+  },
+  "schede": [
+   {
+    "id": "corsi-di-gruppo",
+    "icona": "🎓",
+    "img": "",
+    "titolo": {
+     "it": "Corsi di gruppo",
+     "en": "Group courses"
+    },
+    "testo": {
+     "it": "Impariamo insieme a usare laser e stampa UV: dal file al primo pezzo finito, ognuno con il suo progetto.",
+     "en": "Learn laser and UV printing together: from the file to the first finished piece, each with their own project."
+    }
+   },
+   {
+    "id": "scuole",
+    "icona": "🏫",
+    "img": "",
+    "titolo": {
+     "it": "Creatività per le scuole",
+     "en": "Creativity for schools"
+    },
+    "testo": {
+     "it": "Laboratori per classi e insegnanti: piccoli oggetti da disegnare e realizzare insieme, pensati per l'età dei ragazzi.",
+     "en": "Workshops for classes and teachers: small objects to design and make together, tailored to the students' age."
+    }
+   },
+   {
+    "id": "gruppi",
+    "icona": "🤝",
+    "img": "",
+    "titolo": {
+     "it": "Gruppi, associazioni e aziende",
+     "en": "Groups, associations and companies"
+    },
+    "testo": {
+     "it": "Un pomeriggio creativo per team, associazioni e amici: un progetto comune e un pezzo da portare a casa.",
+     "en": "A creative afternoon for teams, associations and friends: a shared project and a piece to take home."
+    }
+   },
+   {
+    "id": "macchine",
+    "icona": "◇",
+    "img": "",
+    "titolo": {
+     "it": "Le macchine al lavoro",
+     "en": "The machines at work"
+    },
+    "testo": {
+     "it": "Vedi da vicino le macchine xTool del laboratorio: come tagliano, incidono e stampano, e quale fa per te.",
+     "en": "See the xTool machines in our workshop up close: how they cut, engrave and print, and which one suits you."
+    }
+   }
+  ]
+ },
  "FAQS": [
   [
    {

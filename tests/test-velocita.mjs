@@ -58,5 +58,17 @@ t(/main \.page \*\{-webkit-backdrop-filter:none!important;backdrop-filter:none!i
 const FX = readFileSync('assets/js/effetti-pro.js', 'utf8');
 t(/hero-fuori/.test(FX) && /:root\.hero-fuori \.hmosaico[^{]*\{animation-play-state:paused\}/.test(CSS), 'mosaico e luce in pausa quando l\'apertura non si vede');
 
-console.log(`\n=========== VELOCITÀ: ${ok} passati, ${ko} falliti ===========`);
-if (ko) process.exit(1);
+/* 8. tutte le sezioni nascoste (2026-12-01): su /shop/ la pagina Personalizza
+   e Business scaricavano le loro copertine (86 KB la prima) prima dello Shop */
+import('../assets/js/prerender-engine.js').then(({ lazyFuoriPagina }) => {
+  const prova = lazyFuoriPagina('<main><section class="page active" id="page-a"><img src="a.webp"></section><section class="page" id="page-b"><img src="b.webp"><img fetchpriority="high" src="c.webp"></section></main>');
+  t(/<img src="a\.webp">/.test(prova) && /<img loading="lazy" src="b\.webp">/.test(prova) && /<img fetchpriority="high" src="c\.webp">/.test(prova),
+    'sezioni nascoste: foto «lazy», sezione aperta e foto principali intatte');
+  const SH = readFileSync('shop/index.html', 'utf8');
+  const nasc = SH.slice(0, SH.indexOf('</main>')).split(/<section class="page/).slice(1).filter(x => !x.startsWith(' active'));
+  const fuori = nasc.flatMap(x => [...x.matchAll(/<img(?![^>]*\sloading=)(?![^>]*fetchpriority="high")[^>]*src="([^"]+)"/g)].map(m => m[1]));
+  t(fuori.length === 0, '/shop/: nessuna foto delle sezioni nascoste si scarica', fuori.slice(0, 3).join(', '));
+  console.log(`\n=========== VELOCITÀ: ${ok} passati, ${ko} falliti ===========`);
+  if (ko) process.exit(1);
+});
+

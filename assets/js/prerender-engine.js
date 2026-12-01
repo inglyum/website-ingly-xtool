@@ -96,6 +96,28 @@ export function corpoPagina(pagina, opt = {}){
   return righe.join('\n');
 }
 
+/* Nelle sezioni «.page» che non sono quella attiva, le <img> senza
+   `loading` diventano «lazy»: dentro una sezione nascosta il browser non le
+   scarica finché la sezione non si apre. Restano come sono le foto con
+   fetchpriority="high" (contenuto principale) e quelle già decise. */
+export function lazyFuoriPagina(html){
+  const s = String(html || '');
+  const re = /<section class="page[^"]*" id="page-[^"]+"/g;
+  const inizi = [...s.matchAll(re)].map(m => m.index);
+  if(!inizi.length) return s;
+  const fineMain = s.indexOf('</main>', inizi[inizi.length - 1]);
+  let out = s.slice(0, inizi[0]);
+  inizi.forEach((ini, k) => {
+    const fine = k + 1 < inizi.length ? inizi[k + 1] : (fineMain > ini ? fineMain : s.length);
+    const pezzo = s.slice(ini, fine);
+    const attiva = /^<section class="page active"/.test(pezzo);
+    out += attiva ? pezzo : pezzo.replace(/<img(?![^>]*\sloading=)(?![^>]*fetchpriority="high")\s/g, '<img loading="lazy" ');
+  });
+  const ultima = inizi[inizi.length - 1];
+  const fineUltima = fineMain > ultima ? fineMain : s.length;
+  return out + s.slice(fineUltima);
+}
+
 /* Inserisce contenuto e metadati nel guscio di index.html.
    NON riscrive la pagina: sostituisce solo i punti necessari, così ogni
    modifica futura a index.html (script, stili, struttura) resta valida senza
@@ -119,19 +141,12 @@ export function componi(guscio, opt = {}){
   if(pagina && pagina !== 'home'){
     out = out.replace('class="rs3d-stage__foto" ', 'class="rs3d-stage__foto" loading="lazy" ')
              .replace(/(<img class="rs3d-stage__foto" loading="lazy" [^>]*?) loading="eager" fetchpriority="high"/, '$1');
-    /* Le foto della Home (mosaico, ritratto, xTool: 19 file, ~450 KB) senza
-       «lazy» si scaricavano anche nelle pagine dove la Home è nascosta,
-       rubando banda alla foto principale (misurato su /product/2/). Con
-       «lazy» dentro una sezione nascosta il browser non le chiede finché
-       la Home non si apre davvero. */
-    const ini = out.indexOf('id="page-home"');
-    const fine = ini < 0 ? -1 : out.indexOf('<section class="page', ini);
-    if(ini >= 0 && fine > ini){
-      out = out.slice(0, ini) +
-            out.slice(ini, fine).replace(/<img(?![^>]*\sloading=)(?![^>]*fetchpriority="high")\s/g, '<img loading="lazy" ') +
-            out.slice(fine);
-    }
   }
+  /* Foto delle sezioni nascoste (2026-11-30 la Home, 2026-12-01 tutte): senza
+     «lazy» il browser le scaricava anche quando la sezione non si vede —
+     su /shop/ la copertina degli accessori (86 KB) e le altre della pagina
+     Personalizza/Business, prima delle foto dello Shop. */
+  out = lazyFuoriPagina(out);
 
   /* Una pagina in /product/7/ è due livelli sotto la radice: senza correzione
      tutti i percorsi relativi puntano nel posto sbagliato.

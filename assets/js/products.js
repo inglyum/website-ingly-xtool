@@ -174,6 +174,9 @@ export function titoloBreve(t){
   if(s.length>48&&s.includes(' - ')) s=s.split(' - ')[0].trim();
   return s;
 }
+/* le prime foto dello Shop si chiedono subito solo se lo Shop si vede: su
+   una scheda prodotto la griglia (nascosta) rubava banda alla foto grande */
+const shopAperto=()=>!!document.querySelector('#page-shop.active');
 export function card(x,pos){const a=matArt(x.mat);
   const foto=imgTag(x,typeof pos==='number'?pos:99);
   /* la seconda foto vera del prodotto, se c'è: compare al passaggio del mouse.
@@ -675,7 +678,7 @@ export function renderShop(){
   renderBarraFiltri(res.length);
   renderShopIntro();
   $('resN').textContent=res.length;
-  $('shopGrid').innerHTML=res.length?res.map((x,i)=>card(x,i)).join(''):`<div class="empty">
+  $('shopGrid').innerHTML=res.length?res.map((x,i)=>card(x,shopAperto()?i:99)).join(''):`<div class="empty">
     <div class="empty-ill"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M19 19l-4.3-4.3"/><path d="M7.5 10h5" opacity=".5"/></svg></div>
     <b>${T('empT')}</b>${T('empS')}</div>`;
   renderRV();

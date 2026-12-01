@@ -28,7 +28,7 @@ t(MIN.includes('stickybuy:not([inert])') && MIN.includes('#mm.mobile-menu{backgr
 console.log('\n=== Shop più leggero ===');
 t(/conMouse=typeof matchMedia==='function'&&matchMedia\('\(hover:hover\) and \(pointer:fine\)'\)\.matches/.test(PJ) && /const alt2=conMouse\?/.test(PJ),
   'seconda foto della scheda solo con il mouse (sul telefono non si scarica)');
-t(/pos < 2 \? 'loading="eager" fetchpriority="high"'/.test(UT) && /res\.map\(\(x,i\)=>card\(x,i\)\)/.test(PJ),
+t(/pos < 2 \? 'loading="eager" fetchpriority="high"'/.test(UT) && /res\.map\(\(x,i\)=>card\(x,shopAperto\(\)\?i:99\)\)/.test(PJ),
   'Shop: le prime foto si chiedono subito, le prime due con priorità alta');
 t(!/\.map\(card\)/.test(PJ), 'altre griglie (correlati, raccolte): nessuna priorità alta per errore');
 

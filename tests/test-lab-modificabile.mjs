@@ -28,7 +28,7 @@ check('il sito legge le aree dai dati', /d\.CORSI\.aree/.test(ui));
 check('foto dei materiali anche dalla galleria', /const file = String\(m\.img \|\| \(g && g\.src\) \|\| ''\)/.test(ui));
 check('riquadro fisso: le archiviate spariscono', /nascondiArchiviate\(d\);/.test(ui));
 const admin = readFileSync('admin.html', 'utf8');
-check('Admin: schede chiare per foto/aggiungi/rimuovi', admin.includes('📸 Macchine xTool: foto, aggiungi, rimuovi') && admin.includes('📸 Materiali: foto, aggiungi, rimuovi') && admin.includes('data-labtab="aree"'));
+check('Admin: schede chiare per foto/aggiungi/rimuovi', admin.includes('📸 Macchine xTool: foto, aggiungi, rimuovi') && admin.includes('🧱 Materiali: foto, testi, aggiungi, rimuovi') && admin.includes('🧩 Materiali: scheda completa (avanzate)') && admin.includes('data-labtab="aree"'));
 check('Admin: editor delle aree Academy', /function labAree\(B\)/.test(admin) && /if\(LABTAB==='aree'\)return labAree\(B\);/.test(admin));
 check('Admin: testi del metodo «TU + INGLY»', admin.includes('data-b="CONFIG.heroMetodo.passi.2.testo.en"'));
 check('nessuna nota interna «[DA CONFERMARE]» visibile ai clienti', !readFileSync('index.html', 'utf8').includes('[DA CONFERMARE]'));

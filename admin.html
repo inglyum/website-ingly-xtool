@@ -375,6 +375,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   <!-- ============ DASHBOARD ============ -->
   <section class="view" id="v-dash">
     <div id="dashBloccanti"></div>
+    <!-- «Cosa vuoi cambiare oggi?»: ogni parte del sito, visiva (assets/js/admin/hub-sito.js) -->
+    <div id="dashSito"></div>
     <div class="dash" id="dashCards"></div>
     <!-- MAISON LIVE DASHBOARD: all preview media and counts are drawn from the current draft. -->
     <div id="maisonAdminDashboard" class="maison-admin-overview" aria-label="Studio visuale INGLY">
@@ -449,12 +451,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <select id="pCatF"></select>
       <select id="pStatusF">
         <option value="">Tutti i prodotti</option>
+        <option value="online" selected>Online nello Shop</option>
+        <option value="offline">Non visibili sul sito</option>
         <option value="nofoto">Senza foto</option>
         <option value="nodesc">Senza descrizione</option>
         <option value="hidden">Nascosti</option>
         <option value="hero">In evidenza</option>
       </select>
       <span id="pCount" class="hint" style="align-self:center;white-space:nowrap"></span>
+      <div class="pvista" role="group" aria-label="Come vedere i prodotti"><button type="button" class="btn sm" data-pvista="griglia" title="Come nello Shop, con le foto">▦ Vetrina</button><button type="button" class="btn sm" data-pvista="tabella" title="Tabella compatta">☰ Tabella</button></div>
       <button class="btn" id="pBatchAi" title="Genera descrizioni AI per tutti i prodotti senza descrizione">✨ Batch AI</button>
       <button class="btn pri" id="pNew">➕ Nuovo prodotto</button>
     </div>
@@ -471,7 +476,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <button class="btn sm ok" id="bulkRun">Esegui</button>
       <button class="btn sm" id="bulkDesel" style="margin-left:auto">Deseleziona</button>
     </div>
-    <div class="card" style="padding:8px 12px;overflow-x:auto"><table id="pTable" style="min-width:700px"></table></div>
+    <div id="pStato" class="pstato" aria-live="polite"></div>
+    <div id="pGrid" class="pgriglia"></div>
+    <div class="card" id="pTableCard" style="padding:8px 12px;overflow-x:auto"><table id="pTable" style="min-width:700px"></table></div>
     <!-- Batch AI modal (invisibile di default) -->
     <div id="batchAiBox" style="display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);align-items:center;justify-content:center">
       <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 32px;width:min(500px,90vw);position:relative">
@@ -547,7 +554,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   </section>
 
   <!-- ============ MEDIA ============ -->
+  <!-- ============ IMMAGINI DEL SITO: ogni immagine al suo posto (assets/js/admin/mappa-immagini.js) ============ -->
+  <section class="view" id="v-mappa"></section>
+
   <section class="view" id="v-media">
+    <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:var(--laser)"><div style="flex:1 1 260px"><b>🗺 Vuoi vedere ogni immagine al suo posto?</b><div class="hint">In «Immagini del sito» trovi Home, menu, prodotti, categorie e tutto il resto con la foto attuale: la cambi con un clic o trascinandoci sopra un file.</div></div><button type="button" class="btn pri" data-go="mappa">Apri «Immagini del sito» →</button></div>
     <div class="card"><h3>📥 Carica immagini <span class="chip laser sp">compressione automatica → WEBP</span></h3>
       <p class="hint" style="line-height:1.65;margin:6px 0 16px">
         <b>Centro immagini INGLY:</b> puoi sostituire in un clic i visual dimostrativi di Home, prodotti,
@@ -1104,8 +1115,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <!-- ============ TESTI ============ -->
   <section class="view" id="v-texts">
-    <div class="searchrow"><input type="text" id="tSearch" placeholder="Cerca testo o chiave…"><span class="chip" id="tCount"></span></div>
-    <div class="card" style="padding:8px 12px"><table id="tTable"></table></div>
+    <div class="card" style="margin-bottom:12px"><h3>✍️ Testi del sito</h3>
+      <p class="hint">Tutte le scritte del sito (menu, pulsanti, titoli, messaggi), divise per zona. Scrivi l'italiano a sinistra e l'inglese a destra: il sito usa la lingua scelta dal visitatore. Per testi lunghi delle pagine prodotto usa la scheda del prodotto. Tutto resta in bozza fino a <b>Pubblica</b>.</p></div>
+    <div class="searchrow"><input type="text" id="tSearch" placeholder="Cerca una scritta, es. «Scopri lo Shop» o «preventivo»…"><span class="chip" id="tCount"></span></div>
+    <div id="tZone"></div>
+    <table id="tTable" hidden></table>
   </section>
 
   <!-- ============ FAQ & RECENSIONI ============ -->
@@ -2201,7 +2215,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
- ['Pagine del sito',[['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
+ ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧪','Lab: materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
 /* Telefono: il menu laterale diventa un pannello che si apre con «☰ Menu»,
@@ -2307,6 +2321,8 @@ function go(v){
  $('vtitle').textContent=TITLES[v]||'';
  const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
+/* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
+document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 $('goPub').onclick=()=>go('pub');
 /* ANTEPRIMA: apre il sito reale usando i dati in bozza (sessionStorage, solo per te) */
@@ -2406,7 +2422,9 @@ function renderMaisonAdminDashboard(){
 
 function renderDash(){
  const P=S.P||[],dig=(S.DIGI&&S.DIGI.bundle)||[],port=(S.C&&S.C.PORT)||[];
- const vis=P.filter(p=>!p.hidden).length;
+ /* «online» = quelli che lo Shop mostra davvero (stessa regola del sito) */
+ const VISP=window.CATALOGO_MOD&&typeof visibilitaProdotti==='function'?visibilitaProdotti():null;
+ const vis=VISP?[...VISP.values()].filter(x=>x.online).length:P.filter(p=>!p.hidden).length;
  const noPhoto=P.filter(fotoProdottoMancante).length;
  const noDesc=P.filter(p=>!p.desc||!p.desc.it||!p.desc.it.trim()).length;
  const heroN=(S.CONFIG&&S.CONFIG.heroFeatured&&S.CONFIG.heroFeatured.length)||0;
@@ -2415,7 +2433,7 @@ function renderDash(){
  const pend=pending();
  renderMaisonAdminDashboard();
  $('dashCards').innerHTML=[
-  {t:'Prodotti attivi',v:vis,tot:P.length,c:'b'},
+  {t:VISP?'Online nello Shop':'Prodotti attivi',v:vis,tot:P.length,c:'b'},
   {t:'Senza foto',v:noPhoto,c:noPhoto?'w':'g'},
   {t:'Senza descrizione',v:noDesc,c:noDesc?'w':'g'},
   {t:'In evidenza (hero)',v:heroN,c:''},
@@ -2487,13 +2505,18 @@ function renderBloccanti(){
      d:'Ragione sociale, P.IVA e quantità finiscono nella stessa casella di tutto il resto: le richieste che valgono di più sono le più facili da perdere.',
      b:'Separa', go:'contacts'});
 
- /* 2. un prodotto in vetrina senza foto non vende e non entra nei feed */
- if(senzaFoto.length)
-   v.push({g:senzaFoto.length>visibili.length/3?'grave':'medio',
-     t:senzaFoto.length+' prodott'+(senzaFoto.length===1?'o':'i')+' in vetrina senz'+(senzaFoto.length===1?'a':'e')+' foto',
-     d:'Su '+visibili.length+' visibili. Mostrano un segnaposto: chi guarda non compra, e Google Shopping li rifiuta.'
-        +(REPO_IMG?'':' Conteggio basato sui dati: esegui «Scansiona repository» nella Media Library per quello esatto.'),
-     b:'Carica le foto', go:'media'});
+ /* 2. prodotti che il sito NASCONDE perché senza foto (stessa regola dello
+    Shop, visibilitaProdotti). Prima diceva «9 in vetrina con un segnaposto»:
+    in vetrina il sito non li mostra proprio, e i numeri non tornavano. */
+ const VISD=typeof visibilitaProdotti==='function'?visibilitaProdotti():null;
+ const regolaSito=!!(VISD&&window.CATALOGO_MOD); /* il modulo arriva poco dopo l'avvio */
+ const nascostiFoto=regolaSito?(S.P||[]).filter(p=>(VISD.get(p.id)||{}).motivo==='Manca la foto'):senzaFoto;
+ const onlineD=regolaSito?[...VISD.values()].filter(x=>x.online).length:visibili.length;
+ if(nascostiFoto.length)
+   v.push({g:nascostiFoto.length>onlineD?'grave':'medio',
+     t:nascostiFoto.length+' prodott'+(nascostiFoto.length===1?'o':'i')+' non si ved'+(nascostiFoto.length===1?'e':'ono')+' perché senza foto',
+     d:'Oggi nello Shop ce ne sono '+onlineD+'. Appena carichi la foto principale, il prodotto compare da solo.',
+     b:'Vedi quali', go:'prod', filtro:'offline'});
 
  if(senzaDesc.length)
    v.push({g:'medio', t:senzaDesc.length+' prodott'+(senzaDesc.length===1?'o':'i')+' senza descrizione',
@@ -2532,7 +2555,7 @@ function renderBloccanti(){
       <b>${esc(x.t)}</b>
       <div class="hint" style="margin-top:2px">${esc(x.d)}</div>
     </div>
-    <button class="btn sm ${x.g==='grave'?'pri':''}" data-go="${x.go}">${esc(x.b)} →</button>
+    <button class="btn sm ${x.g==='grave'?'pri':''}" data-go="${x.go}"${x.filtro?' data-pfiltro="'+esc(x.filtro)+'"':''}>${esc(x.b)} →</button>
   </div>`).join('')}
  </div>`;
 }
@@ -2763,7 +2786,20 @@ function renderSfondi(){
 function catOptions(sel){return (S.CATS||[]).map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.ic)} ${esc(c.n.it)}</option>`).join('')}
 function subOptions(catId,sel){const c=(S.CATS||[]).find(x=>x.id===catId);return (c?c.sub:[]).map((s,i)=>`<option value="${i+1}"${(i+1)===+sel?' selected':''}>${i+1} · ${esc(s.it)}</option>`).join('')}
 function prodImgSrc(p){const st=MEDIA.find(m=>m.path===(p.img||'img/'+p.id+'.webp'));if(st)return st.url;return (LOADED_FROM==='GitHub'?LIVE():'')+(p.img||'img/'+p.id+'.webp')}
+/* Quali prodotti si vedono DAVVERO nello Shop (stessa regola del sito,
+   catalogo-stato.js → visibilita) e perché gli altri no. */
+function visibilitaProdotti(){
+ try{if(window.CATALOGO_MOD&&window.CATALOGO_MOD.visibilita)return window.CATALOGO_MOD.visibilita({P:S.P,CATS:S.CATS,CONFIG:S.CONFIG,MV:(S.C&&S.C.MV)||{}})}catch(e){console.warn('[Admin] visibilità',e)}
+ return new Map((S.P||[]).map(p=>[p.id,{online:!p.hidden,motivo:p.hidden?'Nascosto da te':'Online nello Shop'}]))}
+const pVista=()=>{try{return localStorage.getItem('adm_prod_vista')||'griglia'}catch(_){return 'griglia'}};
 function renderProd(){
+ const VIS=visibilitaProdotti();
+ const nOn=[...VIS.values()].filter(v=>v.online).length,nOff=VIS.size-nOn;
+ const fsel=$('pStatusF');if(fsel){const o1=fsel.querySelector('option[value="online"]'),o2=fsel.querySelector('option[value="offline"]');if(o1)o1.textContent='Online nello Shop ('+nOn+')';if(o2)o2.textContent='Non visibili sul sito ('+nOff+')'}
+ const ps=$('pStato');if(ps)ps.innerHTML=`<button type="button" class="pstato-b ok${(fsel&&fsel.value)==='online'?' on':''}" data-pfilt="online"><b>${nOn}</b> online nello Shop</button><button type="button" class="pstato-b off${(fsel&&fsel.value)==='offline'?' on':''}" data-pfilt="offline"><b>${nOff}</b> non visibili sul sito</button><button type="button" class="pstato-b${!(fsel&&fsel.value)?' on':''}" data-pfilt=""><b>${(S.P||[]).length}</b> in tutto</button><span class="hint">I prodotti senza foto restano nascosti dal sito finché non carichi la foto principale.</span>`;
+ document.querySelectorAll('[data-pfilt]').forEach(b=>b.onclick=()=>{if(fsel){fsel.value=b.dataset.pfilt;renderProd()}});
+ const vista=pVista();
+ document.querySelectorAll('[data-pvista]').forEach(b=>{b.classList.toggle('pri',b.dataset.pvista===vista);b.setAttribute('aria-pressed',String(b.dataset.pvista===vista));b.onclick=()=>{try{localStorage.setItem('adm_prod_vista',b.dataset.pvista)}catch(_){}renderProd()}});
  const categoriaSelezionata=$('pCatF').value;
  $('pCatF').innerHTML='<option value="">Tutte le categorie</option>'+catOptions();
  if([...$('pCatF').options].some(o=>o.value===categoriaSelezionata))$('pCatF').value=categoriaSelezionata;
@@ -2773,6 +2809,8 @@ function renderProd(){
  let rows=(S.P||[]).filter(p=>{
   if(cf&&p.cat!==cf)return false;
   if(q&&!(p.n.it+' '+p.n.en+' '+p.id).toLowerCase().includes(q))return false;
+  if(sf==='online')return !!(VIS.get(p.id)||{}).online;
+  if(sf==='offline')return !(VIS.get(p.id)||{online:true}).online;
   if(sf==='nofoto')return fotoProdottoMancante(p);
   if(sf==='nodesc')return !p.desc||!p.desc.it||p.desc.it.trim()==='';
   if(sf==='hidden')return !!p.hidden;
@@ -2781,6 +2819,20 @@ function renderProd(){
  });
  const tot=S.P?S.P.length:0;
  const pc=$('pCount');if(pc)pc.textContent=rows.length===tot?`${tot} prodotti`:`${rows.length} / ${tot}`;
+ const grid=$('pGrid'),tcard=$('pTableCard');
+ if(grid&&tcard){grid.style.display=vista==='griglia'?'':'none';tcard.style.display=vista==='griglia'?'none':'';}
+ if(grid&&vista==='griglia'){
+  grid.innerHTML=rows.map(p=>{const v=VIS.get(p.id)||{};const foto=!fotoProdottoMancante(p);const cat=(S.CATS||[]).find(c=>c.id===p.cat);const hero=(S.CONFIG.heroFeatured||[]).includes(p.id);
+   return `<article class="pcarta${v.online?'':' off'}" data-pid="${p.id}">
+    <button type="button" class="pcarta-foto" data-edit="${p.id}" aria-label="Modifica ${esc(p.n.it)}">${foto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" onerror="this.style.opacity=.15">`:`<span class="pcarta-vuota"><span>${esc(p.icon||'📷')}</span>Manca la foto<small>Clicca per caricarla</small></span>`}
+     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}</button>
+    <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">€${p.price}</span></div>
+     <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
+   </article>`}).join('')||'<div class="card"><p class="hint">Nessun prodotto con questi filtri.</p></div>';
+  grid.querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();editProd(+b.dataset.edit)});
+  grid.querySelectorAll('[data-ptoggle]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=(S.P||[]).find(x=>x.id===+b.dataset.ptoggle);if(!p)return;p.hidden=!p.hidden;markDirty();renderProd();toast(p.hidden?`#${p.id} nascosto dal sito`:`#${p.id} di nuovo visibile${fotoProdottoMancante(p)?' — ma senza foto il sito lo tiene nascosto':''}`)});
+  grid.querySelectorAll('[data-phero]').forEach(b=>b.onclick=e=>{e.stopPropagation();const pid=+b.dataset.phero;S.CONFIG.heroFeatured=S.CONFIG.heroFeatured||[];const i=S.CONFIG.heroFeatured.indexOf(pid);if(i>=0)S.CONFIG.heroFeatured.splice(i,1);else S.CONFIG.heroFeatured.push(pid);markDirty();renderProd()});
+ }
  $('pTable').innerHTML=`<tr>
   <th style="width:28px" title="Trascina per riordinare">⠿</th>
   <th style="width:28px"><input type="checkbox" id="pSelAll" title="Seleziona tutti" style="width:auto;cursor:pointer"></th>
@@ -2804,9 +2856,9 @@ function renderProd(){
   return `<tr class="rowc" data-pid="${p.id}" draggable="true"${sel?' style="background:rgba(245,217,78,.06)"':''}>
    <td style="cursor:grab;color:var(--mut);text-align:center">⠿</td>
    <td style="text-align:center"><input type="checkbox" class="psel-cb" data-id="${p.id}" ${sel?'checked':''} style="width:auto;cursor:pointer"></td>
-   <td style="font-size:18px;text-align:center">${esc(p.icon||'')}</td>
+   <td style="text-align:center">${hasPhoto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" style="width:38px;height:38px;object-fit:cover;border-radius:8px;display:block" onerror="this.replaceWith(document.createTextNode('${esc(p.icon||'·')}'))">`:`<span style="font-size:18px">${esc(p.icon||'')}</span>`}</td>
    <td class="mono" style="color:var(--soft)">${p.id}</td>
-   <td><b>${esc(p.n.it)}</b>${p.hidden?'<span class="chip warn" style="margin-left:6px;font-size:10px">nascosto</span>':''}</td>
+   <td><b>${esc(p.n.it)}</b>${(()=>{const v=VIS.get(p.id)||{};return v.online?'<span class="chip ok" style="margin-left:6px;font-size:10px">online</span>':'<span class="chip warn" style="margin-left:6px;font-size:10px">'+esc(v.motivo||'non visibile')+'</span>'})()}</td>
    <td class="hint" style="font-size:12px">${cat?esc(cat.ic)+' '+esc(cat.n.it):esc(p.cat)}</td>
    <td style="font-weight:600" title="Doppio click per modificare il prezzo"><span class="qprice" data-qid="${p.id}">€${p.price}</span></td>
    <td class="hint" style="font-size:12px">${esc(p.mat||'')}</td>
@@ -2941,6 +2993,22 @@ $('pNew').onclick=()=>{const id=Math.max(0,...(S.P||[]).map(p=>p.id))+1;
 function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  const gal=(p.gallery||[]);
  modal(`<h3>✎ Prodotto <span class="mono">#${p.id}</span></h3>
+  ${(()=>{const v=visibilitaProdotti().get(p.id)||{};return `<div class="ep-stato ${v.online?'ok':'off'}">${v.online?'● Online nello Shop':'○ Non visibile sul sito: <b>'+esc(v.motivo||'')+'</b>'+(v.motivo==='Manca la foto'?' — carica la foto principale qui sotto e ricompare.':v.motivo==='Nascosto da te'?' — togli la spunta «Prodotto nascosto» più in basso.':'')}${v.online?` <a href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener">↗ Vedi sul sito</a>`:''}</div>`})()}
+  <h3 style="font-size:14px;margin:6px 0 4px">🖼 Foto del prodotto</h3>
+  <div class="hint" style="margin-bottom:8px">La <b>foto principale</b> è quella mostrata nel catalogo. Le immagini della <b>gallery</b>
+   appaiono come miniature nella pagina prodotto: dettagli, altre prospettive, varianti di colore. Puoi caricarne quante vuoi.</div>
+  <label>Foto principale</label>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <div style="width:150px;height:150px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1122;flex:0 0 150px">
+    <img id="ep_mainimg" src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.opacity=.15"></div>
+   <button class="btn" id="ep_up">📷 Carica foto</button>
+   <button class="btn" id="ep_lib">🗂 Scegli dalla libreria</button>
+   <button class="btn" id="ep_galup">➕ Aggiungi alla gallery</button>
+   <span class="hint mono">${esc(p.img||'img/'+p.id+'.webp')}</span>
+  </div>
+  <label>Gallery — ${gal.length} ${gal.length===1?'immagine':'immagini'} <span class="hint">(usa le frecce per riordinare)</span></label><div class="gal" id="ep_gal">${gal.map((g,i)=>`<div class="g"><img src="${esc((LOADED_FROM==='GitHub'&&!hasStaged(g)?LIVE():''))+esc(g)}" onerror="this.style.opacity=.2"><button type="button" class="x" data-gx="${i}" aria-label="Rimuovi immagine ${i+1} dalla gallery">✕</button><div class="mv"><button type="button" data-gm="${i},-1" aria-label="Sposta foto ${i+1} indietro" ${i===0?'disabled':''}>←</button><button type="button" data-gm="${i},1" aria-label="Sposta foto ${i+1} avanti" ${i===gal.length-1?'disabled':''}>→</button></div></div>`).join('')||'<span class="hint">Nessuna — aggiungi dalla Media Library («Gallery»)</span>'}</div>
+  <hr class="hr">
+
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
   <div class="row c3"><div><label>Categoria</label><select id="ep_cat">${catOptions(p.cat)}</select></div><div><label>Sottocategoria</label><select id="ep_sub">${subOptions(p.cat,p.sub)}</select></div><div><label>Icona</label><input type="text" id="ep_icon" class="emoji-in" value="${esc(p.icon||'')}"></div></div>
   <div class="row c3"><div><label>Prezzo €</label><input type="number" id="ep_price" value="${p.price}" step="0.5"></div><div><label>Materiale</label><select id="ep_mat">${Object.keys(S.C.MAT_ART||{}).filter(k=>k!=='File').map(m=>`<option${m===p.mat?' selected':''}>${esc(m)}</option>`).join('')}${(S.C.MAT_ART&&S.C.MAT_ART[p.mat])?'':`<option selected>${esc(p.mat||'')}</option>`}</select></div><div><label>Giorni produzione</label><input type="number" id="ep_prod" value="${p.prod||3}"></div></div>
@@ -2974,19 +3042,6 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   </div>
   <div id="ep_rellist" style="margin-top:6px">${(p.rel||[]).map((rid,k)=>{const rp=(S.P||[]).find(x=>x.id===rid);
     return `<span class="chip" style="margin:0 6px 6px 0">${rp?esc(rp.n.it):'#'+rid} <button class="btn sm err" data-relx="${k}" style="padding:0 6px;margin-left:4px">✕</button></span>`}).join('')||'<span class="hint">Nessuno: il sito riempie da solo con prodotti simili.</span>'}</div>
-  <hr class="hr"><h3 style="font-size:14px;margin:2px 0 4px">🖼 Immagini del prodotto</h3>
-  <div class="hint" style="margin-bottom:8px">La <b>foto principale</b> è quella mostrata nel catalogo. Le immagini della <b>gallery</b>
-   appaiono come miniature nella pagina prodotto: dettagli, altre prospettive, varianti di colore. Puoi caricarne quante vuoi.</div>
-  <label>Foto principale</label>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <div style="width:92px;height:92px;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#0d1122;flex:0 0 92px">
-    <img id="ep_mainimg" src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.opacity=.15"></div>
-   <button class="btn" id="ep_up">📷 Carica foto</button>
-   <button class="btn" id="ep_lib">🗂 Scegli dalla libreria</button>
-   <button class="btn" id="ep_galup">➕ Aggiungi alla gallery</button>
-   <span class="hint mono">${esc(p.img||'img/'+p.id+'.webp')}</span>
-  </div>
-  <label>Gallery — ${gal.length} ${gal.length===1?'immagine':'immagini'} <span class="hint">(usa le frecce per riordinare)</span></label><div class="gal" id="ep_gal">${gal.map((g,i)=>`<div class="g"><img src="${esc((LOADED_FROM==='GitHub'&&!hasStaged(g)?LIVE():''))+esc(g)}" onerror="this.style.opacity=.2"><button type="button" class="x" data-gx="${i}" aria-label="Rimuovi immagine ${i+1} dalla gallery">✕</button><div class="mv"><button type="button" data-gm="${i},-1" aria-label="Sposta foto ${i+1} indietro" ${i===0?'disabled':''}>←</button><button type="button" data-gm="${i},1" aria-label="Sposta foto ${i+1} avanti" ${i===gal.length-1?'disabled':''}>→</button></div></div>`).join('')||'<span class="hint">Nessuna — aggiungi dalla Media Library («Gallery»)</span>'}</div>
   <hr class="hr">
   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px">
    <input type="checkbox" id="ep_hidden" style="width:18px;height:18px;accent-color:var(--err)" ${p.hidden?'checked':''}>
@@ -3099,7 +3154,10 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  document.querySelectorAll('[data-relx]').forEach(b=>b.onclick=()=>{
   gatherFields();p.rel.splice(+b.dataset.relx,1);
   if(!p.rel.length)delete p.rel;markDirty();editProd(id)});
- $('ep_up').onclick=()=>pickImage('img/'+p.id,path=>{gatherFields();if(path!=='img/'+p.id+'.webp')p.img=path;else delete p.img;markDirty();editProd(id)},'prodotto');
+ /* p.img sempre scritto (2026-12-01): il sito in «vetrina» mostra solo i
+    prodotti con la foto dichiarata in p.img; cancellarlo faceva SPARIRE dallo
+    Shop il prodotto appena fotografato (tests/test-mappa-immagini.mjs) */
+ $('ep_up').onclick=()=>pickImage('img/'+p.id,path=>{gatherFields();p.img=path;markDirty();editProd(id)},'prodotto');
  $('ep_galup').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
   inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;
    gatherFields();p.gallery=p.gallery||[];toast('Elaboro '+files.length+' immagini…');let ok=0;
@@ -3659,24 +3717,18 @@ $('mCancel').onclick=()=>{STAGE_TMP=[];$('mAssign').style.display='none'};
 async function addToGallery(p,proc){p.gallery=p.gallery||[];let n=1,path;
  do{path='img/'+p.id+'-g'+n+'.'+proc.ext;n++}while(p.gallery.includes(path)||MEDIA.some(m=>m.path===path)||(mediaInventory()||[]).includes(path.slice(4)));
  await stageFile(path,proc);p.gallery.push(path);return path}
-$('mDoAssign').onclick=async()=>{
- const overwrites=STAGE_TMP.filter(s=>{
-  if(!s.dest?.startsWith('p:')||!['main','both'].includes(s.slot||'main'))return false;
-  const path='img/'+s.dest.slice(2)+'.'+s.proc.ext;
-  return (mediaInventory()||[]).includes(path.slice(4)) || MEDIA.some(m=>m.path===path);
- });
- const matches=STAGE_TMP.filter(s=>s.auto&&s.dest?.startsWith('p:'));
- if((overwrites.length||matches.length)&&!confirm(
-  (overwrites.length?'Attenzione: '+overwrites.length+' fotografie esistenti verranno sostituite.\\n':'')+
-  (matches.length?'Associazioni suggerite dal nome: '+matches.length+'. Confermi la corrispondenza visiva?\\n':'')+
-  'Le modifiche resteranno in bozza finché non premi Pubblica. Procedere?'))return;
- let n=0;
- for(const s of STAGE_TMP){const dest=s.dest||'free',slot=s.slot||'main';
-  if(dest.startsWith('p:')){const p=S.P.find(x=>x.id===+dest.slice(2));if(!p)continue;
+/* Applica UNA immagine elaborata alla sua destinazione (prodotto, categoria,
+   portfolio, materiale, macchina, digitale, corso, hero, chi siamo, libreria).
+   Usata dal caricamento della Media Library e dalla mappa «Immagini del sito»
+   (assets/js/admin/mappa-immagini.js): una sola logica, nessuna copia.
+   Restituisce false se l'elemento di destinazione non esiste più. */
+async function applicaDestinazione(s){const dest=s.dest||'free',slot=s.slot||'main';
+
+  if(dest.startsWith('p:')){const p=S.P.find(x=>x.id===+dest.slice(2));if(!p)return false;
    if(slot==='main'||slot==='both'){const path='img/'+p.id+'.'+s.proc.ext;await stageWithVariants(path,s.proc);
-    if(s.proc.ext!=='webp')p.img=path;else delete p.img}
+    p.img=path} /* sempre: senza p.img il sito in «vetrina» nasconde il prodotto */
    if(slot==='gal'||slot==='both')await addToGallery(p,s.proc);
-  }else if(dest.startsWith('c:')){const cat=S.CATS.find(x=>x.id===dest.slice(2));if(!cat)continue;
+  }else if(dest.startsWith('c:')){const cat=S.CATS.find(x=>x.id===dest.slice(2));if(!cat)return false;
    const path='img/cat-'+cat.id+'.'+s.proc.ext;await stageWithVariants(path,s.proc);
    const {recordOwnerUpload}=await import('./assets/js/admin/media-provenance.mjs');
    recordOwnerUpload(cat,path,{type:'Categoria'});
@@ -3690,28 +3742,28 @@ $('mDoAssign').onclick=async()=>{
    S.C.PORT.push(t);
    const i=S.C.PORT.length-1;
    const path='img/port-'+(i+1)+'.'+s.proc.ext;await stageWithVariants(path,s.proc);t[3]=path;
-  }else if(dest.startsWith('t:')){const i=+dest.slice(2),t=S.C.PORT[i];if(!t)continue;
+  }else if(dest.startsWith('t:')){const i=+dest.slice(2),t=S.C.PORT[i];if(!t)return false;
    const path='img/port-'+(i+1)+'.'+s.proc.ext;await stageWithVariants(path,s.proc);t[3]=path;
   }else if(dest.startsWith('m:')){
-   const mat=(S.MAT&&S.MAT.materiali||[]).find(x=>x.id===dest.slice(2));if(!mat)continue;
+   const mat=(S.MAT&&S.MAT.materiali||[]).find(x=>x.id===dest.slice(2));if(!mat)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    const {recordOwnerUpload}=await import('./assets/js/admin/media-provenance.mjs');
    recordOwnerUpload(mat,path,{type:'Materiale'});
   }else if(dest.startsWith('x:')){
-   const machine=(S.IMGMAC&&S.IMGMAC.macchine||[]).find(x=>x.id===dest.slice(2));if(!machine)continue;
+   const machine=(S.IMGMAC&&S.IMGMAC.macchine||[]).find(x=>x.id===dest.slice(2));if(!machine)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    machine.file=path;machine.tipoAsset='ingly-original';machine.assetKind='ingly-original';
    machine.sostituibile=true;machine.replaceable=true;machine.immagineRemotaVerificata=false;
    machine.licenza={stato:'consentito',titolare:'INGLY DESIGN',prova:'Immagine caricata dal titolare tramite Media Library'};
    machine.alt={it:machine.modello+' — foto caricata da INGLY DESIGN',en:machine.modello+' — photo provided by INGLY DESIGN'};
   }else if(dest.startsWith('d:')){
-   const dig=(S.DIGI&&S.DIGI.bundle||[]).find(x=>String(x.id)===dest.slice(2));if(!dig)continue;
+   const dig=(S.DIGI&&S.DIGI.bundle||[]).find(x=>String(x.id)===dest.slice(2));if(!dig)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    dig.img=path;dig.assetKind='ingly-original';dig.replaceable=true;
    dig.altIT='Anteprima grafica del file '+(dig.n?.it||dig.id);
    dig.altEN='Digital file preview '+(dig.n?.en||dig.id);
   }else if(dest.startsWith('a:')){
-   const c=(S.COR&&S.COR.corsi||[]).find(x=>String(x.id)===dest.slice(2));if(!c)continue;
+   const c=(S.COR&&S.COR.corsi||[]).find(x=>String(x.id)===dest.slice(2));if(!c)return false;
    const path=MEDIA_DEST.percorso(dest,{ext:s.proc.ext});await stageWithVariants(path,s.proc);
    c.img=path;c.assetKind='ingly-original';c.replaceable=true;
   }else if(dest==='hero'){
@@ -3727,6 +3779,20 @@ $('mDoAssign').onclick=async()=>{
       «→ img/…» mostrata prima di premere direbbe una bugia */
    const path=MEDIA_DEST.percorso('free',{ext:s.proc.ext,nomeFile:s.name,occupati:MEDIA.map(m=>m.path)});
    await stageFile(path,s.proc)}
+ return true}
+$('mDoAssign').onclick=async()=>{
+ const overwrites=STAGE_TMP.filter(s=>{
+  if(!s.dest?.startsWith('p:')||!['main','both'].includes(s.slot||'main'))return false;
+  const path='img/'+s.dest.slice(2)+'.'+s.proc.ext;
+  return (mediaInventory()||[]).includes(path.slice(4)) || MEDIA.some(m=>m.path===path);
+ });
+ const matches=STAGE_TMP.filter(s=>s.auto&&s.dest?.startsWith('p:'));
+ if((overwrites.length||matches.length)&&!confirm(
+  (overwrites.length?'Attenzione: '+overwrites.length+' fotografie esistenti verranno sostituite.\\n':'')+
+  (matches.length?'Associazioni suggerite dal nome: '+matches.length+'. Confermi la corrispondenza visiva?\\n':'')+
+  'Le modifiche resteranno in bozza finché non premi Pubblica. Procedere?'))return;
+ let n=0;
+ for(const s of STAGE_TMP){if(!(await applicaDestinazione(s)))continue;
   n++}
  STAGE_TMP=[];$('mAssign').style.display='none';markDirty();renderMedia();
  toast(n+' immagini assegnate ✔ — sono nella coda di pubblicazione')};
@@ -5018,8 +5084,9 @@ async function renderMenuImg(){
  const box=$('menuImgCard');if(!box)return;
  if(!NAVIA){try{NAVIA=await import('./assets/js/nav-ia.js')}catch(e){box.innerHTML='<h3>🧭 Immagini del menu</h3><p class="hint">Non disponibile: ricarica la pagina.</p>';return}}
  const C=S.CONFIG;if(!C)return;
- if(!C.menuImmagini||typeof C.menuImmagini!=='object')C.menuImmagini={};
- const M=C.menuImmagini;
+ /* in lettura non si crea nulla (prima aprire «Temi» segnava 1 modifica in bozza) */
+ const M=(C.menuImmagini&&typeof C.menuImmagini==='object')?C.menuImmagini:{};
+ const scrivi=()=>{if(C.menuImmagini!==M)C.menuImmagini=M};
  const src=p=>{const st=MEDIA.find(m=>m.path===p);return st?st.url:(LOADED_FROM==='GitHub'?LIVE():'')+p};
  const ok=p=>/^img\/[\w\-./]+\.(webp|jpe?g|png)$/i.test(p)&&!p.includes('..');
  box.innerHTML='<h3>🧭 Immagini del menu</h3>'+
@@ -5033,8 +5100,8 @@ async function renderMenuImg(){
   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn sm" id="menuImgMedia">🖼 Apri Media Library</button></div>'+
   '<p class="hint" id="menuImgMsg" style="margin-top:8px">Le modifiche diventano pubbliche quando pubblichi.</p>';
  box.querySelectorAll('[data-menu-img]').forEach(el=>{el.onchange=()=>{const v=el.value.trim().replace(/^\/+/,'');if(v&&!ok(v)){$('menuImgMsg').textContent='Percorso non valido: usa una foto della Media Library, es. img/port-1.webp';el.style.borderColor='#e5484d';return}
-  if(v)M[el.dataset.menuImg]=v;else delete M[el.dataset.menuImg];markDirty();renderMenuImg()}});
- box.querySelectorAll('[data-menu-reset]').forEach(b=>{b.onclick=()=>{delete M[b.dataset.menuReset];markDirty();renderMenuImg()}});
+  if(v)M[el.dataset.menuImg]=v;else delete M[el.dataset.menuImg];scrivi();markDirty();renderMenuImg()}});
+ box.querySelectorAll('[data-menu-reset]').forEach(b=>{b.onclick=()=>{delete M[b.dataset.menuReset];scrivi();markDirty();renderMenuImg()}});
  $('menuImgMedia').onclick=()=>go('media');
 }
 /* ===== MOSAICO FOTO DELLA HOME =====
@@ -5604,9 +5671,18 @@ $('shNew').onclick=()=>{
 
 /* ================== TESTI ================== */
 function renderTexts(){const q=($('tSearch').value||'').toLowerCase();const keys=Object.keys(S.D.it||{});
- const show=keys.filter(k=>!q||k.toLowerCase().includes(q)||String(S.D.it[k]).toLowerCase().includes(q)||String(S.D.en[k]||'').toLowerCase().includes(q));
+ const TZ=window.TESTI_ZONE;
+ const vis=k=>TZ?TZ.testoVisibile(S.D.it[k]):String(S.D.it[k]||'');
+ const show=keys.filter(k=>!q||k.toLowerCase().includes(q)||vis(k).toLowerCase().includes(q)||String(S.D.en[k]||'').toLowerCase().includes(q));
  $('tCount').textContent=show.length+' / '+keys.length+' testi';
- $('tTable').innerHTML='<tr><th style="width:130px">Chiave</th><th>Italiano</th><th>English</th></tr>'+show.slice(0,300).map(k=>`<tr><td class="mono">${esc(k)}</td><td><textarea data-tk="it,${esc(k)}" style="min-height:38px">${esc(S.D.it[k])}</textarea></td><td><textarea data-tk="en,${esc(k)}" style="min-height:38px">${esc(S.D.en[k]??'')}</textarea></td></tr>`).join('');
+ const gruppi=TZ?TZ.perZona(show):[{id:'tutti',titolo:'Tutti i testi',chiavi:show}];
+ const aperti=renderTexts.aperti||(renderTexts.aperti=new Set(['menu','apertura']));
+ const riga=k=>{const html=/<[a-z][^>]*>/i.test(String(S.D.it[k]||''));const nome=vis(k)||k;
+  return `<div class="tz-riga"><div class="tz-nome"><b title="${esc(nome)}">${esc(nome.length>70?nome.slice(0,70)+'…':nome)}</b><span class="mono">${esc(k)}</span>${html?'<span class="chip" title="Questo testo contiene formattazione: cambia solo le parole tra i segni &lt; &gt;">formattato</span>':''}</div>
+   <div class="tz-campi"><label>🇮🇹 Italiano<textarea data-tk="it,${esc(k)}" rows="${Math.min(5,1+Math.ceil(String(S.D.it[k]||'').length/70))}">${esc(S.D.it[k])}</textarea></label>
+   <label>🇬🇧 English<textarea data-tk="en,${esc(k)}" rows="${Math.min(5,1+Math.ceil(String(S.D.en[k]||'').length/70))}">${esc(S.D.en[k]||'')}</textarea></label></div></div>`};
+ $('tZone').innerHTML=gruppi.map(g=>`<details class="card tz-zona" data-tz="${g.id}"${(q||aperti.has(g.id))?' open':''}><summary><b>${esc(g.titolo)}</b> <span class="hint">${g.chiavi.length} testi</span></summary>${g.chiavi.map(riga).join('')}</details>`).join('')||'<div class="card"><p class="hint">Nessun testo trovato.</p></div>';
+ document.querySelectorAll('#tZone details[data-tz]').forEach(d=>d.addEventListener('toggle',()=>{d.open?aperti.add(d.dataset.tz):aperti.delete(d.dataset.tz)}));
  document.querySelectorAll('[data-tk]').forEach(t=>t.oninput=()=>{const[l,k]=t.dataset.tk.split(/,(.+)/);S.D[l][k]=t.value;markDirty()})}
 $('tSearch').oninput=renderTexts;
 
@@ -6906,6 +6982,8 @@ $('seoAiGen').onclick=async()=>{
 </script>
 <script src="assets/js/admin/seo-engine-panel.js"></script>
 <script src="assets/js/admin/regia-panel.js"></script>
+<script src="assets/js/admin/mappa-immagini.js"></script>
+<script src="assets/js/admin/hub-sito.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
      riga di comando) reso disponibile allo script principale come MD. Gli
@@ -6916,6 +6994,18 @@ $('seoAiGen').onclick=async()=>{
   window.MEDIA_DEST = MD;   /* «MD» è già usato nell'Admin per le date */
   import * as AB from './assets/js/admin/abbina-foto.js';
   window.ABBINA = AB;       /* abbinamento automatico foto → prodotto */
+  import * as CATST from './assets/js/catalogo-stato.js';
+  window.CATALOGO_MOD = CATST;  /* chi si vede davvero nello Shop (Prodotti) */
+  if(typeof VIEW !== 'undefined' && VIEW === 'prod' && typeof renderProd === 'function') renderProd();
+  if(typeof VIEW !== 'undefined' && VIEW === 'dash' && typeof renderDash === 'function' && typeof S !== 'undefined' && S.P) renderDash();
+  import * as TZ from './assets/js/admin/testi-zone.js';
+  window.TESTI_ZONE = TZ;   /* testi del sito divisi per zona */
+  if(typeof VIEW !== 'undefined' && VIEW === 'texts' && typeof renderTexts === 'function') renderTexts();
+  import * as MAPPA from './assets/js/admin/mappa-immagini-dati.js';
+  window.MAPPA_DATI = MAPPA;   /* «Immagini del sito»: ogni immagine al suo posto */
+  import { MOSAICO_BASE } from './assets/js/hero-mosaico.js';
+  import { IMMAGINI_MENU, FAMIGLIE } from './assets/js/nav-ia.js';
+  window.MAPPA_MOD = { MOSAICO_BASE, IMMAGINI_MENU, FAMIGLIE };
   import * as PQ from './assets/js/admin/photo-worklist.js';
   window.PHOTO_QUEUE = PQ;
   if(typeof renderPhotoWorklist === 'function') renderPhotoWorklist();

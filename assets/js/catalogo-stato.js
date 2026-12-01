@@ -66,3 +66,26 @@ export function applicaCatalogo(D = {}) {
   } catch (e) { console.warn('[INGLY] applicaCatalogo:', e); }
   return D;
 }
+
+/* Per il pannello (2026-12-01): QUALI prodotti si vedono davvero nello Shop
+   e, per gli altri, PERCHÉ no. Stessa regola del sito (applicaCatalogo),
+   applicata a una copia: i dati veri non si toccano. Prima il pannello
+   segnava «visibile» anche gli 80 prodotti che il sito nasconde perché
+   senza foto, e i 25 dello Shop non si ritrovavano. */
+export function visibilita(D = {}) {
+  const copia = JSON.parse(JSON.stringify({ P: D.P || [], CATS: D.CATS || [], CONFIG: D.CONFIG || {}, MV: D.MV || {} }));
+  applicaCatalogo(copia);
+  const s = statoCatalogo(D.CONFIG);
+  const nasc = new Set((copia.CATALOGO && copia.CATALOGO.nascoste) || []);
+  const out = new Map();
+  (D.P || []).forEach((p, i) => {
+    const c = copia.P[i];
+    if (c && !c.hidden) { out.set(p.id, { online: true, motivo: 'Online nello Shop' }); return; }
+    let motivo = 'Manca la foto';
+    if (p.hidden === true) motivo = 'Nascosto da te';
+    else if (nasc.has(p.cat)) motivo = 'Categoria spenta';
+    else if (s.aggiornamento) motivo = 'Catalogo in aggiornamento';
+    out.set(p.id, { online: false, motivo });
+  });
+  return out;
+}

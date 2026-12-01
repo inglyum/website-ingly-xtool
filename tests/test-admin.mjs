@@ -97,7 +97,7 @@ doc.querySelector('.nit[data-go="port"]').click(); await wait(80);
 check('portfolio popolato', $('portList').querySelectorAll('.card').length >= 10);
 check('portfolio: pulsante upload per tessera', $('portList').innerHTML.includes('data-te'));
 doc.querySelector('.nit[data-go="texts"]').click(); await wait(80);
-check('testi IT/EN caricati', $('tTable').querySelectorAll('textarea').length > 50);
+check('testi IT/EN caricati (divisi per zona)', $('tZone').querySelectorAll('textarea').length > 50);
 doc.querySelector('.nit[data-go="contacts"]').click(); await wait(80);
 check('campo numero WhatsApp presente', !!doc.querySelector('[data-b="CONFIG.whatsappFab.numero"]'));
 check('toggle WhatsApp presente', !!doc.querySelector('[data-b="CONFIG.whatsappFab.attivo"]'));
@@ -255,13 +255,15 @@ check('il selettore rapido non modifica direttamente il tema live',
 
 console.log('\n=== 3f. Fase 2.1 — campi prodotto ===');
 doc.querySelector('.nit[data-go="prod"]').click(); await wait(80);
+/* dal 2026-12-01 Prodotti apre su «Online nello Shop»: qui serve l'elenco completo */
+$('pStatusF').value = ''; $('pStatusF').dispatchEvent(new win.Event('change')); await wait(80);
 doc.querySelector('tr[data-pid] [data-edit]').click(); await wait(100);
 check('campo video presente', !!$('ep_video'));
 check('campo poster presente', !!$('ep_poster'));
 check('tabella misure modificabile', !!$('ep_sizes'));
 check('descrizione IT/EN modificabile', !!$('ep_dit') && !!$('ep_den'));
 check('selettore correlati presente', !!$('ep_reladd') && $('ep_reladd').options.length > 10);
-check('sezione immagini prodotto ben visibile', /Immagini del prodotto/.test(doc.getElementById('ovl').innerHTML));
+check('sezione foto del prodotto ben visibile (in cima alla scheda)', /Foto del prodotto/.test(doc.getElementById('ovl').innerHTML) && doc.getElementById('ovl').innerHTML.indexOf('Foto del prodotto') < doc.getElementById('ovl').innerHTML.indexOf('ep_nit'));
 check('gallery: caricamento multiplo disponibile', !!$('ep_galup'));
 $('ep_video').value = 'https://cdn.test/x.mp4';
 $('ep_sizes').value = 'Dimensioni | 30 × 20 cm\nSpessore | 5 mm';

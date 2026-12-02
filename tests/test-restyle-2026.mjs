@@ -23,7 +23,7 @@ t('targa con 4 materiali generati dal codice', /MATERIALI = \['legno', 'ardesia'
 t('lavorazione vera: prima la cornice (vettoriale), poi il testo riga per riga (raster)', /Lavoro\.prototype\.avanza/.test(js) && /this\.fase < 2/.test(js) && /this\.bande/.test(js));
 t('si ferma quando non è sullo schermo o la scheda è nascosta', /IntersectionObserver/.test(js) && /document\.hidden/.test(js));
 t('chi chiede meno movimento vede la targa già incisa, ferma', /prefers-reduced-motion: reduce/.test(js) && /this\.lav\.completa\(\)/.test(js));
-t('senza WebGL resta la foto di un lavoro vero', /class="rs3d-stage__foto" src="img\/proj-1-1\.webp"/.test(html) && existsSync('img/proj-1-1.webp') && /rs3d--foto/.test(js) && /rs3d--foto/.test(css));
+t('senza WebGL resta l\'immagine della stessa targa (niente riquadro vuoto)', /class="rs3d-stage__foto" src="img\/hero-anteprima-3d\.webp"/.test(html) && existsSync('img/hero-anteprima-3d.webp') && /rs3d--foto/.test(js) && /rs3d--foto/.test(css));
 t('la scena ha un nome per i lettori di schermo', /<canvas id="rs3dCanvas" role="img" aria-label="[^"]+"/.test(html));
 t('sul telefono si scorre la pagina anche toccando la scena', /touch-action:pan-y/.test(css));
 

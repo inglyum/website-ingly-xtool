@@ -19,7 +19,7 @@
   'use strict';
   const VIEW_ID = 'mappa';
   const e = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
-  const stato = { vista: 'tutte', testo: '', aperte: new Set(['home', 'prodotti']), fisse: [] };
+  const stato = { vista: 'tutte', testo: '', aperte: new Set(['home', 'prodotti']), fisse: [], hx: null };
   /* chi ha aperto la sostituzione da un'altra sezione (es. Lab → Materiali) la ridisegna dopo */
   let DOPO = null;
 
@@ -35,6 +35,7 @@
   }
   function datiVivi(){
     const M = window.MAPPA_MOD || {};
+    const mondi = (S.C && S.C.MONDI) || (window.HOME_MOD ? JSON.parse(JSON.stringify(window.HOME_MOD.MONDI_BASE)) : null);
     const att = (S.C && S.C.ATTIVITA) || (window.CORSI_GRUPPO_MOD ? JSON.parse(JSON.stringify(window.CORSI_GRUPPO_MOD.ATTIVITA_BASE)) : null);
     return {
       P: S.P || [], CATS: S.CATS || [], PORT: (S.C && S.C.PORT) || [], CONFIG: S.CONFIG || {},
@@ -47,6 +48,8 @@
          sezione non è ancora nei dati si parte da quella di base e la si aggancia solo scrivendo) */
       BIZ: (S.C && S.C.BIZ) || [], VERT: (S.C && S.C.VERTICALI) || [], ATT: att,
       ATT_ATTACCA: () => { if(S.C && !S.C.ATTIVITA) S.C.ATTIVITA = att; },
+      /* Home: «Materiali, idee…» e foto della sezione xTool */
+      MONDI: mondi, MONDI_ATTACCA: () => { if(S.C && !S.C.MONDI) S.C.MONDI = mondi; }, HX: stato.hx,
     };
   }
   const src = p => {
@@ -66,7 +69,7 @@
   async function caricaFisse(){
     try{
       const r = await fetch('index.html?cb=' + Date.now(), { cache: 'no-store' });
-      if(r.ok) stato.fisse = window.MAPPA_DATI.immaginiFisse(await r.text());
+      if(r.ok){ const h = await r.text(); stato.fisse = window.MAPPA_DATI.immaginiFisse(h); if(window.HOME_MOD) stato.hx = window.HOME_MOD.fotoXtoolInPagina(h); }
     }catch(_){ stato.fisse = []; }
   }
 
@@ -246,7 +249,7 @@
     }
     const path = window.MAPPA_DATI.percorsoNuovo(s, ext, (MEDIA || []).map(m => m.path));
     const frasi = { galleria: 'Sostituisce questa foto della gallery (stesso file)', fissa: 'Sostituisce il file nella pagina (stesso nome, ovunque sia usato)',
-      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', bizhero: 'Diventa la foto grande in alto della pagina Business', biz: 'Diventa la foto di questo servizio Business', vert: 'Diventa la foto di questo settore', att: 'Diventa la foto di questo riquadro (Corsi · Creare insieme)', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
+      mosaico: 'Diventa la tessera ' + ((s.indice || 0) + 1) + ' del mosaico della Home', bizhero: 'Diventa la foto grande in alto della pagina Business', biz: 'Diventa la foto di questo servizio Business', vert: 'Diventa la foto di questo settore', att: 'Diventa la foto di questo riquadro (Corsi · Creare insieme)', mondo: 'Diventa la foto di questo riquadro della Home («Materiali, idee…»)', hxhost: 'Diventa la tua foto nella sezione «INGLY DESIGN × xTool» della Home', hx: 'Diventa la foto di questa macchina nella Home (sezione xTool)', menu: 'Diventa la foto di questa voce del menu', sponsor: 'Diventa il logo di questo sponsor' };
     return { path, frase: frasi[s.tipo] || '' };
   }
   function galleriaEsistente(s){
@@ -361,6 +364,7 @@
      Stesso confronto «Ora / Nuova» e stessa logica della pagina «Immagini del sito». */
   async function slotPer(chiave){
     if(!window.MAPPA_DATI) throw new Error('Il pannello sta ancora caricando: riprova tra un attimo');
+    if(/^hx:/.test(chiave) && !stato.hx) await caricaFisse();
     SLOT = window.MAPPA_DATI.slotDelSito(datiVivi());
     return SLOT.find(x => x.chiave === chiave) || null;
   }
@@ -389,6 +393,6 @@
       return r;
     };
   }
-  window.__inglyMappa = { render, stato, apri };
+  window.__inglyMappa = { render, stato, apri, caricaFisse };
   if(document.readyState === 'loading') addEventListener('DOMContentLoaded', aggancia); else aggancia();
 })();

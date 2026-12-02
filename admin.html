@@ -765,6 +765,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <!-- ============ HOME & HERO ============ -->
   <section class="view" id="v-hero">
+    <!-- sezioni della Home con foto: «Materiali, idee…» e foto «INGLY DESIGN × xTool» (assets/js/admin/home-sezioni-pannello.js) -->
+    <div id="homeSezioni"></div>
     <section class="card" id="showcaseStripEditor" aria-labelledby="showcaseStripHeading">
       <h3 id="showcaseStripHeading">Home · Fascia servizi sotto la Hero</h3>
       <p class="hint">Modifica i servizi della Home in stile Notte & Oro. Testi IT/EN, icone e collegamenti sono gestiti qui. Puoi aggiungere, riordinare o rimuovere le schede; la pubblicazione resta separata.</p>
@@ -6991,6 +6993,7 @@ $('seoAiGen').onclick=async()=>{
 <script src="assets/js/admin/mappa-immagini.js"></script>
 <script src="assets/js/admin/materiali-pannello.js"></script>
 <script src="assets/js/admin/business-pannello.js"></script>
+<script src="assets/js/admin/home-sezioni-pannello.js"></script>
 <script src="assets/js/admin/hub-sito.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
@@ -7016,6 +7019,9 @@ $('seoAiGen').onclick=async()=>{
   if(typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof renderLab === 'function' && typeof S !== 'undefined' && S.MAT) renderLab();
   import * as BZM from './assets/js/business-ui.js';
   window.BUSINESS_MOD = BZM;   /* Business: illustrazioni di partenza */
+  import * as HSM from './assets/js/home-sezioni.js';
+  window.HOME_MOD = HSM;   /* Home: «Materiali, idee…» di base, foto della sezione xTool */
+  if(typeof VIEW !== 'undefined' && VIEW === 'hero' && window.__inglyHomeSezioni) window.__inglyHomeSezioni.render();
   import * as CGM from './assets/js/corsi-gruppo.js';
   window.CORSI_GRUPPO_MOD = CGM;   /* pagina Corsi: «Creare insieme» di base */
   if(typeof VIEW !== 'undefined' && VIEW === 'biz' && window.__inglyBusiness) window.__inglyBusiness.render();

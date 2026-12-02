@@ -46,6 +46,8 @@ function healData(e){
     ['PORT','TECH','BIZ','FAQS','REVIEWS','STEPS','MATERIALS','DIG'].forEach(k=>{if(!Array.isArray(e[k]))e[k]=[]});
     /* servizi Business: la foto (4° campo) è facoltativa; una riga rotta non deve rompere la pagina */
     e.BIZ=e.BIZ.filter(b=>Array.isArray(b)&&b[1]&&typeof b[1]==='object').map(b=>{if(!b[2]||typeof b[2]!=='object')b[2]={it:'',en:''};return b});
+    /* Home «Materiali, idee e infinite possibilità»: oggetto o niente (senza, resta quella scritta nella pagina) */
+    if(e.MONDI!==undefined&&(!e.MONDI||typeof e.MONDI!=='object'||Array.isArray(e.MONDI))){heal.push('MONDI non valida -> pagina');delete e.MONDI}
     /* INGLY Creatività (attività di gruppo): oggetto o niente */
     if(e.ATTIVITA!==undefined&&(!e.ATTIVITA||typeof e.ATTIVITA!=='object'||Array.isArray(e.ATTIVITA))){heal.push('ATTIVITA non valida -> base');delete e.ATTIVITA}
     /* I file digitali hanno una casa sola: data/digitale.json. `DIG` resta

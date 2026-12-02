@@ -25,6 +25,13 @@ const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
   const nuovo = '<div class="hmosaico" id="heroMosaico" aria-hidden="true" data-firma="' + lista.join('|') + '"' + (lista.length ? '' : ' hidden') + '>' + htmlMosaico(lista.length ? lista : [], mv) + '</div><div class="hmosaico-velo"';
   if (re.test(h)) { const out = h.replace(re, lista.length ? nuovo : nuovo.replace(/>[^]*<\/div><div class="hmosaico-velo"$/, '></div><div class="hmosaico-velo"')); if (out !== h) writeFileSync('index.html', out); }
 }
+/* Home → «Materiali, idee e infinite possibilità»: la sezione segue content.json → MONDI
+   (nel browser la ridisegna assets/js/home-sezioni.js se il pannello la cambia) */
+{
+  const { sezioneMondiInPagina } = await import('../assets/js/home-sezioni.js');
+  const C0 = J('content'), h = readFileSync('index.html', 'utf8');
+  if (C0.MONDI) { const out = sezioneMondiInPagina(h, C0.MONDI, C0.MV || {}); if (out !== h) { writeFileSync('index.html', out); console.log('  index.html: «Materiali, idee e infinite possibilità» dai dati'); } }
+}
 /* foto responsive nelle pagine statiche: srcset dalle varianti che esistono (regola 2) */
 {
   const { rendiResponsive, larghezzaWebp } = await import('../assets/js/img-responsive.js');

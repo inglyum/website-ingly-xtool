@@ -47,7 +47,8 @@ const html=readFileSync('index.html','utf8');
 const styles=html.match(/<link rel="stylesheet" href="([^"]+)"/g)||[];
 assert.ok(html.includes('class="ingly-photographic-lab"'),'Official xTool editorial photo gallery missing');
 assert.ok(bundleCaricato&&ultimo()==='assets/css/restyle-2026.css','Last authoritive brand stylesheet must be preserved');
-assert.ok(html.includes('Fotografie di repertorio a scopo illustrativo'),'Home labels genuine stock imagery');
+/* la nota della Home segue i dati (content.json → MONDI): compare quando c'è almeno una foto di repertorio */
+assert.ok(/class="ingly-stock-disclaimer"[^>]*>[^<]*di repertorio/.test(html),'Home labels genuine stock imagery');
 assert.ok(html.includes('Foto ufficiale xTool'),'xTool manufacturer images should be clearly attributed');
 assert.ok(existsSync('assets/css/real-photography.css'));
 console.log('PASS provenance-aware category/material photos: archived sources retained, owner replacements permitted, labels and local files verified');

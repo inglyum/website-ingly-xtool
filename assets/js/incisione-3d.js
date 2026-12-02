@@ -589,6 +589,24 @@
         rif = document.getElementById('rs3dReplay');
     if (!form || !inp || !stage || !cv) return;
 
+    /* 2026-12-02 — L'IMMAGINE D'ATTESA È LA STESSA SCENA 3D. Prima, finché il
+       3D non partiva, si vedeva la foto della mappa di Palermo e poi, di colpo,
+       la targa: un salto visivo segnalato dal titolare. Ora l'immagine
+       d'attesa è la targa stessa (img/hero-anteprima-3d*.webp, ricavata dalla
+       scena), in italiano o in inglese secondo la lingua della pagina. */
+    var foto = stage.querySelector('.rs3d-stage__foto');
+    var fotoIt = foto ? { src: foto.getAttribute('src'), set: foto.getAttribute('srcset') } : null;
+    function fotoLingua() {
+      if (!foto || !fotoIt) return;
+      var en = document.documentElement.lang === 'en' && foto.dataset.posterEn;
+      var src = en ? foto.dataset.posterEn : fotoIt.src;
+      if (foto.getAttribute('src') === src) return;
+      foto.setAttribute('srcset', en ? (fotoIt.set || '').split(fotoIt.src.replace(/\.webp$/, '')).join(foto.dataset.posterEn.replace(/\.webp$/, '')) : (fotoIt.set || ''));
+      foto.setAttribute('src', src);
+    }
+    fotoLingua();
+    if ('MutationObserver' in window) new MutationObserver(fotoLingua).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
     function scritta() { return inp.value.replace(/[\u0000-\u001f]/g, '').trim() || testo('rs3dDefault', 'Il tuo nome', 'Your name'); }
     function matScelto() { var r = form.querySelector('input[name="rs3dMat"]:checked'); return r ? r : null; }
     function componi() {
@@ -735,6 +753,13 @@
         if (visibile && voluto) { crea(); vai(); }
       }, { rootMargin: '120px' }).observe(stage);
     } else { visibile = true; }
+    /* sul computer la targa prende vita da sola, a pagina caricata e con il
+       processore libero (requestIdleCallback): niente costo sul primo disegno.
+       Sul telefono resta l'immagine finché non la tocchi (batteria e velocità). */
+    if (!mobile && !ridotto && document.documentElement.classList.contains('gl')) {
+      var dopo = function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1200); })(chiedi, { timeout: 2500 }); };
+      if (document.readyState === 'complete') dopo(); else window.addEventListener('load', dopo, { once: true });
+    }
     document.addEventListener('visibilitychange', vai);
     window.addEventListener('resize', function () { if (scena) scena.sveglia(); }, { passive: true });
   }

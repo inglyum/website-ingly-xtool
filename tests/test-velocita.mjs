@@ -19,10 +19,12 @@ t(!sospetti.length, 'nessun «&» al posto di «&&» negli script della pagina',
 /* 2. targa 3D: parte solo su richiesta, foto visibile finché non è pronta */
 const I3 = readFileSync('assets/js/incisione-3d.js', 'utf8');
 t(/var voluto = false;/.test(I3) && /if \(visibile && voluto\) \{ crea\(\); vai\(\); \}/.test(I3), 'la targa 3D non parte da sola al caricamento');
+t(/if \(!mobile && !ridotto && document\.documentElement\.classList\.contains\('gl'\)\)/.test(I3) && /requestIdleCallback/.test(I3) && /addEventListener\('load', dopo/.test(I3), 'sul computer parte da sola solo a pagina caricata e processore libero; sul telefono no');
 t(/stage\.addEventListener\('pointerdown', chiedi\)/.test(I3) && /inp\.addEventListener\('focus', chiedi\)/.test(I3) && /rs3d-play/.test(I3), 'parte con pulsante, tocco o scrivendo il nome');
 const CSS = readFileSync('assets/css/restyle-2026.css', 'utf8');
 t(/\.rs3d-stage\.rs3d--vivo \.rs3d-stage__foto\{opacity:0\}/.test(CSS) && !/\.rs3d-stage:not\(\.rs3d--foto\) \.rs3d-stage__foto\{opacity:0\}/.test(CSS), 'la foto resta visibile finché il 3D non è pronto (prima: riquadro vuoto)');
-t(/class="rs3d-stage__foto" src="img\/proj-1-1\.webp" srcset="[^"]+" sizes="[^"]+" loading="eager" fetchpriority="high"/.test(H), 'Home: foto della targa responsive e chiesta subito (è il contenuto principale)');
+t(/class="rs3d-stage__foto" src="img\/hero-anteprima-3d\.webp" srcset="[^"]+" sizes="[^"]+" loading="eager" fetchpriority="high"/.test(H), 'Home: immagine della targa responsive e chiesta subito (è il contenuto principale)');
+t(existsSync('img/hero-anteprima-3d.webp') && existsSync('img/hero-anteprima-3d-en.webp') && !/class="rs3d-stage__foto" src="img\/proj-1-1/.test(H), 'l\'immagine d\'attesa è la stessa targa 3D (niente salto dalla foto della mappa)');
 const SHOP = readFileSync('shop/index.html', 'utf8');
 t(/class="rs3d-stage__foto" loading="lazy" /.test(SHOP) && !/rs3d-stage__foto[^>]*fetchpriority="high"/.test(SHOP), 'altre pagine: la foto della targa (nascosta) non si scarica (353 KB prima)');
 

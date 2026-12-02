@@ -43,7 +43,7 @@ t(/<script src="assets\/js\/admin\/materiali-pannello\.js"><\/script>/.test(A) &
 t(/if\(window\.__inglyMateriali\)return window\.__inglyMateriali\.render\(B\);/.test(A), 'Lab → Materiali usa la scheda visiva');
 t(/data-lmv-sost/.test(UI) && /data-lmv-lib/.test(UI) && /data-lmv-togli/.test(UI) && /addEventListener\('drop'/.test(UI), 'foto: sostituisci, libreria, togli, trascina');
 t(/lmvNuovo/.test(UI) && /data-lmv-del/.test(UI) && /data-lmv-on/.test(UI), 'aggiungi, elimina, online sì/no');
-t(/window\.__inglyMappa\.apri\(chiave, azione/.test(UI) && /window\.__inglyMappa = \{ render, stato, apri \}/.test(MI), 'stesso confronto «Ora / Nuova» della pagina «Immagini del sito»');
+t(/window\.__inglyMappa\.apri\(chiave, azione/.test(UI) && /window\.__inglyMappa = \{ render, stato, apri(, caricaFisse)? \}/.test(MI), 'stesso confronto «Ora / Nuova» della pagina «Immagini del sito»');
 t(/data-lmp=/.test(UI) && /prezzo = el\.value === '' \? null/.test(UI), 'prezzi: campo vuoto = «su richiesta», mai zero');
 t(!/token/i.test(UI) && !/api\.github/.test(UI), 'nessun token né chiamata a GitHub nella scheda');
 const LU = readFileSync('assets/js/lab-ui.js', 'utf8');

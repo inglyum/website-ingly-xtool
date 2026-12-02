@@ -15,6 +15,8 @@
    - sponsor  → il logo di uno sponsor
    - bizhero / biz / vert → pagina Business: foto in alto, servizi, settori
    - att      → pagina Corsi: riquadri «Creare insieme» (corsi di gruppo, scuole)
+   - mondo / hxhost / hx → Home: «Materiali, idee e infinite possibilità»,
+                foto host e foto delle macchine della sezione «INGLY DESIGN × xTool»
    - fissa    → un'immagine scritta nella pagina (logo, ritratto…): si cambia
                 sostituendo il file con lo stesso nome
 
@@ -59,7 +61,7 @@ export function slotDelSito(D = {}) {
   const {
     P = [], CATS = [], PORT = [], CONFIG = {}, MAT = [], MAC = [], DIG = [], COR = [],
     SPONSORS = [], MOSAICO_BASE = [], IMMAGINI_MENU = {}, FAMIGLIE = [], FISSE = [], esiste,
-    BIZ = [], VERT = [], ATT = null,
+    BIZ = [], VERT = [], ATT = null, MONDI = null, HX = null,
   } = D;
   const out = [];
   const add = (zona, s) => {
@@ -79,6 +81,21 @@ export function slotDelSito(D = {}) {
   const mos = (CONFIG.heroMosaico && Array.isArray(CONFIG.heroMosaico.foto)) ? CONFIG.heroMosaico.foto : MOSAICO_BASE;
   mos.forEach((p, i) => add('home', { chiave: 'mos:' + i, tipo: 'mosaico', indice: i,
     titolo: 'Mosaico · tessera ' + (i + 1), sotto: 'Dietro il titolo della Home', path: p, pagina: '' }));
+
+  /* «Materiali, idee e infinite possibilità» */
+  ((MONDI && Array.isArray(MONDI.schede)) ? MONDI.schede : []).forEach((m, i) => { if (!m) return;
+    add('home', { chiave: 'mondo:' + i, tipo: 'mondo', indice: i, idMondo: m.id, titolo: 'Materiali e idee · ' + (it(m.titolo) || (i + 1)),
+      sotto: m.repertorio === true ? 'Ora: foto di repertorio' : 'Home, sezione «Materiali, idee…»', path: valido(m.img) ? m.img : '', pagina: '', repertorio: m.repertorio === true }); });
+  /* «INGLY DESIGN × xTool»: foto host e foto delle macchine (di partenza quelle scritte nella pagina) */
+  if (HX && HX.host) {
+    const hx = (CONFIG.homeXtool && typeof CONFIG.homeXtool === 'object') ? CONFIG.homeXtool : {};
+    const mac = hx.macchine && typeof hx.macchine === 'object' ? hx.macchine : {};
+    add('home', { chiave: 'hx:host', tipo: 'hxhost', titolo: 'xTool · foto host (Giuseppe)', sotto: valido(hx.host) ? 'Scelta da te' : 'Foto di partenza',
+      path: valido(hx.host) ? hx.host : (HX.host.path || ''), pagina: '' });
+    (HX.macchine || []).forEach(t => { const tua = valido(mac[t.indice]);
+      add('home', { chiave: 'hx:' + t.indice, tipo: 'hx', indice: t.indice, titolo: 'xTool · ' + t.titolo, sotto: tua ? 'Foto tua' : 'Foto ufficiale xTool',
+        path: tua ? mac[t.indice] : t.path, pagina: '', ufficiale: !tua }); });
+  }
 
   /* --- Menu --- */
   const mi = CONFIG.menuImmagini || {};
@@ -191,6 +208,9 @@ export function percorsoNuovo(slot, ext = 'webp', occupati = []) {
   if (slot.tipo === 'menu') return usa('img/menu-' + String(slot.id).replace(/[^a-z0-9-]/gi, ''));
   if (slot.tipo === 'sponsor') return usa('img/sponsor-' + (slot.indice + 1));
   if (slot.tipo === 'bizhero') return usa('img/business-foto');
+  if (slot.tipo === 'mondo') return usa('img/mondo-' + String(slot.idMondo || slot.indice + 1).replace(/[^a-z0-9-]/gi, ''));
+  if (slot.tipo === 'hxhost') return usa('img/host-foto');
+  if (slot.tipo === 'hx') return usa('img/home-xtool-' + (slot.indice + 1));
   if (slot.tipo === 'biz') return usa('img/business-servizio-' + (slot.indice + 1));
   if (slot.tipo === 'vert') return usa('img/business-' + String(slot.id).replace(/[^a-z0-9-]/gi, ''));
   if (slot.tipo === 'att') return usa('img/attivita-' + String(slot.idAtt || slot.indice + 1).replace(/[^a-z0-9-]/gi, ''));
@@ -223,6 +243,20 @@ export function collega(D, slot, path) {
   if (slot.tipo === 'sponsor') {
     const s = SPONSORS[slot.indice]; if (!s) throw new Error('Sponsor non trovato');
     s.logo = path; return 'Logo di ' + (s.nome || 'sponsor') + ' → ' + path;
+  }
+  if (slot.tipo === 'mondo') {
+    const M = D.MONDI; const m = M && Array.isArray(M.schede) ? M.schede[slot.indice] : null; if (!m) throw new Error('Riquadro non trovato');
+    if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)');
+    if (typeof D.MONDI_ATTACCA === 'function') D.MONDI_ATTACCA();
+    m.img = path; m.repertorio = false; m.alt = { it: it(m.titolo), en: (m.titolo && m.titolo.en) || it(m.titolo) };
+    return 'Home, «' + it(m.titolo) + '» → ' + path;
+  }
+  if (slot.tipo === 'hxhost' || slot.tipo === 'hx') {
+    if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)');
+    if (!CONFIG.homeXtool || typeof CONFIG.homeXtool !== 'object') CONFIG.homeXtool = {};
+    if (slot.tipo === 'hxhost') { CONFIG.homeXtool.host = path; return 'Home xTool, foto host → ' + path; }
+    if (!CONFIG.homeXtool.macchine || typeof CONFIG.homeXtool.macchine !== 'object') CONFIG.homeXtool.macchine = {};
+    CONFIG.homeXtool.macchine[slot.indice] = path; return 'Home xTool, ' + slot.titolo.replace(/^xTool · /, '') + ' → ' + path;
   }
   if (slot.tipo === 'bizhero') { if (!/^img\//.test(path)) throw new Error('Scegli una foto (img/…)'); CONFIG.bizHero = path; return 'Business, foto in alto → ' + path; }
   if (slot.tipo === 'biz') {

@@ -33,7 +33,9 @@ t(B.coperturaServizio(['🏷️', { it: 'A' }, { it: '' }, 'javascript:x'], 0, {
 console.log('\n=== Sito: «Creare insieme» nella pagina Corsi ===');
 const h = G.htmlAttivita(C.ATTIVITA, { L: 'it', cfg: CFG });
 t((h.match(/ingly-gruppi__card/g) || []).length === 4 && /Creare insieme\./.test(h), '4 riquadri e il titolo');
-t((h.match(/ingly-gruppi__icona/g) || []).length === 4, 'senza foto: l\'icona, mai un buco');
+const senzaFoto = JSON.parse(JSON.stringify(C.ATTIVITA)); senzaFoto.schede.forEach(x => { x.img = ''; });
+t((G.htmlAttivita(senzaFoto, { cfg: CFG }).match(/ingly-gruppi__icona/g) || []).length === 4, 'senza foto: l\'icona, mai un buco');
+t((h.match(/ingly-gruppi__icona/g) || []).length === C.ATTIVITA.schede.filter(x => !B.valida(x.img)).length, 'con le foto caricate dal pannello: le foto');
 t(/https:\/\/wa\.me\/\d+\?text=Ciao%20INGLY/.test(h) && /data-action="go" data-arg="quote"/.test(h), 'Chiedi su WhatsApp (messaggio già scritto) e Richiedi preventivo');
 t(/Making things together\./.test(G.htmlAttivita(C.ATTIVITA, { L: 'en', cfg: CFG })), 'in inglese');
 t(G.htmlAttivita({ ...C.ATTIVITA, attivo: false }, {}) === '', 'spenta dal pannello: sparisce');
@@ -47,7 +49,9 @@ const S = MAPPA.slotDelSito({ BIZ: C.BIZ, VERT: C.VERTICALI, ATT: C.ATTIVITA, CO
 const bz = S.filter(s => s.zona === 'business' || s.tipo === 'att');
 t(S.filter(s => s.zona === 'business').length === 1 + C.BIZ.length + C.VERTICALI.length, 'Business: foto in alto, servizi, settori');
 t(S.filter(s => s.tipo === 'att').every(s => s.zona === 'corsi' && s.pagina === 'academy') && S.filter(s => s.tipo === 'att').length === C.ATTIVITA.schede.length, '«Creare insieme»: nella zona Corsi, pagina Corsi');
-t(bz.find(s => s.chiave === 'bizhero').path === 'img/cat-b2b.webp' && bz.find(s => s.chiave === 'biz:0').path.includes('business-editorial'), 'mostra l\'immagine attuale (foto di partenza / illustrazione)');
+t(bz.find(s => s.chiave === 'bizhero').path === (B.valida(CFG.bizHero) ? CFG.bizHero : 'img/cat-b2b.webp')
+  && C.BIZ.every((b, i) => bz.find(s => s.chiave === 'biz:' + i).path === (B.valida(b[3]) ? b[3] : 'assets/images/business-editorial/' + B.ILLUSTRAZIONI_SERVIZI[i] + '.svg')),
+  'mostra l\'immagine attuale (la tua foto, oppure quella di partenza / illustrazione)');
 const D = { BIZ: JSON.parse(JSON.stringify(C.BIZ)), VERT: JSON.parse(JSON.stringify(C.VERTICALI)), ATT: JSON.parse(JSON.stringify(C.ATTIVITA)), CONFIG: {} };
 MAPPA.collega(D, bz.find(s => s.chiave === 'bizhero'), 'img/port-1.webp');
 MAPPA.collega(D, bz.find(s => s.chiave === 'biz:2'), 'img/port-2.webp');

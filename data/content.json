@@ -507,6 +507,139 @@
    }
   ]
  },
+ "MONDI": {
+  "attivo": true,
+  "eyebrow": {
+   "it": "MATERIALI & IDEE",
+   "en": "MATERIALS & IDEAS"
+  },
+  "titolo": {
+   "it": "Materiali, idee e",
+   "en": "Materials, ideas and"
+  },
+  "enfasi": {
+   "it": "infinite possibilità.",
+   "en": "endless possibilities."
+  },
+  "sottotitolo": {
+   "it": "Scegli un mondo creativo: ogni progetto parte dalla tua idea.",
+   "en": "Explore what we make: every project begins with your idea."
+  },
+  "nota": {
+   "it": "Alcune fotografie sono di repertorio, a scopo illustrativo.",
+   "en": "Some photos are stock images, for illustration only."
+  },
+  "schede": [
+   {
+    "id": "legno",
+    "titolo": {
+     "it": "Legno",
+     "en": "Wood"
+    },
+    "sotto": {
+     "it": "Calore naturale, dettagli incisi",
+     "en": "Natural warmth, engraved detail"
+    },
+    "img": "img/material-legno.webp",
+    "link": "shop",
+    "repertorio": false,
+    "alt": {
+     "it": "Legno: calore naturale, dettagli incisi",
+     "en": "Wood: natural warmth, engraved detail"
+    }
+   },
+   {
+    "id": "acrilico",
+    "titolo": {
+     "it": "Acrilico",
+     "en": "Acrylic"
+    },
+    "sotto": {
+     "it": "Luce, trasparenza, emozione",
+     "en": "Light, clarity, emotion"
+    },
+    "img": "img/material-plexiglass.webp",
+    "link": "shop",
+    "repertorio": false,
+    "alt": {
+     "it": "Acrilico: luce, trasparenza, emozione",
+     "en": "Acrylic: light, clarity, emotion"
+    }
+   },
+   {
+    "id": "metallo",
+    "titolo": {
+     "it": "Metallo",
+     "en": "Metal"
+    },
+    "sotto": {
+     "it": "Dettagli che restano",
+     "en": "Details made to last"
+    },
+    "img": "img/material-metallo.webp",
+    "link": "shop",
+    "repertorio": false,
+    "alt": {
+     "it": "Metallo: dettagli che restano",
+     "en": "Metal: details made to last"
+    }
+   },
+   {
+    "id": "stampa-uv",
+    "titolo": {
+     "it": "Stampa UV",
+     "en": "UV Printing"
+    },
+    "sotto": {
+     "it": "Colore per le tue idee",
+     "en": "Colour for your ideas"
+    },
+    "img": "img/cat-tecnologie.webp",
+    "link": "tecnologie",
+    "repertorio": true,
+    "alt": {
+     "it": "Laser in lavorazione: fotografia di repertorio, non una realizzazione INGLY",
+     "en": "Laser at work: stock photo, not INGLY work"
+    }
+   },
+   {
+    "id": "stampa-3d",
+    "titolo": {
+     "it": "Stampa 3D",
+     "en": "3D Printing"
+    },
+    "sotto": {
+     "it": "Dall'idea al volume",
+     "en": "From idea to object"
+    },
+    "img": "img/material-pla.webp",
+    "link": "stampa-3d",
+    "repertorio": false,
+    "alt": {
+     "it": "Stampa 3D: dall'idea al volume",
+     "en": "3D printing: from idea to object"
+    }
+   },
+   {
+    "id": "regali",
+    "titolo": {
+     "it": "Regali unici",
+     "en": "Unique Gifts"
+    },
+    "sotto": {
+     "it": "Un pensiero per ogni occasione",
+     "en": "A thoughtful gift for every occasion"
+    },
+    "img": "img/cat-eventi.webp",
+    "link": "shop",
+    "repertorio": true,
+    "alt": {
+     "it": "Segnaposto reale per eventi: fotografia di repertorio, non una realizzazione INGLY",
+     "en": "Event place card: stock photo, not INGLY work"
+    }
+   }
+  ]
+ },
  "FAQS": [
   [
    {

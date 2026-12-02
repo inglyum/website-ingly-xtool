@@ -51,7 +51,8 @@ for(const fragment of ["dest.startsWith('m:')","dest.startsWith('x:')","dest.sta
 }
 for(const item of mats){
   assert.ok(item.img && existsSync(item.img),'existing material photo '+item.id);
-  assert.equal(item.isDemo,true,'sample labeled '+item.id);
+  /* foto di esempio (isDemo) oppure caricata dal titolare dal pannello (ingly-original, non più esempio) */
+  assert.ok(item.isDemo===true || (item.assetKind==='ingly-original' && item.isDemo===false),'sample labeled or owner photo '+item.id);
 }
 for(const item of digital){
   assert.ok(item.img && existsSync(item.img),'digital cover file exists '+item.id);

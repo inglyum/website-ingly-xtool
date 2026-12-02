@@ -175,24 +175,12 @@
     ]
    },
    "img": "img/material-legno.webp",
-   "assetKind": "licensed-stock",
-   "isDemo": true,
+   "assetKind": "ingly-original",
+   "isDemo": false,
    "replaceable": true,
-   "sourceUrl": "https://www.pexels.com/photo/37162561/",
-   "licenseStatus": "Pexels License",
-   "altIT": "Assi di legno in un vero laboratorio di falegnameria. Fotografia reale di repertorio; non realizzazione INGLY DESIGN.",
-   "altEN": "Real licensed stock photograph of legno, not an INGLY DESIGN customer project.",
-   "previousCover": "img/3.webp",
-   "photographer": "Pew Nguyen",
-   "imageMeta": {
-    "width": 1200,
-    "height": 800,
-    "focalPoint": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "objectFit": "cover"
-   }
+   "licenseStatus": "Dichiarazione del titolare, diritti da verificare",
+   "altIT": "Fotografia del materiale Legno caricata tramite INGLY",
+   "altEN": "Material photo Wood uploaded to INGLY"
   },
   {
    "id": "plexiglass",
@@ -1330,24 +1318,12 @@
     ]
    },
    "img": "img/material-tessuto.webp",
-   "assetKind": "licensed-stock",
-   "isDemo": true,
+   "assetKind": "ingly-original",
+   "isDemo": false,
    "replaceable": true,
-   "sourceUrl": "https://www.pexels.com/photo/7232409/",
-   "licenseStatus": "Pexels License",
-   "altIT": "Macro fotografica reale di tessuto lino beige. Fotografia reale di repertorio; non realizzazione INGLY DESIGN.",
-   "altEN": "Real licensed stock photograph of tessuto, not an INGLY DESIGN customer project.",
-   "previousCover": "img/cat-b2b.webp",
-   "photographer": "Artem Podrez",
-   "imageMeta": {
-    "width": 1200,
-    "height": 800,
-    "focalPoint": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "objectFit": "cover"
-   }
+   "licenseStatus": "Dichiarazione del titolare, diritti da verificare",
+   "altIT": "Fotografia del materiale Tessuto caricata tramite INGLY",
+   "altEN": "Material photo Textile uploaded to INGLY"
   }
  ],
  "maiLavorare": {

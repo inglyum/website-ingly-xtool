@@ -594,12 +594,12 @@
      "it": "Colore per le tue idee",
      "en": "Colour for your ideas"
     },
-    "img": "img/cat-tecnologie.webp",
+    "img": "img/mondo-stampa-uv.webp",
     "link": "tecnologie",
-    "repertorio": true,
+    "repertorio": false,
     "alt": {
-     "it": "Laser in lavorazione: fotografia di repertorio, non una realizzazione INGLY",
-     "en": "Laser at work: stock photo, not INGLY work"
+     "it": "Stampa UV",
+     "en": "UV Printing"
     }
    },
    {
@@ -3720,6 +3720,9 @@
    400,
    800
   ],
+  "img/10.webp": [
+   400
+  ],
   "img/100.webp": [
    400,
    800
@@ -3760,6 +3763,22 @@
    400,
    800
   ],
+  "img/11.webp": [
+   400,
+   800
+  ],
+  "img/12.webp": [
+   400
+  ],
+  "img/13.webp": [
+   400
+  ],
+  "img/15.webp": [
+   400
+  ],
+  "img/16.webp": [
+   400
+  ],
   "img/17-g1.webp": [
    400,
    800
@@ -3771,6 +3790,12 @@
   "img/17.webp": [
    400,
    800
+  ],
+  "img/18.webp": [
+   400
+  ],
+  "img/19.webp": [
+   400
   ],
   "img/2.webp": [
    400,
@@ -3808,6 +3833,16 @@
    400,
    800
   ],
+  "img/24.webp": [
+   400
+  ],
+  "img/25.webp": [
+   400
+  ],
+  "img/27.webp": [
+   400,
+   800
+  ],
   "img/3.webp": [
    400,
    800
@@ -3836,6 +3871,10 @@
    400,
    800
   ],
+  "img/50.webp": [
+   400,
+   800
+  ],
   "img/6-g1.webp": [
    400,
    800
@@ -3853,6 +3892,10 @@
    800
   ],
   "img/8.webp": [
+   400,
+   800
+  ],
+  "img/9.webp": [
    400,
    800
   ],
@@ -3889,6 +3932,66 @@
    800
   ],
   "img/99.webp": [
+   400,
+   800
+  ],
+  "img/attivita-corsi-di-gruppo.webp": [
+   400,
+   800
+  ],
+  "img/attivita-gruppi.webp": [
+   400,
+   800
+  ],
+  "img/attivita-macchine.webp": [
+   400,
+   800
+  ],
+  "img/attivita-scuole.webp": [
+   400,
+   800
+  ],
+  "img/business-eventi-aziendali.webp": [
+   400,
+   800
+  ],
+  "img/business-hotel.webp": [
+   400,
+   800
+  ],
+  "img/business-ristoranti.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-1-2.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-1.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-2.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-3.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-4.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-5.webp": [
+   400,
+   800
+  ],
+  "img/business-servizio-6.webp": [
+   400,
+   800
+  ],
+  "img/business-uffici-studi.webp": [
    400,
    800
   ],
@@ -3940,7 +4043,19 @@
    400,
    800
   ],
+  "img/cat-stampa-3d.webp": [
+   400,
+   800
+  ],
   "img/cat-tecnologie.webp": [
+   400,
+   800
+  ],
+  "img/hero-anteprima-3d-en.webp": [
+   400,
+   800
+  ],
+  "img/hero-anteprima-3d.webp": [
    400,
    800
   ],
@@ -4090,118 +4205,7 @@
   "img/sponsor-3.webp": [
    400
   ],
-  "img/cat-stampa-3d.webp": [
-   400,
-   800
-  ],
-  "img/9.webp": [
-   400,
-   800
-  ],
-  "img/11.webp": [
-   400,
-   800
-  ],
-  "img/27.webp": [
-   400,
-   800
-  ],
-  "img/50.webp": [
-   400,
-   800
-  ],
-  "img/10.webp": [
-   400
-  ],
-  "img/12.webp": [
-   400
-  ],
-  "img/13.webp": [
-   400
-  ],
-  "img/15.webp": [
-   400
-  ],
-  "img/16.webp": [
-   400
-  ],
-  "img/18.webp": [
-   400
-  ],
-  "img/19.webp": [
-   400
-  ],
-  "img/24.webp": [
-   400
-  ],
-  "img/25.webp": [
-   400
-  ],
-  "img/business-servizio-2.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-3.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-4.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-5.webp": [
-   400,
-   800
-  ],
-  "img/business-ristoranti.webp": [
-   400,
-   800
-  ],
-  "img/business-uffici-studi.webp": [
-   400,
-   800
-  ],
-  "img/business-hotel.webp": [
-   400,
-   800
-  ],
-  "img/business-eventi-aziendali.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-1.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-6.webp": [
-   400,
-   800
-  ],
-  "img/business-servizio-1-2.webp": [
-   400,
-   800
-  ],
-  "img/attivita-corsi-di-gruppo.webp": [
-   400,
-   800
-  ],
-  "img/attivita-scuole.webp": [
-   400,
-   800
-  ],
-  "img/attivita-gruppi.webp": [
-   400,
-   800
-  ],
-  "img/attivita-macchine.webp": [
-   400,
-   800
-  ],
-  "img/hero-anteprima-3d.webp": [
-   400,
-   800
-  ],
-  "img/hero-anteprima-3d-en.webp": [
+  "img/mondo-stampa-uv.webp": [
    400,
    800
   ]

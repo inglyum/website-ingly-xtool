@@ -40,10 +40,26 @@
   "modo": "auto",
   "fissa": "aurora",
   "calendario": [
-   {"id": "natale", "dal": "12-01", "al": "01-06"},
-   {"id": "sanvalentino", "dal": "02-01", "al": "02-15"},
-   {"id": "primavera", "dal": "03-20", "al": "05-31"},
-   {"id": "estate", "dal": "06-15", "al": "09-15"}
+   {
+    "id": "natale",
+    "dal": "12-01",
+    "al": "01-06"
+   },
+   {
+    "id": "sanvalentino",
+    "dal": "02-01",
+    "al": "02-15"
+   },
+   {
+    "id": "primavera",
+    "dal": "03-20",
+    "al": "05-31"
+   },
+   {
+    "id": "estate",
+    "dal": "06-15",
+    "al": "09-15"
+   }
   ]
  },
  "titolo": "INGLY DESIGN — Laser a Palermo e xTool Squad Pro Hub in Italia ed Europa",
@@ -75,7 +91,8 @@
  "heroFeatured": [
   1,
   4,
-  20
+  20,
+  117
  ],
  "seo": {
   "dominio": "https://inglydesign.it",
@@ -88,13 +105,37 @@
   "paese": "IT",
   "telefono": "+393296904627",
   "orari": [
-   {"giorni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "apre": "08:00", "chiude": "12:00"},
-   {"giorni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "apre": "14:00", "chiude": "18:00"}
+   {
+    "giorni": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "apre": "08:00",
+    "chiude": "12:00"
+   },
+   {
+    "giorni": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "apre": "14:00",
+    "chiude": "18:00"
+   }
   ],
   "suAppuntamento": true,
   "googleBusiness": "https://g.page/r/CfYMQi6JPsQgEAE",
   "recensioneGoogle": "https://g.page/r/CfYMQi6JPsQgEAE/review",
-  "profili": ["https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima"],
+  "profili": [
+   "https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima"
+  ],
   "keywords": "assistenza xTool Palermo, centro assistenza xTool Sicilia, riparazione laser xTool, xTool Squad Palermo, xTool Palermo, incisione laser Palermo, taglio laser Palermo, stampa UV Palermo, regali personalizzati Palermo, gadget aziendali Sicilia",
   "template": {},
   "robots": {}
@@ -137,7 +178,7 @@
   "bgColor": "#131a33",
   "bgImage": "",
   "sfondoTipo": "prodotto",
-  "prodotto": 1,
+  "prodotto": 117,
   "sconto": 10,
   "scontoTipo": "perc",
   "codice": "BENVENUTO10",

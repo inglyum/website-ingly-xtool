@@ -258,7 +258,10 @@
     "fCollH": "Collezioni",
     "imgIndicativa": "Immagine indicativa",
     "imgIndicativaLunga": "Immagine indicativa: ogni pezzo è realizzato su misura e ti mandiamo la bozza da approvare.",
-    "rs3dPlay": "▶ Guarda l'incisione in 3D"
+    "rs3dPlay": "▶ Guarda l'incisione in 3D",
+    "shopDa": "da",
+    "shopScegli": "Scegli",
+    "ppFeatH": "Punti di forza"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -519,7 +522,10 @@
     "fCollH": "Collections",
     "imgIndicativa": "Illustrative image",
     "imgIndicativaLunga": "Illustrative image: every piece is made to order and we send you a proof to approve.",
-    "rs3dPlay": "▶ Watch the 3D engraving"
+    "rs3dPlay": "▶ Watch the 3D engraving",
+    "shopDa": "from",
+    "shopScegli": "Choose",
+    "ppFeatH": "Highlights"
   },
   "wOpen": {
     "it": "Apri Wishlist",

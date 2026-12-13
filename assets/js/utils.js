@@ -1,5 +1,6 @@
 /* ============ UTILS (modulo) ============
    Helper condivisi: lingua, traduzioni, prezzi, toast, foto prodotto. */
+import { altFoto } from './varianti.js';
 const { D, CONFIG } = window.INGLY;
 
 export let L = 'it';
@@ -81,7 +82,7 @@ const escapeAlt = s => String(s == null ? '' : s)
 export const imgTag = (x, pos = 99) => {
   const src = fotoDisponibili(x)[0];
   if (!src) return ''; /* gradiente e icona esistenti, non una foto inventata */
-  const alt = x.n?.[L] || x.n?.it || x.n?.en || '';
+  const alt = altFoto(x, src, L);
   const carica = pos < 2 ? 'loading="eager" fetchpriority="high"' : pos < 4 ? 'loading="eager"' : 'loading="lazy"';
   return `<img class="pimgph" src="${imgV(src)}"${srcsetFor(src)}${focalOf(src)} alt="${escapeAlt(alt)}" ${carica} decoding="async" onerror="this.remove()">`;
 };

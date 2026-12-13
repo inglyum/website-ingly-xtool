@@ -21,6 +21,8 @@
 import { PAGINE_STATICHE } from './rotte.js';
 
 import { soloTesto } from './seo-engine.js';
+import * as VAR from './varianti.js';
+import { descHtml } from './testo-ricco.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -56,7 +58,8 @@ export function corpoProdotto(p = {}, opt = {}){
   const desc = testo((p.desc && p.desc[L]) || '');
   const righe = [];
   righe.push('<h1>' + esc(nome) + '</h1>');
-  if(desc) righe.push('<p>' + esc(desc) + '</p>');
+  /* stessi titoli ed elenchi della scheda dinamica (testo-ricco.js, sicuro) */
+  if(desc) righe.push(descHtml((p.desc && p.desc[L]) || ''));
 
   const fatti = [];
   if(materiale) fatti.push(['Materiale', materiale]);
@@ -67,6 +70,13 @@ export function corpoProdotto(p = {}, opt = {}){
   if(fatti.length){
     righe.push('<dl>' + fatti.map(([k, v]) =>
       '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>');
+  }
+  /* le varianti sono contenuto vero (misure, colori, formati con il loro
+     prezzo): vanno anche nella pagina statica che legge Google */
+  const vv = VAR.varianti(p);
+  if(vv.length > 1){
+    righe.push('<h2>' + esc(VAR.etichetta(p, L)) + '</h2><ul>' + vv.map(v =>
+      '<li>' + esc(VAR.nome(v, L)) + ' — ' + esc(scriviPrezzo(v.price)) + '</li>').join('') + '</ul>');
   }
   if(Array.isArray(p.misure) && p.misure.length){
     righe.push('<h2>Misure e dettagli</h2><table><tbody>' +

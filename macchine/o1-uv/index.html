@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=3eb27efc60">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=06e87acbc3">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -311,7 +311,7 @@ setTimeout(function(){
 <p>Questa macchina è in officina da noi e lavora tutti i giorni.</p>
 <h2>Specifiche</h2><ul><li>Stampa UV LED, doppia testa</li><li>330 × 420 mm</li></ul>
 <h2>Tecnologie</h2><ul><li><a href="https://inglydesign.it/tecnologie/uv/">Stampa UV diretta</a></li></ul>
-<h2>Materiali che lavora</h2><ul><li><a href="https://inglydesign.it/materiali/plexiglass/">Plexiglass</a></li><li><a href="https://inglydesign.it/materiali/legno/">Legno</a></li><li><a href="https://inglydesign.it/materiali/metallo/">Metallo</a></li><li><a href="https://inglydesign.it/materiali/vetro/">Vetro</a></li><li><a href="https://inglydesign.it/materiali/bamboo/">Bambù</a></li><li><a href="https://inglydesign.it/materiali/mdf/">MDF e compensato</a></li></ul></div>
+<h2>Materiali che lavora</h2><ul><li><a href="https://inglydesign.it/materiali/plexiglass/">Plexiglass</a></li><li><a href="https://inglydesign.it/materiali/legno/">Legno</a></li><li><a href="https://inglydesign.it/materiali/metallo/">Metallo</a></li><li><a href="https://inglydesign.it/materiali/vetro/">Vetro</a></li><li><a href="https://inglydesign.it/materiali/bamboo/">Bambù</a></li><li><a href="https://inglydesign.it/materiali/mdf/">MDF e compensato</a></li><li><a href="https://inglydesign.it/materiali/ardesia/">Ardesia</a></li></ul></div>
 <span id="mainContent" tabindex="-1" class="ingly-main-target"></span>
 <!-- HOME -->
 <section class="page" id="page-home">
@@ -968,7 +968,7 @@ setTimeout(function(){
           <button class="pp-tab" data-action="pp-tab" data-tab="rev" role="tab" aria-selected="false" data-i18n="tabRev">Recensioni</button>
         </div>
         <div class="pp-panel active" id="ppPanelDesc" role="tabpanel">
-          <p class="ppdesc" id="ppDesc"></p>
+          <div class="ppdesc" id="ppDesc"></div>
           <div id="ppMaterialDetails" class="pp-material-details"></div>
         </div>
         <div class="pp-panel" id="ppPanelMis" role="tabpanel">

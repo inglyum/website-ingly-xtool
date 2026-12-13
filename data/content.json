@@ -32,6 +32,10 @@
    "bg": "linear-gradient(140deg,#eefaf1,#bfe8cd)",
    "sw": "#bfe8cd"
   },
+  "Ardesia": {
+   "bg": "linear-gradient(140deg,#6b7178,#30353b)",
+   "sw": "#454b52"
+  },
   "File": {
    "bg": "linear-gradient(140deg,#f4f0ff,#d9ccf5)",
    "sw": "#d9ccf5"
@@ -73,6 +77,10 @@
   "File": {
    "it": "File digitale",
    "en": "Digital file"
+  },
+  "Ardesia": {
+   "it": "Ardesia",
+   "en": "Slate"
   }
  },
  "TECH": [
@@ -4244,6 +4252,46 @@
    800
   ],
   "img/118.webp": [
+   400,
+   800
+  ],
+  "img/119.webp": [
+   400,
+   800
+  ],
+  "img/120.webp": [
+   400,
+   800
+  ],
+  "img/121.webp": [
+   400,
+   800
+  ],
+  "img/122.webp": [
+   400,
+   800
+  ],
+  "img/123.webp": [
+   400,
+   800
+  ],
+  "img/124.webp": [
+   400,
+   800
+  ],
+  "img/125.webp": [
+   400,
+   800
+  ],
+  "img/126.webp": [
+   400,
+   800
+  ],
+  "img/127.webp": [
+   400,
+   800
+  ],
+  "img/material-ardesia.webp": [
    400,
    800
   ]

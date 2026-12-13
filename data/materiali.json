@@ -1324,6 +1324,105 @@
    "licenseStatus": "Dichiarazione del titolare, diritti da verificare",
    "altIT": "Fotografia del materiale Tessuto caricata tramite INGLY",
    "altEN": "Material photo Textile uploaded to INGLY"
+  },
+  {
+   "id": "ardesia",
+   "cat": "Ardesia",
+   "n": {
+    "it": "Ardesia",
+    "en": "Slate"
+   },
+   "sommario": {
+    "it": "Pietra naturale scura con bordi a spacco: ogni lastra è unica.",
+    "en": "Dark natural stone with split edges: every tile is unique."
+   },
+   "descrizione": {
+    "it": "L'ardesia è una pietra naturale a lastre, scura e opaca. La stampa UV deposita il colore direttamente sulla superficie, con foto nitide e brillanti; il laser invece schiarisce la pietra dove passa e lascia un segno grigio chiaro che contrasta con il fondo scuro. I bordi a spacco e le venature rendono ogni pezzo diverso dall'altro.",
+    "en": "Slate is a dark, matte natural stone. UV printing lays colour directly on the surface for sharp, bright photos; the laser lightens the stone where it passes, leaving a pale grey mark against the dark background. Split edges and natural grain make every piece different."
+   },
+   "grad": "#6b7178,#30353b",
+   "tech": [
+    "uv",
+    "co2"
+   ],
+   "macchine": [
+    "uv",
+    "p3"
+   ],
+   "lavorazioni": {
+    "it": [
+     "Stampa UV a colori",
+     "Incisione laser a contrasto chiaro"
+    ],
+    "en": [
+     "Full-colour UV printing",
+     "Light-contrast laser engraving"
+    ]
+   },
+   "spessori": [
+    "15 × 20 cm",
+    "20 × 25 cm",
+    "20 × 30 cm"
+   ],
+   "finiture": {
+    "it": [
+     "Naturale",
+     "Bordi a spacco"
+    ],
+    "en": [
+     "Natural",
+     "Split edges"
+    ]
+   },
+   "usi": {
+    "it": [
+     "Foto ricordo",
+     "Targhe e insegne",
+     "Sottobicchieri",
+     "Taglieri e vassoi da portata"
+    ],
+    "en": [
+     "Photo keepsakes",
+     "Plaques and signs",
+     "Coasters",
+     "Serving boards"
+    ]
+   },
+   "consigli": {
+    "it": [
+     "Per la stampa di una foto serve un file a buona risoluzione: lo controlliamo prima di procedere."
+    ],
+    "en": [
+     "A photo needs a good-resolution file: we check it before we start."
+    ]
+   },
+   "limiti": {
+    "it": [
+     "Essendo una pietra naturale, venature, tono e bordi cambiano da lastra a lastra."
+    ],
+    "en": [
+     "As a natural stone, grain, tone and edges vary from tile to tile."
+    ]
+   },
+   "faq": [
+    {
+     "d": {
+      "it": "Due lastre saranno identiche?",
+      "en": "Will two tiles look identical?"
+     },
+     "r": {
+      "it": "No: forma dei bordi e venature sono naturali e cambiano sempre un po'. È ciò che rende ogni pezzo unico.",
+      "en": "No: edges and grain are natural and always vary a little. That is what makes every piece unique."
+     }
+    }
+   ],
+   "img": "img/material-ardesia.webp",
+   "assetKind": "ingly-original",
+   "isDemo": false,
+   "replaceable": true,
+   "licenseStatus": "Dichiarazione del titolare, diritti da verificare",
+   "altIT": "Foto stampata su lastra di ardesia naturale con bordi a spacco",
+   "altEN": "Photo printed on a natural slate tile with split edges"
   }
  ],
  "maiLavorare": {

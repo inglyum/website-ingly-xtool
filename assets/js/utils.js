@@ -45,7 +45,13 @@ export const esiste = s => {
   if (!src.startsWith('img/')) return true;
   const elenco = window.INGLY?.IMMAGINI?.file;
   if (!Array.isArray(elenco)) return true; /* vecchio deploy, manifest assente */
-  return elenco.includes(src.slice(4));
+  if (elenco.includes(src.slice(4))) return true;
+  /* 2026-12-13: una foto caricata dal pannello ha sempre la sua voce nella
+     mappa delle varianti (MV). Se l'elenco non l'ha ancora (pubblicazione da
+     una versione vecchia del pannello) la si chiede lo stesso: meglio una
+     richiesta in più che una foto vera nascosta. */
+  const mv = window.INGLY?.MV;
+  return !!(mv && !Array.isArray(mv) && typeof mv === 'object' && Object.prototype.hasOwnProperty.call(mv, src));
 };
 
 /* Una sola fonte di verità per card, pagina prodotto e lightbox.

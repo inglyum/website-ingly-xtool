@@ -271,3 +271,6 @@ body,.btn,.nit,.hint,label,small,input,select,textarea,.content p,.content a{
 .tz-campi label{font-size:11.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px;margin:0}
 .tz-campi textarea{min-height:40px;font-size:13.5px}
 @media(max-width:900px){.tz-riga{grid-template-columns:1fr}.tz-campi{grid-template-columns:1fr}}
+
+/* numero di foto del prodotto nella vetrina del pannello (2026-12-13) */
+.pcarta-nfoto{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff}

@@ -103,6 +103,20 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .list-it{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card2)}
 .gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fotoprod{display:flex;gap:10px;flex-wrap:wrap;padding:10px;border:1px dashed var(--line);border-radius:14px;transition:border-color .2s,background .2s}
+.fotoprod.drag-file{border-color:var(--laser);background:color-mix(in srgb,var(--laser) 8%,transparent)}
+.fotoprod .fp{position:relative;margin:0;width:118px;height:118px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0d1122;cursor:grab}
+.fotoprod .fp.main{width:150px;height:150px;border:2px solid var(--laser)}
+.fotoprod .fp.drag{opacity:.4}.fotoprod .fp.sopra{outline:3px solid var(--laser);outline-offset:2px}
+.fotoprod .fp img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fotoprod .fp-star,.fotoprod .fp-n,.fotoprod .fp-new{position:absolute;top:6px;left:6px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--laser);color:#10203b}
+.fotoprod .fp-n{background:rgba(0,0,0,.7);color:#fff}.fotoprod .fp-new{left:auto;right:6px;background:#1f8f4e;color:#fff}
+.fotoprod .fp-az{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;justify-content:center;padding:5px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.fotoprod .fp-az button{min-width:24px;height:24px;font-size:12px;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(10,13,24,.85);color:#fff;cursor:pointer;padding:0 5px}
+.fotoprod .fp-az button:disabled{opacity:.35;cursor:default}
+.fotoprod .fp-add{width:118px;height:118px;border-radius:12px;border:2px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:12.5px;text-align:center;padding:6px}
+.fotoprod .fp-add b{font-size:26px;line-height:1;color:var(--laser)}.fotoprod .fp-add small{font-size:10.5px;color:var(--mut)}
+.fotoprod .fp-add:hover,.fotoprod .fp-add:focus-visible{border-color:var(--laser)}
 .gal .g{position:relative;width:74px;height:74px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
 .gal .g img{width:100%;height:100%;object-fit:cover}
 .gal .g .x{position:absolute;top:3px;right:3px;width:19px;height:19px;font-size:10px;background:rgba(10,13,24,.85);border:1px solid var(--line);border-radius:5px;cursor:pointer;display:grid;place-items:center}
@@ -2170,9 +2184,12 @@ async function generaPagineStatiche(){
    pubblicando adesso. Il sito non chiede una foto che non è in questo
    elenco: se la pubblicazione non lo aggiornasse, una foto appena caricata
    resterebbe invisibile fino al prossimo build da riga di comando. */
+/* 2026-12-13: le foto in bozza hanno il percorso in `path` (img/118.webp):
+   prima qui si leggeva m.nome/m.name, che non esistono, e l'elenco restava
+   senza le foto nuove → sul sito «foto mancante» anche se il file c'era. */
 function elencoImmagini(){
- const base=(S.IMG&&Array.isArray(S.IMG.file))?S.IMG.file.slice():[];
- const nuove=(typeof MEDIA!=='undefined'?MEDIA:[]).map(m=>String(m&&(m.nome||m.name)||'').replace(/^.*\//,'')).filter(Boolean);
+ const base=(S.IMG&&Array.isArray(S.IMG.file))?S.IMG.file.slice():(Array.isArray(REPO_IMG)?REPO_IMG.slice():[]);
+ const nuove=(typeof MEDIA!=='undefined'?MEDIA:[]).map(m=>String(m&&(m.path||m.nome||m.name)||'')).filter(p=>/^img\//.test(p)).map(p=>p.replace(/^img\//,'')).filter(Boolean);
  const via=new Set((typeof DELETES!=='undefined'?DELETES:[]).map(d=>String(d).replace(/^.*\//,'')));
  const tutte=[...new Set(base.concat(nuove))].filter(f=>!via.has(f)).sort();
  return { _nota:'GENERATO alla pubblicazione: i file presenti in img/.', file:tutte };
@@ -2219,7 +2236,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
 /* Menu in 4 gruppi (prima 6 gruppi e 27 voci sparse). L'ordine segue il lavoro
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
- ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
+ ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
  ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
@@ -2830,7 +2847,7 @@ function renderProd(){
   grid.innerHTML=rows.map(p=>{const v=VIS.get(p.id)||{};const foto=!fotoProdottoMancante(p);const cat=(S.CATS||[]).find(c=>c.id===p.cat);const hero=(S.CONFIG.heroFeatured||[]).includes(p.id);
    return `<article class="pcarta${v.online?'':' off'}" data-pid="${p.id}">
     <button type="button" class="pcarta-foto" data-edit="${p.id}" aria-label="Modifica ${esc(p.n.it)}">${foto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" onerror="this.style.opacity=.15">`:`<span class="pcarta-vuota"><span>${esc(p.icon||'📷')}</span>Manca la foto<small>Clicca per caricarla</small></span>`}
-     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}</button>
+     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}</button>
     <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">€${p.price}</span></div>
      <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
    </article>`}).join('')||'<div class="card"><p class="hint">Nessun prodotto con questi filtri.</p></div>';
@@ -3002,16 +3019,19 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <h3 style="font-size:14px;margin:6px 0 4px">🖼 Foto del prodotto</h3>
   <div class="hint" style="margin-bottom:8px">La <b>foto principale</b> è quella mostrata nel catalogo. Le immagini della <b>gallery</b>
    appaiono come miniature nella pagina prodotto: dettagli, altre prospettive, varianti di colore. Puoi caricarne quante vuoi.</div>
-  <label>Foto principale</label>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <div style="width:150px;height:150px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1122;flex:0 0 150px">
-    <img id="ep_mainimg" src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.opacity=.15"></div>
-   <button class="btn" id="ep_up">📷 Carica foto</button>
-   <button class="btn" id="ep_lib">🗂 Scegli dalla libreria</button>
-   <button class="btn" id="ep_galup">➕ Aggiungi alla gallery</button>
-   <span class="hint mono">${esc(p.img||'img/'+p.id+'.webp')}</span>
+  ${(()=>{const fp=fotoProd(p);return `<div class="fotoprod" id="ep_gal" aria-label="Foto del prodotto: la prima è la principale">
+   ${fp.map((g,i)=>`<figure class="fp${i===0?' main':''}" draggable="true" data-fp="${i}">
+     <img${i===0?' id="ep_mainimg"':''} src="${esc(imgPreviewSrc(g))}" alt="" loading="lazy" onerror="this.style.opacity=.15">
+     ${i===0?'<span class="fp-star">★ Principale</span>':'<span class="fp-n">'+(i+1)+'</span>'}${hasStaged(g)?'<span class="fp-new">NUOVA</span>':''}
+     <div class="fp-az">${i>0?`<button type="button" data-fpmain="${i}" title="Rendi principale" aria-label="Rendi principale la foto ${i+1}">★</button>`:''}<button type="button" data-fpmv="${i},-1" aria-label="Sposta prima la foto ${i+1}" ${i===0?'disabled':''}>←</button><button type="button" data-fpmv="${i},1" aria-label="Sposta dopo la foto ${i+1}" ${i===fp.length-1?'disabled':''}>→</button><button type="button" data-fpzoom="${i}" aria-label="Ingrandisci la foto ${i+1}">⤢</button><button type="button" data-fpx="${i}" aria-label="Togli la foto ${i+1}">✕</button></div>
+   </figure>`).join('')}
+   <button type="button" class="fp-add" id="ep_galup"><b>＋</b>Aggiungi foto<small>anche più insieme, o trascinale qui</small></button>
   </div>
-  <label>Gallery — ${gal.length} ${gal.length===1?'immagine':'immagini'} <span class="hint">(usa le frecce per riordinare)</span></label><div class="gal" id="ep_gal">${gal.map((g,i)=>`<div class="g"><img src="${esc((LOADED_FROM==='GitHub'&&!hasStaged(g)?LIVE():''))+esc(g)}" onerror="this.style.opacity=.2"><button type="button" class="x" data-gx="${i}" aria-label="Rimuovi immagine ${i+1} dalla gallery">✕</button><div class="mv"><button type="button" data-gm="${i},-1" aria-label="Sposta foto ${i+1} indietro" ${i===0?'disabled':''}>←</button><button type="button" data-gm="${i},1" aria-label="Sposta foto ${i+1} avanti" ${i===gal.length-1?'disabled':''}>→</button></div></div>`).join('')||'<span class="hint">Nessuna — aggiungi dalla Media Library («Gallery»)</span>'}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+   <button class="btn sm" id="ep_up">📷 ${p.img?'Cambia la principale':'Carica la principale'} (con ritaglio)</button>
+   <button class="btn sm" id="ep_lib">📚 Dalla libreria</button>
+   <span class="hint">${fp.length} ${fp.length===1?'foto':'foto'} · trascina per riordinare · ★ = foto del catalogo. Consiglio: 4–6 foto (fronte, dettaglio incisione, retro, in uso, misure).</span>
+  </div>`})()}
   <hr class="hr">
 
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
@@ -3163,21 +3183,49 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
     prodotti con la foto dichiarata in p.img; cancellarlo faceva SPARIRE dallo
     Shop il prodotto appena fotografato (tests/test-mappa-immagini.mjs) */
  $('ep_up').onclick=()=>pickImage('img/'+p.id,path=>{gatherFields();p.img=path;markDirty();editProd(id)},'prodotto');
+ /* 2026-12-13 — FOTO DEL PRODOTTO IN UNA STRISCIA SOLA: la prima è la
+    principale (p.img, quella del catalogo), le altre la gallery. Si caricano
+    più foto insieme (anche trascinandole), si riordinano trascinando o con le
+    frecce, ★ rende principale, ✕ toglie (il file resta nella libreria). */
+ const fpScrivi=arr=>{gatherFields();const a=arr.filter(Boolean);
+  if(a.length){p.img=a[0];if(a.length>1)p.gallery=a.slice(1);else delete p.gallery}
+  else{delete p.img;delete p.gallery}
+  markDirty();editProd(id)};
+ const aggiungiFoto=async files=>{files=[...files].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|avif|heic|svg)$/i.test(f.name));if(!files.length)return;
+  gatherFields();const arr=fotoProd(p,{soloVere:true});toast('Elaboro '+files.length+' '+(files.length===1?'foto':'foto')+'…');let ok=0;
+  for(const f of files){try{const proc=await processImage(f);let path;
+    if(!arr.length&&!(mediaInventory()||[]).includes(p.id+'.'+proc.ext)&&!MEDIA.some(m=>m.path==='img/'+p.id+'.'+proc.ext))path='img/'+p.id+'.'+proc.ext;
+    else{let n=1;while((mediaInventory()||[]).some(name=>name.startsWith(p.id+'-g'+n+'.'))||arr.some(x=>x.includes('/'+p.id+'-g'+n+'.'))||MEDIA.some(m=>m.path.includes('/'+p.id+'-g'+n+'.')))n++;path='img/'+p.id+'-g'+n+'.'+proc.ext}
+    await stageWithVariants(path,proc);arr.push(path);ok++;
+   }catch(e){console.warn(e);toast('File non accettato: '+(f.name||''))}}
+  fpScrivi(arr);toast('✔ '+ok+(ok===1?' foto aggiunta':' foto aggiunte')+' (in bozza)')};
  $('ep_galup').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
-  inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;
-   gatherFields();p.gallery=p.gallery||[];toast('Elaboro '+files.length+' immagini…');let ok=0;
-   for(const f of files){try{const proc=await processImage(f);
-    let n=1;while((mediaInventory()||[]).some(name=>name.startsWith(p.id+'-g'+n+'.'))||(p.gallery||[]).some(path=>path.includes('/'+p.id+'-g'+n+'.'))||MEDIA.some(m=>m.path.includes('/'+p.id+'-g'+n+'.')))n++;
-    const path='img/'+p.id+'-g'+n+'.'+proc.ext;await stageWithVariants(path,proc);p.gallery.push(path);ok++;
-   }catch(e){console.warn(e)}}
-   markDirty();editProd(id);toast(ok+' immagini aggiunte alla gallery')};
-  inp.click()};
+  inp.onchange=()=>aggiungiFoto(inp.files);inp.click()};
  $('ep_lib').onclick=()=>pickFromLibrary(sel=>{
-  if(!sel.length)return;gatherFields();const current=p.img||'img/'+p.id+'.webp';if(sel[0]!==current&&(mediaInventory()||[]).includes(current.replace(/^img\//,''))&&!confirm('Sostituire la copertina reale '+current+' con '+sel[0]+'? La modifica resterà in bozza.'))return;p.img=sel[0];
-  if(sel.length>1){p.gallery=p.gallery||[];sel.slice(1).forEach(s=>{if(!p.gallery.includes(s))p.gallery.push(s)})}
-  markDirty();editProd(id)});
- $('ep_gal').querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{gatherFields();p.gallery.splice(+b.dataset.gx,1);if(!p.gallery.length)delete p.gallery;markDirty();editProd(id)});
- $('ep_gal').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{gatherFields();const[i,d]=b.dataset.gm.split(',').map(Number);const j=i+d;if(j<0||j>=p.gallery.length)return;[p.gallery[i],p.gallery[j]]=[p.gallery[j],p.gallery[i]];markDirty();editProd(id)});
+  if(!sel.length)return;const arr=fotoProd(p,{soloVere:true});
+  if(!arr.length){fpScrivi(sel)}else{sel.forEach(s=>{if(!arr.includes(s))arr.push(s)});fpScrivi(arr)}});
+ const box=$('ep_gal');
+ box.querySelectorAll('[data-fpmain]').forEach(b=>b.onclick=()=>{const arr=fotoProd(p,{soloVere:true}),i=+b.dataset.fpmain;arr.unshift(arr.splice(i,1)[0]);fpScrivi(arr);toast('★ Nuova foto principale (in bozza)')});
+ box.querySelectorAll('[data-fpmv]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.fpmv.split(',').map(Number),arr=fotoProd(p,{soloVere:true}),j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];fpScrivi(arr)});
+ box.querySelectorAll('[data-fpx]').forEach(b=>b.onclick=()=>{const arr=fotoProd(p,{soloVere:true}),i=+b.dataset.fpx;
+  if(arr.length===1&&!confirm('È l\'unica foto: senza foto il prodotto non compare nello Shop. Toglierla?'))return;
+  arr.splice(i,1);fpScrivi(arr);toast('Foto tolta (il file resta nella libreria)')});
+ box.querySelectorAll('[data-fpzoom]').forEach(b=>b.onclick=()=>{const g=fotoProd(p)[+b.dataset.fpzoom];if(!g)return;
+  const w=window.open('','_blank');if(w){w.document.title=g;w.document.body.style.cssText='margin:0;background:#111;display:grid;place-items:center;min-height:100vh';const im=w.document.createElement('img');im.src=imgPreviewSrc(g);im.style.cssText='max-width:100%;max-height:100vh;object-fit:contain';w.document.body.appendChild(im)}});
+ /* trascina per riordinare, o trascina file dal computer */
+ let fpDa=null;
+ box.querySelectorAll('[data-fp]').forEach(fig=>{
+  fig.addEventListener('dragstart',ev=>{fpDa=+fig.dataset.fp;fig.classList.add('drag');try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',String(fpDa))}catch(_){}});
+  fig.addEventListener('dragend',()=>{fig.classList.remove('drag');fpDa=null});
+  fig.addEventListener('dragover',ev=>{ev.preventDefault();fig.classList.add('sopra')});
+  fig.addEventListener('dragleave',()=>fig.classList.remove('sopra'));
+  fig.addEventListener('drop',ev=>{ev.preventDefault();fig.classList.remove('sopra');
+   if(ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files.length&&fpDa===null){aggiungiFoto(ev.dataTransfer.files);return}
+   const a=fpDa,b2=+fig.dataset.fp;if(a===null||a===b2)return;const arr=fotoProd(p,{soloVere:true});const [x]=arr.splice(a,1);arr.splice(b2,0,x);fpScrivi(arr)});
+ });
+ box.addEventListener('dragover',ev=>{if(ev.dataTransfer&&[...(ev.dataTransfer.types||[])].includes('Files')){ev.preventDefault();box.classList.add('drag-file')}});
+ box.addEventListener('dragleave',ev=>{if(ev.target===box)box.classList.remove('drag-file')});
+ box.addEventListener('drop',ev=>{box.classList.remove('drag-file');if(ev.defaultPrevented)return;if(ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files.length){ev.preventDefault();aggiungiFoto(ev.dataTransfer.files)}});
  /* ASSISTENTE AI: compila in un colpo solo i campi ancora vuoti. */
  (async()=>{
   const btn=$('ep_aiAll'), st=$('ep_aiAllStatus');
@@ -3283,7 +3331,8 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   markDirty();closeModal();renderProd();toast('Prodotto eliminato (in bozza)')}}
 
 /* ================== CATEGORIE ================== */
-function renderCats(){$('catList').innerHTML=(S.CATS||[]).map((c,i)=>{
+/* 2026-12-13: categorie e materiali in vista (assets/js/admin/categorie-pannello.js); sotto, la lista semplice come riserva */
+function renderCats(){if(window.__inglyCategorie&&window.__inglyCategorie.render())return;$('catList').innerHTML=(S.CATS||[]).map((c,i)=>{
  const nprod=(S.P||[]).filter(p=>p.cat===c.id).length;
  return `<div class="card"><h3><span style="font-size:19px;color:var(--laser)">${c.icon?iconSvg(c.icon,20):esc(c.ic)}</span> ${esc(c.n.it)} <span class="chip">${nprod} prodotti</span><span class="chip">${c.sub.length} sottocategorie</span>
   <span class="sp"></span><button class="btn sm" data-cm="${i},-1">↑</button><button class="btn sm" data-cm="${i},1">↓</button><button class="btn sm" data-ce="${i}">✎ Modifica</button><button class="btn sm err" data-cd="${i}">🗑</button></h3>
@@ -4077,6 +4126,15 @@ function pickImage(basePath,cb,aspectKey){const inp=document.createElement('inpu
   if(/svg/i.test(f.type)||/\.svg$/i.test(f.name)){try{await finish(await processImage(f))}catch(e){toast('SVG non accettato: '+(e.message||e))}return}
   try{openCrop(f,aspectKey||'prodotto',finish)}catch(e){finish(await processImage(f))}};
  inp.click()}
+/* Le foto di un prodotto in ordine: la principale (p.img) e poi la gallery.
+   soloVere: senza la principale «di riserva» img/<id>.webp quando il file non c'è. */
+function fotoProd(p,{soloVere=false}={}){
+ const inv=mediaInventory()||[];
+ const c=x=>x&&(hasStaged(x)||!/^img\//.test(x)||!inv.length||inv.includes(x.replace(/^img\//,'')));
+ let main=p.img||('img/'+p.id+'.webp');
+ if(soloVere&&!p.img&&!c(main))main='';
+ return [main,...(Array.isArray(p.gallery)?p.gallery:[])].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
+}
 function imgPreviewSrc(path){const st=MEDIA.find(m=>m.path===path);return st?st.url:(LOADED_FROM.indexOf('GitHub')>=0?LIVE():'')+path}
 
 /* ===== INGLY ICON SYSTEM (admin) ===== */
@@ -6033,6 +6091,11 @@ $('pubGo').onclick=async()=>{
     }
     if(unione.uniti.length)step('prep','run','unite novità da GitHub: '+unione.uniti.join(', '));
    }}
+  /* l'elenco delle foto (data/immagini.json) segue le foto che si pubblicano o si
+     eliminano adesso: senza, il sito non chiede la foto nuova e mostra «manca» */
+  if((MEDIA.length||DELETES.length)&&(S.IMG&&Array.isArray(S.IMG.file)||Array.isArray(REPO_IMG)&&REPO_IMG.length)){
+   const el=elencoImmagini();S.IMG=Object.assign({},S.IMG||{},{file:el.file});
+  }
   const ch=changedFiles();const files={};let PAGINE_GENERATE=false;
   ch.forEach(f=>files['data/'+f+'.json']={text:JSON.stringify(S[KEY[f]],null,1)});
   const v=Date.now();files['data/version.json']={text:JSON.stringify({v,updated:new Date().toISOString()})};
@@ -6994,6 +7057,7 @@ $('seoAiGen').onclick=async()=>{
 <script src="assets/js/admin/materiali-pannello.js"></script>
 <script src="assets/js/admin/business-pannello.js"></script>
 <script src="assets/js/admin/home-sezioni-pannello.js"></script>
+<script src="assets/js/admin/categorie-pannello.js"></script>
 <script src="assets/js/admin/hub-sito.js"></script>
 <script src="assets/js/admin/appearance-studio.js"></script>
 <!-- Logica «dove finisce l'immagine»: modulo ES separato (così è testabile da
@@ -7019,6 +7083,9 @@ $('seoAiGen').onclick=async()=>{
   if(typeof VIEW !== 'undefined' && VIEW === 'lab' && typeof renderLab === 'function' && typeof S !== 'undefined' && S.MAT) renderLab();
   import * as BZM from './assets/js/business-ui.js';
   window.BUSINESS_MOD = BZM;   /* Business: illustrazioni di partenza */
+  import * as CTD from './assets/js/admin/categorie-dati.js';
+  window.CATEGORIE_DATI = CTD;   /* Categorie: aggiungi, elimina, materiali dei prodotti */
+  if(typeof VIEW !== 'undefined' && VIEW === 'cats' && typeof renderCats === 'function') renderCats();
   import * as HSM from './assets/js/home-sezioni.js';
   window.HOME_MOD = HSM;   /* Home: «Materiali, idee…» di base, foto della sezione xTool */
   if(typeof VIEW !== 'undefined' && VIEW === 'hero' && window.__inglyHomeSezioni) window.__inglyHomeSezioni.render();

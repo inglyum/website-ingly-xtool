@@ -249,6 +249,25 @@ export function generaSito(dati, guscio){
     if(html.includes('<title></title>')) problemi.push(voce.file + ': titolo vuoto');
     pagine[voce.file] = normalizzaLink(html, base);   /* indirizzo vero: senza www, barra finale */
   }
+  /* 2026-12-13 — prodotti nascosti e SOSTITUITI da uno nuovo: il vecchio
+     indirizzo (già su Google, nei messaggi WhatsApp) porta al nuovo invece di
+     finire nel nulla. GitHub Pages non fa redirect 301: si usa la pagina con
+     canonical + refresh immediato, che Google tratta come redirect. */
+  for(const p of prodotti){
+    if(!p || !p.hidden || p.sostituitoDa == null) continue;
+    const nuovo = prodotti.find(x => x.id === +p.sostituitoDa && !x.hidden);
+    if(!nuovo) continue;
+    const e = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    /* la base `../../` come tutte le pagine generate: i link si scrivono dalla radice del sito */
+    const dove = 'product/' + nuovo.id + '/', canon = base + '/product/' + nuovo.id + '/';
+    const nome = (nuovo.n && (nuovo.n[L] || nuovo.n.it)) || ('Prodotto ' + nuovo.id);
+    pagine['product/' + p.id + '/index.html'] = '<!doctype html>\n<html lang="' + L + '"><head><meta charset="utf-8">' +
+      '<base href="../../"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(nome) + ' — ' + e(azienda) + '</title>' +
+      '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + e(canon) + '">' +
+      '<meta http-equiv="refresh" content="0; url=' + e(dove) + '">' +
+      '<script>location.replace(' + JSON.stringify(dove) + '+location.search+location.hash)</script></head>' +
+      '<body><h1>' + e(nome) + '</h1><p>Questo prodotto ora si trova qui: <a href="' + e(dove) + '">' + e(nome) + '</a>.</p></body></html>\n';
+  }
   return { pagine, problemi, prodotti, verticali };
 }
 

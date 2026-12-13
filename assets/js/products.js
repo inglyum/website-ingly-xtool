@@ -709,7 +709,19 @@ let galIdx=0, galShots=[];
 /* Seleziona e disegna un prodotto SENZA toccare la cronologia.
    Serve all'avvio: chi arriva da Google su /product?id=5 deve vedere il
    prodotto 5, e non va aggiunta una voce di cronologia per il primo caricamento. */
+/* 2026-12-13 — PRODOTTO SOSTITUITO: un prodotto nascosto con «sostituitoDa»
+   manda al prodotto nuovo (link condivisi, WhatsApp, Google) invece che allo Shop. */
+export function destinazione(id){
+  const p=P.find(x=>x.id===id);
+  const n=p&&p.hidden&&p.sostituitoDa!=null?P.find(x=>x.id===+p.sostituitoDa&&!x.hidden):null;
+  return n?n.id:id;
+}
 export function selectProduct(id){
+  const dest=destinazione(id);
+  if(dest!==id){
+    try{const u=new URL(location.href);if(u.searchParams.get('id')===String(id)){u.searchParams.set('id',String(dest));history.replaceState(history.state,'',u)}}catch(e){}
+    id=dest;
+  }
   const p=P.find(x=>x.id===id);
   if(!p||p.hidden) return false;   /* nascosto (categoria spenta o catalogo in aggiornamento) → shop */
   RV=[id,...RV.filter(x=>x!==id)].slice(0,8);
@@ -721,6 +733,7 @@ export function selectProduct(id){
    Prima si navigava a /product senza id, quindi TUTTI i prodotti condividevano
    la stessa URL: non erano linkabili, condivisibili né indicizzabili da Google. */
 export function openProduct(id){
+  id=destinazione(id);
   if(!selectProduct(id)) return;
   go('product','id='+id);
 }

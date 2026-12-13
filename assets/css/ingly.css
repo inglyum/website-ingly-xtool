@@ -2072,6 +2072,25 @@ img[src$="assets/images/logo.png"]{content:url("../images/ingly-logo.svg");objec
 .pcard-open{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;color:inherit}
 .pcard-open:focus-visible{outline:3px solid var(--laser,#d7b66d);outline-offset:-4px}
 
+/* 2026-12-13 — Varianti del prodotto (misura, colore, formato), ognuna col suo prezzo.
+   Classe propria (non .cfg-chip): le vecchie regole dei chip in pages.css
+   hanno colori fissi con !important che in modalità chiara li rendevano illeggibili. */
+.cfg-var-h{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--at-muted,var(--ink-soft))}
+.cfg-var{display:flex;gap:8px;flex-wrap:wrap}
+.cfg-var-btn{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:44px;padding:8px 16px;text-align:left;line-height:1.25;font:inherit;font-size:14px;font-weight:600;
+  color:var(--at-text,var(--ink));background:var(--at-surface,var(--bg-card));border:1px solid var(--at-edge,var(--line));border-radius:12px;cursor:pointer;transition:border-color var(--dur,.2s) ease,background-color var(--dur,.2s) ease}
+.cfg-var-btn small{font-size:12px;font-weight:600;opacity:.75}
+.cfg-var-btn:hover{border-color:var(--at-amber,var(--accent))}
+.cfg-var-btn.on{border-color:var(--at-amber,var(--accent));background:var(--at-glow,rgba(245,217,78,.12));box-shadow:0 0 0 1px var(--at-amber,var(--accent)) inset}
+.cfg-var-btn:focus-visible{outline:3px solid var(--at-amber,var(--accent));outline-offset:2px}
+.price-da{font-size:.72em;font-weight:500;color:var(--ink-soft);text-transform:lowercase}
+
+/* Descrizione prodotto con titoli ed elenchi (testo-ricco.js) */
+#ppDesc h3{margin:18px 0 6px;font-size:var(--fs-md);line-height:var(--lh-snug)}
+#ppDesc p{margin:0 0 10px}
+#ppDesc ul{margin:0 0 12px;padding-left:1.2em;list-style:disc}
+#ppDesc li{margin:2px 0}
+
 /* ==== nav-ia.css ==== */
 /* ============================================================
    NAVIGAZIONE — barra, mega-pannello, cassetto mobile

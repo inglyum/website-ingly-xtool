@@ -5,7 +5,9 @@ const rd=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const css=rd('assets/css/notte-oro.css'),html=rd('index.html'),config=JSON.parse(rd('data/config.json'));
 const loader=rd('assets/js/notte-oro-loader.js'),ui=rd('assets/js/notte-oro-ui.js');
 const mat=JSON.parse(rd('data/materiali.json')),mac=JSON.parse(rd('data/macchine.json'));
-assert.equal(mat.materiali.length,9,'Existing material catalog count must be preserved');
+/* i materiali esistenti restano tutti; se ne possono aggiungere (2026-12-13: Ardesia) */
+for(const id of ['legno','plexiglass','metallo','pelle','vetro','bamboo','mdf','pla','tessuto'])assert.ok(mat.materiali.some(m=>m.id===id),'Existing material must be preserved: '+id);
+assert.ok(mat.materiali.length>=9,'Existing material catalog count must be preserved');
 assert.ok(mac.macchine.length>=4,'Existing workshop roster must remain');
 for(const id of ['loader','atelierLoaderSkip','atelierLoaderFill','atelierLoaderPercent','heroH1','atelierConfig','atelierName','atelierMaterial','atelierFont','atelierNamePreview','atelierPreviewMaterial','page-macchine','page-shop','drawer']){
  assert(html.includes('id="'+id+'"'),'Missing DOM anchor '+id);

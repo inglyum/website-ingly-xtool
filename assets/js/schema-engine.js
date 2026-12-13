@@ -1,3 +1,4 @@
+import * as VAR from './varianti.js';
 /* ============ SCHEMA ENGINE ============
    Costruisce i dati strutturati (JSON-LD) come UN GRAFO di entità collegate,
    invece che come blocchi separati.
@@ -132,7 +133,7 @@ export function immagini(p = {}, opt = {}){
   return lista.map(u => compatta({
     '@type': 'ImageObject',
     url: abs(u),
-    caption: (p.n && p.n[L]) || '',
+    caption: VAR.altFoto(p, u, L),
   }));
 }
 

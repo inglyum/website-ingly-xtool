@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=3eb27efc60">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=06e87acbc3">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -308,7 +308,7 @@ setTimeout(function(){
 <main>
 <div id="prerender" data-prerender="1"><h1>Materiali</h1>
 <p>Nove materiali in lavorazione corrente, ognuno con le sue tecnologie, i suoi spessori e i suoi limiti dichiarati.</p>
-<ul><li><a href="https://inglydesign.it/materiali/legno/">Legno</a> — Rovere, noce, faggio, betulla. Il materiale che invecchia meglio di come nasce.</li><li><a href="https://inglydesign.it/materiali/plexiglass/">Plexiglass</a> — Colato, colorato, specchiato. Il bordo tagliato a laser esce lucido come fosse levigato.</li><li><a href="https://inglydesign.it/materiali/metallo/">Metallo</a> — Acciaio, alluminio, ottone, titanio. Si marca in modo permanente, non si taglia.</li><li><a href="https://inglydesign.it/materiali/pelle/">Pelle</a> — Conciata al vegetale e similpelle. Si scurisce dove il laser passa.</li><li><a href="https://inglydesign.it/materiali/vetro/">Vetro</a> — Bicchieri, bottiglie, lastre. L&#39;incisione lo rende satinato, non lo buca.</li><li><a href="https://inglydesign.it/materiali/bamboo/">Bambù</a> — Duro, stabile, chiaro. Incide con un contrasto che il legno non raggiunge.</li><li><a href="https://inglydesign.it/materiali/mdf/">MDF e compensato</a> — Stabili, economici, perfetti per prototipi e grandi quantità.</li><li><a href="https://inglydesign.it/materiali/pla/">PLA e PETG</a> — Le plastiche della stampa 3D: il pezzo che non esiste in commercio.</li><li><a href="https://inglydesign.it/materiali/tessuto/">Tessuto</a> — Cotone, poliestere, felpa. Colore pieno senza minimi d&#39;ordine.</li></ul></div>
+<ul><li><a href="https://inglydesign.it/materiali/legno/">Legno</a> — Rovere, noce, faggio, betulla. Il materiale che invecchia meglio di come nasce.</li><li><a href="https://inglydesign.it/materiali/plexiglass/">Plexiglass</a> — Colato, colorato, specchiato. Il bordo tagliato a laser esce lucido come fosse levigato.</li><li><a href="https://inglydesign.it/materiali/metallo/">Metallo</a> — Acciaio, alluminio, ottone, titanio. Si marca in modo permanente, non si taglia.</li><li><a href="https://inglydesign.it/materiali/pelle/">Pelle</a> — Conciata al vegetale e similpelle. Si scurisce dove il laser passa.</li><li><a href="https://inglydesign.it/materiali/vetro/">Vetro</a> — Bicchieri, bottiglie, lastre. L&#39;incisione lo rende satinato, non lo buca.</li><li><a href="https://inglydesign.it/materiali/bamboo/">Bambù</a> — Duro, stabile, chiaro. Incide con un contrasto che il legno non raggiunge.</li><li><a href="https://inglydesign.it/materiali/mdf/">MDF e compensato</a> — Stabili, economici, perfetti per prototipi e grandi quantità.</li><li><a href="https://inglydesign.it/materiali/pla/">PLA e PETG</a> — Le plastiche della stampa 3D: il pezzo che non esiste in commercio.</li><li><a href="https://inglydesign.it/materiali/tessuto/">Tessuto</a> — Cotone, poliestere, felpa. Colore pieno senza minimi d&#39;ordine.</li><li><a href="https://inglydesign.it/materiali/ardesia/">Ardesia</a> — Pietra naturale scura con bordi a spacco: ogni lastra è unica.</li></ul></div>
 <span id="mainContent" tabindex="-1" class="ingly-main-target"></span>
 <!-- HOME -->
 <section class="page" id="page-home">
@@ -965,7 +965,7 @@ setTimeout(function(){
           <button class="pp-tab" data-action="pp-tab" data-tab="rev" role="tab" aria-selected="false" data-i18n="tabRev">Recensioni</button>
         </div>
         <div class="pp-panel active" id="ppPanelDesc" role="tabpanel">
-          <p class="ppdesc" id="ppDesc"></p>
+          <div class="ppdesc" id="ppDesc"></div>
           <div id="ppMaterialDetails" class="pp-material-details"></div>
         </div>
         <div class="pp-panel" id="ppPanelMis" role="tabpanel">

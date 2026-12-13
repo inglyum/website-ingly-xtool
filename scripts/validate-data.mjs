@@ -29,6 +29,19 @@ if (P && Array.isArray(P)) {
       if (c && c.sub && c.sub.length && (p.sub < 1 || p.sub > c.sub.length))
         errors.push(`Prodotto #${p.id}: sottocategoria ${p.sub} fuori indice per "${p.cat}" (valori validi: 1–${c.sub.length})`);
     }
+    /* varianti: nome e prezzo; il prezzo del prodotto è quello della più economica */
+    if (p.opzioni !== undefined) {
+      if (!Array.isArray(p.opzioni)) errors.push(`Prodotto #${p.id}: "opzioni" deve essere un elenco`);
+      else {
+        const ok = p.opzioni.filter(v => v && v.n && String(v.n.it || '').trim() && +v.price > 0);
+        if (ok.length !== p.opzioni.length) warn.push(`Prodotto #${p.id}: ${p.opzioni.length - ok.length} variante/i senza nome o prezzo (il sito le ignora)`);
+        if (ok.length && +p.price !== Math.min(...ok.map(v => +v.price)))
+          errors.push(`Prodotto #${p.id}: con le varianti il prezzo deve essere quello della più economica (${Math.min(...ok.map(v => +v.price))})`);
+        ok.forEach((v, i) => { if (v.img && !existsSync(String(v.img).split(/[?#]/)[0])) errors.push(`Prodotto #${p.id}: la foto della variante ${i + 1} (${v.img}) non esiste`); });
+      }
+    }
+    if (p.altFoto !== undefined && (!p.altFoto || typeof p.altFoto !== 'object' || Array.isArray(p.altFoto)))
+      errors.push(`Prodotto #${p.id}: "altFoto" deve essere una mappa foto → descrizione`);
     if (!p.hidden && !existsSync('img/' + p.id + '.webp') && !p.img)
       warn.push(`Prodotto #${p.id} ("${p.n && p.n.it}"): nessuna foto in img/${p.id}.webp (userà il segnaposto)`);
   });

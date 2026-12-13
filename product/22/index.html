@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=3eb27efc60">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=06e87acbc3">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -307,7 +307,7 @@ setTimeout(function(){
 
 <main>
 <div id="prerender" data-prerender="1"><h1>Apribottiglie Inciso Personalizzato</h1>
-<p>Un regalo piccolo che si usa davvero: apribottiglie con il manico in legno inciso al laser, con un nome, un logo o una dedica. Perché piace • Davanti il nome o il logo, dietro una dedica. • È un gadget perfetto per feste, matrimoni e aziende. • Costa poco e si regala in quantità. Come si personalizza 1. Scrivi il testo per il fronte e per il retro, o mandaci il logo, e quanti pezzi ti servono. 2. Ti mandiamo la bozza da approvare. 3. Lo realizziamo in 7 giorni lavorativi e lo spediamo in tutta Italia. Dettagli Misure: 16 × 4 cm.</p>
+<p>Un regalo piccolo che si usa davvero: apribottiglie con il manico in legno inciso al laser, con un nome, un logo o una dedica.</p><p>Perché piace</p><ul><li>Davanti il nome o il logo, dietro una dedica.</li><li>È un gadget perfetto per feste, matrimoni e aziende.</li><li>Costa poco e si regala in quantità.</li></ul><p>Come si personalizza<br>1. Scrivi il testo per il fronte e per il retro, o mandaci il logo, e quanti pezzi ti servono.<br>2. Ti mandiamo la bozza da approvare.<br>3. Lo realizziamo in 7 giorni lavorativi e lo spediamo in tutta Italia.</p><p>Dettagli<br>Misure: 16 × 4 cm.</p>
 <dl><dt>Materiale</dt><dd>Legno</dd><dt>Categoria</dt><dd>Accessori</dd><dt>Prezzo</dt><dd>Prezzo su richiesta</dd><dt>Tempo di produzione</dt><dd>7 giorni lavorativi</dd><dt>Codice</dt><dd>INGLY-022</dd></dl>
 <h2>Misure e dettagli</h2><table><tbody><tr><th>Lunghezza</th><td>16 cm</td></tr><tr><th>Larghezza</th><td>4 cm</td></tr></tbody></table>
 <p>Realizzato da INGLY DESIGN.</p>
@@ -968,7 +968,7 @@ setTimeout(function(){
           <button class="pp-tab" data-action="pp-tab" data-tab="rev" role="tab" aria-selected="false" data-i18n="tabRev">Recensioni</button>
         </div>
         <div class="pp-panel active" id="ppPanelDesc" role="tabpanel">
-          <p class="ppdesc" id="ppDesc"></p>
+          <div class="ppdesc" id="ppDesc"></div>
           <div id="ppMaterialDetails" class="pp-material-details"></div>
         </div>
         <div class="pp-panel" id="ppPanelMis" role="tabpanel">

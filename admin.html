@@ -103,6 +103,14 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .list-it{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card2)}
 .gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fp-alt{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.fp-alt summary{cursor:pointer;font-weight:600;font-size:13px}
+.fp-alt-r{display:grid;grid-template-columns:44px 22px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.fp-alt-r img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.fp-alt-n{font-size:12px;opacity:.7;text-align:center}
+.ep-var-r{display:grid;grid-template-columns:1.4fr 1.2fr 90px 150px auto;gap:6px;align-items:center;margin-top:6px}
+.ep-var-az{display:flex;gap:4px}
+@media (max-width:640px){.fp-alt-r{grid-template-columns:44px 1fr}.fp-alt-r .fp-alt-n{display:none}.fp-alt-r input{grid-column:2}.ep-var-r{grid-template-columns:1fr 1fr}.ep-var-az{grid-column:1/-1}}
 .fotoprod{display:flex;gap:10px;flex-wrap:wrap;padding:10px;border:1px dashed var(--line);border-radius:14px;transition:border-color .2s,background .2s}
 .fotoprod.drag-file{border-color:var(--laser);background:color-mix(in srgb,var(--laser) 8%,transparent)}
 .fotoprod .fp{position:relative;margin:0;width:118px;height:118px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0d1122;cursor:grab}
@@ -3031,7 +3039,15 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
    <button class="btn sm" id="ep_up">📷 ${p.img?'Cambia la principale':'Carica la principale'} (con ritaglio)</button>
    <button class="btn sm" id="ep_lib">📚 Dalla libreria</button>
    <span class="hint">${fp.length} ${fp.length===1?'foto':'foto'} · trascina per riordinare · ★ = foto del catalogo. Consiglio: 4–6 foto (fronte, dettaglio incisione, retro, in uso, misure).</span>
-  </div>`})()}
+  </div>
+  ${fp.length?`<details class="fp-alt" id="ep_alt"${p.altFoto&&Object.keys(p.altFoto).length?' open':''}>
+   <summary>📝 Descrizione delle foto <span class="hint">— per Google Immagini e per chi non vede la foto. Scrivi cosa si vede: oggetto, materiale, dettaglio.</span></summary>
+   ${fp.map((g,i)=>{const a=(p.altFoto&&p.altFoto[g])||{};return `<div class="fp-alt-r" data-altpath="${esc(g)}">
+    <img src="${esc(imgPreviewSrc(g))}" alt="" loading="lazy" onerror="this.style.opacity=.15"><span class="fp-alt-n">${i===0?'★':i+1}</span>
+    <input type="text" data-altit maxlength="160" value="${esc(a.it||'')}" placeholder="IT — es. ${esc((p.n&&p.n.it)||'Prodotto')} visto di fronte" aria-label="Descrizione in italiano della foto ${i+1}">
+    <input type="text" data-alten maxlength="160" value="${esc(a.en||'')}" placeholder="EN — e.g. front view" aria-label="Descrizione in inglese della foto ${i+1}">
+   </div>`}).join('')}
+  </details>`:''}`})()}
   <hr class="hr">
 
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
@@ -3060,6 +3076,21 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
    <div><label>💳 Stripe Payment Link (compare solo con «Pagamento con carta» acceso)</label><input type="url" id="ep_stripe" value="${esc((S.CONFIG.stripeLinks||{})[p.id]||'')}" placeholder="https://buy.stripe.com/…"></div></div>
   <label>📐 Tabella misure — una riga per voce, formato <span class="mono">Etichetta | Valore</span></label>
   <textarea id="ep_sizes" class="mono" style="min-height:78px" placeholder="Dimensioni | 30 × 20 cm&#10;Spessore | 5 mm&#10;Peso | 250 g">${esc((p.misure||[]).map(r=>r[0]+' | '+r[1]).join('\n'))}</textarea>
+  ${(()=>{const fp=fotoProd(p);const vv=Array.isArray(p.opzioni)?p.opzioni:[];const et=p.opzioniEtichetta||{};return `<div class="ep-var" id="ep_varBox">
+   <h3 style="font-size:14px;margin:12px 0 4px">🎛 Varianti — misura, colore, formato…</h3>
+   <div class="hint" style="margin-bottom:8px">Ogni variante ha il <b>suo prezzo</b> e, se vuoi, la <b>sua foto</b> (sceglierla sul sito mostra quella foto).
+    Con almeno due varianti il prezzo del prodotto diventa quello della più economica e nel catalogo compare «da €…». Una sola versione? Lascia vuoto.</div>
+   <div class="row c2"><div><label>Titolo della scelta (IT)</label><input type="text" id="ep_varEtIt" value="${esc(et.it||'')}" placeholder="Misura"></div>
+    <div><label>Titolo della scelta (EN)</label><input type="text" id="ep_varEtEn" value="${esc(et.en||'')}" placeholder="Size"></div></div>
+   <div id="ep_var">${vv.map((v,k)=>`<div class="ep-var-r" data-varrow="${k}">
+     <input type="text" data-vit value="${esc((v.n&&v.n.it)||'')}" placeholder="Nome (IT) — es. 30 × 20 cm" aria-label="Nome in italiano della variante ${k+1}">
+     <input type="text" data-ven value="${esc((v.n&&v.n.en)||'')}" placeholder="Name (EN)" aria-label="Nome in inglese della variante ${k+1}">
+     <input type="number" data-vprice min="0" step="0.5" value="${v.price>0?esc(v.price):''}" placeholder="€" aria-label="Prezzo della variante ${k+1}">
+     <select data-vimg aria-label="Foto della variante ${k+1}"><option value="">— foto: nessuna —</option>${fp.map((g,i)=>`<option value="${esc(g)}"${v.img===g?' selected':''}>Foto ${i===0?'principale':i+1}</option>`).join('')}</select>
+     <span class="ep-var-az"><button type="button" class="btn sm" data-vmv="${k},-1" aria-label="Sposta su la variante ${k+1}" ${k===0?'disabled':''}>↑</button><button type="button" class="btn sm" data-vmv="${k},1" aria-label="Sposta giù la variante ${k+1}" ${k===vv.length-1?'disabled':''}>↓</button><button type="button" class="btn sm err" data-vx="${k}" aria-label="Togli la variante ${k+1}">✕</button></span>
+    </div>`).join('')||'<div class="hint">Nessuna variante: il prodotto ha un solo prezzo.</div>'}</div>
+   <button type="button" class="btn sm" id="ep_varAdd" style="margin-top:6px">＋ Aggiungi variante</button>
+  </div>`})()}
   <label>🔗 Prodotti correlati scelti a mano</label>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
    <select id="ep_reladd" style="flex:1;min-width:180px"><option value="">— aggiungi un prodotto —</option>
@@ -3169,6 +3200,21 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
     .map(r=>[{it:r[0],en:r[0]},{it:r[1],en:r[1]}]);
   fq.length?fresh.faq=fq:delete fresh.faq;
   const coll=$('ep_coll').value.split(',').map(s=>s.trim()).filter(Boolean);coll.length?fresh.coll=coll:delete fresh.coll;
+  /* descrizioni delle foto: solo per le foto che il prodotto ha ancora */
+  {const righe=document.querySelectorAll('#ep_alt [data-altpath]');
+   if(righe.length){const m={};righe.forEach(r=>{const it=r.querySelector('[data-altit]').value.trim(),en=r.querySelector('[data-alten]').value.trim();
+     if(it||en)m[r.dataset.altpath]={it:it||en,en:en||it}});
+    Object.keys(m).length?fresh.altFoto=m:delete fresh.altFoto}}
+  /* varianti: si tengono anche le righe a metà (le pulisce la pubblicazione) */
+  {const box=$('ep_var');if(box){
+   const vv=[...box.querySelectorAll('[data-varrow]')].map(r=>{const it=r.querySelector('[data-vit]').value.trim(),en=r.querySelector('[data-ven]').value.trim(),
+     pr=parseFloat(r.querySelector('[data-vprice]').value),img=r.querySelector('[data-vimg]').value;
+     const o={n:{it,en:en||it},price:pr>0?Math.round(pr*100)/100:0};if(img)o.img=img;return o});
+   if(vv.length){fresh.opzioni=vv;const ok=vv.filter(v=>v.n.it&&v.price>0);if(ok.length)fresh.price=Math.min(...ok.map(v=>v.price))}
+   else delete fresh.opzioni;
+   const ei=($('ep_varEtIt')||{}).value,ee=($('ep_varEtEn')||{}).value;
+   if(vv.length&&(String(ei||'').trim()||String(ee||'').trim()))fresh.opzioniEtichetta={it:String(ei||ee).trim(),en:String(ee||ei).trim()};
+   else delete fresh.opzioniEtichetta;}}
   /* copia fresco su p per compatibilità backward */
   Object.assign(p,fresh);
   /* la bozza viene scritta da markDirty() → saveDraft(), che copre tutte le sezioni */
@@ -3176,6 +3222,13 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  }
  $('ep_reladd').onchange=()=>{const v=+$('ep_reladd').value;if(!v)return;
   gatherFields();p.rel=p.rel||[];if(!p.rel.includes(v))p.rel.push(v);markDirty();editProd(id)};
+ /* varianti: aggiungi, sposta, togli (si raccoglie prima ciò che è scritto) */
+ $('ep_varAdd').onclick=()=>{gatherFields();p.opzioni=(p.opzioni||[]).concat([{n:{it:'',en:''},price:0}]);markDirty();editProd(id);
+  setTimeout(()=>{const r=document.querySelectorAll('#ep_var [data-vit]');if(r.length)r[r.length-1].focus()},40)};
+ document.querySelectorAll('[data-vmv]').forEach(b=>b.onclick=()=>{gatherFields();const[i,d]=b.dataset.vmv.split(',').map(Number),a=p.opzioni||[],j=i+d;
+  if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];markDirty();editProd(id)});
+ document.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{gatherFields();(p.opzioni||[]).splice(+b.dataset.vx,1);
+  if(p.opzioni&&!p.opzioni.length){delete p.opzioni;delete p.opzioniEtichetta}markDirty();editProd(id)});
  document.querySelectorAll('[data-relx]').forEach(b=>b.onclick=()=>{
   gatherFields();p.rel.splice(+b.dataset.relx,1);
   if(!p.rel.length)delete p.rel;markDirty();editProd(id)});
@@ -3313,6 +3366,8 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   if(!nome) err.push('Il nome in italiano è obbligatorio.');
   if(!(prezzo>0)) err.push('Il prezzo deve essere maggiore di zero.');
   if(!cat||!(S.CATS||[]).some(c=>c.id===cat)) err.push('Scegli una categoria valida.');
+  document.querySelectorAll('#ep_var [data-varrow]').forEach((r,k)=>{const n=r.querySelector('[data-vit]').value.trim(),pr=parseFloat(r.querySelector('[data-vprice]').value);
+   if(!n||!(pr>0))err.push('Variante '+(k+1)+': servono nome e prezzo (oppure toglila con ✕).')});
   const box=$('ep_saveErr');
   if(err.length){
    if(box){box.style.display='block';box.innerHTML='⚠ '+err.map(esc).join('<br>⚠ ')}
@@ -4128,6 +4183,16 @@ function pickImage(basePath,cb,aspectKey){const inp=document.createElement('inpu
  inp.click()}
 /* Le foto di un prodotto in ordine: la principale (p.img) e poi la gallery.
    soloVere: senza la principale «di riserva» img/<id>.webp quando il file non c'è. */
+/* 2026-12-13 — VARIANTI: stessa regola di assets/js/varianti.js (normalizza).
+   Tiene solo le varianti con nome e prezzo; il prezzo del prodotto diventa
+   quello della più economica, così catalogo, filtri e Google concordano. */
+function normVarianti(p){
+ if(!p||p.opzioni===undefined)return;
+ const ok=(Array.isArray(p.opzioni)?p.opzioni:[]).filter(v=>v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)
+  .map(v=>{const o={n:{it:String(v.n.it).trim(),en:String(v.n.en||'').trim()||String(v.n.it).trim()},price:Math.round(+v.price*100)/100};if(v.img)o.img=v.img;return o});
+ if(!ok.length){delete p.opzioni;delete p.opzioniEtichetta;return}
+ p.opzioni=ok;p.price=Math.min(...ok.map(v=>v.price));
+}
 function fotoProd(p,{soloVere=false}={}){
  const inv=mediaInventory()||[];
  const c=x=>x&&(hasStaged(x)||!/^img\//.test(x)||!inv.length||inv.includes(x.replace(/^img\//,'')));
@@ -4650,6 +4715,8 @@ function validaBozza(){
   if(!c)err.push('Prodotto #'+p.id+': categoria «'+p.cat+'» inesistente.');
   else if(!(p.sub>=1)||p.sub>c.sub.length)err.push('Prodotto #'+p.id+': sottocategoria fuori scala.');
   if(!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
+  if(Array.isArray(p.opzioni)){const bad=p.opzioni.filter(v=>!(v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)).length;
+   if(bad)warn.push('Prodotto #'+p.id+': '+bad+(bad===1?' variante senza nome o prezzo: non comparirà.':' varianti senza nome o prezzo: non compariranno.'))}
  });
  const catIds=cats.map(c=>c.id);
  catIds.forEach((id,i)=>{if(catIds.indexOf(id)!==i)err.push('ID categoria duplicato: '+id)});
@@ -6096,6 +6163,7 @@ $('pubGo').onclick=async()=>{
   if((MEDIA.length||DELETES.length)&&(S.IMG&&Array.isArray(S.IMG.file)||Array.isArray(REPO_IMG)&&REPO_IMG.length)){
    const el=elencoImmagini();S.IMG=Object.assign({},S.IMG||{},{file:el.file});
   }
+  (S.P||[]).forEach(normVarianti);
   const ch=changedFiles();const files={};let PAGINE_GENERATE=false;
   ch.forEach(f=>files['data/'+f+'.json']={text:JSON.stringify(S[KEY[f]],null,1)});
   const v=Date.now();files['data/version.json']={text:JSON.stringify({v,updated:new Date().toISOString()})};

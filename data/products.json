@@ -3550,5 +3550,876 @@
    "Sistema di regolazione meccanico per calzature",
    "Componenti personalizzabili nei colori"
   ]
+ },
+ {
+  "id": 119,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-119",
+  "img": "img/119.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Lampada Nuvola con Nome e Orsetto in Legno – Luce Notturna LED per Cameretta",
+   "en": "Personalised Cloud Night Light with Name and Teddy Bear – Wooden LED Nursery Lamp"
+  },
+  "cat": "bambini",
+  "sub": 4,
+  "mat": "Legno",
+  "icon": "☁️",
+  "price": 59,
+  "desc": {
+   "it": "Una nuvola in legno con il nome del tuo bambino in rilievo e un tenero orsetto seduto sul bordo. Di giorno decora la cameretta, la sera si accende con una luce calda e soffusa che accompagna la nanna.\n\n## Come è fatta\n- Più strati di legno tagliati al laser e sovrapposti: nome, orsetto e stelline sono in rilievo.\n- Dettagli incisi al laser: occhi, zampette e puntinature dell'orsetto.\n- Colori dipinti a mano, da abbinare alla cameretta.\n- Retroilluminazione LED a luce calda che crea un alone morbido attorno alla nuvola.\n- Accensione con catenella e pomello in legno.\n\n## La personalizzi così\n- Nome del bambino, con la data di nascita se vuoi.\n- Colore della nuvola e del nome: scegli la variante o chiedici il tuo abbinamento.\n- Prima della produzione ti mandiamo la bozza da approvare.\n\n## Idea regalo per\nNascita, battesimo, baby shower, primo compleanno, arredo della cameretta.\n\nMisure, alimentazione della luce e colori disponibili te li confermiamo con la bozza.",
+   "en": "A wooden cloud with your child's name in relief and a sweet teddy bear sitting on the edge. By day it decorates the nursery; at night it glows with a warm, soft light for bedtime.\n\n## How it is made\n- Several laser-cut wooden layers: name, teddy bear and stars stand out in relief.\n- Laser-engraved details: the bear's eyes, paws and stitching.\n- Hand-painted colours to match the nursery.\n- Warm-white LED backlight that creates a soft halo around the cloud.\n- Pull-chain switch with a wooden knob.\n\n## Make it yours\n- Your child's name, with the date of birth if you like.\n- Cloud and name colours: pick a variant or ask for your own combination.\n- We send you a proof to approve before production.\n\n## A gift for\nBirth, christening, baby shower, first birthday, nursery decor.\n\nSize, light power supply and available colours are confirmed with the proof."
+  },
+  "opzioniEtichetta": {
+   "it": "Colore",
+   "en": "Colour"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Blu notte e azzurro (come in foto)",
+     "en": "Midnight blue and sky blue (as pictured)"
+    },
+    "price": 59,
+    "img": "img/119.webp"
+   },
+   {
+    "n": {
+     "it": "Rosa cipria e bianco",
+     "en": "Powder pink and white"
+    },
+    "price": 59
+   },
+   {
+    "n": {
+     "it": "Verde salvia e naturale",
+     "en": "Sage green and natural"
+    },
+    "price": 59
+   },
+   {
+    "n": {
+     "it": "Bianco e grigio perla",
+     "en": "White and pearl grey"
+    },
+    "price": 59
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nome del bambino"
+  },
+  "persMax": 20,
+  "persObbligatorio": true,
+  "misure": [
+   [
+    "Lavorazione",
+    "Legno a strati tagliato e inciso al laser, dipinto a mano"
+   ],
+   [
+    "Luce",
+    "LED a luce calda (retroilluminazione)"
+   ],
+   [
+    "Accensione",
+    "Catenella con pomello in legno"
+   ]
+  ],
+  "seoTitolo": "Lampada Nuvola con Nome e Orsetto in Legno | INGLY DESIGN",
+  "seoDescrizione": "Luce notturna LED a nuvola con nome del bambino e orsetto in rilievo, legno tagliato al laser e dipinto a mano. Idea regalo per nascita e battesimo.",
+  "keywords": [
+   "lampada nuvola con nome",
+   "luce notturna cameretta",
+   "lampada personalizzata bambini",
+   "nome in legno cameretta",
+   "regalo nascita personalizzato",
+   "regalo battesimo",
+   "lampada led orsetto",
+   "decorazione cameretta neonato"
+  ],
+  "caratteristiche": [
+   "Nome del bambino in rilievo",
+   "Orsetto e stelline in legno a strati",
+   "Luce LED calda e soffusa",
+   "Colori dipinti a mano",
+   "Bozza da approvare prima della produzione"
+  ],
+  "altFoto": {
+   "img/119.webp": {
+    "it": "Lampada a nuvola blu con il nome Tommaso in rilievo, orsetto in legno e luce LED calda, appesa in cameretta",
+    "en": "Blue cloud lamp with the name Tommaso in relief, wooden teddy bear and warm LED glow, hanging in a nursery"
+   }
+  }
+ },
+ {
+  "id": 120,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-120",
+  "img": "img/120.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Foto su Ardesia Personalizzata – Stampa UV su Pietra Naturale con Supporti",
+   "en": "Personalised Photo on Slate – UV Print on Natural Stone with Stands"
+  },
+  "cat": "casa",
+  "sub": 3,
+  "mat": "Ardesia",
+  "icon": "🖼",
+  "price": 29,
+  "desc": {
+   "it": "La tua foto più bella stampata su una lastra di ardesia naturale: colori vivi, bordi a spacco irregolari e la texture della pietra che rende ogni pezzo unico. Un ricordo che si appoggia su un mobile e dura nel tempo.\n\n## Come è fatta\n- Lastra di ardesia naturale con bordi lavorati a spacco: ogni pezzo ha venature e contorni diversi.\n- Stampa UV diretta sulla pietra, nitida e brillante.\n- Supporti d'appoggio per tenerla in piedi su mensole, scrivanie e mobili.\n\n## La personalizzi così\n- Mandaci la foto (meglio se a buona risoluzione): la sistemiamo per la stampa.\n- Puoi aggiungere una frase, dei nomi o una data.\n- Prima della stampa ti mandiamo l'anteprima da approvare.\n\n## Idea regalo per\nAnniversari, Festa della mamma e del papà, nonni, matrimoni, ricordi di viaggio, amici e colleghi.",
+   "en": "Your favourite photo printed on a natural slate tile: vivid colours, rough split edges and a stone texture that makes every piece unique. A keepsake that stands on a shelf and lasts.\n\n## How it is made\n- Natural slate tile with hand-split edges: every piece has its own grain and outline.\n- Direct UV print on the stone, sharp and bright.\n- Stands to keep it upright on shelves, desks and sideboards.\n\n## Make it yours\n- Send us your photo (a good resolution works best): we prepare it for print.\n- Add a quote, names or a date.\n- We send you a preview to approve before printing.\n\n## A gift for\nAnniversaries, Mother's and Father's Day, grandparents, weddings, travel memories, friends and colleagues."
+  },
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Size"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "15 × 20 cm",
+     "en": "15 × 20 cm"
+    },
+    "price": 29
+   },
+   {
+    "n": {
+     "it": "20 × 25 cm",
+     "en": "20 × 25 cm"
+    },
+    "price": 35
+   },
+   {
+    "n": {
+     "it": "20 × 30 cm",
+     "en": "20 × 30 cm"
+    },
+    "price": 42
+   }
+  ],
+  "persEtichetta": {
+   "it": "Frase o data da aggiungere (facoltativa)"
+  },
+  "persMax": 60,
+  "misure": [
+   [
+    "Materiale",
+    "Ardesia naturale, bordi a spacco"
+   ],
+   [
+    "Stampa",
+    "UV diretta sulla pietra"
+   ],
+   [
+    "Supporti",
+    "Piedini d'appoggio"
+   ]
+  ],
+  "seoTitolo": "Foto su Ardesia Personalizzata con Stampa UV | INGLY DESIGN",
+  "seoDescrizione": "Stampa la tua foto su ardesia naturale con bordi a spacco e supporti. Colori vivi, pezzo unico. Idea regalo per anniversari, mamma, papà e nonni.",
+  "keywords": [
+   "foto su ardesia",
+   "stampa foto su pietra",
+   "ardesia personalizzata",
+   "regalo con foto",
+   "quadro foto personalizzato",
+   "stampa uv su ardesia",
+   "regalo anniversario",
+   "regalo festa della mamma"
+  ],
+  "caratteristiche": [
+   "Ardesia naturale, ogni pezzo è unico",
+   "Stampa UV nitida e brillante",
+   "Supporti d'appoggio inclusi nella lavorazione",
+   "Frase o data a scelta",
+   "Anteprima da approvare prima della stampa"
+  ],
+  "altFoto": {
+   "img/120.webp": {
+    "it": "Foto di gruppo stampata su lastra di ardesia con bordi irregolari e supporti neri, appoggiata su un mobile",
+    "en": "Group photo printed on a slate tile with rough edges and black stands, on a sideboard"
+   }
+  }
+ },
+ {
+  "id": 121,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-121",
+  "img": "img/121.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Ritratto del Tuo Cane Inciso al Laser su Legno – Dalla Tua Foto",
+   "en": "Custom Dog Portrait Laser Engraved on Wood – From Your Photo"
+  },
+  "cat": "animali",
+  "sub": 3,
+  "mat": "Legno",
+  "icon": "🐕",
+  "price": 35,
+  "desc": {
+   "it": "Dalla foto del tuo cane nasce un ritratto inciso al laser su legno chiaro, con un tratto fine che riproduce pelo, sguardo ed espressione. Un omaggio a chi fa parte della famiglia, o un ricordo per chi non c'è più.\n\n## Come è fatta\n- Dalla tua foto disegniamo un'illustrazione a tratteggio pensata per l'incisione.\n- Incisione laser su tavola di legno chiaro: i toni caldi del legno bruciato danno profondità al ritratto.\n- Funziona anche per gatti, cavalli e altri animali.\n\n## La personalizzi così\n- Mandaci una o più foto nitide, con il muso ben visibile.\n- Puoi aggiungere il nome e una data.\n- Prima dell'incisione ti mandiamo la bozza da approvare.\n\n## Idea regalo per\nAmanti degli animali, compleanni, Natale, ricordo di un amico a quattro zampe.",
+   "en": "Your dog's photo becomes a portrait laser engraved on light wood, with fine lines that capture fur, eyes and expression. A tribute to a family member, or a keepsake for one who is gone.\n\n## How it is made\n- From your photo we draw a line illustration designed for engraving.\n- Laser engraving on a light wooden board: the warm burnt tones give the portrait depth.\n- Works for cats, horses and other pets too.\n\n## Make it yours\n- Send us one or more sharp photos with the face clearly visible.\n- Add a name and a date if you like.\n- We send you a proof to approve before engraving.\n\n## A gift for\nPet lovers, birthdays, Christmas, remembering a four-legged friend."
+  },
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Size"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "A5 · 15 × 21 cm",
+     "en": "A5 · 15 × 21 cm"
+    },
+    "price": 35
+   },
+   {
+    "n": {
+     "it": "A4 · 21 × 30 cm",
+     "en": "A4 · 21 × 30 cm"
+    },
+    "price": 44
+   },
+   {
+    "n": {
+     "it": "A3 · 30 × 42 cm",
+     "en": "A3 · 30 × 42 cm"
+    },
+    "price": 59
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nome dell'animale (facoltativo)"
+  },
+  "persMax": 30,
+  "misure": [
+   [
+    "Materiale",
+    "Legno chiaro"
+   ],
+   [
+    "Lavorazione",
+    "Incisione laser da foto"
+   ],
+   [
+    "Formati",
+    "A5, A4, A3"
+   ]
+  ],
+  "seoTitolo": "Ritratto Cane Inciso su Legno dalla Tua Foto | INGLY DESIGN",
+  "seoDescrizione": "Ritratto del tuo cane inciso al laser su legno a partire dalla tua foto. Formati A5, A4, A3, bozza da approvare. Idea regalo per amanti degli animali.",
+  "keywords": [
+   "ritratto cane su legno",
+   "ritratto animale personalizzato",
+   "incisione laser foto cane",
+   "regalo per amanti dei cani",
+   "quadro cane personalizzato",
+   "ritratto gatto su legno",
+   "ricordo animale domestico"
+  ],
+  "caratteristiche": [
+   "Illustrazione disegnata dalla tua foto",
+   "Incisione laser dettagliata su legno chiaro",
+   "Formati A5, A4 e A3",
+   "Anche per gatti e altri animali",
+   "Bozza da approvare prima dell'incisione"
+  ],
+  "altFoto": {
+   "img/121.webp": {
+    "it": "Ritratto di un golden retriever sdraiato inciso al laser su tavola di legno chiaro, su un piccolo cavalletto",
+    "en": "Golden retriever portrait laser engraved on a light wooden board, on a small easel"
+   }
+  }
+ },
+ {
+  "id": 122,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-122",
+  "img": "img/122.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Orologio da Parete in Legno «It's Coffee Time» – Multistrato 3D per Cucina e Bar",
+   "en": "«It's Coffee Time» Wooden Wall Clock – Layered 3D for Kitchen and Café"
+  },
+  "cat": "casa",
+  "sub": 6,
+  "mat": "Legno",
+  "icon": "☕",
+  "price": 49,
+  "desc": {
+   "it": "Un orologio da parete a strati di legno per chi non rinuncia al caffè: tazzina fumante e scritta «It's Coffee Time» in rilievo, numeri romani e chicchi di caffè applicati sulla cornice.\n\n## Come è fatto\n- Base in legno tinto scuro con venatura a vista.\n- Cornice e numeri romani in tinta noce, tagliati al laser.\n- Tazzina, scritta e raggi in legno chiaro in rilievo; chicchi di caffè in legno applicati a mano.\n- Lancette nere a contrasto, ben leggibili.\n\n## La personalizzi così\n- Al posto della scritta puoi mettere il nome del tuo bar, della pasticceria o della famiglia.\n- Tinte del legno a scelta.\n- Prima della produzione ti mandiamo la bozza da approvare.\n\n## Perfetto per\nCucina, angolo caffè, bar, caffetterie e pasticcerie, regalo per chi ama il caffè.",
+   "en": "A layered wooden wall clock for true coffee lovers: a steaming cup and the words «It's Coffee Time» in relief, Roman numerals and coffee beans applied around the frame.\n\n## How it is made\n- Dark-stained wooden base with visible grain.\n- Walnut-tone frame and Roman numerals, laser cut.\n- Cup, lettering and rays in light wood, in relief; wooden coffee beans applied by hand.\n- Black contrasting hands, easy to read.\n\n## Make it yours\n- Swap the lettering for the name of your café, bakery or family.\n- Wood stains of your choice.\n- We send you a proof to approve before production.\n\n## Perfect for\nKitchens, coffee corners, bars, cafés and bakeries, a gift for coffee lovers."
+  },
+  "opzioniEtichetta": {
+   "it": "Diametro",
+   "en": "Diameter"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Ø 30 cm",
+     "en": "Ø 30 cm"
+    },
+    "price": 49
+   },
+   {
+    "n": {
+     "it": "Ø 40 cm",
+     "en": "Ø 40 cm"
+    },
+    "price": 65
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nome del locale o della famiglia (facoltativo)"
+  },
+  "persMax": 30,
+  "misure": [
+   [
+    "Materiale",
+    "Legno a strati, tinte scuro e noce"
+   ],
+   [
+    "Lavorazione",
+    "Taglio e incisione laser, assemblaggio a mano"
+   ],
+   [
+    "Diametro",
+    "30 o 40 cm"
+   ]
+  ],
+  "seoTitolo": "Orologio da Parete in Legno It's Coffee Time | INGLY DESIGN",
+  "seoDescrizione": "Orologio da parete in legno multistrato con tazzina e scritta It's Coffee Time in rilievo. Personalizzabile con il nome del tuo bar o della famiglia.",
+  "keywords": [
+   "orologio da parete in legno",
+   "orologio caffè",
+   "orologio cucina legno",
+   "orologio per bar",
+   "arredamento caffetteria",
+   "regalo amanti del caffè",
+   "orologio personalizzato",
+   "orologio 3d legno"
+  ],
+  "caratteristiche": [
+   "Legno a strati con effetto 3D",
+   "Tazzina, scritta e chicchi in rilievo",
+   "Numeri romani in tinta noce",
+   "Personalizzabile con il nome del locale",
+   "Diametro 30 o 40 cm"
+  ],
+  "altFoto": {
+   "img/122.webp": {
+    "it": "Orologio da parete in legno scuro con tazzina di caffè e scritta It's Coffee Time in rilievo, appeso in cucina",
+    "en": "Dark wooden wall clock with a coffee cup and It's Coffee Time lettering in relief, hanging in a kitchen"
+   }
+  }
+ },
+ {
+  "id": 123,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-123",
+  "img": "img/123.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Porta Menu da Tavolo in Legno con QR Code Inciso – Personalizzato con Logo",
+   "en": "Wooden Table Menu Stand with Engraved QR Code – Custom Logo"
+  },
+  "cat": "b2b",
+  "sub": 4,
+  "mat": "Legno",
+  "icon": "🍽",
+  "price": 24,
+  "desc": {
+   "it": "Il QR del tuo menu digitale in un espositore da tavolo in legno con logo e nome del locale incisi. Elegante, stabile, coerente con lo stile del tuo ristorante.\n\n## Come è fatto\n- Struttura a cavalletto in legno tinto, stabile sul tavolo.\n- Logo e nome del locale incisi al laser.\n- QR code inciso su un inserto in legno chiaro, ben contrastato e facile da inquadrare.\n- Linguette di chiusura con borchie metalliche.\n\n## La personalizzi così\n- Logo, nome del locale e scritta (es. «Menu», «Carta dei vini», «Lascia una recensione»).\n- Il QR può portare al menu digitale, al sito, a Google Recensioni o al Wi-Fi.\n- Prima della produzione proviamo il QR con te e ti mandiamo la bozza da approvare.\n\n## Perfetto per\nRistoranti, osterie, pizzerie, bar, agriturismi, hotel e B&B.\n\nIl nome «Osteria del Borgo» in foto è un esempio di personalizzazione.",
+   "en": "Your digital menu QR in a wooden table stand with your venue's logo and name engraved. Elegant, sturdy and in keeping with your restaurant's style.\n\n## How it is made\n- Stained wooden A-frame, stable on the table.\n- Logo and venue name laser engraved.\n- QR code engraved on a light wood insert, high contrast and easy to scan.\n- Closing tabs with metal studs.\n\n## Make it yours\n- Logo, venue name and wording (e.g. «Menu», «Wine list», «Leave a review»).\n- The QR can open your digital menu, website, Google Reviews or Wi-Fi.\n- We test the QR with you and send a proof to approve before production.\n\n## Perfect for\nRestaurants, trattorias, pizzerias, bars, farm stays, hotels and B&Bs.\n\n«Osteria del Borgo» in the photo is a sample design."
+  },
+  "opzioniEtichetta": {
+   "it": "Quantità",
+   "en": "Quantity"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 24
+   },
+   {
+    "n": {
+     "it": "Set da 5",
+     "en": "Set of 5"
+    },
+    "price": 110
+   },
+   {
+    "n": {
+     "it": "Set da 10",
+     "en": "Set of 10"
+    },
+    "price": 199
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nome del locale"
+  },
+  "persMax": 40,
+  "misure": [
+   [
+    "Materiale",
+    "Legno tinto"
+   ],
+   [
+    "Lavorazione",
+    "Incisione laser di logo, nome e QR code"
+   ],
+   [
+    "Uso",
+    "Da tavolo, a cavalletto"
+   ]
+  ],
+  "seoTitolo": "Porta Menu da Tavolo in Legno con QR Code | INGLY DESIGN",
+  "seoDescrizione": "Espositore da tavolo in legno con QR code e logo incisi al laser per ristoranti, bar e hotel. Menu digitale, recensioni o Wi-Fi. Anche in set da 5 e 10.",
+  "keywords": [
+   "porta menu qr code",
+   "espositore qr code tavolo",
+   "menu qr legno",
+   "qr code ristorante",
+   "porta menu personalizzato",
+   "accessori ristorante",
+   "qr recensioni google",
+   "segnaletica ristorante"
+  ],
+  "caratteristiche": [
+   "QR code inciso, testato prima della produzione",
+   "Logo e nome del locale incisi",
+   "Struttura a cavalletto stabile",
+   "Anche in set da 5 e da 10",
+   "Bozza da approvare"
+  ],
+  "altFoto": {
+   "img/123.webp": {
+    "it": "Porta menu da tavolo in legno scuro con logo Osteria del Borgo, QR code inciso e scritta Menu",
+    "en": "Dark wooden table menu stand with Osteria del Borgo logo, engraved QR code and the word Menu"
+   }
+  }
+ },
+ {
+  "id": 124,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-124",
+  "img": "img/124.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Cartella Porta Menu in Legno Incisa con Logo – Dorso Flessibile e Anelli",
+   "en": "Engraved Wooden Menu Cover with Logo – Flexible Spine and Ring Binder"
+  },
+  "cat": "b2b",
+  "sub": 8,
+  "mat": "Legno",
+  "icon": "📖",
+  "price": 29,
+  "desc": {
+   "it": "La cartella menu in legno che fa capire subito lo stile del tuo locale: logo e nome incisi sulla copertina, dorso flessibile in legno e anelli per cambiare i fogli quando cambia la carta.\n\n## Come è fatta\n- Copertina e retro in legno tinto noce, con la venatura a vista.\n- Dorso flessibile tagliato al laser: la cartella si apre e si chiude senza cerniere.\n- Meccanismo ad anelli metallici per sostituire i fogli in un attimo.\n- Logo e nome del locale incisi al laser in copertina.\n\n## La personalizzi così\n- Logo, nome, motivo decorativo e tinta del legno.\n- Formato A5 o A4.\n- Prima della produzione ti mandiamo la bozza da approvare.\n\n## Perfetta per\nRistoranti, caffè, enoteche, cocktail bar, hotel (anche come porta listino o carta dei vini).\n\nIl nome «Caffè dei Portici» in foto è un esempio di personalizzazione.",
+   "en": "A wooden menu cover that shows your venue's style at first glance: logo and name engraved on the front, a flexible wooden spine and rings to swap pages whenever the menu changes.\n\n## How it is made\n- Walnut-stained wooden front and back with visible grain.\n- Laser-cut flexible spine: opens and closes without hinges.\n- Metal ring binder to change the pages in seconds.\n- Logo and venue name laser engraved on the cover.\n\n## Make it yours\n- Logo, name, decorative motif and wood stain.\n- A5 or A4 size.\n- We send you a proof to approve before production.\n\n## Perfect for\nRestaurants, cafés, wine bars, cocktail bars and hotels (also as a price list or wine list).\n\n«Caffè dei Portici» in the photo is a sample design."
+  },
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Size"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "A5",
+     "en": "A5"
+    },
+    "price": 29
+   },
+   {
+    "n": {
+     "it": "A4",
+     "en": "A4"
+    },
+    "price": 35
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nome del locale"
+  },
+  "persMax": 40,
+  "misure": [
+   [
+    "Materiale",
+    "Legno tinto noce"
+   ],
+   [
+    "Dorso",
+    "Flessibile, tagliato al laser"
+   ],
+   [
+    "Chiusura fogli",
+    "Anelli metallici"
+   ],
+   [
+    "Formati",
+    "A5, A4"
+   ]
+  ],
+  "seoTitolo": "Cartella Porta Menu in Legno con Logo Inciso | INGLY DESIGN",
+  "seoDescrizione": "Porta menu in legno con logo inciso al laser, dorso flessibile e anelli per cambiare i fogli. Formato A5 o A4 per ristoranti, bar e hotel.",
+  "keywords": [
+   "porta menu in legno",
+   "cartella menu ristorante",
+   "menu in legno personalizzato",
+   "copertina menu con logo",
+   "carta dei vini legno",
+   "accessori ristorante",
+   "porta menu a4",
+   "menu bar personalizzato"
+  ],
+  "caratteristiche": [
+   "Logo e nome incisi in copertina",
+   "Dorso flessibile in legno",
+   "Anelli per cambiare i fogli",
+   "Formato A5 o A4",
+   "Bozza da approvare"
+  ],
+  "altFoto": {
+   "img/124.webp": {
+    "it": "Due cartelle porta menu in legno tinto noce con logo Caffè dei Portici inciso, una aperta con il menu sugli anelli",
+    "en": "Two walnut-stained wooden menu covers engraved with the Caffè dei Portici logo, one open showing the menu on rings"
+   }
+  }
+ },
+ {
+  "id": 125,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-125",
+  "img": "img/125.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Segnaposto «Riservato» in Legno Inciso – Cartello da Tavolo per Ristoranti",
+   "en": "Engraved Wooden «Reserved» Table Sign for Restaurants"
+  },
+  "cat": "b2b",
+  "sub": 8,
+  "mat": "Legno",
+  "icon": "🪧",
+  "price": 9,
+  "desc": {
+   "it": "Il cartello «Riservato» in legno che rende ordinata e accogliente la sala: scritta incisa in profondità, forma a cavalletto e dorso flessibile in legno.\n\n## Come è fatto\n- Legno tinto con venatura a vista.\n- Scritta «RISERVATO» incisa al laser, leggibile da lontano.\n- Forma a cavalletto con dorso flessibile tagliato al laser: sta in piedi da solo.\n\n## La personalizzi così\n- Logo del locale sul retro o accanto alla scritta.\n- Testo a scelta: «Reserved», numero del tavolo, nome dell'evento.\n- Tinta del legno a scelta.\n\n## Perfetto per\nRistoranti, pizzerie, bar, hotel, matrimoni ed eventi privati.",
+   "en": "A wooden «Reserved» sign that keeps your dining room tidy and welcoming: deeply engraved lettering, A-frame shape and a flexible wooden spine.\n\n## How it is made\n- Stained wood with visible grain.\n- «RISERVATO» (Reserved) laser engraved, readable from a distance.\n- A-frame shape with a laser-cut flexible spine: it stands on its own.\n\n## Make it yours\n- Your venue's logo on the back or next to the lettering.\n- Any text: «Reserved», table number, event name.\n- Wood stain of your choice.\n\n## Perfect for\nRestaurants, pizzerias, bars, hotels, weddings and private events."
+  },
+  "opzioniEtichetta": {
+   "it": "Quantità",
+   "en": "Quantity"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 9
+   },
+   {
+    "n": {
+     "it": "Set da 5",
+     "en": "Set of 5"
+    },
+    "price": 39
+   },
+   {
+    "n": {
+     "it": "Set da 10",
+     "en": "Set of 10"
+    },
+    "price": 69
+   }
+  ],
+  "persEtichetta": {
+   "it": "Testo o logo (facoltativo)"
+  },
+  "persMax": 30,
+  "misure": [
+   [
+    "Materiale",
+    "Legno tinto"
+   ],
+   [
+    "Lavorazione",
+    "Incisione laser, dorso flessibile"
+   ],
+   [
+    "Uso",
+    "Da tavolo, a cavalletto"
+   ]
+  ],
+  "seoTitolo": "Segnaposto Riservato in Legno per Ristoranti | INGLY DESIGN",
+  "seoDescrizione": "Cartello Riservato da tavolo in legno inciso al laser, personalizzabile con logo, numero del tavolo o testo. In set da 5 e 10 per ristoranti, bar e hotel.",
+  "keywords": [
+   "cartello riservato tavolo",
+   "segnaposto riservato legno",
+   "targhetta riservato ristorante",
+   "accessori ristorante",
+   "cartello reserved",
+   "segnaletica tavoli",
+   "riservato personalizzato logo"
+  ],
+  "caratteristiche": [
+   "Scritta incisa leggibile da lontano",
+   "Sta in piedi da solo",
+   "Personalizzabile con logo o numero tavolo",
+   "Anche in set da 5 e da 10",
+   "Tinta del legno a scelta"
+  ],
+  "altFoto": {
+   "img/125.webp": {
+    "it": "Cartello da tavolo in legno con la scritta RISERVATO incisa, a cavalletto con dorso flessibile",
+    "en": "Wooden table sign with RISERVATO (Reserved) engraved, A-frame with flexible spine"
+   }
+  }
+ },
+ {
+  "id": 126,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-126",
+  "img": "img/126.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Partecipazione di Nozze in Legno con Puzzle e Magnete – «Ci Sposiamo!» Personalizzata",
+   "en": "Wooden Wedding Save the Date with Puzzle Piece and Magnet – Personalised"
+  },
+  "cat": "eventi",
+  "sub": 2,
+  "mat": "Legno",
+  "icon": "💍",
+  "price": 59,
+  "desc": {
+   "it": "Un annuncio di nozze da scoprire: sul disco in legno ci sono i vostri nomi e un tassello a forma di puzzle che, sfilato, rivela il messaggio «Ci sposiamo!». Un pensiero che gli invitati tengono, non si butta.\n\n## Come è fatta\n- Disco in legno a due strati, inciso al laser con nomi, frase e decorazioni floreali.\n- Tassello a incastro a forma di puzzle, trattenuto da un piccolo magnete.\n- Sotto il tassello, il messaggio inciso «Ci sposiamo!» con il cuore.\n\n## La personalizzi così\n- Nomi degli sposi, frase e data del matrimonio.\n- Messaggio nascosto a scelta (es. «Ci sposiamo!», «Save the date», la data).\n- Prima della produzione ti mandiamo la bozza da approvare.\n\n## Perfetta per\nPartecipazioni e save the date, annuncio ai testimoni, segnaposto ricordo.",
+   "en": "A wedding announcement to discover: the wooden disc carries your names and a puzzle-shaped piece that, once removed, reveals «We're getting married!». A keepsake your guests will keep.\n\n## How it is made\n- Two-layer wooden disc, laser engraved with names, wording and floral details.\n- Puzzle-shaped insert held in place by a small magnet.\n- Under the piece, the engraved message with a heart.\n\n## Make it yours\n- Couple's names, wording and wedding date.\n- Hidden message of your choice (e.g. «We're getting married!», «Save the date», the date).\n- We send you a proof to approve before production.\n\n## Perfect for\nWedding invitations and save the dates, asking your best man or maid of honour, keepsake place cards."
+  },
+  "opzioniEtichetta": {
+   "it": "Quantità",
+   "en": "Quantity"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Set da 10",
+     "en": "Set of 10"
+    },
+    "price": 59
+   },
+   {
+    "n": {
+     "it": "Set da 25",
+     "en": "Set of 25"
+    },
+    "price": 135
+   },
+   {
+    "n": {
+     "it": "Set da 50",
+     "en": "Set of 50"
+    },
+    "price": 249
+   }
+  ],
+  "persEtichetta": {
+   "it": "Nomi degli sposi e data"
+  },
+  "persMax": 60,
+  "persObbligatorio": true,
+  "misure": [
+   [
+    "Materiale",
+    "Legno a due strati"
+   ],
+   [
+    "Lavorazione",
+    "Taglio e incisione laser"
+   ],
+   [
+    "Chiusura",
+    "Tassello puzzle con magnete"
+   ]
+  ],
+  "seoTitolo": "Partecipazione Nozze in Legno con Puzzle | INGLY DESIGN",
+  "seoDescrizione": "Partecipazione di matrimonio in legno con tassello puzzle che rivela «Ci sposiamo!». Nomi e data incisi al laser, in set da 10, 25 e 50.",
+  "keywords": [
+   "partecipazioni matrimonio in legno",
+   "save the date legno",
+   "partecipazione nozze originale",
+   "partecipazione puzzle",
+   "annuncio matrimonio",
+   "ci sposiamo",
+   "inviti matrimonio personalizzati",
+   "idee matrimonio originali"
+  ],
+  "caratteristiche": [
+   "Tassello puzzle che rivela il messaggio",
+   "Nomi e data incisi al laser",
+   "Legno a due strati con magnete",
+   "Messaggio nascosto a scelta",
+   "In set da 10, 25 e 50"
+  ],
+  "altFoto": {
+   "img/126.webp": {
+    "it": "Due partecipazioni di nozze rotonde in legno con i nomi Elena e Davide e un tassello puzzle che rivela Ci sposiamo",
+    "en": "Two round wooden wedding announcements with the names Elena and Davide and a puzzle piece revealing Ci sposiamo"
+   }
+  }
+ },
+ {
+  "id": 127,
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-127",
+  "img": "img/127.webp",
+  "imgIndicativa": true,
+  "personalizzabile": true,
+  "n": {
+   "it": "Magnete «Grazie Maestra» in Legno Inciso – Regalo di Fine Anno Scolastico",
+   "en": "Engraved Wooden «Thank You Teacher» Magnet – End of School Year Gift"
+  },
+  "cat": "stagionale",
+  "sub": 6,
+  "mat": "Legno",
+  "icon": "🎒",
+  "price": 7,
+  "desc": {
+   "it": "Il grazie della classe in un piccolo regalo che resta sul frigo: una cartella in legno con matita, righello e diploma, incisa con «Grazie Maestra», la classe e l'anno.\n\n## Come è fatto\n- Sagoma a cartella in legno chiaro, tagliata e incisa al laser.\n- Testo inciso: «Grazie Maestra», classe e anno scolastico.\n- Magnete sul retro, per frigo e lavagne magnetiche.\n\n## La personalizzi così\n- Classe, anno e nome della scuola o della maestra.\n- Anche «Grazie Maestro», «Grazie Prof» o il nome dell'insegnante.\n- Prima della produzione ti mandiamo la bozza da approvare.\n\n## Perfetto per\nRegalo di fine anno della classe, asilo e scuola primaria, insegnanti, educatrici e tate.",
+   "en": "The whole class's thank you in a small gift that stays on the fridge: a wooden school bag with pencil, ruler and diploma, engraved with «Grazie Maestra» (Thank you, teacher), class and year.\n\n## How it is made\n- Light wood school-bag shape, laser cut and engraved.\n- Engraved text: thank-you message, class and school year.\n- Magnet on the back, for fridges and magnetic boards.\n\n## Make it yours\n- Class, year and the school's or teacher's name.\n- Any wording, in Italian or English.\n- We send you a proof to approve before production.\n\n## Perfect for\nEnd-of-year class gifts, nursery and primary school, teachers, educators and nannies."
+  },
+  "opzioniEtichetta": {
+   "it": "Quantità",
+   "en": "Quantity"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 7
+   },
+   {
+    "n": {
+     "it": "Set da 10",
+     "en": "Set of 10"
+    },
+    "price": 59
+   },
+   {
+    "n": {
+     "it": "Set da 25",
+     "en": "Set of 25"
+    },
+    "price": 129
+   }
+  ],
+  "persEtichetta": {
+   "it": "Classe, anno o nome"
+  },
+  "persMax": 40,
+  "misure": [
+   [
+    "Materiale",
+    "Legno chiaro"
+   ],
+   [
+    "Lavorazione",
+    "Taglio e incisione laser"
+   ],
+   [
+    "Retro",
+    "Magnete"
+   ]
+  ],
+  "seoTitolo": "Magnete Grazie Maestra in Legno Personalizzato | INGLY DESIGN",
+  "seoDescrizione": "Regalo per la maestra di fine anno: magnete in legno inciso con Grazie Maestra, classe e anno. Personalizzabile, anche in set per tutta la classe.",
+  "keywords": [
+   "regalo maestra fine anno",
+   "grazie maestra",
+   "magnete personalizzato legno",
+   "regalo insegnante",
+   "regalo maestra asilo",
+   "pensierino fine anno scolastico",
+   "regalo classe maestra",
+   "calamita personalizzata"
+  ],
+  "caratteristiche": [
+   "Inciso con «Grazie Maestra», classe e anno",
+   "Magnete sul retro",
+   "Anche «Grazie Maestro» o «Grazie Prof»",
+   "In set per tutta la classe",
+   "Bozza da approvare"
+  ],
+  "altFoto": {
+   "img/127.webp": {
+    "it": "Magnete in legno a forma di cartella con la scritta Grazie Maestra, Classe 1ª A, 2027, tenuto in mano, con il retro e il magnete visibili",
+    "en": "Wooden school-bag magnet engraved Grazie Maestra, Classe 1ª A, 2027, held in a hand, with the back and magnet visible"
+   }
+  }
  }
 ]

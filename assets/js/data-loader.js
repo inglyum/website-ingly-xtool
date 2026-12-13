@@ -14,6 +14,7 @@ const KEY={config:'CONFIG',texts:'D',social:'SOCIALS',products:'P',categories:'C
   materiali:'MATERIALI',tecnologie:'TECNOLOGIE',macchine:'MACCHINE',corsi:'CORSI',collezioni:'COLLEZIONI',immagini:'IMMAGINI','immagini-macchine':'IMMAGINI_MACCHINE',digitale:'DIGITALE'};
 
 import { applicaCatalogo } from './catalogo-stato.js';
+import * as VAR from './varianti.js';
 export const dataStatus={mode:'',version:null,missing:[],warnings:[]};
 
 /* Auto-guarigione dei dati: il sito NON deve mai crollare per un valore imperfetto
@@ -39,6 +40,8 @@ function healData(e){
       if(c&&(!(p.sub>=1)||p.sub>c.sub.length)){heal.push('prodotto #'+p.id+': sottocategoria fuori scala -> 1');p.sub=1}
       if(!p.n)p.n={it:'Prodotto '+p.id,en:'Product '+p.id};
       if(p.n.en===undefined)p.n.en=p.n.it;
+      /* varianti: solo quelle valide; il prezzo è quello della più economica */
+      VAR.normalizza(p).forEach(f=>heal.push('prodotto #'+p.id+': '+f));
     });
     e.THEMES=(e.THEMES&&Array.isArray(e.THEMES.temi))?e.THEMES:{attivo:'default',auto:true,temi:[]};
     if(!e.MV||Array.isArray(e.MV)||typeof e.MV!=='object')e.MV={};

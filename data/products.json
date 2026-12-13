@@ -466,9 +466,10 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
+  "hidden": true,
   "personalizzabile": true,
-  "imgIndicativa": true
+  "imgIndicativa": true,
+  "sostituitoDa": 123
  },
  {
   "id": 12,
@@ -740,9 +741,10 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
+  "hidden": true,
   "personalizzabile": true,
-  "imgIndicativa": true
+  "imgIndicativa": true,
+  "sostituitoDa": 121
  },
  {
   "id": 20,
@@ -1133,8 +1135,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 123
  },
  {
   "id": 31,
@@ -1270,8 +1273,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 119
  },
  {
   "id": 35,
@@ -1563,8 +1567,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 122
  },
  {
   "id": 44,

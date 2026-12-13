@@ -40,6 +40,11 @@ if (P && Array.isArray(P)) {
         ok.forEach((v, i) => { if (v.img && !existsSync(String(v.img).split(/[?#]/)[0])) errors.push(`Prodotto #${p.id}: la foto della variante ${i + 1} (${v.img}) non esiste`); });
       }
     }
+    if (p.sostituitoDa != null) {
+      const n = P.find(x => x.id === +p.sostituitoDa);
+      if (!n || +p.sostituitoDa === p.id) errors.push(`Prodotto #${p.id}: «sostituitoDa» punta a #${p.sostituitoDa}, che non esiste`);
+      else if (n.hidden) warn.push(`Prodotto #${p.id}: sostituito da #${n.id}, che è nascosto (il vecchio link porterà allo Shop)`);
+    }
     if (p.altFoto !== undefined && (!p.altFoto || typeof p.altFoto !== 'object' || Array.isArray(p.altFoto)))
       errors.push(`Prodotto #${p.id}: "altFoto" deve essere una mappa foto → descrizione`);
     if (!p.hidden && !existsSync('img/' + p.id + '.webp') && !p.img)

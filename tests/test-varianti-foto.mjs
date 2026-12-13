@@ -79,5 +79,38 @@ t(Object.keys(C.MAT_ART).pop() === 'File', '«File» resta l\'ultimo materiale')
 const b2b = CATS.find(k => k.id === 'b2b');
 t(b2b.sub[7] && b2b.sub[7].it === 'Menu e accessori per locali' && b2b.sub[3].it === 'QR menu', 'B2B: sottocategoria nuova in fondo, le altre non cambiano numero');
 
+
+console.log('\n=== Pannello e sito sincronizzati ===');
+{
+  const A2 = R('admin.html');
+  const pezzo = nome => { const i = A2.indexOf('function ' + nome + '('); if (i < 0) return ''; let d = 0, j = A2.indexOf('{', i);
+    for (let k = j; k < A2.length; k++) { if (A2[k] === '{') d++; else if (A2[k] === '}') { d--; if (!d) return A2.slice(i, k + 1); } } return ''; };
+  const src = ['_piatto', '_conId', 'unisciPerId', 'unisci3', 'aggiungiNovitaSito'].map(pezzo).join('\n');
+  const F = new Function(src + '; return {unisci3, aggiungiNovitaSito};')();
+  const base = [{ id: 1, n: 'a' }, { id: 2, n: 'b' }];
+  const mio = [{ id: 1, n: 'A (modificato da me)' }, { id: 2, n: 'b' }];
+  const sito = [{ id: 1, n: 'a' }, { id: 2, n: 'b' }, { id: 3, n: 'nuovo sul sito' }];
+  const conf = []; const u = F.unisci3(base, mio, sito, '', conf);
+  t(JSON.stringify(u) === JSON.stringify([{ id: 1, n: 'A (modificato da me)' }, { id: 2, n: 'b' }, { id: 3, n: 'nuovo sul sito' }]) && !conf.length,
+    'pubblicando: la tua modifica e i prodotti nuovi del sito restano entrambi (unione prodotto per prodotto)');
+  const c2 = []; const u2 = F.unisci3(base, [{ id: 1, n: 'a' }], sito, '', c2);
+  t(u2.length === 2 && u2.some(x => x.id === 3) && !u2.some(x => x.id === 2), 'un prodotto tolto da te resta tolto, quelli nuovi del sito arrivano');
+  const vecchia = [{ id: 1, n: 'A' }, { id: 118, n: 'x' }];
+  const ag = F.aggiungiNovitaSito(vecchia, [{ id: 1, n: 'a' }, { id: 118, n: 'x' }, { id: 119, n: 'nuovo' }]);
+  t(ag.length === 3 && ag[0].n === 'A' && ag[2].id === 119, 'bozza vecchia: i prodotti creati dopo si aggiungono, le tue modifiche restano');
+  const ob = F.aggiungiNovitaSito({ MAT_ART: { Legno: 1 }, MV: { a: 1 } }, { MAT_ART: { Legno: 2, Ardesia: 3 }, MV: { a: 1, b: 2 } });
+  t(ob.MAT_ART.Legno === 1 && ob.MAT_ART.Ardesia === 3 && ob.MV.b === 2, 'bozza vecchia: materiali e foto nuove del sito si aggiungono');
+  t(/DRAFT_BASE/.test(A2) && /localStorage\.setItem\(DRAFT_BASE/.test(A2) && /unisci3\(JSON\.parse\(basi\[f\]\),d\[f\],sito/.test(A2), 'la bozza ricorda da quale versione del sito parte e alla riapertura si unisce alle novità');
+  const P2 = J('products');
+  const doppioni = { 11: 123, 19: 121, 30: 123, 34: 119, 43: 122 };
+  t(Object.entries(doppioni).every(([o, n]) => { const p = P2.find(x => x.id === +o); return p && p.hidden === true && p.sostituitoDa === n && !P2.find(x => x.id === n).hidden; }),
+    'doppioni nascosti, ognuno collegato al prodotto nuovo');
+  const stub = R('product/19/index.html');
+  t(/rel="canonical" href="[^"]*\/product\/121\/"/.test(stub) && /<base href="\.\.\/\.\.\/">/.test(stub) && /http-equiv="refresh" content="0; url=product\/121\/"/.test(stub) && /noindex/.test(stub), 'il vecchio indirizzo /product/19/ porta a /product/121/ (canonical + refresh)');
+  t(!/product\/19\//.test(R('sitemap.xml')), 'la sitemap non contiene i doppioni');
+  t(/export function destinazione\(id\)/.test(R('assets/js/products.js')) && /id=destinazione\(id\)/.test(R('assets/js/products.js')), 'sito: un link al vecchio prodotto apre quello nuovo');
+  t(/id="ep_sost"/.test(A2) && /pcarta-infos/.test(A2) && /SEO ✓/.test(A2), 'pannello: «sostituito da», varianti e SEO visibili sulle schede');
+}
+
 console.log(`\n=========== VARIANTI E FOTO: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

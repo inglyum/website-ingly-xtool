@@ -274,3 +274,8 @@ body,.btn,.nit,.hint,label,small,input,select,textarea,.content p,.content a{
 
 /* numero di foto del prodotto nella vetrina del pannello (2026-12-13) */
 .pcarta-nfoto{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff}
+/* 2026-12-13 — scheda prodotto nel pannello: varianti, SEO, sostituito da */
+.pcarta-infos{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.pcarta-info{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;white-space:nowrap}
+.pcarta-seo{background:rgba(22,120,70,.85)}
+.pcarta-sost{background:rgba(150,100,20,.9)}

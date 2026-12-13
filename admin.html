@@ -1825,10 +1825,30 @@ async function remoteDrift(files,ref){
 /* unione a tre vie: base = ciò che l'Admin aveva letto (SNAP), mio = bozza,
    loro = file attuale su GitHub. Oggetti: campo per campo; il resto in blocco. */
 function _piatto(v){return v&&typeof v==='object'&&!Array.isArray(v)}
+/* 2026-12-13 — elenchi con `id` (prodotti, categorie…) si uniscono VOCE PER VOCE.
+   Prima l'elenco era un blocco unico: se tu avevi cambiato il prodotto #5 e sul
+   sito erano arrivati 9 prodotti nuovi, vinceva una sola delle due versioni e
+   l'altra spariva (i prodotti nuovi, o la tua modifica). */
+function _conId(a){if(!Array.isArray(a))return false;const v=new Set();for(const x of a){if(!_piatto(x)||x.id==null||v.has(String(x.id)))return false;v.add(String(x.id))}return true}
+function unisciPerId(base,mio,loro,via,conf){
+ const J=x=>JSON.stringify(x),M=a=>new Map(a.map(x=>[String(x.id),x]));
+ const B=M(base),Mi=M(mio),Lo=M(loro),out=[];
+ const voce=(id,dove)=>{const b=B.get(id),m=Mi.get(id),l=Lo.get(id),w=(via?via:'')+'#'+id;
+  if(m&&l)return unisci3(b,m,l,w,conf);
+  if(m&&!l){if(b&&J(m)===J(b))return undefined;          /* tolto sul sito, tu non l'avevi toccato */
+   if(b)conf.push(w+' (tolto sul sito, cambiato da te)');return m}
+  if(!m&&l){if(!b)return l;                               /* nuovo sul sito: si aggiunge */
+   if(J(l)===J(b))return undefined;                        /* tolto da te */
+   conf.push(w+' (tolto da te, cambiato sul sito)');return l}
+  return undefined};
+ for(const x of mio){const v=voce(String(x.id));if(v!==undefined)out.push(v)}
+ for(const x of loro){const id=String(x.id);if(Mi.has(id))continue;const v=voce(id);if(v!==undefined)out.push(v)}
+ return out}
 function unisci3(base,mio,loro,via,conf){
  const J=x=>JSON.stringify(x);
  if(J(mio)===J(base))return loro;
  if(J(loro)===J(base)||J(loro)===J(mio))return mio;
+ if(_conId(mio)&&_conId(loro)&&(base===undefined||_conId(base)))return unisciPerId(base||[],mio,loro,via,conf);
  if(_piatto(base)&&_piatto(mio)&&_piatto(loro)){
   const out={};const chiavi=new Set([...Object.keys(mio),...Object.keys(loro),...Object.keys(base)]);
   for(const k of chiavi){const v=unisci3(base[k],mio[k],loro[k],via?via+'.'+k:k,conf);if(v!==undefined)out[k]=v}
@@ -1965,20 +1985,40 @@ window.addEventListener('beforeunload',e=>{if(pending()){e.preventDefault();e.re
    tornavano ai valori del sito — sembrava che il salvataggio non funzionasse.
    Ora ogni modifica finisce anche in localStorage e al riavvio viene riproposta.
    La bozza si cancella da sola dopo una pubblicazione riuscita. */
-const DRAFT_KEY='ingly_draft', DRAFT_TS='ingly_draft_ts', DRAFT_MAXAGE=14*24*3600*1000;
+const DRAFT_KEY='ingly_draft', DRAFT_TS='ingly_draft_ts', DRAFT_BASE='ingly_draft_base', DRAFT_MAXAGE=14*24*3600*1000;
 function saveDraft(){
   try{
     const ch=changedFiles();
     if(!ch.length){clearDraft();return}
     const d={};ch.forEach(f=>d[f]=S[KEY[f]]);
+    /* 2026-12-13: con la bozza si salva anche la versione del sito da cui
+       parte (la «base»). Se il sito cambia prima che tu pubblichi (prodotti
+       nuovi, foto, un'altra scheda), alla riapertura le novità si UNISCONO
+       alla bozza invece di sparire sotto di lei. */
+    const base={};ch.forEach(f=>{if(SNAP[f]!==undefined)base[f]=SNAP[f]});
     localStorage.setItem(DRAFT_KEY,jstr(d));
+    try{localStorage.setItem(DRAFT_BASE,jstr(base))}catch(_){}
     localStorage.setItem(DRAFT_TS,String(Date.now()));
   }catch(e){ console.warn('[INGLY] bozza non salvata (spazio esaurito?):',e) }
 }
 function clearDraft(){
-  try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(DRAFT_TS);
+  try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(DRAFT_TS);localStorage.removeItem(DRAFT_BASE);
       localStorage.removeItem('ingly_draft_products')}catch(e){}
 }
+/* Bozza senza «base» (salvata prima del 13/12/2026): si aggiungono solo le
+   voci del sito che la bozza non può aver tolto: elenchi con id → le voci con
+   id più alto di tutti quelli della bozza (create dopo); oggetti → le chiavi
+   che mancano, anche annidate. Non si toglie e non si cambia nulla della bozza. */
+function aggiungiNovitaSito(mio,sito){
+ if(_conId(mio)&&_conId(sito)){const ids=mio.map(x=>+x.id).filter(Number.isFinite);const max=ids.length?Math.max(...ids):-Infinity;
+  const nuovi=sito.filter(x=>Number.isFinite(+x.id)&&+x.id>max&&!mio.some(y=>String(y.id)===String(x.id)));
+  return nuovi.length?mio.concat(nuovi):mio}
+ /* elenco senza id che sul sito si è solo allungato (es. una sottocategoria in fondo) */
+ if(Array.isArray(mio)&&Array.isArray(sito)&&sito.length>mio.length&&JSON.stringify(sito.slice(0,mio.length))===JSON.stringify(mio))return sito;
+ if(_piatto(mio)&&_piatto(sito)){const out=Object.assign({},mio);
+  for(const k of Object.keys(sito)){if(!(k in mio))out[k]=sito[k];else out[k]=aggiungiNovitaSito(mio[k],sito[k])}
+  return out}
+ return mio}
 /* Va chiamata DOPO che SNAP contiene lo stato del sito: così le modifiche
    ripristinate risultano correttamente "da pubblicare". */
 function restoreDraft(){
@@ -2000,9 +2040,23 @@ function restoreDraft(){
        Ora il lavoro si riprende SEMPRE — è la scelta sicura, perché nel peggiore
        dei casi basta non pubblicarlo — e la bozza si scarta solo con un gesto
        esplicito dalla fascia in alto. */
-    files.forEach(f=>{S[KEY[f]]=d[f]});
+    /* il sito è cambiato dopo la bozza? si uniscono le due versioni */
+    let basi={};try{basi=JSON.parse(localStorage.getItem(DRAFT_BASE)||'{}')||{}}catch(_){basi={}}
+    const novita=[],conf=[];
+    files.forEach(f=>{
+     const sito=SNAP[f]!==undefined&&SNAP[f]!=='"__MANCANTE__"'?JSON.parse(SNAP[f]):undefined;
+     if(sito===undefined){S[KEY[f]]=d[f];return}
+     if(typeof basi[f]==='string'){
+      if(basi[f]===SNAP[f]){S[KEY[f]]=d[f];return}                 /* sito fermo: bozza così com'è */
+      S[KEY[f]]=unisci3(JSON.parse(basi[f]),d[f],sito,'',conf);novita.push(nomi[f]||f);return}
+     /* bozza salvata prima di questa versione (senza base): si aggiunge solo ciò
+        che è certamente nuovo sul sito, senza togliere nulla di tuo */
+     const prima=jstr(d[f]);S[KEY[f]]=aggiungiNovitaSito(d[f],sito);if(jstr(S[KEY[f]])!==prima)novita.push(nomi[f]||f);
+    });
+    if(conf.length)console.warn('[INGLY] bozza unita al sito, campi cambiati da entrambe le parti (tenuta la tua versione):',conf);
     normalize();
-    mostraFasciaBozza(quando,elenco);
+    mostraFasciaBozza(quando,elenco+(novita.length?' — unite le novità arrivate sul sito dopo la bozza ('+novita.join(', ')+')':''));
+    if(novita.length)saveDraft();
   }catch(e){ console.warn('[INGLY] restoreDraft:',e) }
 }
 
@@ -2855,7 +2909,7 @@ function renderProd(){
   grid.innerHTML=rows.map(p=>{const v=VIS.get(p.id)||{};const foto=!fotoProdottoMancante(p);const cat=(S.CATS||[]).find(c=>c.id===p.cat);const hero=(S.CONFIG.heroFeatured||[]).includes(p.id);
    return `<article class="pcarta${v.online?'':' off'}" data-pid="${p.id}">
     <button type="button" class="pcarta-foto" data-edit="${p.id}" aria-label="Modifica ${esc(p.n.it)}">${foto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" onerror="this.style.opacity=.15">`:`<span class="pcarta-vuota"><span>${esc(p.icon||'📷')}</span>Manca la foto<small>Clicca per caricarla</small></span>`}
-     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}</button>
+     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}${((h)=>h?`<span class="pcarta-infos">${h}</span>`:'')(`${(p.opzioni||[]).length>1?`<span class="pcarta-info pcarta-var" title="Varianti: ${esc((p.opzioni||[]).map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · '))}">🎛 ${(p.opzioni||[]).length}</span>`:''}${(p.seoTitolo&&p.seoDescrizione&&(p.keywords||[]).length)?'<span class="pcarta-info pcarta-seo" title="Titolo, meta e parole chiave per Google compilati">SEO ✓</span>':''}${(p.hidden&&p.sostituitoDa!=null)?`<span class="pcarta-info pcarta-sost" title="Il vecchio link porta al prodotto #${esc(p.sostituitoDa)}">↪ #${esc(p.sostituitoDa)}</span>`:''}`)}</button>
     <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">€${p.price}</span></div>
      <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
    </article>`}).join('')||'<div class="card"><p class="hint">Nessun prodotto con questi filtri.</p></div>';
@@ -3103,6 +3157,9 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
    <input type="checkbox" id="ep_hidden" style="width:18px;height:18px;accent-color:var(--err)" ${p.hidden?'checked':''}>
    <span><b>Prodotto nascosto</b> — non appare nel catalogo né nei filtri (utile per bozze o prodotti esauriti)</span>
   </label>
+  <div class="row c2" style="margin:-4px 0 12px 30px"><div><label>↪ Sostituito da (prodotto #) <span class="hint">— solo se nascosto</span></label>
+   <select id="ep_sost"><option value="">— nessuno —</option>${(S.P||[]).filter(x=>x.id!==p.id&&!x.hidden).map(x=>`<option value="${x.id}"${+p.sostituitoDa===x.id?' selected':''}>#${x.id} · ${esc(x.n.it)}</option>`).join('')}</select></div>
+   <div class="hint" style="align-self:end">Chi apre il vecchio link (Google, WhatsApp, preferiti) arriva al prodotto nuovo invece che allo Shop.</div></div>
   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px">
    <input type="checkbox" id="ep_indic" style="width:18px;height:18px;accent-color:var(--warn)" ${p.imgIndicativa?'checked':''}>
    <span><b>Foto principale indicativa</b> (creata con AI) — sul sito compare l'etichetta «Immagine indicativa». Toglila quando carichi la foto vera.</span>
@@ -3164,6 +3221,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   fresh.prod=+$('ep_prod').value||fresh.prod;
   fresh.rev=+$('ep_rev').value||0;
   const hid=$('ep_hidden');if(hid)fresh.hidden=hid.checked;
+  {const so=$('ep_sost');if(so){const v=+so.value;(v&&v!==fresh.id)?fresh.sostituitoDa=v:delete fresh.sostituitoDa}}
   /* `personalizzabile` si scrive solo se è vero: un `false` su 97 record
      sarebbe rumore in 97 righe di dati corretti */
   const per=$('ep_person');
@@ -4715,6 +4773,10 @@ function validaBozza(){
   if(!c)err.push('Prodotto #'+p.id+': categoria «'+p.cat+'» inesistente.');
   else if(!(p.sub>=1)||p.sub>c.sub.length)err.push('Prodotto #'+p.id+': sottocategoria fuori scala.');
   if(!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
+  if(p.sostituitoDa!=null){const n=prods.find(x=>x.id===+p.sostituitoDa);
+   if(!n)warn.push('Prodotto #'+p.id+': «sostituito da» #'+p.sostituitoDa+' che non esiste.');
+   else if(n.hidden)warn.push('Prodotto #'+p.id+': «sostituito da» #'+n.id+' che è nascosto: il vecchio link porterà allo Shop.');
+   else if(!p.hidden)warn.push('Prodotto #'+p.id+': ha «sostituito da» ma è ancora visibile: nascondilo se è un doppione.')}
   if(Array.isArray(p.opzioni)){const bad=p.opzioni.filter(v=>!(v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)).length;
    if(bad)warn.push('Prodotto #'+p.id+': '+bad+(bad===1?' variante senza nome o prezzo: non comparirà.':' varianti senza nome o prezzo: non compariranno.'))}
  });

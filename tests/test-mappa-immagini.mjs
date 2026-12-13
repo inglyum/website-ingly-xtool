@@ -81,7 +81,8 @@ t([...V.values()].filter(v => !v.online).every(v => ['Manca la foto', 'Nascosto 
 t(PV.filter(p => !p.hidden).length === J('products').filter(p => !p.hidden).length, 'il calcolo non modifica i dati veri');
 const senzaImg = J('products'); const p2 = senzaImg.find(p => p.id === 2); delete p2.img;
 t(visibilita({ P: senzaImg, CATS: J('categories'), CONFIG: J('config'), MV: C.MV }).get(2).online === false, 'senza p.img il sito nasconde il prodotto (per questo il pannello non lo cancella più)');
-t(!/delete p\.img/.test(A), 'il pannello non cancella mai p.img caricando una foto');
+/* 2026-12-13: l'unico «delete p.img» è quando togli TU l'ultima foto (con conferma), mai caricando */
+t((A.match(/delete p\.img/g) || []).length === 1 && /else\{delete p\.img;delete p\.gallery\}/.test(A) && /È l\\'unica foto: senza foto il prodotto non compare nello Shop/.test(A), 'il pannello non cancella mai p.img caricando una foto (solo togliendo l\'ultima, con conferma)');
 t(/data-pvista="griglia"/.test(A) && /pcarta-foto/.test(A) && /data-pfilt="online"/.test(A), 'Prodotti: vista «Vetrina» con foto e filtro «online nello Shop»');
 t(/<option value="online" selected>Online nello Shop<\/option>/.test(A), 'Prodotti apre sui prodotti online');
 t(/ep-stato/.test(A) && /🖼 Foto del prodotto/.test(A), 'scheda prodotto: stato e foto in cima');

@@ -862,6 +862,24 @@
    "#ffeede,#f6cfa8",
    "img/port-22.webp",
    ""
+  ],
+  [
+   "✨",
+   {
+    "it": "Shoe Jig per xTool O1 Omni Printer – Dima Regolabile per Stampa UV su Scarpe e Sneakers ",
+    "en": "Shoe Jig per xTool O1 Omni Printer – Dima Regolabile per Stampa UV su Scarpe e Sneakers "
+   },
+   "#eef7f7,#cfe6e8",
+   "img/port-23.webp"
+  ],
+  [
+   "✨",
+   {
+    "it": "Shoe Jig per xTool O1 Omni Printer – Dima Regolabile per Stampa UV su Scarpe e Sneakers ",
+    "en": "Shoe Jig per xTool O1 Omni Printer – Dima Regolabile per Stampa UV su Scarpe e Sneakers "
+   },
+   "#f4f0ff,#d9ccf5",
+   "img/port-24.webp"
   ]
  ],
  "FONTS": [
@@ -4216,6 +4234,14 @@
   ],
   "img/sponsor-3.webp": [
    400
+  ],
+  "img/port-23.webp": [
+   400,
+   800
+  ],
+  "img/port-24.webp": [
+   400,
+   800
   ]
  },
  "FOCAL": {

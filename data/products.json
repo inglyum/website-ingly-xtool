@@ -4426,5 +4426,236 @@
     "en": "Wooden school-bag magnet engraved Grazie Maestra, Classe 1ª A, 2027, held in a hand, with the back and magnet visible"
    }
   }
+ },
+ {
+  "id": 128,
+  "n": {
+   "it": "Quadro Maglia da Calcio Personalizzata con Nome e Numero – Cornice da Parete",
+   "en": "Personalised Football Shirt Frame with Name and Number – Wall Art"
+  },
+  "cat": "casa",
+  "sub": 3,
+  "mat": "Plexiglass",
+  "icon": "⚽",
+  "price": 24,
+  "desc": {
+   "it": "La tua maglia da calcio, con il tuo nome e il tuo numero, in un quadro da appendere. Un regalo per chi vive di calcio: giocatori, allenatori, tifosi, squadre e scuole calcio.\n\n## Come è fatto\n- Maglia sagomata e applicata in rilievo sul fondo bianco, dentro una cornice nera.\n- Nome e numero sulla schiena, nome e cognome in basso: tutto con i testi che scegli tu.\n- Maglia in plexiglass stampato a colori, in PLA (stampa 3D) o in legno inciso al laser: scegli il materiale nell'ordine.\n\n## Stili e colori\n- Stile casa: rosa e nero (come nella prima foto).\n- Stile trasferta: toni chiari con finiture oro (seconda foto).\n- Oppure i colori della tua squadra: indicali nel messaggio.\n\n## Formati\nPiccolo 15 × 22 cm, Medio 30 × 45 cm, Grande 45 × 67,5 cm.\n\n## Su ordinazione\nOgni quadro è realizzato su misura: prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
+   "en": "Your football shirt, with your own name and number, framed for the wall. A gift for anyone who lives for football: players, coaches, fans, teams and football schools.\n\n## How it is made\n- Shaped shirt mounted in relief on a white background, inside a black frame.\n- Name and number on the back, full name at the bottom: all with the text you choose.\n- Shirt in colour-printed acrylic, PLA (3D printed) or laser-engraved wood: choose the material when you order.\n\n## Styles and colours\n- Home style: pink and black (first photo).\n- Away style: light tones with gold trims (second photo).\n- Or your team's colours: tell us in your message.\n\n## Sizes\nSmall 15 × 22 cm, Medium 30 × 45 cm, Large 45 × 67.5 cm.\n\n## Made to order\nEvery frame is made to measure: we send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
+  },
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Size"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Piccolo · 15 × 22 cm",
+     "en": "Small · 15 × 22 cm"
+    },
+    "price": 24
+   },
+   {
+    "n": {
+     "it": "Medio · 30 × 45 cm",
+     "en": "Medium · 30 × 45 cm"
+    },
+    "price": 49
+   },
+   {
+    "n": {
+     "it": "Grande · 45 × 67,5 cm",
+     "en": "Large · 45 × 67.5 cm"
+    },
+    "price": 79
+   }
+  ],
+  "gallery": [
+   "img/128-g1.webp",
+   "img/128-g2.webp"
+  ],
+  "persEtichetta": {
+   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile e materiale"
+  },
+  "persMax": 80,
+  "persObbligatorio": true,
+  "misure": [
+   [
+    "Formati",
+    "15 × 22 cm · 30 × 45 cm · 45 × 67,5 cm"
+   ],
+   [
+    "Materiale maglia",
+    "Plexiglass, PLA o legno"
+   ],
+   [
+    "Cornice",
+    "Nera, con fondo bianco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "seoTitolo": "Quadro Maglia Calcio Personalizzata Nome e Numero | INGLY DESIGN",
+  "seoDescrizione": "Quadro con maglia da calcio personalizzata: il tuo nome e numero, stile casa o trasferta, in plexiglass, PLA o legno. Tre formati, su ordinazione.",
+  "keywords": [
+   "quadro maglia calcio personalizzata",
+   "maglia calcio con nome e numero",
+   "regalo calciatore",
+   "regalo tifoso calcio",
+   "quadro calcio personalizzato",
+   "maglia rosa e nera personalizzata",
+   "idea regalo bambino calcio",
+   "regalo allenatore"
+  ],
+  "caratteristiche": [
+   "Il tuo nome e numero sulla maglia",
+   "Stile casa, trasferta o colori della tua squadra",
+   "Maglia in plexiglass, PLA o legno",
+   "Tre formati: 15×22, 30×45, 45×67,5 cm",
+   "Disegno originale, senza loghi di terzi"
+  ],
+  "altFoto": {
+   "img/128.webp": {
+    "it": "Quadro con maglia da calcio rosa e nera personalizzata ROSSI 10 e nome Marco Rossi, cornice nera appesa al muro",
+    "en": "Frame with a personalised pink and black football shirt ROSSI 10 and the name Marco Rossi, black frame on a wall"
+   },
+   "img/128-g1.webp": {
+    "it": "Quadro con maglia da calcio stile trasferta, toni pesca e oro, personalizzata BIANCHI 7",
+    "en": "Frame with an away-style football shirt in peach and gold, personalised BIANCHI 7"
+   },
+   "img/128-g2.webp": {
+    "it": "Tre quadri maglia a confronto: 15 × 22 cm, 30 × 45 cm e 45 × 67,5 cm",
+    "en": "Three shirt frames side by side: 15 × 22 cm, 30 × 45 cm and 45 × 67.5 cm"
+   }
+  },
+  "img": "img/128.webp",
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-128",
+  "imgIndicativa": true,
+  "personalizzabile": true
+ },
+ {
+  "id": 129,
+  "n": {
+   "it": "Portachiavi Maglia da Calcio Personalizzato con Nome e Numero – Plexiglass, PLA o Legno",
+   "en": "Personalised Football Shirt Keyring with Name and Number – Acrylic, PLA or Wood"
+  },
+  "cat": "accessori",
+  "sub": 1,
+  "mat": "Plexiglass",
+  "icon": "🔑",
+  "price": 7,
+  "desc": {
+   "it": "Un portachiavi a forma di maglia da calcio con il tuo nome e il tuo numero. Piccolo, resistente, da regalare alla squadra intera o da tenere sempre in tasca.\n\n## Come è fatto\n- Sagoma a maglia tagliata al laser, con anello e catenella in metallo.\n- Nome e numero sulla schiena con i testi che scegli tu.\n- Misura standard 5,5 × 4,5 cm.\n\n## Scegli il materiale\n- Plexiglass trasparente con stampa a colori: lucido e brillante.\n- PLA stampato in 3D: opaco, leggero, colori pieni.\n- Legno inciso al laser: naturale e caldo.\n\n## Stili e colori\nStile casa rosa e nero, stile trasferta chiaro con finiture oro, oppure i colori della tua squadra.\n\n## Su ordinazione\nIdeale anche in serie per squadre, scuole calcio, tornei e feste: per tanti pezzi chiedici il preventivo. Prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
+   "en": "A football-shirt keyring with your own name and number. Small and sturdy: a gift for the whole team or to keep in your pocket.\n\n## How it is made\n- Shirt shape cut by laser, with metal ring and chain.\n- Name and number on the back with the text you choose.\n- Standard size 5.5 × 4.5 cm.\n\n## Choose the material\n- Clear acrylic with colour print: glossy and bright.\n- 3D-printed PLA: matte, light, solid colours.\n- Laser-engraved wood: natural and warm.\n\n## Styles and colours\nPink and black home style, light away style with gold trims, or your team's colours.\n\n## Made to order\nGreat in batches for teams, football schools, tournaments and parties: ask us for a quote for larger quantities. We send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
+  },
+  "opzioniEtichetta": {
+   "it": "Materiale",
+   "en": "Material"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Plexiglass (come in foto)",
+     "en": "Acrylic (as pictured)"
+    },
+    "price": 9,
+    "img": "img/129.webp"
+   },
+   {
+    "n": {
+     "it": "PLA stampato in 3D",
+     "en": "3D-printed PLA"
+    },
+    "price": 7,
+    "img": "img/129-g1.webp"
+   },
+   {
+    "n": {
+     "it": "Legno inciso",
+     "en": "Engraved wood"
+    },
+    "price": 8,
+    "img": "img/129-g1.webp"
+   }
+  ],
+  "gallery": [
+   "img/129-g1.webp",
+   "img/129-g2.webp"
+  ],
+  "persEtichetta": {
+   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile"
+  },
+  "persMax": 60,
+  "persObbligatorio": true,
+  "misure": [
+   [
+    "Misura",
+    "5,5 × 4,5 cm"
+   ],
+   [
+    "Materiali",
+    "Plexiglass, PLA o legno"
+   ],
+   [
+    "Accessori",
+    "Anello e catenella in metallo"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "seoTitolo": "Portachiavi Maglia Calcio Personalizzato Nome e Numero | INGLY DESIGN",
+  "seoDescrizione": "Portachiavi a forma di maglia da calcio con il tuo nome e numero, in plexiglass, PLA o legno. 5,5 × 4,5 cm, anche in serie per squadre e tornei.",
+  "keywords": [
+   "portachiavi maglia calcio",
+   "portachiavi personalizzato nome e numero",
+   "gadget squadra calcio",
+   "regalo fine stagione calcio",
+   "portachiavi calcio personalizzato",
+   "regalo calciatore bambino",
+   "gadget torneo calcio",
+   "portachiavi plexiglass personalizzato"
+  ],
+  "caratteristiche": [
+   "Il tuo nome e numero sulla maglia",
+   "Plexiglass, PLA o legno",
+   "Misura 5,5 × 4,5 cm",
+   "Anche in serie per squadre e tornei",
+   "Disegno originale, senza loghi di terzi"
+  ],
+  "altFoto": {
+   "img/129.webp": {
+    "it": "Portachiavi in plexiglass a forma di maglia da calcio rosa e nera personalizzata ROSSI 10, con anello in metallo",
+    "en": "Acrylic keyring shaped like a pink and black football shirt personalised ROSSI 10, with metal ring"
+   },
+   "img/129-g1.webp": {
+    "it": "Tre portachiavi maglia a confronto: plexiglass trasparente, PLA stampato in 3D e legno inciso",
+    "en": "Three shirt keyrings compared: clear acrylic, 3D-printed PLA and engraved wood"
+   },
+   "img/129-g2.webp": {
+    "it": "Portachiavi maglia da calcio stile trasferta BIANCHI 7, misura standard 5,5 × 4,5 cm",
+    "en": "Away-style football shirt keyring BIANCHI 7, standard size 5.5 × 4.5 cm"
+   }
+  },
+  "img": "img/129.webp",
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "sku": "INGLY-129",
+  "imgIndicativa": true,
+  "personalizzabile": true
  }
 ]

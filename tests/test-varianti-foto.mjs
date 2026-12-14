@@ -112,5 +112,19 @@ console.log('\n=== Pannello e sito sincronizzati ===');
   t(/id="ep_sost"/.test(A2) && /pcarta-infos/.test(A2) && /SEO ✓/.test(A2), 'pannello: «sostituito da», varianti e SEO visibili sulle schede');
 }
 
+console.log('\n=== Maglie personalizzate (quadro e portachiavi) ===');
+{
+  const P3 = J('products'), C3 = J('content'), inv3 = new Set(J('immagini').file);
+  for (const id of [128, 129]) {
+    const x = P3.find(p => p.id === id);
+    const foto = x && [x.img, ...(x.gallery || [])];
+    t(x && !x.hidden && VAR.haVarianti(x) && x.price === VAR.prezzoMin(x) && foto.every(f => existsSync(f) && inv3.has(f.slice(4)) && JSON.stringify(C3.MV[f]) === '[400,800]' && x.altFoto[f] && x.altFoto[f].it)
+      && x.personalizzabile && x.seoTitolo && x.seoDescrizione, `#${id}: foto (3), varianti, descrizioni delle foto, SEO, personalizzazione`);
+    /* niente marchi o nomi di terzi nei testi del prodotto */
+    const testo = JSON.stringify([x.n, x.desc, x.keywords, x.seoTitolo, x.seoDescrizione, x.altFoto]).toLowerCase();
+    t(!/puma|palermo|johnsen|pohjanpalo|serie a|fc\b/.test(testo), `#${id}: nessun marchio, club o calciatore nei testi`);
+  }
+}
+
 console.log(`\n=========== VARIANTI E FOTO: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

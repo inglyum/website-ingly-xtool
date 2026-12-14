@@ -29,6 +29,25 @@ t(r.opzioni === undefined && r.opzioniEtichetta === undefined && r.price === 5, 
 t(!VAR.haVarianti({ opzioni: [{ n: { it: 'Unica' }, price: 9 }] }), 'una sola variante non è una scelta');
 t(VAR.etichetta({}, 'it') === 'Scegli la versione' && VAR.etichetta({ opzioniEtichetta: { it: 'Misura', en: 'Size' } }, 'en') === 'Size', 'titolo della scelta, con quello predefinito');
 
+console.log('\n=== Seconda scelta (es. materiale) ===');
+{
+  const q2 = { price: 24, opzioni: [{ n: { it: 'S' }, price: 24 }, { n: { it: 'M' }, price: 49 }],
+    opzioni2: { etichetta: { it: 'Materiale' }, valori: [{ n: { it: 'Plexi' }, extra: 0 }, { n: { it: 'Legno' }, extra: 5 }, { n: { it: '' }, extra: 1 }] } };
+  t(VAR.secondo(q2).valori.length === 2 && VAR.etichetta2(q2, 'en') === 'Materiale', 'si tengono solo i valori con nome; titolo inglese di riserva');
+  t(VAR.prezzoDi(q2, 1, 1) === 54 && VAR.prezzoDi(q2, 0, 0) === 24, 'prezzo = variante + sovrapprezzo del valore scelto');
+  t(VAR.prezzoMin(q2) === 24 && VAR.prezzoMax(q2) === 54 && VAR.haFascia(q2), 'minimo, massimo e «da €…»');
+  t(VAR.haScelte({ price: 9, opzioni2: { valori: [{ n: { it: 'A' } }, { n: { it: 'B' } }] } }), 'anche senza varianti, la seconda scelta è una scelta');
+  const r2 = { price: 24, opzioni2: { valori: [{ n: { it: 'A' } }] } }; VAR.normalizza(r2);
+  t(r2.opzioni2 === undefined, 'un solo valore non è una scelta: viene tolto');
+  const PJ2 = R('assets/js/products.js'), A3 = R('admin.html');
+  t(/data-cfgvar2=/.test(PJ2) || /'data-cfgvar2'/.test(PJ2), 'scheda: pulsanti della seconda scelta');
+  t(/VAR\.etichetta2\(cur,L\)\+': '\+VAR\.nome\(vsc2,L\)/.test(PJ2), 'WhatsApp ed email riportano anche il materiale');
+  t(/id="ep_var2"/.test(A3) && /data-v2extra/.test(A3) && /id="ep_var2Add"/.test(A3) && /p\.opzioni2=\{etichetta/.test(A3), 'pannello: editor della seconda scelta con sovrapprezzo');
+  const q = J('products').find(x => x.id === 128);
+  t(q && VAR.secondo(q) && VAR.secondo(q).valori.map(v => v.n.it).join('|') === 'Plexiglass stampato a colori|PLA stampato in 3D|Legno inciso al laser' && VAR.prezzoDi(q, 2, 2) === 79 && q.price === 24,
+    'quadro #128: formato × materiale, prezzi 24/49/79 uguali per ogni materiale');
+}
+
 console.log('\n=== Descrizione delle foto ===');
 const f = { n: { it: 'Lampada', en: 'Lamp' }, altFoto: { 'img/9.webp': { it: 'Lampada accesa', en: 'Lamp on' } } };
 t(VAR.altFoto(f, 'img/9.webp?v=123', 'it') === 'Lampada accesa', 'la descrizione si trova anche con ?v= nell\'indirizzo');
@@ -48,9 +67,9 @@ t(/<h3>Uso<\/h3>/.test(corpo) && /<li>S — /.test(corpo) && /<li>L — /.test(c
 console.log('\n=== Sito e pannello collegati ===');
 const PJ = R('assets/js/products.js'), DL = R('assets/js/data-loader.js'), A = R('admin.html'), U = R('assets/js/utils.js'), IX = R('index.html');
 t(/VAR\.normalizza\(p\)/.test(DL), 'healData ripara le varianti (regola 8: il paracadute si rafforza, non si toglie)');
-t(/data-cfgvar=/.test(PJ) && /cfg-var-btn/.test(PJ) && /const unit=\(\)=>\{const v=varianteScelta\(\)/.test(PJ), 'scheda: scelta della variante con il suo prezzo');
+t(/'data-cfgvar'/.test(PJ) && /\[data-cfgvar\]/.test(PJ) && /cfg-var-btn/.test(PJ) && /const unit=\(\)=>\{if\(varianteScelta\(\)\|\|secondaScelta\(\)\)return VAR\.prezzoDi/.test(PJ), 'scheda: scelta della variante con il suo prezzo');
 t(/VAR\.etichetta\(cur,L\)\+': '\+VAR\.nome\(vsc,L\)/.test(PJ), 'WhatsApp ed email riportano la variante scelta');
-t(/const size=vs\?VAR\.nome\(vs,L\)/.test(PJ), 'carrello: la riga porta il nome della variante');
+t(/const size=\(vs\|\|vs2\)\?\[vs&&VAR\.nome\(vs,L\),vs2&&VAR\.nome\(vs2,L\)\]/.test(PJ), 'carrello: la riga porta il nome della variante');
 t(/haFascia\(x\)\)\?'<small class="price-da">'/.test(PJ), 'catalogo: «da €…» quando le varianti costano diverso');
 t(/alt="\$\{esc\(VAR\.altFoto\(cur,src,L\)\)\}"/.test(PJ) && /altFoto\(x, src, L\)/.test(U), 'foto grande, miniature e catalogo usano la descrizione della foto');
 t(/\$\('ppDesc'\)\.innerHTML=descHtml\(dt\)/.test(PJ) && /<div class="ppdesc" id="ppDesc"><\/div>/.test(IX), 'descrizione con titoli ed elenchi (contenitore div, non p)');

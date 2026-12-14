@@ -4439,8 +4439,8 @@
   "icon": "⚽",
   "price": 24,
   "desc": {
-   "it": "La tua maglia da calcio, con il tuo nome e il tuo numero, in un quadro da appendere. Un regalo per chi vive di calcio: giocatori, allenatori, tifosi, squadre e scuole calcio.\n\n## Come è fatto\n- Maglia sagomata e applicata in rilievo sul fondo bianco, dentro una cornice nera.\n- Nome e numero sulla schiena, nome e cognome in basso: tutto con i testi che scegli tu.\n- Maglia in plexiglass stampato a colori, in PLA (stampa 3D) o in legno inciso al laser: scegli il materiale nell'ordine.\n\n## Stili e colori\n- Stile casa: rosa e nero (come nella prima foto).\n- Stile trasferta: toni chiari con finiture oro (seconda foto).\n- Oppure i colori della tua squadra: indicali nel messaggio.\n\n## Formati\nPiccolo 15 × 22 cm, Medio 30 × 45 cm, Grande 45 × 67,5 cm.\n\n## Su ordinazione\nOgni quadro è realizzato su misura: prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
-   "en": "Your football shirt, with your own name and number, framed for the wall. A gift for anyone who lives for football: players, coaches, fans, teams and football schools.\n\n## How it is made\n- Shaped shirt mounted in relief on a white background, inside a black frame.\n- Name and number on the back, full name at the bottom: all with the text you choose.\n- Shirt in colour-printed acrylic, PLA (3D printed) or laser-engraved wood: choose the material when you order.\n\n## Styles and colours\n- Home style: pink and black (first photo).\n- Away style: light tones with gold trims (second photo).\n- Or your team's colours: tell us in your message.\n\n## Sizes\nSmall 15 × 22 cm, Medium 30 × 45 cm, Large 45 × 67.5 cm.\n\n## Made to order\nEvery frame is made to measure: we send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
+   "it": "La tua maglia da calcio, con il tuo nome e il tuo numero, in un quadro da appendere. Un regalo per chi vive di calcio: giocatori, allenatori, tifosi, squadre e scuole calcio.\n\n## Come è fatto\n- Maglia sagomata e applicata in rilievo sul fondo bianco, dentro una cornice nera.\n- Nome e numero sulla schiena, nome e cognome in basso: tutto con i testi che scegli tu.\n- Maglia in plexiglass stampato a colori, in PLA (stampa 3D) o in legno inciso al laser: scegli il materiale qui sopra, insieme al formato.\n\n## Stili e colori\n- Stile casa: rosa e nero (come nella prima foto).\n- Stile trasferta: toni chiari con finiture oro (seconda foto).\n- Oppure i colori della tua squadra: indicali nel messaggio.\n\n## Formati\nPiccolo 15 × 22 cm, Medio 30 × 45 cm, Grande 45 × 67,5 cm.\n\n## Su ordinazione\nOgni quadro è realizzato su misura: prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
+   "en": "Your football shirt, with your own name and number, framed for the wall. A gift for anyone who lives for football: players, coaches, fans, teams and football schools.\n\n## How it is made\n- Shaped shirt mounted in relief on a white background, inside a black frame.\n- Name and number on the back, full name at the bottom: all with the text you choose.\n- Shirt in colour-printed acrylic, PLA (3D printed) or laser-engraved wood: choose the material above, together with the size.\n\n## Styles and colours\n- Home style: pink and black (first photo).\n- Away style: light tones with gold trims (second photo).\n- Or your team's colours: tell us in your message.\n\n## Sizes\nSmall 15 × 22 cm, Medium 30 × 45 cm, Large 45 × 67.5 cm.\n\n## Made to order\nEvery frame is made to measure: we send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
   },
   "opzioniEtichetta": {
    "it": "Formato",
@@ -4469,12 +4469,41 @@
     "price": 79
    }
   ],
+  "opzioni2": {
+   "etichetta": {
+    "it": "Materiale della maglia",
+    "en": "Shirt material"
+   },
+   "valori": [
+    {
+     "n": {
+      "it": "Plexiglass stampato a colori",
+      "en": "Colour-printed acrylic"
+     },
+     "extra": 0
+    },
+    {
+     "n": {
+      "it": "PLA stampato in 3D",
+      "en": "3D-printed PLA"
+     },
+     "extra": 0
+    },
+    {
+     "n": {
+      "it": "Legno inciso al laser",
+      "en": "Laser-engraved wood"
+     },
+     "extra": 0
+    }
+   ]
+  },
   "gallery": [
    "img/128-g1.webp",
    "img/128-g2.webp"
   ],
   "persEtichetta": {
-   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile e materiale"
+   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile"
   },
   "persMax": 80,
   "persObbligatorio": true,

@@ -195,7 +195,7 @@ export function card(x,pos){const a=matArt(x.mat);
       ${x.tag?`<span class="ptag ${x.tag==='Limited'?'y':x.tag==='B2B'?'b':''}">${x.tag}</span>`:''}
       <button class="wish ${lsWish().has(x.id)?'on':''}" aria-label="Wishlist" data-action="wish" data-id="${x.id}"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 2-3.2 2-5a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 1.8.5 3.5 2 5l7 7z"/></svg></button>
       <div class="art">${artIcona(x)}</div>${foto}${foto2}${stockBadge(x)}${(x.imgIndicativa&&foto)?`<span class="pindic">${T('imgIndicativa')||'Immagine indicativa'}</span>`:''}
-      ${(x.stock===0||!prezziVisibili())?'':`<button class="qadd" data-action="${VAR.haVarianti(x)?'open-product':'quick-add'}" data-id="${x.id}">${VAR.haVarianti(x)?T('shopScegli')+' →':'+ '+eur(x.price)}</button>`}
+      ${(x.stock===0||!prezziVisibili())?'':`<button class="qadd" data-action="${VAR.haScelte(x)?'open-product':'quick-add'}" data-id="${x.id}">${VAR.haScelte(x)?T('shopScegli')+' →':'+ '+eur(x.price)}</button>`}
     </div>
     <div class="pbody"><span class="mat">${(MATN[x.mat]&&MATN[x.mat][L])||x.mat|| (L==='it'?'Materiale da definire':'Material to be confirmed')} · ${((CATS.find(c=>c.id===x.cat)||{}).n||{})[L]||''}</span><h3 title="${esc(x.n[L])}">${titoloBreve(x.n[L])}</h3>
     <div class="prow"><span class="price${prezziVisibili()?'':' price--rich'}">${(prezziVisibili()&&VAR.haFascia(x))?'<small class="price-da">'+T('shopDa')+'</small> ':''}${prezzo(x.price)}</span>${(()=>{const rv=recensioniDi(x);return rv.length?`<span class="stars" aria-label="${mediaRecensioni(rv)}/5">${stelle(mediaRecensioni(rv))} <span>(${rv.length})</span></span>`:''})()}</div></div></article>`}
@@ -789,8 +789,8 @@ function renderProductContactLinks(){
   const qty=String(sel.qty||1);
   let template=String(c.messaggioProdotto||'Ciao INGLY DESIGN! Vorrei informazioni su: {prodotto}. Materiale: {materiale}. Quantità: {quantita}. Link: {url}');
   const persTxt=cur.personalizzabile===true?String(sel.pers||'').trim():'';
-  const vsc=varianteScelta();
-  const persRiga=(vsc?'\n'+VAR.etichetta(cur,L)+': '+VAR.nome(vsc,L):'')+(persTxt?'\n'+T('persMsg')+': «'+persTxt+'»':'');
+  const vsc=varianteScelta(),vsc2=secondaScelta();
+  const persRiga=(vsc?'\n'+VAR.etichetta(cur,L)+': '+VAR.nome(vsc,L):'')+(vsc2?'\n'+VAR.etichetta2(cur,L)+': '+VAR.nome(vsc2,L):'')+(persTxt?'\n'+T('persMsg')+': «'+persTxt+'»':'');
   /* «entro quando» è la prima cosa da sapere per dire sì o no a un ordine */
   const entro='\n'+(L==='it'?'Mi serve entro: ':'I need it by: ');
   const message=template.replaceAll('{prodotto}',cur.n[L]||cur.n.it||'Prodotto').replaceAll('{materiale}',material).replaceAll('{quantita}',qty).replaceAll('{url}',url)+'\nCategoria: '+catName+persRiga+entro;
@@ -1054,17 +1054,26 @@ function renderConfigurator(){
   /* 2026-12-13 — VARIANTI VERE: ogni scelta ha il suo prezzo (scritto nel
      pannello) e, se ce l'ha, la sua foto. Hanno la precedenza sulla vecchia
      scala a moltiplicatori ricavata dalla tabella misure. */
-  const vv=VAR.varianti(cur);
-  if(vv.length>1){
+  const vv=VAR.varianti(cur), s2=VAR.secondo(cur);
+  if(vv.length>1||s2){
     cfg.style.display='block';sel.sizeIdx=undefined;sel.sizeMul=undefined;
     if(!(sel.vi>=0&&sel.vi<vv.length))sel.vi=0;
+    if(!(s2&&sel.vi2>=0&&sel.vi2<s2.valori.length))sel.vi2=0;
     const mostra=prezziVisibili();
-    sizeSel.innerHTML=`<div class="cfg-var-h" id="ppVarH">${esc(VAR.etichetta(cur,L))}</div>
-    <div class="cfg-var" role="radiogroup" aria-labelledby="ppVarH">${vv.map((v,i)=>{const on=sel.vi===i;
-      return `<button type="button" class="cfg-var-btn${on?' on':''}" role="radio" aria-checked="${on}" data-cfgvar="${i}"><span>${esc(VAR.nome(v,L))}</span>${mostra?`<small>${eur(v.price)}</small>`:''}</button>`}).join('')}</div>`;
+    /* 2026-12-14: seconda scelta (es. materiale) con l'eventuale sovrapprezzo */
+    const gruppo=(id,tit,items,attr,cur_)=>`<div class="cfg-var-h" id="${id}">${esc(tit)}</div>
+    <div class="cfg-var" role="radiogroup" aria-labelledby="${id}">${items.map((it,i)=>{const on=cur_===i;
+      return `<button type="button" class="cfg-var-btn${on?' on':''}" role="radio" aria-checked="${on}" ${attr}="${i}"><span>${esc(VAR.nome(it,L))}</span>${it.prezzo?`<small>${it.prezzo}</small>`:''}</button>`}).join('')}</div>`;
+    sizeSel.innerHTML=(vv.length>1?gruppo('ppVarH',VAR.etichetta(cur,L),vv.map((v,i)=>({n:v.n,prezzo:mostra?eur(VAR.prezzoDi(cur,i,sel.vi2)):''})),'data-cfgvar',sel.vi):'')+
+      (s2?gruppo('ppVarH2',VAR.etichetta2(cur,L),s2.valori.map(v=>({n:v.n,prezzo:mostra&&v.extra>0?'+ '+eur(v.extra):''})),'data-cfgvar2',sel.vi2):'');
+    /* se la seconda scelta è il materiale, la riga «Materiale» segue la scelta */
+    if(s2&&/materia/i.test(VAR.etichetta2(cur,'it'))&&$('ppMat'))$('ppMat').textContent=VAR.nome(s2.valori[sel.vi2],L);
+    const vaiFoto=img=>{if(!img)return;const k=galShots.findIndex(x=>x.split('?')[0]===img);if(k>=0){galIdx=k;renderGalFrame()}};
     sizeSel.querySelectorAll('[data-cfgvar]').forEach(b=>b.onclick=()=>{
-      sel.vi=+b.dataset.cfgvar;const v=vv[sel.vi];
-      if(v&&v.img){const k=galShots.findIndex(s=>s.split('?')[0]===v.img);if(k>=0){galIdx=k;renderGalFrame()}}
+      sel.vi=+b.dataset.cfgvar;const v=vv[sel.vi];vaiFoto(v&&v.img);
+      renderConfigurator();price();renderProductContactLinks();});
+    sizeSel.querySelectorAll('[data-cfgvar2]').forEach(b=>b.onclick=()=>{
+      sel.vi2=+b.dataset.cfgvar2;const v=s2.valori[sel.vi2];vaiFoto(v&&v.img);
       renderConfigurator();price();renderProductContactLinks();});
     return;
   }
@@ -1122,7 +1131,8 @@ function renderSpedizione(){
 }
 
 const varianteScelta=()=>{const vv=VAR.varianti(cur);return vv.length>1?vv[sel.vi>=0&&sel.vi<vv.length?sel.vi:0]:null};
-const unit=()=>{const v=varianteScelta();return v?v.price:cur.price*(sel.sizeMul||1)};
+const secondaScelta=()=>{const s=VAR.secondo(cur);return s?s.valori[sel.vi2>=0&&sel.vi2<s.valori.length?sel.vi2:0]:null};
+const unit=()=>{if(varianteScelta()||secondaScelta())return VAR.prezzoDi(cur,sel.vi>=0?sel.vi:0,sel.vi2>=0?sel.vi2:0);return cur.price*(sel.sizeMul||1)};
 /* Prezzo lineare: prezzo unitario × quantità.
    Lo sconto a scaglioni è stato tolto insieme alla tabella che lo spiegava:
    tenerlo senza tabella avrebbe fatto cambiare il totale da solo, senza che
@@ -1158,8 +1168,8 @@ export function addFromPP(){
     }else if(typeof go==='function'){go('quote')}
     return;
   }
-  const vs=varianteScelta();
-  const size=vs?VAR.nome(vs,L):(sel.sizeIdx!==undefined&&cur.misure)?(cur.misure[sel.sizeIdx]?.[1]||''):'';
+  const vs=varianteScelta(),vs2=secondaScelta();
+  const size=(vs||vs2)?[vs&&VAR.nome(vs,L),vs2&&VAR.nome(vs2,L)].filter(Boolean).join(' · '):(sel.sizeIdx!==undefined&&cur.misure)?(cur.misure[sel.sizeIdx]?.[1]||''):'';
   const matLabel=[(MATN[cur.mat]&&MATN[cur.mat][L])||cur.mat||'',size].filter(Boolean).join(' · ');
   const pers=cur.personalizzabile===true?String(sel.pers||'').trim():'';
   if(cur.personalizzabile===true&&cur.persObbligatorio===true&&!pers){

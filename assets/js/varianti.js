@@ -38,22 +38,53 @@ export function varianti(p){
 /** Una scelta vera c'è solo con almeno due varianti. */
 export const haVarianti = p => varianti(p).length > 1;
 
-/** Le varianti costano cifre diverse? Allora il catalogo scrive «da €…». */
+/* SECONDA SCELTA (2026-12-14) — es. il materiale accanto alla misura.
+   p.opzioni2 = { etichetta:{it:'Materiale',en:'Material'},
+                  valori:[{ n:{it,en}, extra:0, img? }] }
+   `extra` è il sovrapprezzo (0 = stesso prezzo). Il prezzo finale è
+   prezzo della variante + extra del valore scelto. */
+export function secondo(p){
+  const o = p && p.opzioni2;
+  if(!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  const valori = (Array.isArray(o.valori) ? o.valori : [])
+    .filter(v => v && v.n && testo(v.n.it) && Number.isFinite(+(v.extra || 0)) && +(v.extra || 0) >= 0)
+    .map(v => ({ n: { it: testo(v.n.it), en: testo(v.n.en) || testo(v.n.it) }, extra: Math.round(+(v.extra || 0) * 100) / 100,
+      img: typeof v.img === 'string' && v.img.trim() ? v.img.trim() : '' }));
+  if(valori.length < 2) return null;
+  const e = o.etichetta;
+  return { etichetta: { it: testo(e && e.it) || 'Materiale', en: testo(e && e.en) || testo(e && e.it) || 'Material' }, valori };
+}
+export const haScelte = p => haVarianti(p) || !!secondo(p);
+const extraMin = p => { const s = secondo(p); return s ? Math.min(...s.valori.map(v => v.extra)) : 0; };
+const extraMax = p => { const s = secondo(p); return s ? Math.max(...s.valori.map(v => v.extra)) : 0; };
+
+/** Prezzo di una combinazione: variante i + valore j della seconda scelta. */
+export function prezzoDi(p, i = 0, j = 0){
+  const v = varianti(p), s = secondo(p);
+  const base = v.length > 1 ? (v[i] || v[0]).price : (s ? +(p && p.price) - extraMin(p) : +(p && p.price) || 0);
+  const ex = s ? (s.valori[j] || s.valori[0]).extra : 0;
+  return Math.round((base + ex) * 100) / 100;
+}
+
+/** Le scelte costano cifre diverse? Allora il catalogo scrive «da €…». */
 export function haFascia(p){
   const v = varianti(p);
-  return v.length > 1 && new Set(v.map(x => x.price)).size > 1;
+  return (v.length > 1 && new Set(v.map(x => x.price)).size > 1) || extraMax(p) > extraMin(p);
 }
 
 export function prezzoMin(p){
   const v = varianti(p);
-  return v.length ? Math.min(...v.map(x => x.price)) : +(p && p.price) || 0;
+  return v.length ? Math.round((Math.min(...v.map(x => x.price)) + extraMin(p)) * 100) / 100 : +(p && p.price) || 0;
 }
 export function prezzoMax(p){
   const v = varianti(p);
-  return v.length ? Math.max(...v.map(x => x.price)) : +(p && p.price) || 0;
+  const base = v.length ? Math.max(...v.map(x => x.price)) : (+(p && p.price) || 0) - extraMin(p);
+  return Math.round((base + extraMax(p)) * 100) / 100;
 }
 
 export function nome(v, L = 'it'){ return (v && v.n && (v.n[L] || v.n.it)) || ''; }
+
+export function etichetta2(p, L = 'it'){ const s = secondo(p); return s ? (s.etichetta[L] || s.etichetta.it) : ''; }
 
 export function etichetta(p, L = 'it'){
   const e = p && p.opzioniEtichetta;
@@ -81,6 +112,14 @@ export function normalizza(p){
       p.opzioni = v.map(x => x.img ? x : { n: x.n, price: x.price });
       const min = prezzoMin(p);
       if(+p.price !== min){ fatte.push('prezzo ' + p.price + ' -> ' + min + ' (variante più economica)'); p.price = min; }
+    }
+  }
+  if(p.opzioni2 !== undefined){
+    const s = secondo(p);
+    if(!s){ delete p.opzioni2; fatte.push('seconda scelta vuota tolta'); }
+    else {
+      p.opzioni2 = { etichetta: s.etichetta, valori: s.valori.map(x => x.img ? x : { n: x.n, extra: x.extra }) };
+      if(varianti(p).length){ const min = prezzoMin(p); if(+p.price !== min){ fatte.push('prezzo ' + p.price + ' -> ' + min); p.price = min; } }
     }
   }
   if(p.altFoto !== undefined && (!p.altFoto || typeof p.altFoto !== 'object' || Array.isArray(p.altFoto))){

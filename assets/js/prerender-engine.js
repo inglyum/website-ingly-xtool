@@ -76,7 +76,12 @@ export function corpoProdotto(p = {}, opt = {}){
   const vv = VAR.varianti(p);
   if(vv.length > 1){
     righe.push('<h2>' + esc(VAR.etichetta(p, L)) + '</h2><ul>' + vv.map(v =>
-      '<li>' + esc(VAR.nome(v, L)) + ' — ' + esc(scriviPrezzo(v.price)) + '</li>').join('') + '</ul>');
+      '<li>' + esc(VAR.nome(v, L)) + ' — ' + esc(scriviPrezzo(VAR.prezzoDi(p, vv.indexOf(v), 0))) + '</li>').join('') + '</ul>');
+  }
+  const s2 = VAR.secondo(p);
+  if(s2){
+    righe.push('<h2>' + esc(VAR.etichetta2(p, L)) + '</h2><ul>' + s2.valori.map(v =>
+      '<li>' + esc(VAR.nome(v, L)) + (v.extra > 0 ? ' (+ ' + esc(scriviPrezzo(v.extra)) + ')' : '') + '</li>').join('') + '</ul>');
   }
   if(Array.isArray(p.misure) && p.misure.length){
     righe.push('<h2>Misure e dettagli</h2><table><tbody>' +

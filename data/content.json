@@ -32,13 +32,13 @@
    "bg": "linear-gradient(140deg,#eefaf1,#bfe8cd)",
    "sw": "#bfe8cd"
   },
-  "File": {
-   "bg": "linear-gradient(140deg,#f4f0ff,#d9ccf5)",
-   "sw": "#d9ccf5"
-  },
   "Ardesia": {
    "bg": "linear-gradient(140deg,#6b7178,#30353b)",
    "sw": "#454b52"
+  },
+  "File": {
+   "bg": "linear-gradient(140deg,#f4f0ff,#d9ccf5)",
+   "sw": "#d9ccf5"
   }
  },
  "MATN": {

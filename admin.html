@@ -2909,7 +2909,7 @@ function renderProd(){
   grid.innerHTML=rows.map(p=>{const v=VIS.get(p.id)||{};const foto=!fotoProdottoMancante(p);const cat=(S.CATS||[]).find(c=>c.id===p.cat);const hero=(S.CONFIG.heroFeatured||[]).includes(p.id);
    return `<article class="pcarta${v.online?'':' off'}" data-pid="${p.id}">
     <button type="button" class="pcarta-foto" data-edit="${p.id}" aria-label="Modifica ${esc(p.n.it)}">${foto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" onerror="this.style.opacity=.15">`:`<span class="pcarta-vuota"><span>${esc(p.icon||'📷')}</span>Manca la foto<small>Clicca per caricarla</small></span>`}
-     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}${((h)=>h?`<span class="pcarta-infos">${h}</span>`:'')(`${(p.opzioni||[]).length>1?`<span class="pcarta-info pcarta-var" title="Varianti: ${esc((p.opzioni||[]).map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · '))}">🎛 ${(p.opzioni||[]).length}</span>`:''}${(p.seoTitolo&&p.seoDescrizione&&(p.keywords||[]).length)?'<span class="pcarta-info pcarta-seo" title="Titolo, meta e parole chiave per Google compilati">SEO ✓</span>':''}${(p.hidden&&p.sostituitoDa!=null)?`<span class="pcarta-info pcarta-sost" title="Il vecchio link porta al prodotto #${esc(p.sostituitoDa)}">↪ #${esc(p.sostituitoDa)}</span>`:''}`)}</button>
+     <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}${((h)=>h?`<span class="pcarta-infos">${h}</span>`:'')(`${(p.opzioni||[]).length>1?`<span class="pcarta-info pcarta-var" title="Varianti: ${esc((p.opzioni||[]).map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · '))}${p.opzioni2&&p.opzioni2.valori?' × '+esc(p.opzioni2.valori.map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · ')):''}">🎛 ${(p.opzioni||[]).length}${p.opzioni2&&(p.opzioni2.valori||[]).length>1?'×'+p.opzioni2.valori.length:''}</span>`:''}${(p.seoTitolo&&p.seoDescrizione&&(p.keywords||[]).length)?'<span class="pcarta-info pcarta-seo" title="Titolo, meta e parole chiave per Google compilati">SEO ✓</span>':''}${(p.hidden&&p.sostituitoDa!=null)?`<span class="pcarta-info pcarta-sost" title="Il vecchio link porta al prodotto #${esc(p.sostituitoDa)}">↪ #${esc(p.sostituitoDa)}</span>`:''}`)}</button>
     <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">€${p.price}</span></div>
      <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
    </article>`}).join('')||'<div class="card"><p class="hint">Nessun prodotto con questi filtri.</p></div>';
@@ -3144,6 +3144,19 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
      <span class="ep-var-az"><button type="button" class="btn sm" data-vmv="${k},-1" aria-label="Sposta su la variante ${k+1}" ${k===0?'disabled':''}>↑</button><button type="button" class="btn sm" data-vmv="${k},1" aria-label="Sposta giù la variante ${k+1}" ${k===vv.length-1?'disabled':''}>↓</button><button type="button" class="btn sm err" data-vx="${k}" aria-label="Togli la variante ${k+1}">✕</button></span>
     </div>`).join('')||'<div class="hint">Nessuna variante: il prodotto ha un solo prezzo.</div>'}</div>
    <button type="button" class="btn sm" id="ep_varAdd" style="margin-top:6px">＋ Aggiungi variante</button>
+   ${(()=>{const o2=p.opzioni2||{},v2=Array.isArray(o2.valori)?o2.valori:[],e2=o2.etichetta||{};return `<div class="ep-var2" id="ep_var2Box" style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)">
+    <h3 style="font-size:13px;margin:0 0 4px">➕ Seconda scelta — es. il materiale</h3>
+    <div class="hint" style="margin-bottom:6px">Si combina con le varianti qui sopra (es. misura + materiale). <b>Sovrapprezzo</b>: quanto costa in più quella scelta; 0 = stesso prezzo. Servono almeno due valori.</div>
+    <div class="row c2"><div><label>Titolo (IT)</label><input type="text" id="ep_v2EtIt" value="${esc(e2.it||'')}" placeholder="Materiale"></div><div><label>Titolo (EN)</label><input type="text" id="ep_v2EtEn" value="${esc(e2.en||'')}" placeholder="Material"></div></div>
+    <div id="ep_var2">${v2.map((v,k)=>`<div class="ep-var-r" data-var2row="${k}">
+      <input type="text" data-v2it value="${esc((v.n&&v.n.it)||'')}" placeholder="Nome (IT) — es. Legno" aria-label="Nome in italiano del valore ${k+1}">
+      <input type="text" data-v2en value="${esc((v.n&&v.n.en)||'')}" placeholder="Name (EN)" aria-label="Nome in inglese del valore ${k+1}">
+      <input type="number" data-v2extra min="0" step="0.5" value="${esc(v.extra||0)}" placeholder="+ €" aria-label="Sovrapprezzo del valore ${k+1}">
+      <select data-v2img aria-label="Foto del valore ${k+1}"><option value="">— foto: nessuna —</option>${fotoProd(p).map((g,i)=>`<option value="${esc(g)}"${v.img===g?' selected':''}>Foto ${i===0?'principale':i+1}</option>`).join('')}</select>
+      <span class="ep-var-az"><button type="button" class="btn sm err" data-v2x="${k}" aria-label="Togli il valore ${k+1}">✕</button></span>
+     </div>`).join('')||'<div class="hint">Nessuna seconda scelta.</div>'}</div>
+    <button type="button" class="btn sm" id="ep_var2Add" style="margin-top:6px">＋ Aggiungi valore</button>
+   </div>`})()}
   </div>`})()}
   <label>🔗 Prodotti correlati scelti a mano</label>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -3273,6 +3286,15 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
    const ei=($('ep_varEtIt')||{}).value,ee=($('ep_varEtEn')||{}).value;
    if(vv.length&&(String(ei||'').trim()||String(ee||'').trim()))fresh.opzioniEtichetta={it:String(ei||ee).trim(),en:String(ee||ei).trim()};
    else delete fresh.opzioniEtichetta;}}
+  /* seconda scelta (es. materiale): si tengono anche le righe a metà */
+  {const box2=$('ep_var2');if(box2){
+   const vals=[...box2.querySelectorAll('[data-var2row]')].map(r=>{const it=r.querySelector('[data-v2it]').value.trim(),en=r.querySelector('[data-v2en]').value.trim(),
+     ex=parseFloat(r.querySelector('[data-v2extra]').value),img=r.querySelector('[data-v2img]').value;const o={n:{it,en:en||it},extra:ex>0?Math.round(ex*100)/100:0};if(img)o.img=img;return o});
+   if(vals.length){const ei2=String(($('ep_v2EtIt')||{}).value||'').trim(),ee2=String(($('ep_v2EtEn')||{}).value||'').trim();
+     fresh.opzioni2={etichetta:{it:ei2||ee2||'Materiale',en:ee2||ei2||'Material'},valori:vals};
+     const ok2=vals.filter(v=>v.n.it),ok1=(fresh.opzioni||[]).filter(v=>v.n&&v.n.it&&v.price>0);
+     if(ok2.length>1&&ok1.length)fresh.price=Math.round((Math.min(...ok1.map(v=>v.price))+Math.min(...ok2.map(v=>v.extra)))*100)/100;}
+   else delete fresh.opzioni2;}}
   /* copia fresco su p per compatibilità backward */
   Object.assign(p,fresh);
   /* la bozza viene scritta da markDirty() → saveDraft(), che copre tutte le sezioni */
@@ -3285,6 +3307,9 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   setTimeout(()=>{const r=document.querySelectorAll('#ep_var [data-vit]');if(r.length)r[r.length-1].focus()},40)};
  document.querySelectorAll('[data-vmv]').forEach(b=>b.onclick=()=>{gatherFields();const[i,d]=b.dataset.vmv.split(',').map(Number),a=p.opzioni||[],j=i+d;
   if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];markDirty();editProd(id)});
+ $('ep_var2Add').onclick=()=>{gatherFields();const o2=p.opzioni2||{etichetta:{it:'Materiale',en:'Material'},valori:[]};o2.valori=(o2.valori||[]).concat([{n:{it:'',en:''},extra:0}]);p.opzioni2=o2;markDirty();editProd(id);
+  setTimeout(()=>{const r=document.querySelectorAll('#ep_var2 [data-v2it]');if(r.length)r[r.length-1].focus()},40)};
+ document.querySelectorAll('[data-v2x]').forEach(b=>b.onclick=()=>{gatherFields();if(p.opzioni2&&p.opzioni2.valori){p.opzioni2.valori.splice(+b.dataset.v2x,1);if(!p.opzioni2.valori.length)delete p.opzioni2}markDirty();editProd(id)});
  document.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{gatherFields();(p.opzioni||[]).splice(+b.dataset.vx,1);
   if(p.opzioni&&!p.opzioni.length){delete p.opzioni;delete p.opzioniEtichetta}markDirty();editProd(id)});
  document.querySelectorAll('[data-relx]').forEach(b=>b.onclick=()=>{
@@ -3426,6 +3451,8 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   if(!cat||!(S.CATS||[]).some(c=>c.id===cat)) err.push('Scegli una categoria valida.');
   document.querySelectorAll('#ep_var [data-varrow]').forEach((r,k)=>{const n=r.querySelector('[data-vit]').value.trim(),pr=parseFloat(r.querySelector('[data-vprice]').value);
    if(!n||!(pr>0))err.push('Variante '+(k+1)+': servono nome e prezzo (oppure toglila con ✕).')});
+  document.querySelectorAll('#ep_var2 [data-var2row]').forEach((r,k)=>{if(!r.querySelector('[data-v2it]').value.trim())err.push('Seconda scelta, valore '+(k+1)+': serve il nome (oppure toglilo con ✕).')});
+  if(document.querySelectorAll('#ep_var2 [data-var2row]').length===1)err.push('Seconda scelta: servono almeno due valori (o togli quello che c\'è).');
   const box=$('ep_saveErr');
   if(err.length){
    if(box){box.style.display='block';box.innerHTML='⚠ '+err.map(esc).join('<br>⚠ ')}
@@ -4245,11 +4272,19 @@ function pickImage(basePath,cb,aspectKey){const inp=document.createElement('inpu
    Tiene solo le varianti con nome e prezzo; il prezzo del prodotto diventa
    quello della più economica, così catalogo, filtri e Google concordano. */
 function normVarianti(p){
- if(!p||p.opzioni===undefined)return;
+ if(!p)return;
+ /* seconda scelta (es. materiale): almeno due valori con nome, sovrapprezzo ≥ 0 */
+ let ex2=0;
+ if(p.opzioni2!==undefined){const o2=p.opzioni2||{};
+  const v2=(Array.isArray(o2.valori)?o2.valori:[]).filter(v=>v&&v.n&&String(v.n.it||'').trim()&&+(v.extra||0)>=0)
+   .map(v=>{const o={n:{it:String(v.n.it).trim(),en:String(v.n.en||'').trim()||String(v.n.it).trim()},extra:Math.round(+(v.extra||0)*100)/100};if(v.img)o.img=v.img;return o});
+  if(v2.length<2)delete p.opzioni2;
+  else{const e=o2.etichetta||{};p.opzioni2={etichetta:{it:String(e.it||'').trim()||'Materiale',en:String(e.en||'').trim()||String(e.it||'').trim()||'Material'},valori:v2};ex2=Math.min(...v2.map(v=>v.extra))}}
+ if(p.opzioni===undefined)return;
  const ok=(Array.isArray(p.opzioni)?p.opzioni:[]).filter(v=>v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)
   .map(v=>{const o={n:{it:String(v.n.it).trim(),en:String(v.n.en||'').trim()||String(v.n.it).trim()},price:Math.round(+v.price*100)/100};if(v.img)o.img=v.img;return o});
  if(!ok.length){delete p.opzioni;delete p.opzioniEtichetta;return}
- p.opzioni=ok;p.price=Math.min(...ok.map(v=>v.price));
+ p.opzioni=ok;p.price=Math.round((Math.min(...ok.map(v=>v.price))+ex2)*100)/100;
 }
 function fotoProd(p,{soloVere=false}={}){
  const inv=mediaInventory()||[];

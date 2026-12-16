@@ -149,8 +149,8 @@
   "icon": "⚽",
   "price": 24,
   "desc": {
-   "it": "La tua maglia da calcio, con il tuo nome e il tuo numero, in un quadro da appendere. Un regalo per chi vive di calcio: giocatori, allenatori, tifosi, squadre e scuole calcio.\n\n## Come è fatto\n- Maglia sagomata e applicata in rilievo sul fondo bianco, dentro una cornice nera.\n- Nome e numero sulla schiena, nome e cognome in basso: tutto con i testi che scegli tu.\n- Maglia in plexiglass stampato a colori, in PLA (stampa 3D) o in legno inciso al laser: scegli il materiale nell'ordine.\n\n## Stili e colori\n- Stile casa: rosa e nero (come nella prima foto).\n- Stile trasferta: toni chiari con finiture oro (seconda foto).\n- Oppure i colori della tua squadra: indicali nel messaggio.\n\n## Formati\nPiccolo 15 × 22 cm, Medio 30 × 45 cm, Grande 45 × 67,5 cm.\n\n## Su ordinazione\nOgni quadro è realizzato su misura: prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
-   "en": "Your football shirt, with your own name and number, framed for the wall. A gift for anyone who lives for football: players, coaches, fans, teams and football schools.\n\n## How it is made\n- Shaped shirt mounted in relief on a white background, inside a black frame.\n- Name and number on the back, full name at the bottom: all with the text you choose.\n- Shirt in colour-printed acrylic, PLA (3D printed) or laser-engraved wood: choose the material when you order.\n\n## Styles and colours\n- Home style: pink and black (first photo).\n- Away style: light tones with gold trims (second photo).\n- Or your team's colours: tell us in your message.\n\n## Sizes\nSmall 15 × 22 cm, Medium 30 × 45 cm, Large 45 × 67.5 cm.\n\n## Made to order\nEvery frame is made to measure: we send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
+   "it": "La tua maglia da calcio, con il tuo nome e il tuo numero, in un quadro da appendere. Un regalo per chi vive di calcio: giocatori, allenatori, tifosi, squadre e scuole calcio.\n\n## Come è fatto\n- Maglia sagomata e applicata in rilievo sul fondo bianco, dentro una cornice nera.\n- Nome e numero sulla schiena, nome e cognome in basso: tutto con i testi che scegli tu.\n- Maglia in plexiglass stampato a colori, in PLA (stampa 3D) o in legno inciso al laser: scegli il materiale qui sopra, insieme al formato.\n\n## Stili e colori\n- Stile casa: rosa e nero (come nella prima foto).\n- Stile trasferta: toni chiari con finiture oro (seconda foto).\n- Oppure i colori della tua squadra: indicali nel messaggio.\n\n## Formati\nPiccolo 15 × 22 cm, Medio 30 × 45 cm, Grande 45 × 67,5 cm.\n\n## Su ordinazione\nOgni quadro è realizzato su misura: prima della produzione ti mandiamo la bozza da approvare.\n\nDisegni originali INGLY DESIGN: niente loghi di squadre, sponsor o marchi registrati, niente nomi di calciatori.",
+   "en": "Your football shirt, with your own name and number, framed for the wall. A gift for anyone who lives for football: players, coaches, fans, teams and football schools.\n\n## How it is made\n- Shaped shirt mounted in relief on a white background, inside a black frame.\n- Name and number on the back, full name at the bottom: all with the text you choose.\n- Shirt in colour-printed acrylic, PLA (3D printed) or laser-engraved wood: choose the material above, together with the size.\n\n## Styles and colours\n- Home style: pink and black (first photo).\n- Away style: light tones with gold trims (second photo).\n- Or your team's colours: tell us in your message.\n\n## Sizes\nSmall 15 × 22 cm, Medium 30 × 45 cm, Large 45 × 67.5 cm.\n\n## Made to order\nEvery frame is made to measure: we send you a proof to approve before production.\n\nOriginal INGLY DESIGN artwork: no team crests, sponsor logos or trademarks, no professional players' names."
   },
   "opzioniEtichetta": {
    "it": "Formato",
@@ -179,12 +179,41 @@
     "price": 79
    }
   ],
+  "opzioni2": {
+   "etichetta": {
+    "it": "Materiale della maglia",
+    "en": "Shirt material"
+   },
+   "valori": [
+    {
+     "n": {
+      "it": "Plexiglass stampato a colori",
+      "en": "Colour-printed acrylic"
+     },
+     "extra": 0
+    },
+    {
+     "n": {
+      "it": "PLA stampato in 3D",
+      "en": "3D-printed PLA"
+     },
+     "extra": 0
+    },
+    {
+     "n": {
+      "it": "Legno inciso al laser",
+      "en": "Laser-engraved wood"
+     },
+     "extra": 0
+    }
+   ]
+  },
   "gallery": [
    "img/128-g1.webp",
    "img/128-g2.webp"
   ],
   "persEtichetta": {
-   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile e materiale"
+   "it": "Nome e numero sulla maglia (es. ROSSI 10) + stile"
   },
   "persMax": 80,
   "persObbligatorio": true,
@@ -697,9 +726,10 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
+  "hidden": true,
   "personalizzabile": true,
-  "imgIndicativa": true
+  "imgIndicativa": true,
+  "sostituitoDa": 123
  },
  {
   "id": 12,
@@ -971,9 +1001,10 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
+  "hidden": true,
   "personalizzabile": true,
-  "imgIndicativa": true
+  "imgIndicativa": true,
+  "sostituitoDa": 121
  },
  {
   "id": 20,
@@ -1461,8 +1492,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 123
  },
  {
   "id": 31,
@@ -1598,8 +1630,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 119
  },
  {
   "id": 35,
@@ -1891,8 +1924,9 @@
    ]
   ],
   "prod": 7,
-  "hidden": false,
-  "personalizzabile": true
+  "hidden": true,
+  "personalizzabile": true,
+  "sostituitoDa": 122
  },
  {
   "id": 44,
@@ -3855,7 +3889,7 @@
   "rev": 0,
   "prod": 3,
   "hidden": false,
-  "img": "img/118-g4.webp",
+  "img": "img/118.webp",
   "desc": {
    "it": "## Shoe Jig – Dai una nuova dimensione alla personalizzazione delle tue sneakers\n\nEspandi le possibilità creative della tua xTool O1 Omni Printer con questa dima regolabile progettata per facilitare il posizionamento e la stabilizzazione delle calzature durante la stampa UV diretta.\n\nRealizzata mediante stampa 3D in PETG resistente, viene fornita completamente assemblata e pronta all'utilizzo, senza la necessità di stampare e assemblare autonomamente i singoli componenti.\n\nUna soluzione ideale per professionisti della stampa UV, artigiani, creator, designer e laboratori di personalizzazione.\n\n### Caratteristiche principali\n\n- Compatibile con xTool O1 Omni Printer.\n- Sistema di regolazione meccanico.\n- Supporto regolabile per diverse dimensioni di calzature.\n- Posizionamento simultaneo di due scarpe, in funzione delle loro dimensioni.\n- Realizzata in PETG resistente e durevole.\n- Fornita completamente assemblata e pronta all'uso.\n- Componenti personalizzabili nei colori.\n- Dimensioni della base: 250 × 216 × 80 mm.\n\n### Personalizzazione dei colori\n\nRendi unica la tua Shoe Jig! Puoi scegliere differenti colori per i componenti, abbinandoli al tuo laboratorio, alla tua macchina o all'identità visiva del tuo brand.\n\nContattaci per conoscere le combinazioni disponibili.\n\n### Ideale per\n\n- Personalizzazione di sneakers e calzature.\n- Stampa UV diretta su scarpe.\n- Loghi e grafiche personalizzate.\n- Progetti fashion e streetwear.\n- Gadget promozionali.\n- Collezioni ed edizioni limitate.\n- Lavorazioni creative e professionali.\n\n### Contenuto della confezione\n\n- 1 × Shoe Jig completa in PETG.\n- Componenti assemblati.\n- Sistema di regolazione meccanico.\n\n### Informazioni importanti\n\nIl prodotto è realizzato da INGLY DESIGN sulla base dei file di progettazione resi gratuitamente disponibili da xTool.\n\nL'acquisto comprende esclusivamente il prodotto fisico stampato in 3D e assemblato. I file digitali STL e i file di progettazione non sono inclusi.\n\nEventuali leggere linee di stratificazione o piccole imperfezioni estetiche sono caratteristiche del processo di stampa 3D e non compromettono la funzionalità del prodotto.\n\nLa compatibilità con altre stampanti UV non è stata verificata. La stampante e le scarpe mostrate nelle immagini non sono incluse.\n\nxTool è un marchio registrato dei rispettivi titolari. Questo accessorio è prodotto indipendentemente da INGLY DESIGN e non è un prodotto ufficiale xTool.\n\n**INGLY DESIGN – Creatività, tecnologia e personalizzazione senza limiti.**",
    "en": "## Shoe Jig – Unlock New Possibilities in Sneaker Customization\n\nExpand the creative capabilities of your xTool O1 Omni Printer with this adjustable shoe printing fixture, designed to help position and stabilize footwear during direct UV printing.\n\nManufactured using durable PETG filament, this 3D-printed accessory comes fully assembled and ready to use, saving you the time and effort of printing and assembling the individual components yourself.\n\nAn ideal solution for UV printing professionals, makers, creators, designers and customization businesses.\n\n### Key Features\n\n- Compatible with the xTool O1 Omni Printer.\n- Adjustable mechanical positioning system.\n- Accommodates different footwear dimensions.\n- Holds two shoes simultaneously, depending on their dimensions.\n- Manufactured from durable PETG filament.\n- Fully assembled and ready to use.\n- Customizable component colors.\n- Base dimensions: 250 × 216 × 80 mm.\n\n### Custom Color Options\n\nMake your Shoe Jig truly yours! Choose different colors for the individual components to match your workspace, equipment or brand identity.\n\nContact us for available color combinations and customization options.\n\n### Perfect For\n\n- Custom sneakers and footwear.\n- Direct-to-shoe UV printing.\n- Personalized logos and artwork.\n- Fashion and streetwear projects.\n- Promotional footwear.\n- Limited-edition collections.\n- Professional and creative customization.\n\n### What's Included\n\n- 1 × Complete PETG Shoe Jig.\n- Fully assembled components.\n- Mechanical adjustment system.\n\n### Important Information\n\nThis accessory is manufactured by INGLY DESIGN based on the original shoe jig design files made freely available by xTool.\n\nThis listing is for the fully assembled, physical 3D-printed product only. Digital STL files and original design files are not included.\n\nMinor cosmetic imperfections and visible layer lines may occur naturally during the 3D printing process and do not affect product functionality.\n\nCompatibility with other UV printers has not been verified. The printer and shoes shown in the product images are not included.\n\nxTool is a registered trademark of its respective owners. This is an independently manufactured accessory by INGLY DESIGN and is not an official xTool product.\n\n**INGLY DESIGN – Creativity, Technology and Customization Without Limits.**"
@@ -3877,12 +3911,6 @@
    "Fornita completamente assemblata e pronta all'uso",
    "Sistema di regolazione meccanico per calzature",
    "Componenti personalizzabili nei colori"
-  ],
-  "gallery": [
-   "img/118.webp",
-   "img/118-g2.webp",
-   "img/118-g1.webp",
-   "img/118-g3.webp"
   ]
  },
  {

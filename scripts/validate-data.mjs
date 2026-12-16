@@ -35,8 +35,11 @@ if (P && Array.isArray(P)) {
       else {
         const ok = p.opzioni.filter(v => v && v.n && String(v.n.it || '').trim() && +v.price > 0);
         if (ok.length !== p.opzioni.length) warn.push(`Prodotto #${p.id}: ${p.opzioni.length - ok.length} variante/i senza nome o prezzo (il sito le ignora)`);
-        if (ok.length && +p.price !== Math.min(...ok.map(v => +v.price)))
-          errors.push(`Prodotto #${p.id}: con le varianti il prezzo deve essere quello della più economica (${Math.min(...ok.map(v => +v.price))})`);
+        const v2 = p.opzioni2 && Array.isArray(p.opzioni2.valori) ? p.opzioni2.valori.filter(v => v && v.n && String(v.n.it || '').trim() && +(v.extra || 0) >= 0) : [];
+        const minEx = v2.length > 1 ? Math.min(...v2.map(v => +(v.extra || 0))) : 0;
+        const atteso = ok.length ? Math.round((Math.min(...ok.map(v => +v.price)) + minEx) * 100) / 100 : null;
+        if (ok.length && +p.price !== atteso)
+          errors.push(`Prodotto #${p.id}: con le varianti il prezzo deve essere quello della combinazione più economica (${atteso})`);
         ok.forEach((v, i) => { if (v.img && !existsSync(String(v.img).split(/[?#]/)[0])) errors.push(`Prodotto #${p.id}: la foto della variante ${i + 1} (${v.img}) non esiste`); });
       }
     }
@@ -44,6 +47,12 @@ if (P && Array.isArray(P)) {
       const n = P.find(x => x.id === +p.sostituitoDa);
       if (!n || +p.sostituitoDa === p.id) errors.push(`Prodotto #${p.id}: «sostituitoDa» punta a #${p.sostituitoDa}, che non esiste`);
       else if (n.hidden) warn.push(`Prodotto #${p.id}: sostituito da #${n.id}, che è nascosto (il vecchio link porterà allo Shop)`);
+    }
+    if (p.opzioni2 !== undefined) {
+      const o2 = p.opzioni2;
+      if (!o2 || typeof o2 !== 'object' || !Array.isArray(o2.valori)) errors.push(`Prodotto #${p.id}: "opzioni2" deve avere un elenco "valori"`);
+      else if (o2.valori.filter(v => v && v.n && String(v.n.it || '').trim()).length < 2) warn.push(`Prodotto #${p.id}: la seconda scelta ha meno di due valori (il sito la ignora)`);
+      else o2.valori.forEach((v, i) => { if (v.img && !existsSync(String(v.img).split(/[?#]/)[0])) errors.push(`Prodotto #${p.id}: la foto del valore ${i + 1} della seconda scelta non esiste`); });
     }
     if (p.altFoto !== undefined && (!p.altFoto || typeof p.altFoto !== 'object' || Array.isArray(p.altFoto)))
       errors.push(`Prodotto #${p.id}: "altFoto" deve essere una mappa foto → descrizione`);

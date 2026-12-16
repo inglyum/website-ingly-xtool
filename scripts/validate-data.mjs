@@ -66,6 +66,11 @@ if (CONFIG) {
   const hf = CONFIG.heroFeatured || [];
   const ids = new Set((P || []).map(p => p.id));
   hf.forEach(id => { if (!ids.has(+id)) errors.push('config.heroFeatured punta a un prodotto inesistente: ' + id); });
+  /* vetrina automatica: i fissati in primo piano devono esistere */
+  const VT = CONFIG.vetrina || {};
+  if (VT.inPrimoPiano !== undefined && !Array.isArray(VT.inPrimoPiano)) errors.push('config.vetrina.inPrimoPiano deve essere un elenco di id');
+  (Array.isArray(VT.inPrimoPiano) ? VT.inPrimoPiano : []).forEach(id => { if (!ids.has(+id)) warn.push('Vetrina: il prodotto in primo piano ' + id + ' non esiste'); });
+  (Array.isArray(VT.extra) ? VT.extra : []).forEach(e => { if (!e || !/^\d{2}-\d{2}$/.test(String(e.dal)) || !/^\d{2}-\d{2}$/.test(String(e.al))) warn.push('Vetrina: periodo «' + (e && e.id) + '» con date non valide (servono MM-GG)'); });
 }
 
 /* ---- REGOLA 6: NESSUNA CHIAVE NEI DATI PUBBLICATI ---- */

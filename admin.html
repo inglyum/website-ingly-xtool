@@ -111,6 +111,24 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .ep-var-r{display:grid;grid-template-columns:1.4fr 1.2fr 90px 150px auto;gap:6px;align-items:center;margin-top:6px}
 .ep-var-az{display:flex;gap:4px}
 @media (max-width:640px){.fp-alt-r{grid-template-columns:44px 1fr}.fp-alt-r .fp-alt-n{display:none}.fp-alt-r input{grid-column:2}.ep-var-r{grid-template-columns:1fr 1fr}.ep-var-az{grid-column:1/-1}}
+.vt-switch{display:flex;align-items:center;gap:8px;margin:10px 0}
+.vt-sim{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.vt-ora{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.vt-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.vt-chip i{display:inline-block;width:60px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--laser,#d7b66d) var(--f),rgba(127,127,127,.25) var(--f))}
+.vt-griglia{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vt-pin{margin:8px 0 0 18px;padding:0}.vt-pin li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.vt-az{display:flex;gap:4px}
+.vt-peso{display:grid;grid-template-columns:170px 1fr 36px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.vt-cal td{padding:4px 6px;vertical-align:middle}.vt-cal input[type=text]{padding:6px 8px}
+.vt-nuovo{margin-top:10px}.vt-nuovo summary{cursor:pointer;font-weight:600;font-size:13px;margin-bottom:8px}
+.vt-ant{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vt-card{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.vt-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#0d1122}
+.vt-card b{font-size:12.5px;line-height:1.3}
+.vt-pos{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.75);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:2px 8px}
+.vt-mot{display:flex;flex-wrap:wrap;gap:4px}.vt-mot i{font-style:normal;font-size:11px;padding:2px 6px;border-radius:999px;background:rgba(127,127,127,.16)}
+@media (max-width:980px){.vt-griglia{grid-template-columns:1fr}.vt-peso{grid-template-columns:1fr 1fr 30px}}
 .fotoprod{display:flex;gap:10px;flex-wrap:wrap;padding:10px;border:1px dashed var(--line);border-radius:14px;transition:border-color .2s,background .2s}
 .fotoprod.drag-file{border-color:var(--laser);background:color-mix(in srgb,var(--laser) 8%,transparent)}
 .fotoprod .fp{position:relative;margin:0;width:118px;height:118px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0d1122;cursor:grab}
@@ -708,6 +726,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     </div>
   </section>
 
+
+  <!-- ============ VETRINA AUTOMATICA (2026-12-16) ============ -->
+  <section class="view" id="v-vetrina"><div id="vetrinaBox"><div class="card hint">Carico la vetrina…</div></div></section>
 
   <!-- ============ PREZZI O «CONTATTACI» ============ -->
   <section class="view" id="v-prezzi">
@@ -2298,7 +2319,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
 /* Menu in 4 gruppi (prima 6 gruppi e 27 voci sparse). L'ordine segue il lavoro
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
- ['Negozio',[['prod','📦','Prodotti'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
+ ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
  ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
@@ -2403,7 +2424,7 @@ function go(v){
  VIEW=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.nit').forEach(x=>x.classList.toggle('on',x.dataset.go===v));
  $('vtitle').textContent=TITLES[v]||'';
- const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
+ const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
 /* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
@@ -2754,6 +2775,12 @@ function sfScelta(){
 /* ===== PREZZI IN VETRINA =====
    Un interruttore con conseguenze grosse: l'anteprima serve a farle vedere
    prima di pubblicare, non dopo. */
+/* VETRINA AUTOMATICA: il pannello sta in assets/js/admin/vetrina-pannello.js */
+async function renderVetrina(){
+ const box=$('vetrinaBox');if(!box)return;
+ try{const M=await import('./assets/js/admin/vetrina-pannello.js');M.render(box)}
+ catch(e){console.error('[INGLY] vetrina:',e);box.innerHTML='<div class="card"><p class="hint">Pannello della vetrina non disponibile: '+esc(e.message)+'</p></div>'}
+}
 function renderPrezzi(){
  /* La sezione esiste nel documento fin dall'inizio: la sua presenza NON
     significa che i dati siano arrivati. Senza questo controllo il modulo,
@@ -3073,7 +3100,7 @@ function schedUpdate(){
 $('pSearch').oninput=renderProd;$('pCatF').onchange=renderProd;
 if($('pStatusF'))$('pStatusF').onchange=renderProd;
 $('pNew').onclick=()=>{const id=Math.max(0,...(S.P||[]).map(p=>p.id))+1;
- S.P.push({id,cat:(S.CATS[0]||{}).id||'casa',sub:1,n:{it:'Nuovo prodotto',en:'New product'},mat:'Legno',price:10,icon:'✨',rev:0,prod:3});markDirty();editProd(id)};
+ S.P.push({id,cat:(S.CATS[0]||{}).id||'casa',sub:1,n:{it:'Nuovo prodotto',en:'New product'},mat:'Legno',price:10,icon:'✨',rev:0,prod:3,creato:new Date().toISOString().slice(0,10)});markDirty();editProd(id)};
 function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  const gal=(p.gallery||[]);
  modal(`<h3>✎ Prodotto <span class="mono">#${p.id}</span></h3>
@@ -3464,7 +3491,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   gatherFields();markDirty();closeModal();renderProd();
   toast('«'+nome+'» salvato ✔ — premi «Pubblica» per metterlo online');
  };
- $('ep_dup').onclick=()=>{const nid=Math.max(...S.P.map(x=>x.id))+1;const c=JSON.parse(jstr(p));c.id=nid;c.n.it+=' (copia)';delete c.img;delete c.gallery;S.P.push(c);markDirty();closeModal();renderProd();toast('Duplicato come #'+nid)};
+ $('ep_dup').onclick=()=>{const nid=Math.max(...S.P.map(x=>x.id))+1;const c=JSON.parse(jstr(p));c.id=nid;c.n.it+=' (copia)';delete c.img;delete c.gallery;c.creato=new Date().toISOString().slice(0,10);S.P.push(c);markDirty();closeModal();renderProd();toast('Duplicato come #'+nid)};
  $('ep_del').onclick=()=>{const used=(S.CONFIG.heroFeatured||[]).includes(p.id);
   if(!confirm('Eliminare «'+p.n.it+'»?'+(used?'\nATTENZIONE: è tra i prodotti in evidenza della Hero — verrà rimosso anche da lì.':'')))return;
   S.P=S.P.filter(x=>x.id!==id);if(used)S.CONFIG.heroFeatured=S.CONFIG.heroFeatured.filter(x=>x!==id);
@@ -4286,6 +4313,9 @@ function normVarianti(p){
  if(!ok.length){delete p.opzioni;delete p.opzioniEtichetta;return}
  p.opzioni=ok;p.price=Math.round((Math.min(...ok.map(v=>v.price))+ex2)*100)/100;
 }
+/* tutte le foto che un prodotto usa: principale, gallery, foto delle scelte */
+function fotoDi(p){return [p&&p.img,...((p&&p.gallery)||[]),...((p&&p.opzioni)||[]).map(o=>o&&o.img),...(((p&&p.opzioni2)||{}).valori||[]).map(o=>o&&o.img)]
+ .filter(x=>typeof x==='string'&&x).map(x=>x.split(/[?#]/)[0])}
 function fotoProd(p,{soloVere=false}={}){
  const inv=mediaInventory()||[];
  const c=x=>x&&(hasStaged(x)||!/^img\//.test(x)||!inv.length||inv.includes(x.replace(/^img\//,'')));
@@ -4815,6 +4845,14 @@ function validaBozza(){
   if(Array.isArray(p.opzioni)){const bad=p.opzioni.filter(v=>!(v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)).length;
    if(bad)warn.push('Prodotto #'+p.id+': '+bad+(bad===1?' variante senza nome o prezzo: non comparirà.':' varianti senza nome o prezzo: non compariranno.'))}
  });
+ /* 2026-12-16 — FOTO SPARITE DALLA BOZZA. Il 15/12 una bozza riaperta il giorno
+    dopo puntava a 4 foto caricate ma mai arrivate su GitHub (le foto in attesa
+    non sopravvivono alla chiusura del pannello): la Shoe Jig è sparita dallo
+    Shop. Ogni foto NUOVA di un prodotto deve essere in bozza o già sul sito. */
+ {const inv=new Set((Array.isArray(REPO_IMG)&&REPO_IMG.length?REPO_IMG:((S.IMG&&S.IMG.file)||[])).map(x=>'img/'+String(x).replace(/^img\//,'')));
+  if(inv.size){let prima=new Set();try{const P0=JSON.parse(SNAP.products||'[]');P0.forEach(p=>fotoDi(p).forEach(f=>prima.add(f)))}catch(_){}
+   prods.forEach(p=>fotoDi(p).forEach(f=>{if(/^img\//.test(f)&&!prima.has(f)&&!inv.has(f)&&!hasStaged(f))
+    err.push('Prodotto #'+p.id+': la foto «'+f+'» non c\'è più (caricata in una sessione precedente e mai pubblicata). Ricaricala dalla scheda del prodotto o toglila.')}))}}
  const catIds=cats.map(c=>c.id);
  catIds.forEach((id,i)=>{if(catIds.indexOf(id)!==i)err.push('ID categoria duplicato: '+id)});
  ((S.CONFIG&&S.CONFIG.heroFeatured)||[]).forEach(i=>{if(!ids.includes(i))warn.push('In evidenza: il prodotto #'+i+' non esiste più.')});

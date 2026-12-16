@@ -278,7 +278,8 @@
   ],
   "sku": "INGLY-128",
   "imgIndicativa": true,
-  "personalizzabile": true
+  "personalizzabile": true,
+  "creato": "2026-12-14"
  },
  {
   "id": 129,
@@ -395,7 +396,8 @@
   ],
   "sku": "INGLY-129",
   "imgIndicativa": true,
-  "personalizzabile": true
+  "personalizzabile": true,
+  "creato": "2026-12-14"
  },
  {
   "id": 4,
@@ -1198,7 +1200,8 @@
     "it": "Foto di gruppo stampata su lastra di ardesia con bordi irregolari e supporti neri, appoggiata su un mobile",
     "en": "Group photo printed on a slate tile with rough edges and black stands, on a sideboard"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 22,
@@ -4017,7 +4020,8 @@
     "it": "Lampada a nuvola blu con il nome Tommaso in rilievo, orsetto in legno e luce LED calda, appesa in cameretta",
     "en": "Blue cloud lamp with the name Tommaso in relief, wooden teddy bear and warm LED glow, hanging in a nursery"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 121,
@@ -4113,7 +4117,8 @@
     "it": "Ritratto di un golden retriever sdraiato inciso al laser su tavola di legno chiaro, su un piccolo cavalletto",
     "en": "Golden retriever portrait laser engraved on a light wooden board, on a small easel"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 122,
@@ -4203,7 +4208,8 @@
     "it": "Orologio da parete in legno scuro con tazzina di caffè e scritta It's Coffee Time in rilievo, appeso in cucina",
     "en": "Dark wooden wall clock with a coffee cup and It's Coffee Time lettering in relief, hanging in a kitchen"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 123,
@@ -4300,7 +4306,8 @@
     "it": "Porta menu da tavolo in legno scuro con logo Osteria del Borgo, QR code inciso e scritta Menu",
     "en": "Dark wooden table menu stand with Osteria del Borgo logo, engraved QR code and the word Menu"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 124,
@@ -4394,7 +4401,8 @@
     "it": "Due cartelle porta menu in legno tinto noce con logo Caffè dei Portici inciso, una aperta con il menu sugli anelli",
     "en": "Two walnut-stained wooden menu covers engraved with the Caffè dei Portici logo, one open showing the menu on rings"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 125,
@@ -4490,7 +4498,8 @@
     "it": "Cartello da tavolo in legno con la scritta RISERVATO incisa, a cavalletto con dorso flessibile",
     "en": "Wooden table sign with RISERVATO (Reserved) engraved, A-frame with flexible spine"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 126,
@@ -4588,7 +4597,8 @@
     "it": "Due partecipazioni di nozze rotonde in legno con i nomi Elena e Davide e un tassello puzzle che rivela Ci sposiamo",
     "en": "Two round wooden wedding announcements with the names Elena and Davide and a puzzle piece revealing Ci sposiamo"
    }
-  }
+  },
+  "creato": "2026-12-13"
  },
  {
   "id": 127,
@@ -4685,6 +4695,7 @@
     "it": "Magnete in legno a forma di cartella con la scritta Grazie Maestra, Classe 1ª A, 2027, tenuto in mano, con il retro e il magnete visibili",
     "en": "Wooden school-bag magnet engraved Grazie Maestra, Classe 1ª A, 2027, held in a hand, with the back and magnet visible"
    }
-  }
+  },
+  "creato": "2026-12-13"
  }
 ]

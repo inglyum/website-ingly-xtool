@@ -1,0 +1,84 @@
+/* PRODOTTI 3D (staging) — calcoli, controlli, import/export, sicurezza.
+   I dati del modulo restano privati: niente nel repository pubblico. */
+import { readFileSync, readdirSync } from 'fs';
+import * as H from '../assets/js/hub3d/hub-dati.js';
+
+let ok = 0, ko = 0;
+const t = (c, m) => { if (c) { ok++; console.log('  ✔ ' + m); } else { ko++; console.log('  ✖ ' + m); } };
+const R = f => readFileSync(f, 'utf8');
+const base = (extra = {}) => H.normalizza(Object.assign({ sku: 'T-1', name: 'Prova', machine: 'F1' }, extra));
+const conProd = (prod, extra = {}) => { const p = base(extra); Object.assign(p.produzione, prod); return p; };
+
+console.log('\n=== Costi e prezzi ===');
+const p1 = conProd({ p2s: Object.assign(base().produzione.p2s, { ore: 2, grammi: 60 }), minutiLavoro: 10, packaging: 0.5, licenzaCosto: 0, componentiCosto: 0 });
+t(H.costo(p1, 'p2s') === 5.5, 'costo = (2 h × 0,65 + 60 g × 18 €/kg) × 1,05 scarto + 10 min × 15 €/h + 0,50 € = 5,50 €');
+const pr = H.prezzi(5.5);
+t(pr.netto === 11 && pr.sito === 13.42 && pr.utile === 5.5, 'margine 50% sul prezzo: netto 11,00 €, sito con IVA 13,42 €, utile 5,50 €');
+t(pr.etsy === 16.22, 'Etsy: (11 + 0,35) / (1/1,22 − 12%) = 16,22 € (commissione sul prezzo pagato, fisso una volta)');
+t(H.prezzi(5.5, { modo: 'ricarico', margine: 50 }).netto === 8.25, 'ricarico 50% sul costo: netto 8,25 € (diverso dal margine)');
+t(H.parametri({ margine: 100 }).margine === 50 && H.parametri({ etsyPct: 120 }).etsyPct === 12, 'margine del 100% o commissione oltre il 100%: rifiutati');
+const pNull = conProd({ p2s: Object.assign(base().produzione.p2s, { ore: 2, grammi: 60 }), minutiLavoro: 10, packaging: null, licenzaCosto: 0, componentiCosto: 0 });
+t(H.costo(pNull, 'p2s') === null && H.prezzi(null) === null, 'un dato mancante (imballo) rende il costo null, mai zero');
+t(H.normalizza({ sku: 'X', name: 'Y', width: '' }).misure.x === null && H.normalizza({ sku: 'X', name: 'Y', width: 0 }).misure.x === 0, 'campo vuoto = null; 0 scritto = 0');
+const pv = H.preventivo(p1, 3, { spedizione: 6.9 });
+t(pv.merce === 40.26 && pv.totale === 47.16, 'preventivo 3 pezzi: 40,26 € + spedizione 6,90 € una volta = 47,16 €');
+t(H.preventivo(p1, 3).totale === null, 'senza spedizione nota il totale resta da definire');
+
+console.log('\n=== Stima dichiarata ===');
+const cc = conProd({ p2s: Object.assign(base().produzione.p2s, { ore: 1, grammi: 20 }) }, { source: 'https://makerworld.com/en/models/1', license: 'BY' });
+cc.fonte.venditaFisica = 'Autorizzata';
+const st = H.stima(cc, 'p2s');
+t(st && st.ipotesi.includes('lavoro 10 min') && st.ipotesi.includes('imballo 0.5 €') && st.daProfiloAutore, 'stima: usa le ipotesi dichiarate e lo dice');
+t(H.costo(cc, 'p2s') === null && H.prezzoMostrato(cc).tipo === 'stima', 'senza dati veri il prezzo mostrato è una «stima», mai un prezzo');
+const nc = conProd({ p2s: Object.assign(base().produzione.p2s, { ore: 1, grammi: 20 }) }, { license: 'BY-NC' });
+t(H.stima(nc, 'p2s') === null, 'licenza non commerciale: nessuna stima (la licenza non è gratuita né consentita)');
+const comp = conProd({ p2s: Object.assign(base().produzione.p2s, { ore: 1, grammi: 20 }) }, { license: 'CC0' }); comp.fonte.venditaFisica = 'Autorizzata'; comp.componenti = '4 cuscinetti';
+t(H.stima(comp, 'p2s') === null, 'componenti da comprare senza costo: nessuna stima');
+const man = base({ price: 25 });
+t(H.prezzoMostrato(man).tipo === 'manuale' && H.prezzoMostrato(man).valore === 25, 'il prezzo manuale ha la precedenza');
+
+console.log('\n=== Macchine ===');
+t(JSON.stringify(H.compatibilita('F1/F2 Ultra').ids) === '["f1-ultra","f2-ultra"]', '«F1/F2 Ultra» = F1 Ultra + F2 Ultra');
+t(JSON.stringify(H.compatibilita('P2/P2S').ids) === '["p2","p2s"]' && JSON.stringify(H.compatibilita('RA2/RA3').ids) === '["ra2-pro","ra3"]', 'P2/P2S e RA2/RA3 riconosciuti');
+t(H.compatibilita('D1 Pro').ids.length === 0 && H.compatibilita('D1 Pro').escluse[0] === 'd1 pro' && H.compatibilita('M1 Ultra, F2').ids.join() === 'f2', 'macchine escluse scartate, multi-compatibili tenuti');
+t(H.MACCHINE.find(m => m.id === 'omni-o1').nome === 'xTool O1 Omni Printer' && !H.MACCHINE.find(m => m.id === 'ra2-pro').verificato, 'nomi ufficiali verificati (O1 Omni Printer); RA2 Pro segnato da verificare');
+
+console.log('\n=== Fonte, licenza, controlli ===');
+t(H.idFonte('https://3dfinder.io/model/makerworld/668511-xtool-f1-ultra-jigs') === 'makerworld:668511' && H.idFonte('https://polyzon.org/en/model/makerworld/mw-1879297') === 'makerworld:1879297' && H.idFonte('https://makerworld.com/en/models/42') === 'makerworld:42', 'id del modello sorgente da MakerWorld e aggregatori');
+const g0 = base();
+t(H.blocchi(g0).includes('Licenza') && H.blocchi(g0).includes('Foto') && H.blocchi(g0).includes('Slicing e costi') && H.blocchi(g0).includes('Approvazione'), 'una scheda nuova ha tutti i blocchi');
+t(!H.puoAvanzare(g0, 'prototipo') && H.puoAvanzare(Object.assign(base(), { provenienza: 'Progetto originale' }), 'licenza'), 'non si salta di fase senza i controlli');
+t(H.blocchi(Object.assign(base(), { provenienza: 'Progetto originale' }), { etsy: true }).includes('Etsy'), 'Etsy: serve l\'approvazione separata');
+t(H.bozze([g0], 'sito').length === 0, 'le bozze escludono le schede con blocchi');
+
+console.log('\n=== Import, doppioni, sicurezza ===');
+const u = H.unisci([base()], [{ sku: 'T-1', name: 'doppio' }, { sku: 'T-2', name: 'A', source: 'https://makerworld.com/en/models/9' }, { sku: 'T-3', name: 'B', source: 'https://3dfinder.io/model/makerworld/9-x' }, { sku: '', name: 'senza sku' }]);
+t(u.aggiunti.join() === 'T-2' && u.scartati.length === 3, 'doppioni per SKU e per modello sorgente scartati; righe senza SKU scartate');
+const csv = H.leggiCSV('SKU;Prodotto;Note\n"A-1";"Dima ""pro"", nuova";"riga1\nriga2"\nA-2;Seconda;\n');
+t(csv.length === 2 && csv[0].Prodotto === 'Dima "pro", nuova' && csv[0].Note === 'riga1\nriga2' && csv[1].Note === null, 'CSV con virgolette, punto e virgola e a capo');
+let errore = ''; try { H.leggiJSON('{"altro":1}'); } catch (e) { errore = e.message; }
+t(/Formato non riconosciuto/.test(errore), 'JSON non valido: errore chiaro, nessun import');
+let err2 = ''; try { H.leggiJSON('non json'); } catch (e) { err2 = e.message; }
+t(/non leggibile/.test(err2), 'file non JSON: errore chiaro');
+const v5 = H.leggiJSON(JSON.stringify({ items: [{ sku: 'V', name: 'v5' }], settings: { kg: 20, hour: 1, labor: 15, waste: 5, margin: 40, vat: 22, fee: 12, fixed: 0.35 } }));
+t(v5.voci.length === 1 && v5.parametri.kg === 20 && v5.parametri.margine === 40, 'backup del prototipo V5/V5.1 importabile');
+t(H.urlSicuro('javascript:alert(1)') === '' && H.urlSicuro('http://x.it') === '' && H.urlSicuro('https://x.it/a') === 'https://x.it/a', 'link: solo https (niente javascript:)');
+t(!H.fotoSicura('data:image/svg+xml;base64,PHN2Zz4=') && !H.fotoSicura('data:text/html;base64,AA==') && H.fotoSicura('data:image/webp;base64,AAAA'), 'foto: solo JPEG/PNG/WebP (niente SVG o HTML)');
+const os = H.perInglyOS([p1, g0], {});
+t(os.righe === 1 && os.esclusi.join() === 'T-1' && /^Nome;Descrizione;Prezzo;Costo;Categoria;SKU/.test(os.testo), 'export INGLY OS: colonne del suo import, solo schede con costo vero');
+t(H.bozze([Object.assign(p1, { approvato: true })], 'sito').every(b => b.pubblicato === false && b.visibilita === 'privata'), 'le bozze esportate non sono mai pubblicate');
+
+console.log('\n=== Pannello e privacy ===');
+const A = R('admin.html'), PN = R('assets/js/admin/hub3d-pannello.js');
+t(/\['hub3d','🧩','Prodotti 3D'\]/.test(A) && /hub3d:renderHub3d/.test(A) && /id="v-hub3d"/.test(A), 'voce «Prodotti 3D» nel pannello originale');
+t(!/'hub3d'/.test((A.match(/const FILES=\[[^\]]*\]/) || [''])[0]), 'i dati dei Prodotti 3D non sono tra i file che «Pubblica» manda su GitHub');
+t(!readdirSync('data').some(f => /hub3d|prodotti-3d/i.test(f)), 'nessun catalogo Prodotti 3D nella cartella dati pubblica');
+t(/indexedDB\.open\(DB/.test(PN) && !/api\.github\.com|\/git\/|gh\(/.test(PN), 'il modulo salva nel browser e non parla con GitHub');
+const senzaEsc = (PN.match(/\$\{p\.(titolo|descrizione|fonte|note|sku|materiale)[^}]*\}/g) || []).filter(x => !/esc\(|euro\(|chipMacchine|licBadge|foto\(/.test(x));
+t(senzaEsc.length === 0, 'ogni testo di una scheda passa da esc() prima di entrare nella pagina' + (senzaEsc.length ? ': ' + senzaEsc.slice(0, 3).join(' ') : ''));
+t(/rel="noopener noreferrer"/.test(PN) && /H\.urlSicuro\(x\.url\)/.test(PN), 'link esterni sicuri (https, noopener)');
+const PNcodice = PN.replace(/\/\*[\s\S]*?\*\//g, '');
+t(/Acquisto non disponibile/.test(PN) && !/checkout|stripe|wa\.me/i.test(PNcodice), 'anteprima shop senza checkout (nessun pagamento, carrello o WhatsApp nel codice)');
+
+console.log(`\n=========== PRODOTTI 3D: ${ok} passati, ${ko} falliti ===========`);
+process.exit(ko ? 1 : 0);

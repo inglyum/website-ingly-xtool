@@ -2090,6 +2090,9 @@ img[src$="assets/images/logo.png"]{content:url("../images/ingly-logo.svg");objec
 #ppDesc p{margin:0 0 10px}
 #ppDesc ul{margin:0 0 12px;padding-left:1.2em;list-style:disc}
 #ppDesc li{margin:2px 0}
+/* 2026-12-16 — vetrina automatica: l'occasione del periodo ha l'etichetta «Adesso» */
+.occ-tile{position:relative}
+.occ-adesso{position:absolute;top:10px;left:10px;z-index:2;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--at-on-amber,#1a1a1a);background:var(--at-amber,var(--accent));box-shadow:0 4px 12px rgba(0,0,0,.18)}
 
 /* ==== nav-ia.css ==== */
 /* ============================================================

@@ -12,6 +12,7 @@ const esc = t => String(t == null ? '' : t)
 import { refTag, onOrderPlaced } from './referral.js';
 import * as PR from './prezzi.js';
 import * as VAR from './varianti.js';
+import * as VA from './vetrina-auto.js';
 import { descHtml } from './testo-ricco.js';
 import * as CM from './commerce.js';
 import {canAddUnits,reconcileStock,trackedStock,reservedUnits} from './stock-guards.js';
@@ -417,7 +418,9 @@ function renderOccasioni(){
   const box=$('shopOcc'); if(!box) return;
   const filtro=F.coll||F.cat.size||F.mat.size||F.sub.size||(($('q')&&$('q').value)||'').trim();
   const D=window.INGLY;
-  const occ=CL.pubblicate(D).filter(c=>c.gruppo==='occasione');
+  /* le occasioni del periodo per prime, con «Adesso» (vetrina automatica) */
+  const vctx=vetrinaCtx();
+  const occ=vctx.s.attiva?VA.ordinaOccasioni(CL.pubblicate(D).filter(c=>c.gruppo==='occasione'),vctx):CL.pubblicate(D).filter(c=>c.gruppo==='occasione');
   const ogg=CL.pubblicate(D).filter(c=>c.gruppo==='oggetto');
   if(filtro||(!occ.length&&!ogg.length)){ box.hidden=true; return }
   /* ogni tessera la sua foto: un prodotto che sta in più occasioni non deve
@@ -435,7 +438,7 @@ function renderOccasioni(){
   const idee=n=>n+' '+T(n===1?'occIdee1':'occIdee');
   box.hidden=false;
   box.innerHTML=(occ.length?`<section class="occ" aria-labelledby="occH"><h2 id="occH">${T('occH')}</h2>
-    <div class="occ-grid">${occ.map(c=>`<a class="occ-tile" href="collezioni/${CL.rifDi(c)}/"><span class="occ-foto">${copertina(c)}</span><span class="occ-testo"><b>${esc(CL.lingua(c.n,L))}</b><small>${idee(CL.conta(c,D))}</small></span></a>`).join('')}</div></section>`:'')+
+    <div class="occ-grid">${occ.map(c=>`<a class="occ-tile" href="collezioni/${CL.rifDi(c)}/"><span class="occ-foto">${copertina(c)}</span><span class="occ-testo"><b>${esc(CL.lingua(c.n,L))}</b><small>${idee(CL.conta(c,D))}</small></span>${c._adesso?`<span class="occ-adesso">${T('occAdesso')}</span>`:''}</a>`).join('')}</div></section>`:'')+
     (ogg.length?`<section class="ogg" aria-labelledby="oggH"><h2 id="oggH">${T('oggH')}</h2>
     <p class="ogg-righe">${ogg.map(c=>`<a href="collezioni/${CL.rifDi(c)}/">${esc(CL.lingua(c.n,L))} <i>${CL.conta(c,D)}</i></a>`).join('')}</p></section>`:'');
 }
@@ -449,6 +452,8 @@ export function openColl(rif){
 }
 export function clearColl(){ F.coll=''; renderShop(); renderChips(); }
 
+/* il contesto della vetrina automatica: calendario, pesi e fissati dal pannello */
+function vetrinaCtx(){return VA.contesto(window.INGLY,CONFIG,{haFoto:p=>fotoDisponibili(p).length>0,L})}
 function filterProducts(){
   const q=$('q').value.trim().toLowerCase(),max=+$('pRange').value;
   return VIS().filter(x=>{
@@ -670,7 +675,11 @@ export function renderShop(){
   if(renderCatalogoAgg()) return;
   renderAvvisoVetrina();
   renderOccasioni();
-  const res=filterProducts();
+  let res=filterProducts();
+  /* 2026-12-16 — VETRINA AUTOMATICA: con l'ordine «In evidenza» lo Shop mette
+     davanti i fissati dal pannello, poi stagione, novità e tendenze
+     (assets/js/vetrina-auto.js). Gli altri ordini restano quelli scelti. */
+  if(SORT==='rel'){const vctx=vetrinaCtx();if(vctx.s.attiva)res=VA.ordina(res,vctx)}
   if(SORT==='pa')res.sort((a,b)=>a.price-b.price);
   if(SORT==='pd')res.sort((a,b)=>b.price-a.price);
   if(SORT==='rv')res.sort((a,b)=>recensioniDi(b).length-recensioniDi(a).length);

@@ -133,7 +133,7 @@
     ],
     "descDefault": "Personalizzabile con testo, logo o foto. Inciso al laser e rifinito a mano nel nostro studio in Italia.",
     "embedH": "Configuratore avanzato",
-    "sortRel": "Rilevanza",
+    "sortRel": "In evidenza",
     "sortPa": "Prezzo ↑",
     "sortPd": "Prezzo ↓",
     "sortRv": "Più recensiti",
@@ -261,7 +261,8 @@
     "rs3dPlay": "▶ Guarda l'incisione in 3D",
     "shopDa": "da",
     "shopScegli": "Scegli",
-    "ppFeatH": "Punti di forza"
+    "ppFeatH": "Punti di forza",
+    "occAdesso": "Adesso"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -397,7 +398,7 @@
     ],
     "descDefault": "Customizable with text, logo or photo. Laser engraved and hand finished in our Italian studio.",
     "embedH": "Advanced configurator",
-    "sortRel": "Relevance",
+    "sortRel": "Featured",
     "sortPa": "Price ↑",
     "sortPd": "Price ↓",
     "sortRv": "Most reviewed",
@@ -525,7 +526,8 @@
     "rs3dPlay": "▶ Watch the 3D engraving",
     "shopDa": "from",
     "shopScegli": "Choose",
-    "ppFeatH": "Highlights"
+    "ppFeatH": "Highlights",
+    "occAdesso": "Now"
   },
   "wOpen": {
     "it": "Apri Wishlist",

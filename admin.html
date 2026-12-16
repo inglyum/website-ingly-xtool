@@ -111,6 +111,25 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .ep-var-r{display:grid;grid-template-columns:1.4fr 1.2fr 90px 150px auto;gap:6px;align-items:center;margin-top:6px}
 .ep-var-az{display:flex;gap:4px}
 @media (max-width:640px){.fp-alt-r{grid-template-columns:44px 1fr}.fp-alt-r .fp-alt-n{display:none}.fp-alt-r input{grid-column:2}.ep-var-r{grid-template-columns:1fr 1fr}.ep-var-az{grid-column:1/-1}}
+.h3-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.h3-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.h3-kpi .card{margin:0;padding:14px}.h3-kpi b{display:block;font-size:24px}.h3-kpi span{font-size:12px;opacity:.75}
+.h3-flusso{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.h3-fase{display:flex;flex-direction:column;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit}.h3-fase b{font-size:20px}
+.h3-macchine{display:flex;gap:6px;flex-wrap:wrap}.h3-chip{display:inline-block;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin:2px 4px 2px 0}.h3-chipbtn{cursor:pointer;background:transparent;color:inherit;font:inherit;font-size:12px}.h3-warn{border-color:var(--warn);color:var(--warn)}
+.h3-lic{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;margin:4px 0}.h3-ok{background:rgba(22,140,80,.15);color:#178a52}.h3-no{background:rgba(200,50,50,.13);color:#c03838}.h3-dub{background:rgba(200,150,30,.16);color:#a06d10}
+.h3-filtri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.h3-filtri input[type=search]{flex:1;min-width:200px}.h3-check{display:flex;gap:6px;align-items:center;font-size:13px}
+.h3-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.h3-scheda{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}.h3-scheda h4{margin:2px 0;font-size:14px;line-height:1.3}
+.h3-apri{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}.h3-scheda img,.h3-vuota{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:rgba(127,127,127,.12)}.h3-vuota{display:grid;place-items:center;font-size:12px;opacity:.7}
+.h3-num{font-size:13px;margin:2px 0}.h3-stima{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(127,127,127,.18);font-weight:600}.h3-sel{font-size:11px;font-weight:700;color:#a06d10}
+.h3-tabella{overflow-x:auto}.h3-tabella tr{cursor:pointer}
+.h3-fasi{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.h3-campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.h3-f{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.h3-larga{grid-column:1/-1}.h3-f textarea{min-height:70px}
+#modal details{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}#modal details summary{cursor:pointer;font-weight:700}
+.h3-compat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;font-size:13px}.h3-profili{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h3-prof{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.h3-calcolo{overflow-x:auto}.h3-stimabox{background:rgba(200,150,30,.12);padding:8px 10px;border-radius:8px;font-size:13px}.h3-err{color:var(--err);font-weight:600}
+.h3-foto{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.h3-foto figure{margin:0;position:relative}.h3-foto img{width:110px;height:110px;object-fit:cover;border-radius:8px}.h3-foto button{position:absolute;top:4px;right:4px}
+.h3-cand{font-size:12.5px;margin:4px 0 0 16px}.h3-reg{margin:0;padding-left:18px;font-size:13px}
+.h3-hero{background:linear-gradient(135deg,#1d2a24,#2e4438);color:#fff;border-radius:14px;padding:22px;margin-bottom:12px}.h3-hero h2{margin:6px 0;font-size:26px}.h3-prezzo{font-weight:800;font-size:16px;margin:4px 0}
+.h3-det{display:grid;grid-template-columns:1fr 1fr;gap:16px}.h3-det img{width:100%;border-radius:10px}
+@media (max-width:640px){.h3-profili,.h3-det{grid-template-columns:1fr}.h3-prof{grid-template-columns:1fr}.h3-campi{grid-template-columns:1fr}}
 .vt-switch{display:flex;align-items:center;gap:8px;margin:10px 0}
 .vt-sim{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .vt-ora{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -726,6 +745,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     </div>
   </section>
 
+
+  <!-- ============ PRODOTTI 3D — accessori xTool e universali (privato) ============ -->
+  <section class="view" id="v-hub3d"><div id="hub3dBox"><div class="card hint">Carico i Prodotti 3D…</div></div></section>
 
   <!-- ============ VETRINA AUTOMATICA (2026-12-16) ============ -->
   <section class="view" id="v-vetrina"><div id="vetrinaBox"><div class="card hint">Carico la vetrina…</div></div></section>
@@ -2319,7 +2341,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
 /* Menu in 4 gruppi (prima 6 gruppi e 27 voci sparse). L'ordine segue il lavoro
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
- ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
+ ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['hub3d','🧩','Prodotti 3D'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
  ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
@@ -2424,7 +2446,7 @@ function go(v){
  VIEW=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.nit').forEach(x=>x.classList.toggle('on',x.dataset.go===v));
  $('vtitle').textContent=TITLES[v]||'';
- const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
+ const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
 /* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
@@ -2775,6 +2797,14 @@ function sfScelta(){
 /* ===== PREZZI IN VETRINA =====
    Un interruttore con conseguenze grosse: l'anteprima serve a farle vedere
    prima di pubblicare, non dopo. */
+/* PRODOTTI 3D: il pannello sta in assets/js/admin/hub3d-pannello.js. I suoi dati
+   restano nel browser (IndexedDB) e nei backup esportati: non entrano in
+   changedFiles(), quindi «Pubblica» non li porta mai nel repository pubblico. */
+async function renderHub3d(){
+ const box=$('hub3dBox');if(!box)return;
+ try{const M=await import('./assets/js/admin/hub3d-pannello.js');await M.render(box)}
+ catch(e){console.error('[INGLY] hub3d:',e);box.innerHTML='<div class="card"><p class="hint">Sezione Prodotti 3D non disponibile: '+esc(e.message)+'</p></div>'}
+}
 /* VETRINA AUTOMATICA: il pannello sta in assets/js/admin/vetrina-pannello.js */
 async function renderVetrina(){
  const box=$('vetrinaBox');if(!box)return;

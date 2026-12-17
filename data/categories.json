@@ -544,7 +544,8 @@
         "nota": {
           "it": "Compatibile anche con F1 Lite e F2",
           "en": "Also fits F1 Lite and F2"
-        }
+        },
+        "img": "img/mx-f1.webp"
       },
       {
         "id": "f2",
@@ -557,7 +558,8 @@
         "nota": {
           "it": "Stessi accessori di F1 e F1 Lite",
           "en": "Same accessories as F1 and F1 Lite"
-        }
+        },
+        "img": "img/mx-f2.webp"
       },
       {
         "id": "f1-ultra",
@@ -570,7 +572,8 @@
         "nota": {
           "it": "Compatibile anche con F2 Ultra e F2 Ultra UV",
           "en": "Also fits F2 Ultra and F2 Ultra UV"
-        }
+        },
+        "img": "img/mx-f1-ultra.webp"
       },
       {
         "id": "f2-ultra",
@@ -583,7 +586,8 @@
         "nota": {
           "it": "Stessi accessori di F1 Ultra e F2 Ultra UV",
           "en": "Same accessories as F1 Ultra and F2 Ultra UV"
-        }
+        },
+        "img": "img/mx-f2-ultra.webp"
       },
       {
         "id": "f2-ultra-uv",
@@ -596,7 +600,8 @@
         "nota": {
           "it": "Stesse dime di F1 Ultra e F2 Ultra",
           "en": "Same jigs as F1 Ultra and F2 Ultra"
-        }
+        },
+        "img": "img/mx-f2-ultra-uv.webp"
       },
       {
         "id": "omni-o1",
@@ -609,7 +614,8 @@
         "nota": {
           "it": "Stampante UV · fissaggio rapido sul piano",
           "en": "UV printer · quick fixing on the bed"
-        }
+        },
+        "img": "img/mx-omni-o1.webp"
       },
       {
         "id": "p3",
@@ -623,7 +629,8 @@
         "nota": {
           "it": "Laser CO₂ · piano a nido d’ape",
           "en": "CO₂ laser · honeycomb bed"
-        }
+        },
+        "img": "img/mx-p3.webp"
       },
       {
         "id": "x1",
@@ -637,7 +644,32 @@
         "nota": {
           "it": "Laser multi-sorgente · piano a nido d’ape",
           "en": "Multi-source laser · honeycomb bed"
-        }
+        },
+        "img": "img/mx-x1.webp"
+      },
+      {
+        "id": "m2",
+        "n": "M2",
+        "forma": "co2",
+        "colore": "bianco",
+        "sub": [],
+        "nota": {
+          "it": "Laser e lama da taglio",
+          "en": "Laser and blade cutter"
+        },
+        "img": "img/mx-m2.webp"
+      },
+      {
+        "id": "wonderpress",
+        "n": "WonderPress",
+        "forma": "f",
+        "colore": "bianco",
+        "sub": [],
+        "nota": {
+          "it": "Pressa a caldo",
+          "en": "Heat press"
+        },
+        "img": "img/mx-wonderpress.webp"
       }
     ]
   },

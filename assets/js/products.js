@@ -672,7 +672,7 @@ function renderMacchine(){
   /* sezione «in aggiornamento» dal pannello: avviso al posto delle schede */
   const agg=solo&&window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento';
   const html=!solo?'':agg?htmlXtoolAgg(statoCatalogo(CONFIG,L).xtool,{T,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')})
-    :htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub]});
+    :htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub],mv:(window.INGLY||{}).MV,src:imgV,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
   if(!html){ if(box) box.hidden=true; return false }
   if(!box){
     const ref=$('shopCollBanner'); if(!ref) return !!agg;

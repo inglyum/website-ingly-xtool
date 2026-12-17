@@ -6812,7 +6812,7 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
   "tag": "New",
   "coll": [

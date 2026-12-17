@@ -270,7 +270,9 @@
     "shopDa": "da",
     "shopScegli": "Scegli",
     "ppFeatH": "Punti di forza",
-    "occAdesso": "Adesso"
+    "occAdesso": "Adesso",
+    "mxPresto": "Accessori in arrivo · chiedici",
+    "mxPrestoWa": "Ciao INGLY! Cerco accessori per la mia xTool"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -543,7 +545,9 @@
     "shopDa": "from",
     "shopScegli": "Choose",
     "ppFeatH": "Highlights",
-    "occAdesso": "Now"
+    "occAdesso": "Now",
+    "mxPresto": "Accessories coming · ask us",
+    "mxPrestoWa": "Hi INGLY! I am looking for accessories for my xTool"
   },
   "wOpen": {
     "it": "Apri Wishlist",

@@ -1637,6 +1637,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
         <button class="btn" id="xtStatoSave">💾 Salva e pubblica</button>
         <span class="hint" id="xtStatoOut"></span>
       </div>
+      <!-- 2026-12-17 — macchine di «Quale xTool hai?» (categories.json → accessori-xtool.macchine) -->
+      <hr style="margin:20px 0;border:0;border-top:1px solid var(--line)">
+      <h3 style="margin-bottom:6px">🖼️ Macchine in «Quale xTool hai?»</h3>
+      <p class="hint" style="margin-bottom:12px">Foto (meglio PNG con sfondo trasparente: resta trasparente), nome, nota e sottocategorie di ogni macchina. Una macchina senza prodotti compare con «Accessori in arrivo» e porta a WhatsApp. Le modifiche e le foto vanno online con <b>Pubblica</b>.</p>
+      <div id="xtMacList"></div>
+      <button class="btn" type="button" id="xtMacAdd" style="margin-top:10px">➕ Aggiungi macchina</button>
+      <input type="file" id="xtMacFile" accept="image/png,image/webp,image/jpeg,image/*" hidden>
     </div>
 
     <div class="card" id="statCard">
@@ -6922,6 +6929,73 @@ function renderSet(){
     out.innerHTML='<span style="color:var(--ok)">✔ Pubblicato! Online tra 1–2 minuti.</span>';
    }catch(e){out.innerHTML='<span style="color:var(--err)">✖ '+esc(e.message)+'</span>'}
   };
+ })();
+ /* --- Macchine di «Quale xTool hai?»: foto, nome, nota, sottocategorie (categories.json) --- */
+ (function(){
+  const box=$('xtMacList');if(!box)return;
+  const cat=()=>(S.CATS||[]).find(c=>c&&c.id==='accessori-xtool');
+  const lista=()=>{const c=cat();if(!c)return null;if(!Array.isArray(c.macchine))c.macchine=[];return c.macchine};
+  const fotoSrc=p=>{if(!p)return '';if(/^https:\/\//.test(p))return p;const st=MEDIA.find(m=>m.path===p);return st?st.url:(LOADED_FROM.indexOf('GitHub')>=0?LIVE():'')+p};
+  const loc=(v,k)=>v&&typeof v==='object'?(v[k]||''):(k==='it'?(v||''):'');
+  let target=-1;
+  function draw(){
+   const M=lista(),c=cat();
+   if(!M){box.innerHTML='<p class="hint">Categoria «accessori-xtool» non trovata.</p>';return}
+   const subs=(c.sub||[]).map((x,i)=>({i:i+1,n:loc(x,'it')}));
+   const conta=m=>(S.P||[]).filter(p=>p.cat==='accessori-xtool'&&!p.hidden&&(m.sub||[]).includes(+p.sub)).length;
+   box.innerHTML=M.map((m,i)=>`<div class="xtm" data-i="${i}" style="display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px">
+     <div><div style="width:96px;height:80px;border-radius:8px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/14px 14px;display:flex;align-items:center;justify-content:center;overflow:hidden">${m.img?`<img src="${esc(fotoSrc(m.img))}" alt="" style="max-width:100%;max-height:100%;object-fit:contain">`:'<span class="hint">nessuna foto</span>'}</div>
+      <button class="btn" type="button" data-xt="foto" style="margin-top:6px;width:96px;padding:6px 4px;font-size:12px">📷 ${m.img?'Cambia':'Carica'}</button>
+      ${m.img?'<button class="btn" type="button" data-xt="nofoto" style="margin-top:4px;width:96px;padding:6px 4px;font-size:12px">✕ Togli foto</button>':''}</div>
+     <div>
+      <div class="row c2"><div><label>Nome</label><input type="text" data-xf="n" value="${esc(m.n||'')}"></div>
+       <div><label>Prodotti visibili</label><p class="hint" style="margin:8px 0 0">${conta(m)||'0 → «Accessori in arrivo»'}</p></div></div>
+      <div class="row c2" style="margin-top:6px"><div><label>Nota (IT)</label><input type="text" data-xf="nota.it" value="${esc(loc(m.nota,'it'))}"></div>
+       <div><label>Nota (EN)</label><input type="text" data-xf="nota.en" value="${esc(loc(m.nota,'en'))}"></div></div>
+      <label style="margin-top:6px">Sottocategorie compatibili</label>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${subs.map(x=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-xs="${x.i}" style="width:auto"${(m.sub||[]).includes(x.i)?' checked':''}> ${esc(x.n)}</label>`).join('')}</div>
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="btn" type="button" data-xt="su" ${i?'':'disabled'}>↑</button><button class="btn" type="button" data-xt="giu" ${i<M.length-1?'':'disabled'}>↓</button><button class="btn" type="button" data-xt="via" style="margin-left:auto">🗑 Elimina</button></div>
+     </div></div>`).join('');
+  }
+  /* renderSet() rigira a ogni apertura: proprietà on…, non addEventListener (niente doppioni) */
+  box.oninput=e=>{
+   const r=e.target.closest('.xtm'),f=e.target.dataset.xf;if(!r||!f)return;
+   const m=lista()[+r.dataset.i];
+   if(f==='n')m.n=e.target.value;
+   else{const k=f.split('.')[1];if(!m.nota||typeof m.nota!=='object')m.nota={it:String(m.nota||''),en:''};m.nota[k]=e.target.value}
+   markDirty();
+  };
+  box.onchange=e=>{
+   const r=e.target.closest('.xtm');if(!r||!e.target.dataset.xs)return;
+   const m=lista()[+r.dataset.i];
+   m.sub=[...r.querySelectorAll('input[data-xs]:checked')].map(x=>+x.dataset.xs);
+   markDirty();draw();
+  };
+  box.onclick=e=>{
+   const b=e.target.closest('button[data-xt]');if(!b)return;
+   const i=+b.closest('.xtm').dataset.i,M=lista(),a=b.dataset.xt;
+   if(a==='foto'){target=i;$('xtMacFile').value='';$('xtMacFile').click();return}
+   if(a==='nofoto'){delete M[i].img}
+   if(a==='su'&&i>0)[M[i-1],M[i]]=[M[i],M[i-1]];
+   if(a==='giu'&&i<M.length-1)[M[i+1],M[i]]=[M[i],M[i+1]];
+   if(a==='via'){if(!confirm('Eliminare «'+(M[i].n||M[i].id)+'» da «Quale xTool hai?»? I prodotti non vengono toccati.'))return;M.splice(i,1)}
+   markDirty();draw();
+  };
+  $('xtMacFile').onchange=async e=>{
+   const f=e.target.files&&e.target.files[0],M=lista();if(!f||!M||!M[target])return;
+   try{
+    const id=String(M[target].id||'macchina').toLowerCase().replace(/[^a-z0-9-]/g,'-');
+    M[target].img=await caricaImmagineCollezione(f,'img/mx-'+id);
+    markDirty();draw();toast('Foto pronta: va online con «Pubblica»');
+   }catch(err){toast('✖ '+err.message)}
+  };
+  $('xtMacAdd').onclick=()=>{
+   const M=lista();if(!M)return;
+   let id='macchina-'+Date.now().toString(36);
+   M.push({id,n:'Nuova macchina',forma:'f',colore:'grafite',sub:[],nota:{it:'',en:''}});
+   markDirty();draw();
+  };
+  draw();
  })();
  /* --- Statistiche: codice GoatCounter (config.analisi; config.statistiche sono i contatori del sito) --- */
  (function(){

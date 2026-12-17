@@ -11836,3 +11836,9 @@ main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importa
 :root[data-mode][data-mode] .mx-agg{padding:22px;border:1px solid var(--rs-line);border-radius:16px;background:var(--rs-bg-2)}
 :root[data-mode][data-mode] .mx-agg .mx-kick{display:flex;align-items:center;gap:8px}
 :root[data-mode][data-mode] .mx-punto{width:8px;height:8px;border-radius:50%;background:var(--rs-gold)}
+/* «Quale xTool hai?» — foto delle macchine (sfondo trasparente) e schede «in arrivo» (2026-12-17) */
+:root[data-mode][data-mode] .mx-art--foto{display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+:root[data-mode][data-mode] .mx-art--foto img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px var(--mx-ombra))}
+@media (hover:hover){:root[data-mode][data-mode] .mx-card:hover .mx-art--foto img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:no-preference){:root[data-mode][data-mode] .mx-art--foto img{transition:transform var(--dur,.3s) ease}}
+:root[data-mode][data-mode] .mx-card--presto .mx-piede{color:var(--rs-muted)}

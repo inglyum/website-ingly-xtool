@@ -7,9 +7,11 @@
 
    Dati: categories.json → accessori-xtool.macchine
      [{ id, n, nota:{it,en}, sub:[n…], forma:'f'|'ultra'|'uv'|'co2', colore }]
-   Una macchina senza prodotti visibili non compare: niente schede vuote.
-   Le illustrazioni sono disegni INGLY (forme generiche, senza loghi né foto
-   del produttore): il nome della macchina indica solo la compatibilità. */
+   img: foto della macchina (WebP con sfondo trasparente), modificabile dal
+   pannello (Catalogo online → Accessori per xTool → Macchine). Senza foto
+   si usa un disegno INGLY generico (forma).
+   Dal 2026-12-17 compaiono TUTTE le macchine: una senza prodotti visibili
+   (es. M2, WonderPress) porta a WhatsApp con «Accessori in arrivo». */
 
 export const CAT_MX = 'accessori-xtool';
 const FORME = ['f', 'ultra', 'uv', 'co2'];
@@ -31,10 +33,10 @@ export function schedeMacchine(D = {}, L = 'it') {
         id: String(m.id), n: String(m.n || m.id), nota: lingua(m.nota, L), sub,
         forma: FORME.includes(m.forma) ? m.forma : 'f',
         colore: COLORI.includes(m.colore) ? m.colore : 'grafite',
+        img: typeof m.img === 'string' && /^(img\/|https:\/\/)[^"'<>\s]+$/.test(m.img) ? m.img : '',
         conta: vivi.filter(p => sub.includes(+p.sub)).length
       };
-    })
-    .filter(m => m.sub.length && m.conta > 0);
+    });
 }
 
 /** Indirizzo dello Shop filtrato sulle sottocategorie della macchina. */
@@ -55,22 +57,39 @@ export function disegno(forma) {
  * Il blocco completo. `T` traduce le chiavi dell'interfaccia, `attive` sono
  * le sottocategorie già scelte nello Shop (la scheda che coincide è «attiva»).
  */
-export function htmlMacchine(schede, { T = k => k, base = '', attive = [] } = {}) {
+export function htmlMacchine(schede, { T = k => k, base = '', attive = [], mv = {}, src = s => s, wa = '' } = {}) {
   if (!schede.length) return '';
   const uguale = s => attive.length === s.length && s.every(i => attive.includes(i));
+  /* srcset solo per le varianti che esistono davvero (regola 2: mappa MV) */
+  const foto = m => {
+    const v = mv && !Array.isArray(mv) && Array.isArray(mv[m.img]) ? mv[m.img].filter(w => Number.isInteger(w)) : [];
+    const set = v.length && /\.webp$/.test(m.img) ? ` srcset="${v.map(w => esc(src(m.img.replace(/\.webp$/, '-' + w + '.webp'))) + ' ' + w + 'w').join(', ')}" sizes="(max-width: 640px) 45vw, 220px"` : '';
+    return `<img src="${esc(src(m.img))}"${set} alt="" loading="lazy" decoding="async">`;
+  };
   const card = m => {
+    const art = `<span class="mx-art${m.img ? ' mx-art--foto' : ''}">${m.img ? foto(m) : disegno(m.forma)}</span>
+      <span class="mx-testo"><span class="mx-marca">xTool</span><b>${esc(m.n)}</b>${m.nota ? `<small>${esc(m.nota)}</small>` : ''}</span>`;
+    if (!m.conta) {
+      if (!wa) return '';
+      const link = `${wa}${wa.includes('?') ? '&' : '?'}text=${encodeURIComponent(T('mxPrestoWa') + ' ' + m.n)}`;
+      return `<a class="mx-card mx-card--${m.colore} mx-card--presto" href="${esc(link)}" target="_blank" rel="noopener">
+      ${art}
+      <span class="mx-piede"><span>${esc(T('mxPresto'))}</span><i aria-hidden="true">→</i></span>
+    </a>`;
+    }
     const on = uguale(m.sub);
     return `<a class="mx-card mx-card--${m.colore}${on ? ' is-on' : ''}" href="${esc(hrefMacchina(m, base))}" data-action="mx-macchina" data-v="${m.sub.join(',')}"${on ? ' aria-current="true"' : ''}>
-      <span class="mx-art">${disegno(m.forma)}</span>
-      <span class="mx-testo"><span class="mx-marca">xTool</span><b>${esc(m.n)}</b>${m.nota ? `<small>${esc(m.nota)}</small>` : ''}</span>
+      ${art}
       <span class="mx-piede"><span>${m.conta} ${esc(T(m.conta === 1 ? 'mxProdotto' : 'mxProdotti'))}</span><i aria-hidden="true">→</i></span>
     </a>`;
   };
+  const carte = schede.map(card).filter(Boolean);
+  if (!carte.length) return '';
   return `<section class="mx" aria-labelledby="mxH">
     <p class="mx-kick">${esc(T('mxKick'))}</p>
     <h2 id="mxH">${esc(T('mxH'))}</h2>
     <p class="mx-intro">${esc(T('mxIntro'))}</p>
-    <div class="mx-grid">${schede.map(card).join('')}</div>
+    <div class="mx-grid">${carte.join('')}</div>
   </section>`;
 }
 

@@ -875,6 +875,7 @@ const actions={
   'rm-filtro':el=>prod.togliFiltro(el.dataset.k,el.dataset.v),
   'tog-mat':el=>prod.togMat(el.dataset.v),
   'tog-sub':el=>prod.togSub(el.dataset.v),
+  'mx-macchina':(el,e)=>{if(e&&(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1))return;if(e)e.preventDefault();prod.macchinaXtool(el.dataset.v)},
   'reset-filters':()=>prod.resetFilters(),
   'pp-thumb':el=>prod.ppThumb(el),
   'pp-qty':el=>prod.qty(el.dataset.d),

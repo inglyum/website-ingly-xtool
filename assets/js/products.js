@@ -33,7 +33,7 @@ const suRichiesta = () => PR.etichetta(CONFIG, L);
 /* materiale sempre risolvibile: MAT_ART[mat] mancante faceva crollare l'intero sito */
 const matArt = m => MAT_ART[m] || MAT_ART[Object.keys(MAT_ART)[0]] || { bg:'#3a2f26,#6b543e' };
 import { go, BASE } from './navigation.js';
-import { CAT_MX, schedeMacchine, htmlMacchine } from './macchine-xtool.js';
+import { CAT_MX, schedeMacchine, htmlMacchine, htmlXtoolAgg } from './macchine-xtool.js';
 
 /* ---- stato ---- */
 export const F={cat:new Set(),mat:new Set(),sub:new Set(),coll:''};
@@ -481,7 +481,11 @@ export function renderShopIntro(){
      Solo categorie con prodotti: una pastiglia che apre il vuoto è un vicolo
      cieco. La riga resta visibile anche con un filtro attivo: è da qui che
      si cambia categoria. */
-  const vive=CATS.filter(c=>c&&c.id&&!c.go&&catCount(c.id)>0);
+  /* 2026-12-17 — «Accessori per xTool» in aggiornamento dal pannello: la
+     categoria resta tra le pillole (senza numero, con il pallino) così chi
+     la cerca trova l'avviso con WhatsApp invece di non trovarla più. */
+  const xtAgg=!!(window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento');
+  const vive=CATS.filter(c=>c&&c.id&&!c.go&&(catCount(c.id)>0||(xtAgg&&c.id===CAT_MX)));
   const attiva=F.cat.size===1?[...F.cat][0]:'';
   const mini=c=>{const src=c.img&&esisteFoto(c.img)?c.img:'';
     if(!src) return `<span class="scp-ic" aria-hidden="true">${icon(c.icon,c.ic)}</span>`;
@@ -489,7 +493,7 @@ export function renderShopIntro(){
     return `<img class="scp-img" src="${imgV(v)}" alt="" width="40" height="40" loading="lazy" decoding="async">`};
   const tutte=VIS().length;
   cats.innerHTML=`<button type="button" class="scp${!F.cat.size?' on':''}" data-action="cat-sola" data-v="" aria-pressed="${!F.cat.size}"><span class="scp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg></span><span class="scp-n">${L==='it'?'Tutte':'All'}</span><span class="scp-c">${tutte}</span></button>`+
-    vive.map(c=>`<button type="button" class="scp${attiva===c.id?' on':''}" data-action="cat-sola" data-v="${esc(c.id)}" aria-pressed="${attiva===c.id}">${mini(c)}<span class="scp-n">${esc(c.n[L])}</span><span class="scp-c">${catCount(c.id)}</span></button>`).join('');
+    vive.map(c=>`<button type="button" class="scp${attiva===c.id?' on':''}" data-action="cat-sola" data-v="${esc(c.id)}" aria-pressed="${attiva===c.id}">${mini(c)}<span class="scp-n">${esc(c.n[L])}</span>${catCount(c.id)>0?`<span class="scp-c">${catCount(c.id)}</span>`:`<span class="mx-punto" title="${esc(T('mxAggStato'))}"></span><span class="sr-only">${esc(T('mxAggStato'))}</span>`}</button>`).join('');
 
   /* Le collezioni: una riga piccola sopra i prodotti, non un secondo
      ingresso grande che ripete le categorie. */
@@ -665,14 +669,18 @@ function renderCatalogoAgg(){
 function renderMacchine(){
   let box=$('shopMx');
   const solo=F.cat.size===1&&F.cat.has(CAT_MX)&&!F.coll&&!F.mat.size&&!((($('q')&&$('q').value)||'').trim());
-  const html=solo?htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub]}):'';
-  if(!html){ if(box) box.hidden=true; return }
+  /* sezione «in aggiornamento» dal pannello: avviso al posto delle schede */
+  const agg=solo&&window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento';
+  const html=!solo?'':agg?htmlXtoolAgg(statoCatalogo(CONFIG,L).xtool,{T,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')})
+    :htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub]});
+  if(!html){ if(box) box.hidden=true; return false }
   if(!box){
-    const ref=$('shopCollBanner'); if(!ref) return;
+    const ref=$('shopCollBanner'); if(!ref) return !!agg;
     box=document.createElement('div'); box.id='shopMx'; box.className='shop-mx';
     ref.insertAdjacentElement('afterend',box);
   }
   box.hidden=false; box.innerHTML=html;
+  return !!agg;   /* true = c'è l'avviso: la griglia vuota non dice «nessun risultato» */
 }
 
 function renderAvvisoVetrina(){
@@ -694,7 +702,7 @@ export function renderShop(){
   if(renderCatalogoAgg()) return;
   renderAvvisoVetrina();
   renderOccasioni();
-  renderMacchine();
+  const xtAgg=renderMacchine();
   let res=filterProducts();
   /* 2026-12-16 — VETRINA AUTOMATICA: con l'ordine «In evidenza» lo Shop mette
      davanti i fissati dal pannello, poi stagione, novità e tendenze
@@ -709,7 +717,7 @@ export function renderShop(){
   renderBarraFiltri(res.length);
   renderShopIntro();
   $('resN').textContent=res.length;
-  $('shopGrid').innerHTML=res.length?res.map((x,i)=>card(x,shopAperto()?i:99)).join(''):`<div class="empty">
+  $('shopGrid').innerHTML=res.length?res.map((x,i)=>card(x,shopAperto()?i:99)).join(''):xtAgg?'':`<div class="empty">
     <div class="empty-ill"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M19 19l-4.3-4.3"/><path d="M7.5 10h5" opacity=".5"/></svg></div>
     <b>${T('empT')}</b>${T('empS')}</div>`;
   renderRV();

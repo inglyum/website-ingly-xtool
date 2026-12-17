@@ -291,7 +291,7 @@ export function renderHero(){
     const el=$('heroCard'+(i+1)); if(!el)return;
     const x=P.find(k=>k.id===id); if(!x){el.innerHTML='';return}
     const a=matArt(x.mat), c=CATS.find(k=>k.id===x.cat);
-    const sub=MATN[x.mat][L]+(c&&c.sub[x.sub]?' · '+c.sub[x.sub][L]:'');
+    const sub=MATN[x.mat][L]+(c&&c.sub[x.sub-1]?' · '+c.sub[x.sub-1][L]:'');
     el.dataset.action='open-product'; el.dataset.id=x.id;
     el.innerHTML=`<div class="ph" style="background:${a.bg}">
       <div style="position:absolute;inset:0;display:grid;place-items:center">${artIcona(x)}</div>${imgTag(x)}</div>
@@ -340,7 +340,7 @@ const chip=(on,action,v,label,count)=>`<button class="chip ${on?'on':''} ${count
    Non un numero statico per categoria: si aggiorna con ogni ricerca/filtro. */
 function matchesFacets(x, overrides){
   const q=$('q').value.trim().toLowerCase(), max=+$('pRange').value;
-  const c=CATS.find(k=>k.id===x.cat), sub=c.sub[x.sub];
+  const c=CATS.find(k=>k.id===x.cat), sub=c.sub[x.sub-1];
   const hay=(x.n.it+' '+x.n.en+' '+c.n.it+' '+c.n.en+' '+MATN[x.mat].it+' '+MATN[x.mat].en+(sub?' '+sub.it+' '+sub.en:'')).toLowerCase();
   if(q && !hay.includes(q)) return false;
   if(x.price>max) return false;
@@ -361,7 +361,7 @@ export function renderChips(){
   $('fMat').innerHTML=MATKEYS.filter(m=>F.mat.has(m)||countFor('mat',m)>0).map(m=>chip(F.mat.has(m),'tog-mat',m,MATN[m][L],countFor('mat',m))).join('');
   const sw=$('subWrap');
   if(F.cat.size===1){const c=CATS.find(x=>x.id===[...F.cat][0]);
-    if(c.sub.length){sw.classList.add('show');$('fSub').innerHTML=c.sub.map((s,i)=>chip(F.sub.has(i),'tog-sub',i,s[L],countFor('sub',i))).join('')}
+    if(c.sub.length){sw.classList.add('show');$('fSub').innerHTML=c.sub.map((s,i)=>chip(F.sub.has(i+1),'tog-sub',i+1,s[L],countFor('sub',i+1))).join('')}
     else sw.classList.remove('show');
   } else {sw.classList.remove('show');F.sub.clear()}
 }
@@ -457,7 +457,7 @@ function vetrinaCtx(){return VA.contesto(window.INGLY,CONFIG,{haFoto:p=>fotoDisp
 function filterProducts(){
   const q=$('q').value.trim().toLowerCase(),max=+$('pRange').value;
   return VIS().filter(x=>{
-    const c=CATS.find(k=>k.id===x.cat), sub=c.sub[x.sub];
+    const c=CATS.find(k=>k.id===x.cat), sub=c.sub[x.sub-1];
     const hay=(x.n.it+' '+x.n.en+' '+(Array.isArray(x.keywords)?x.keywords.join(' '):'')+' '+c.n.it+' '+c.n.en+' '+MATN[x.mat].it+' '+MATN[x.mat].en+(sub?' '+sub.it+' '+sub.en:'')).toLowerCase();
     /* La collezione è un filtro come gli altri, non una pagina a parte:
        restano validi ricerca, categorie, materiali e fascia di prezzo, e
@@ -510,7 +510,7 @@ export function renderAttivi(){
   const out=[];
   if(q) out.push(p('q','','«'+q+'»'));
   F.cat.forEach(id=>{const c=CATS.find(x=>x.id===id); if(c) out.push(p('cat',id,c.n[L]))});
-  F.sub.forEach(i=>{const c=CATS.find(x=>x.id===[...F.cat][0]); const s=c&&c.sub[i]; if(s) out.push(p('sub',i,s[L]))});
+  F.sub.forEach(i=>{const c=CATS.find(x=>x.id===[...F.cat][0]); const s=c&&c.sub[i-1]; if(s) out.push(p('sub',i,s[L]))});
   F.mat.forEach(m=>out.push(p('mat',m,(MATN[m]&&MATN[m][L])||m)));
   if(max<pieno) out.push(p('max','',(L==='it'?'fino a ':'up to ')+'€'+max));
   if(F.coll){const c=CL.trova(F.coll,window.INGLY); if(c) out.push(p('coll','',CL.lingua(c.n,L)))}

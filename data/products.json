@@ -4697,5 +4697,724 @@
    }
   },
   "creato": "2026-12-13"
+ },
+ {
+  "id": 130,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-130",
+  "n": {
+   "it": "Dima Modulare a Griglia per Stampante UV O1 Omni – Piastre Forate, Squadre e Fermi in PLA",
+   "en": "Modular Grid Jig for the O1 Omni UV Printer – Pegboard Plates, Squares and Stops in PLA"
+  },
+  "desc": {
+   "it": "Una base a griglia per bloccare sul piano della stampante UV xTool O1 Omni oggetti di forme e misure diverse, senza stampare una dima nuova per ogni lavoro. Infili i pioli nei fori, appoggi squadre e fermi dove servono e il pezzo resta fermo e allineato a ogni ripetizione.\n\n## Cosa c'è nel kit\n- Piastre forate da 4 mm con fori ogni 20 mm: 4 per il piano standard (330 × 420 mm) oppure 2 per il piano mini (330 × 122 mm).\n- Ponti di collegamento a incastro tra le piastre.\n- 12 pioli, 2 squadre a L da 60 mm, 2 fermi dritti da 100 mm e 2 fermi eccentrici per stringere il pezzo.\n- Angolo smussato su ogni piastra per posarle sempre nello stesso verso.\n\n## Come si usa\nLe piastre si appoggiano sul tappetino adesivo del piano, come i pezzi da stampare. Con la scansione della macchina centri la grafica sul pezzo; da lì in poi la serie esce sempre nello stesso punto.\n\n## Materiale\nPLA nero opaco, stampato in 3D.\n\nProgetto originale INGLY DESIGN. Le misure del piano sono quelle del manuale ufficiale della macchina.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "A pegboard base to hold items of any shape and size on the bed of the xTool O1 Omni UV printer, without printing a new jig for every job. Put the pegs in the holes, place squares and stops where you need them, and the part stays still and aligned on every repeat.\n\n## What is in the kit\n- 4 mm pegboard plates with holes every 20 mm: 4 for the standard bed (330 × 420 mm) or 2 for the mini bed (330 × 122 mm).\n- Snap-in bridges that join the plates.\n- 12 pegs, 2 L-squares (60 mm), 2 straight stops (100 mm) and 2 cam stops to clamp the part.\n- A chamfered corner on each plate so you always lay them the same way round.\n\n## How to use it\nThe plates sit on the bed's adhesive mat, just like the parts you print. Centre the artwork on the part with the machine scan; after that every piece in the batch prints in the same spot.\n\n## Material\nMatte black PLA, 3D printed.\n\nOriginal INGLY DESIGN project. Bed sizes are taken from the machine's official manual.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "opzioniEtichetta": {
+   "it": "Piano",
+   "en": "Bed"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Piano standard 330 × 420 mm (4 piastre)",
+     "en": "Standard bed 330 × 420 mm (4 plates)"
+    },
+    "price": 53.9,
+    "img": "img/130.webp"
+   },
+   {
+    "n": {
+     "it": "Piano mini 330 × 122 mm (2 piastre)",
+     "en": "Mini bed 330 × 122 mm (2 plates)"
+    },
+    "price": 24.9,
+    "img": "img/130.webp"
+   }
+  ],
+  "price": 24.9,
+  "img": "img/130.webp",
+  "gallery": [
+   "img/130-g1.webp",
+   "img/130-g2.webp"
+  ],
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Piastra standard",
+    "164,5 × 209,5 × 4 mm"
+   ],
+   [
+    "Piastra mini",
+    "164,5 × 121,5 × 4 mm"
+   ],
+   [
+    "Passo fori",
+    "20 mm (Ø 5,3 mm)"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Compatibilità",
+    "xTool O1 Omni, piano standard e mini"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Una sola base per tanti lavori diversi",
+   "Pioli, squadre e fermi riposizionabili",
+   "Per piano standard o mini",
+   "Progetto originale INGLY DESIGN"
+  ],
+  "altFoto": {
+   "img/130.webp": {
+    "it": "Render 3D della dima modulare a griglia sul piano della stampante UV, con squadra, fermi e pioli arancioni",
+    "en": "3D render of the modular grid jig on the UV printer bed, with orange square, stops and pegs"
+   }
+  },
+  "seoTitolo": "Sistema di dime modulare per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Clip e moduli INGLY per fissare oggetti diversi sul piano di xTool O1 Omni durante la stampa UV: una dima per tanti lavori.",
+  "keywords": [
+   "dima stampa uv",
+   "xtool omni",
+   "xtool o1",
+   "uv printer jig",
+   "dima modulare",
+   "jig uv",
+   "accessori omni",
+   "stampa uv in serie",
+   "dima griglia",
+   "fissaggio oggetti",
+   "piano stampa uv",
+   "squadra dima",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 131,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "💳",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-131",
+  "n": {
+   "it": "Dima per 16 Biglietti da Visita per Stampante UV O1 Omni – Formato ISO o 85 × 55 mm",
+   "en": "16 Business Card Jig for the O1 Omni UV Printer – ISO or 85 × 55 mm"
+  },
+  "desc": {
+   "it": "Una dima per stampare con la UV xTool O1 Omni tanti biglietti da visita in una sola lavorazione: ogni biglietto ha la sua tasca, resta fermo e allineato, e la grafica cade sempre nello stesso punto. Per biglietti in metallo, legno, PVC o cartoncino rigido.\n\n## Come è fatta\n- Tasche profonde 0,8 mm con 0,4 mm di gioco: il biglietto entra senza forzare e non si muove.\n- Incavo per il dito su ogni tasca, per togliere il biglietto senza graffiarlo.\n- Segni di centraggio incisi sulla dima, per allineare la grafica con la scansione.\n- Piastre da 4 mm unite da ponti a incastro.\n\n## Quanti biglietti\n- Piano standard: 4 piastre, 16 biglietti per lavorazione.\n- Piano mini: 2 piastre, 4 biglietti per lavorazione.\n\n## Formati\nISO 85,6 × 54 mm (il formato delle carte di credito) oppure 85 × 55 mm (il formato europeo dei biglietti da visita).\n\n## Materiale\nPLA nero opaco, stampato in 3D.\n\nProgetto originale INGLY DESIGN.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "A jig to UV print many business cards in one run on the xTool O1 Omni: every card has its own pocket, stays still and aligned, and the artwork always lands in the same spot. For metal, wood, PVC or rigid card business cards.\n\n## How it is made\n- 0.8 mm deep pockets with 0.4 mm clearance: the card drops in without forcing and does not move.\n- A finger notch on every pocket, to lift the card out without scratching it.\n- Centring marks engraved in the jig, to line up the artwork with the scan.\n- 4 mm plates joined by snap-in bridges.\n\n## How many cards\n- Standard bed: 4 plates, 16 cards per run.\n- Mini bed: 2 plates, 4 cards per run.\n\n## Formats\nISO 85.6 × 54 mm (credit-card size) or 85 × 55 mm (European business card size).\n\n## Material\nMatte black PLA, 3D printed.\n\nOriginal INGLY DESIGN project.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "opzioniEtichetta": {
+   "it": "Piano",
+   "en": "Bed"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Piano standard – 16 biglietti",
+     "en": "Standard bed – 16 cards"
+    },
+    "price": 41.9,
+    "img": "img/131.webp"
+   },
+   {
+    "n": {
+     "it": "Piano mini – 4 biglietti",
+     "en": "Mini bed – 4 cards"
+    },
+    "price": 17.9,
+    "img": "img/131.webp"
+   }
+  ],
+  "opzioni2": {
+   "etichetta": {
+    "it": "Formato biglietto",
+    "en": "Card format"
+   },
+   "valori": [
+    {
+     "n": {
+      "it": "ISO 85,6 × 54 mm",
+      "en": "ISO 85.6 × 54 mm"
+     },
+     "extra": 0
+    },
+    {
+     "n": {
+      "it": "Europeo 85 × 55 mm",
+      "en": "European 85 × 55 mm"
+     },
+     "extra": 0
+    }
+   ]
+  },
+  "price": 17.9,
+  "img": "img/131.webp",
+  "gallery": [
+   "img/131-g1.webp"
+  ],
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Biglietti per lavorazione",
+    "16 (piano standard) · 4 (piano mini)"
+   ],
+   [
+    "Formati",
+    "ISO 85,6 × 54 mm · 85 × 55 mm"
+   ],
+   [
+    "Tasca",
+    "profondità 0,8 mm, gioco 0,4 mm"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Compatibilità",
+    "xTool O1 Omni, piano standard e mini"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "16 biglietti in una lavorazione",
+   "Tasche con incavo per il dito",
+   "Formato ISO o europeo",
+   "Progetto originale INGLY DESIGN"
+  ],
+  "altFoto": {
+   "img/131.webp": {
+    "it": "Render 3D della dima per 16 biglietti da visita sul piano della stampante UV, con biglietti bianchi e in metallo nelle tasche",
+    "en": "3D render of the 16 business card jig on the UV printer bed, with white and metal cards in the pockets"
+   }
+  },
+  "seoTitolo": "Dima biglietti da visita per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Dima INGLY per stampare con UV xTool O1 Omni più biglietti da visita insieme: fermi, allineati, in metallo, legno o PVC.",
+  "keywords": [
+   "biglietti da visita",
+   "dima biglietti",
+   "stampa uv biglietti",
+   "xtool omni",
+   "xtool o1",
+   "uv printer jig",
+   "business card jig",
+   "biglietti metallo",
+   "biglietti legno",
+   "dima stampa uv",
+   "stampa uv in serie",
+   "accessori omni",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 132,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "⛳",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-132",
+  "n": {
+   "it": "Dima per 99 Tee da Golf per Stampante UV O1 Omni – Stampa in Serie su Tee in Legno",
+   "en": "99 Golf Tee Jig for the O1 Omni UV Printer – Batch Printing on Wooden Tees"
+  },
+  "desc": {
+   "it": "Dima a piano intero per stampare con la UV xTool O1 Omni fino a 99 tee da golf in legno da 4 pollici in una sola lavorazione. I tee restano inseriti al 40% della lunghezza, fermi e alla stessa altezza, così la testina stampa su una superficie piatta e costante. Le tacche di riferimento alte 1 mm puntano al centro di ogni tee e aiutano l'allineamento con la scansione dell'immagine. Per tee personalizzati con logo, nomi e date: gadget per tornei, circoli e regali.\n\n## Come è fatta\n- Dima a piano intero in 4 parti, per tee in legno standard da 4 pollici (circa 10 cm).\n- I tee restano inseriti al 40% della lunghezza, alla stessa altezza.\n- Tacche di riferimento alte 1 mm al centro di ogni tee.\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: AdanDeLeon, https://makerworld.com/en/models/3378301 (licenza CC BY 4.0). Stampato e controllato da INGLY DESIGN.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Full-bed jig for UV printing up to 99 standard 4-inch wooden golf tees in one run on the xTool O1 Omni. Tees sit at 40% depth, steady and level, so the print head works on a flat, consistent surface. 1 mm registration notches point to the centre of each tee head to help image-scan alignment. For custom tees with logos, names and dates: gifts for tournaments, clubs and golfers.\n\n## How it is made\n- Full-bed jig in 4 parts, for standard 4-inch (about 10 cm) wooden tees.\n- Tees sit at 40% of their length, all at the same height.\n- 1 mm registration notches at the centre of every tee.\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: AdanDeLeon, https://makerworld.com/en/models/3378301 (CC BY 4.0 licence). Printed and checked by INGLY DESIGN.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 66.9,
+  "misure": [
+   [
+    "Capacità",
+    "99 tee da golf in legno da 4\""
+   ],
+   [
+    "Parti",
+    "4 (piano intero)"
+   ],
+   [
+    "Compatibilità",
+    "xTool O1 Omni, piano standard"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY 4.0 – AdanDeLeon"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "99 tee in una sola lavorazione",
+   "Tee fermi e alla stessa altezza",
+   "Tacche di centraggio",
+   "Piano intero in 4 parti"
+  ],
+  "seoTitolo": "Dima 99 tee da golf per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Dima per stampare con UV xTool O1 Omni 99 tee da golf in una passata: tee fermi e in piano, logo e nomi sempre centrati.",
+  "keywords": [
+   "golf tee",
+   "tee da golf",
+   "golf tee jig",
+   "golf gift",
+   "custom golf tee",
+   "regalo golf",
+   "tee personalizzati",
+   "uv printer jig",
+   "xtool omni",
+   "xtool o1",
+   "stampa uv",
+   "dima stampa uv",
+   "gadget golf"
+  ]
+ },
+ {
+  "id": 133,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "🔩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-133",
+  "n": {
+   "it": "Pomelli M3 per Dime Laser F1 e F2 – Set da 8 con Supporto, Fissaggio a Mano",
+   "en": "M3 Thumbscrews for F1 and F2 Laser Jigs – Set of 8 with Holder, Hand Tightening"
+  },
+  "desc": {
+   "it": "Set di 8 pomelli M3 per fissare a mano le dime alte 4–6 mm sul piano di xTool F1 e F2, senza cacciavite: cambi dima più veloci e pezzi sempre fermi. Ogni pomello usa una vite M3×20 a testa cilindrica (testa Ø 5,4 mm). Comprende un supportino porta pomelli da attaccare con biadesivo accanto alla macchina.\n\n## Cosa ricevi\n- 8 pomelli stampati in 3D e il supportino porta pomelli.\n- Viti non incluse: servono 8 viti M3×20 a testa cilindrica (testa Ø 5,4 mm), una per pomello.\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: IceCreamCoffeeV, https://makerworld.com/en/models/997762 (licenza CC BY-SA 4.0). Stampato e controllato da INGLY DESIGN.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Set of 8 M3 thumbscrews to hand-tighten 4–6 mm jigs on the xTool F1 and F2 bed, no screwdriver needed: faster jig changes and parts that stay put. Each thumbscrew takes an M3×20 socket head screw (5.4 mm head). Includes a small holder to stick next to the machine with double-sided tape.\n\n## What you get\n- 8 3D-printed thumbscrews and the small holder.\n- Screws not included: you need 8 M3×20 socket head screws (5.4 mm head), one per thumbscrew.\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: IceCreamCoffeeV, https://makerworld.com/en/models/997762 (CC BY-SA 4.0 licence). Printed and checked by INGLY DESIGN.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 12.9,
+  "misure": [
+   [
+    "Contenuto",
+    "8 pomelli + supporto"
+   ],
+   [
+    "Viti",
+    "M3×20 testa cilindrica, non incluse"
+   ],
+   [
+    "Per dime alte",
+    "4–6 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 e F2"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY-SA 4.0 – IceCreamCoffeeV"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Cambi dima senza cacciavite",
+   "Set da 8 con supporto",
+   "Per dime alte 4–6 mm",
+   "Viti M3×20 non incluse"
+  ],
+  "seoTitolo": "Pomelli M3 per dime xTool F1 e F2 | INGLY DESIGN",
+  "seoDescrizione": "Set di 8 pomelli M3 per fissare a mano le dime su xTool F1 e F2: cambi dima veloci, senza cacciavite, con supporto.",
+  "keywords": [
+   "thumbscrew",
+   "pomelli m3",
+   "thumb screw m3",
+   "viti a mano",
+   "jig clamp",
+   "xtool f1",
+   "xtool f2",
+   "accessori xtool",
+   "laser jig",
+   "dima incisione laser",
+   "fiber laser jig",
+   "laser accessories",
+   "laboratorio laser"
+  ]
+ },
+ {
+  "id": 134,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "🧰",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-134",
+  "n": {
+   "it": "Porta Ugello e Morsetti Laterale per Laser P3 – Organizer da Fissare alla Macchina",
+   "en": "Side-Mount Nozzle and Clamp Holder for the P3 Laser – Machine Organiser"
+  },
+  "desc": {
+   "it": "Supporto da fissare sul fianco di xTool P3 per tenere ugello e morsetti in ordine, in vista e a portata di mano durante i lavori, invece che sparsi sul tavolo o nei cassetti. Meno disordine intorno al laser, niente pezzi persi e un flusso di lavoro più rapido. Disegnato dall'autore per un aggancio stabile e preciso alla P3.\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: Modestly Made, https://makerworld.com/en/models/2479694 (licenza CC BY-SA 4.0). Stampato e controllato da INGLY DESIGN.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Holder that mounts on the side of the xTool P3 to keep the nozzle and clamps tidy, visible and within reach during jobs, instead of loose on the table or in drawers. Less clutter around the laser, no lost parts and a quicker workflow. Designed by the author for a snug, stable fit on the P3.\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: Modestly Made, https://makerworld.com/en/models/2479694 (CC BY-SA 4.0 licence). Printed and checked by INGLY DESIGN.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 12.9,
+  "misure": [
+   [
+    "Montaggio",
+    "sul fianco della macchina"
+   ],
+   [
+    "Compatibilità",
+    "xTool P3"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY-SA 4.0 – Modestly Made"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Ugello e morsetti sempre a portata",
+   "Si fissa sul fianco della P3",
+   "Niente pezzi persi sul banco"
+  ],
+  "seoTitolo": "Porta ugello e morsetti per xTool P3 | INGLY DESIGN",
+  "seoDescrizione": "Supporto laterale per xTool P3 che tiene ugello e morsetti in ordine e a portata di mano: meno disordine, niente pezzi persi.",
+  "keywords": [
+   "xtool p3",
+   "accessori xtool p3",
+   "nozzle holder",
+   "clamp holder",
+   "porta morsetti",
+   "porta ugello",
+   "laser accessories",
+   "xtool accessories",
+   "organizer laser",
+   "laser co2",
+   "laboratorio laser",
+   "accessori laser",
+   "organizer officina"
+  ]
+ },
+ {
+  "id": 135,
+  "cat": "stampa-3d",
+  "sub": 8,
+  "mat": "PLA",
+  "icon": "🧵",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-135",
+  "n": {
+   "it": "Porta Bobine a Rulli per Filamento 3D – Supporto Spool da Avvitare o Incollare",
+   "en": "Roller Spool Holder for 3D Filament – Screw-Down or Glue-Down"
+  },
+  "desc": {
+   "it": "Supporto a rulli per bobine di filamento: la bobina gira libera sui cuscinetti e il filo scorre senza strappi verso la stampante. Esiste in versione da avvitare e da incollare. Va bene per le bobine Prusament, Aurapol, Bambu Lab e per tutte quelle compatibili AMS (marchi citati solo per la compatibilità). Servono 4 cuscinetti 22×8×7 mm e, per la versione ad avvitare, 4 viti M3×8.\n\n## Cosa ricevi\n- Le parti stampate in 3D, nella versione da avvitare o da incollare.\n- Non inclusi: 4 cuscinetti 22×8×7 mm e, per la versione ad avvitare, 4 viti M3×8.\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: Jakub Lattenberg, https://makerworld.com/en/models/979068 (licenza CC BY 4.0). Stampato e controllato da INGLY DESIGN.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Roller holder for filament spools: the spool turns freely on bearings and the filament feeds smoothly to the printer. Available in screw-down and glue-down versions. Fits Prusament, Aurapol, Bambu Lab and all AMS-compatible spools (brands named only to state compatibility). Needs 4 bearings 22×8×7 mm and, for the screw version, 4 M3×8 screws.\n\n## What you get\n- The 3D-printed parts, in the screw-down or glue-down version.\n- Not included: 4 bearings 22×8×7 mm and, for the screw version, 4 M3×8 screws.\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: Jakub Lattenberg, https://makerworld.com/en/models/979068 (CC BY 4.0 licence). Printed and checked by INGLY DESIGN.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 15.9,
+  "misure": [
+   [
+    "Cuscinetti",
+    "4 × 22×8×7 mm, non inclusi"
+   ],
+   [
+    "Viti",
+    "4 × M3×8 (versione ad avvitare), non incluse"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY 4.0 – Jakub Lattenberg"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Bobina libera di girare",
+   "Da avvitare o incollare",
+   "Cuscinetti 22×8×7 mm non inclusi"
+  ],
+  "seoTitolo": "Porta bobine a rulli per filamento | INGLY DESIGN",
+  "seoDescrizione": "Porta bobine a rulli con cuscinetti per filamento 3D, da avvitare o incollare: compatibile con bobine Bambu Lab, Prusament e AMS.",
+  "keywords": [
+   "spool holder",
+   "filament holder",
+   "porta bobine",
+   "portabobine",
+   "spool roller",
+   "filament spool",
+   "bobina filamento",
+   "supporto bobina",
+   "spool holder bearing",
+   "accessori stampa 3d",
+   "bambu lab",
+   "stampante 3d",
+   "filamento 3d"
+  ]
+ },
+ {
+  "id": 136,
+  "cat": "stampa-3d",
+  "sub": 8,
+  "mat": "PLA",
+  "icon": "📱",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-136",
+  "n": {
+   "it": "Supporto Smartphone Minimal da Scrivania – Porta Telefono Inclinato 60° con Passacavo",
+   "en": "Minimal Desk Phone Stand – 60° Phone Holder with Cable Slot"
+  },
+  "desc": {
+   "it": "Supporto per smartphone dal disegno essenziale, con inclinazione fissa di 60°: stabile sia in verticale sia in orizzontale, per videochiamate, ricette e video. La fessura posteriore fa passare il cavo di ricarica e la base larga evita che si ribalti. Per iPhone e Android (marchi citati solo per la compatibilità).\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: alainpoli147, https://makerworld.com/en/models/2669566 (licenza CC BY-SA 4.0). Stampato e controllato da INGLY DESIGN.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Smartphone stand with a clean, essential design and a fixed 60° tilt: stable both upright and landscape, for video calls, recipes and videos. A rear slot routes the charging cable and the wide base stops it tipping over. For iPhone and Android phones (brands named only to state compatibility).\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: alainpoli147, https://makerworld.com/en/models/2669566 (CC BY-SA 4.0 licence). Printed and checked by INGLY DESIGN.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 16.9,
+  "misure": [
+   [
+    "Inclinazione",
+    "60°"
+   ],
+   [
+    "Uso",
+    "verticale e orizzontale"
+   ],
+   [
+    "Passacavo",
+    "sì, sul retro"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY-SA 4.0 – alainpoli147"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Inclinazione fissa 60°",
+   "Stabile in verticale e orizzontale",
+   "Passacavo per la ricarica"
+  ],
+  "seoTitolo": "Supporto smartphone minimal da scrivania | INGLY DESIGN",
+  "seoDescrizione": "Supporto per smartphone minimal a 60°, stabile in verticale e orizzontale, con passacavo per la ricarica: ideale per la scrivania.",
+  "keywords": [
+   "phone stand",
+   "supporto smartphone",
+   "porta telefono",
+   "phone holder",
+   "desk phone stand",
+   "supporto telefono",
+   "iphone stand",
+   "minimal phone stand",
+   "accessori scrivania",
+   "supporto cellulare",
+   "regalo ufficio",
+   "stampa 3d",
+   "design minimal"
+  ]
+ },
+ {
+  "id": 137,
+  "cat": "stampa-3d",
+  "sub": 8,
+  "mat": "PLA",
+  "icon": "🪛",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-137",
+  "n": {
+   "it": "Porta Cacciaviti Esagonale per Pannello Forato – Organizer da Parete per Officina",
+   "en": "Hex Screwdriver Holder for Pegboards – Workshop Wall Organiser"
+  },
+  "desc": {
+   "it": "Porta cacciaviti esagonale da agganciare al pannello forato: tiene in vista e a portata di mano i cacciaviti del banco. Cinque ganci con tolleranze ridotte lo fissano saldamente al pannello; per un montaggio definitivo l'autore consiglia un fermo di blocco. Compatibile con il sistema Skådis di IKEA (citato solo per indicare la compatibilità).\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: AU3D, https://makerworld.com/en/models/146269 (licenza CC BY-SA 4.0). Stampato e controllato da INGLY DESIGN.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Hex screwdriver holder that hooks onto a pegboard, keeping bench screwdrivers visible and within reach. Five tight-tolerance hooks fix it firmly to the board; for a permanent mount the author recommends a lock plug. Compatible with the IKEA Skådis system (named only to state compatibility).\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: AU3D, https://makerworld.com/en/models/146269 (CC BY-SA 4.0 licence). Printed and checked by INGLY DESIGN.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 12.9,
+  "misure": [
+   [
+    "Aggancio",
+    "5 ganci per pannello forato"
+   ],
+   [
+    "Compatibilità",
+    "pannelli forati sistema Skådis"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY-SA 4.0 – AU3D"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Cacciaviti in vista e a portata",
+   "5 ganci a tolleranza ridotta",
+   "Per pannello forato"
+  ],
+  "seoTitolo": "Porta cacciaviti per pannello forato | INGLY DESIGN",
+  "seoDescrizione": "Porta cacciaviti esagonale per pannello forato, compatibile Skådis: cinque ganci a tolleranza ridotta, officina in ordine.",
+  "keywords": [
+   "skadis",
+   "porta cacciaviti",
+   "screwdriver holder",
+   "pegboard organizer",
+   "pannello forato",
+   "skadis screwdriver",
+   "organizer officina",
+   "organizer parete",
+   "pegboard",
+   "portautensili",
+   "workshop organizer",
+   "stampa 3d",
+   "garage organizer"
+  ]
+ },
+ {
+  "id": 138,
+  "cat": "stampa-3d",
+  "sub": 8,
+  "mat": "PLA",
+  "icon": "🗃️",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-138",
+  "n": {
+   "it": "Contenitori Gridfinity Multi-Scomparto – Organizer Modulare per Cassetti di Officina e Ufficio",
+   "en": "Gridfinity Multi-Compartment Bins – Modular Drawer Organiser for Workshop and Office"
+  },
+  "desc": {
+   "it": "Contenitori a più scomparti compatibili con il sistema modulare Gridfinity, in diverse altezze: dai cassetti bassi a quelli profondi. Mettono in ordine viti, minuteria, piccoli utensili, cancelleria e accessori del bagno, e si combinano tra loro sulla griglia. Una collezione nata per organizzare cassetti di officina, ufficio e casa.\n\n## Materiale\nStampato in 3D in PLA o PETG, secondo l'uso: te lo confermiamo con l'ordine.\n\n## Crediti\nDesign originale: mcclajb, https://makerworld.com/en/models/1422873 (licenza CC BY-SA 4.0). Stampato e controllato da INGLY DESIGN.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.",
+   "en": "Multi-compartment bins compatible with the modular Gridfinity system, in several heights from shallow to deep drawers. They organise screws, small parts, small tools, stationery and bathroom bits, and combine with each other on the grid. A collection made to tidy workshop, office and home drawers.\n\n## Material\n3D printed in PLA or PETG depending on use: we confirm it with your order.\n\n## Credits\nOriginal design: mcclajb, https://makerworld.com/en/models/1422873 (CC BY-SA 4.0 licence). Printed and checked by INGLY DESIGN.\n\n## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote."
+  },
+  "price": 64.9,
+  "misure": [
+   [
+    "Sistema",
+    "Gridfinity"
+   ],
+   [
+    "Altezze",
+    "diverse, da cassetto basso a profondo"
+   ],
+   [
+    "Licenza del modello",
+    "CC BY-SA 4.0 – mcclajb"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione"
+   ]
+  ],
+  "caratteristiche": [
+   "Sistema modulare Gridfinity",
+   "Più scomparti, più altezze",
+   "Per viti, minuteria e cancelleria"
+  ],
+  "seoTitolo": "Contenitori Gridfinity multi-scomparto | INGLY DESIGN",
+  "seoDescrizione": "Contenitori Gridfinity a più scomparti in diverse altezze: organizer modulare per viti, minuteria e cassetti di officina e ufficio.",
+  "keywords": [
+   "gridfinity",
+   "gridfinity bin",
+   "gridfinity screws",
+   "drawer organizer",
+   "organizer cassetti",
+   "contenitori viti",
+   "portaminuteria",
+   "organizer officina",
+   "gridfinity divider",
+   "organizer modulare",
+   "workshop organizer",
+   "stampa 3d",
+   "organizer ufficio"
+  ]
  }
 ]

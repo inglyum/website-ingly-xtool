@@ -9,7 +9,7 @@ export const ZONE_TESTI = [
   { id: 'menu',     titolo: 'Barra in alto e menu',     re: /^(topline|n[A-Z]\w*|nav\w*|m\d|ldr|rc[A-Z]\w*|pc[A-Z]\w*)$/ },
   { id: 'apertura', titolo: 'Home · apertura',          re: /^(hero\w*|rs3d\w*|cta\w*)$/ },
   { id: 'home',     titolo: 'Home · sezioni',           re: /^(cat(Eye|H2|Sub)|coll(Eye|H2)|t(Best|New|Lim|Seas)|tech\w*|pr(Eye|H2)|gal\w*|rev(Eye)?|ig\w*|journey\w*|c\d)$/ },
-  { id: 'shop',     titolo: 'Shop, ricerca e filtri',   re: /^(shop\w*|search\w*|f[A-Z]\w*|res\w*|sub\w*|emp\w*|sort\w*|vetrina\w*|catAgg\w*|coll[A-Z]\w*|occ\w*|ogg\w*|sugg\w*)$/ },
+  { id: 'shop',     titolo: 'Shop, ricerca e filtri',   re: /^(shop\w*|search\w*|f[A-Z]\w*|res\w*|sub\w*|emp\w*|sort\w*|vetrina\w*|catAgg\w*|coll[A-Z]\w*|occ\w*|ogg\w*|sugg\w*|mx[A-Z]\w*)$/ },
   { id: 'prodotto', titolo: 'Scheda prodotto',          re: /^(pp\w*|rel\w*|up\w*|inc|perPiece|bulk|d(Qty|Disc|Unit)|days|revs|tab\w*|pers\w*|img\w*|sz\w*|zoom\w*|embed\w*|from|desc\w*|rv\w*)$/ },
   { id: 'carrello', titolo: 'Carrello e preferiti',     re: /^(crt\w*|added|w[A-Z]\w*|rm|urg|soon)$/ },
   { id: 'moduli',   titolo: 'Preventivo, moduli e newsletter', re: /^(q[A-Z]\w*|qf\w*|forms\w*|nl\w*)$/ },

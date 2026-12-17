@@ -5090,7 +5090,7 @@
  {
   "id": 134,
   "cat": "accessori-xtool",
-  "sub": 3,
+  "sub": 4,
   "mat": "PLA",
   "icon": "🧰",
   "rev": 0,
@@ -5425,5 +5425,1483 @@
    "organizer ufficio"
   ],
   "hub3d": "ID-UN-102"
+ },
+ {
+  "id": 139,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-139",
+  "n": {
+   "it": "Dima per 6 Targhette 50 × 30 mm per Laser F1 · F1 Lite · F2 – Incisione in Serie",
+   "en": "6-Tag Jig for 50 × 30 mm Tags for F1 · F1 Lite · F2 Lasers – Batch Engraving"
+  },
+  "desc": {
+   "it": "Una piastra con 6 sedi per targhette rettangolari da 50 × 30 mm: alluminio anodizzato, legno, piastrine e portachiavi. Metti le targhette nelle sedi, centri la dima con le tacche a metà dei lati e incidi tutta la serie in un colpo solo, sempre nello stesso punto.\n\n## Caratteristiche\n- 6 sedi da 50,6 × 30,6 mm, profonde 1,4 mm: la faccia da incidere resta sopra la dima.\n- Incavo per il dito su ogni sede: la targhetta si toglie senza attrezzi.\n- Tacche di centratura su tutti e quattro i lati e angolo smussato per posarla sempre nello stesso verso.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm).\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "A plate with 6 pockets for 50 × 30 mm rectangular tags: anodised aluminium, wood, ID plates and keyrings. Drop the tags in, centre the jig with the notches on each side and engrave the whole batch in one go, always in the same spot.\n\n## Features\n- 6 pockets of 50.6 × 30.6 mm, 1.4 mm deep: the face to engrave stays above the jig.\n- Finger notch on every pocket: tags come out without tools.\n- Centring notches on all four sides and a chamfered corner so it always goes in the same way round.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area).\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 · F1 Lite · F2",
+     "en": "Printed – F1 · F1 Lite · F2"
+    },
+    "price": 10.9,
+    "img": "img/139.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/139.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/139.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "118 × 118 × 3,2 mm"
+   ],
+   [
+    "Sedi",
+    "6 × 50,6 × 30,6 mm, profondità 1,4 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso",
+    "31 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "6 targhette per ogni incisione",
+   "Sedi con incavo per il dito",
+   "Tacche di centratura sui 4 lati",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/139.webp": {
+    "it": "Render 3D della dima nera con 6 sedi e targhette rettangolari da 50 × 30 mm",
+    "en": "3D render of the black jig with 6 pockets and 50 × 30 mm rectangular tags"
+   }
+  },
+  "seoTitolo": "Dima 6 targhette 50×30 per xTool F1 · F1 Lite · F2 | INGLY DESIGN",
+  "seoDescrizione": "Dima per incidere 6 targhette 50 × 30 mm alla volta con xTool F1 · F1 Lite · F2. Stampata in PLA o file STL. Progetto originale INGLY DESIGN.",
+  "keywords": [
+   "dima targhette laser",
+   "jig 50x30",
+   "targhette alluminio incisione",
+   "dima portachiavi",
+   "xtool f1 jig",
+   "xtool f2 jig",
+   "incisione in serie",
+   "dog tag jig",
+   "dima stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 140,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-140",
+  "n": {
+   "it": "Dima Medagliette per Animali Tonde Ø 25 mm e a Osso per Laser F1 · F1 Lite · F2",
+   "en": "Pet Tag Jig for Ø 25 mm Round and Bone Tags for F1 · F1 Lite · F2 Lasers"
+  },
+  "desc": {
+   "it": "Per chi incide medagliette per cani e gatti: una dima con 6 sedi tonde da 25 mm e 2 sedi a osso da 38 × 25 mm. Le medagliette restano ferme e allineate, così nome e telefono escono dritti su tutta la serie.\n\n## Caratteristiche\n- 6 sedi tonde Ø 25,6 mm e 2 sedi a osso 38,6 × 25,4 mm, profonde 1,4 mm.\n- Incavo per il dito accanto a ogni sede.\n- Tacche di centratura sui 4 lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm). Misura le tue medagliette: sono pensate per i formati più diffusi da 25 mm tonde e 38 × 25 mm a osso.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "For anyone engraving dog and cat ID tags: a jig with 6 round 25 mm pockets and 2 bone-shaped 38 × 25 mm pockets. Tags stay still and aligned, so name and phone come out straight across the batch.\n\n## Features\n- 6 round pockets Ø 25.6 mm and 2 bone pockets 38.6 × 25.4 mm, 1.4 mm deep.\n- Finger notch next to every pocket.\n- Centring notches on 4 sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area). Measure your tags: the jig fits the most common 25 mm round and 38 × 25 mm bone sizes.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 · F1 Lite · F2",
+     "en": "Printed – F1 · F1 Lite · F2"
+    },
+    "price": 10.9,
+    "img": "img/140.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/140.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/140.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "118 × 118 × 3,2 mm"
+   ],
+   [
+    "Sedi tonde",
+    "6 × Ø 25,6 mm"
+   ],
+   [
+    "Sedi a osso",
+    "2 × 38,6 × 25,4 mm"
+   ],
+   [
+    "Profondità sedi",
+    "1,4 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso",
+    "32 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "8 medagliette per ogni incisione",
+   "Sedi tonde e a osso",
+   "Incavo per il dito",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/140.webp": {
+    "it": "Render 3D della dima nera con medagliette tonde dorate e argentate e medagliette a osso",
+    "en": "3D render of the black jig with gold and silver round tags and bone-shaped tags"
+   }
+  },
+  "seoTitolo": "Dima medagliette cane tonde e a osso per xTool F1 · F1 Lite · F2 | INGLY",
+  "seoDescrizione": "Dima per incidere medagliette per animali tonde Ø 25 mm e a osso 38×25 mm con xTool F1 · F1 Lite · F2. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima medagliette cane",
+   "pet tag jig",
+   "medagliette incise",
+   "medaglietta osso",
+   "dima laser medagliette",
+   "xtool f1",
+   "xtool f2",
+   "targhetta cane incisa",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 141,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-141",
+  "n": {
+   "it": "Dima Penne a V per 6 Penne e Matite Ø 7–14 mm – Laser F1 · F1 Lite · F2",
+   "en": "V-Groove Pen Jig for 6 Pens and Pencils Ø 7–14 mm – F1 · F1 Lite · F2 Lasers"
+  },
+  "desc": {
+   "it": "6 scanalature a V tengono penne, matite e pennarelli da 7 a 14 mm di diametro: la penna si centra da sola nel solco e la battuta in testa allinea tutte le penne allo stesso punto di partenza. Ideale per penne in bambù, legno, metallo verniciato e plastica.\n\n## Caratteristiche\n- 6 solchi a V a 90°, larghi 14 mm e profondi 7 mm, ogni 17 mm.\n- Battuta di testa alta 6 mm: il testo parte sempre dalla stessa distanza dalla punta.\n- Tacche di centratura sui lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm). Le penne lunghe sporgono dalla piastra: conta solo la zona da incidere.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "6 V-grooves hold pens, pencils and markers from 7 to 14 mm across: each pen centres itself in the groove and the end stop lines every pen up at the same start point. Great for bamboo, wood, coated metal and plastic pens.\n\n## Features\n- 6 90° V-grooves, 14 mm wide and 7 mm deep, every 17 mm.\n- 6 mm end stop: the text always starts at the same distance from the tip.\n- Centring notches on the sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area). Long pens stick out of the plate: only the area to engrave matters.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 · F1 Lite · F2",
+     "en": "Printed – F1 · F1 Lite · F2"
+    },
+    "price": 12.9,
+    "img": "img/141.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/141.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/141.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "118 × 118 × 14 mm (con battuta)"
+   ],
+   [
+    "Solchi",
+    "6 a V 90°, 14 × 7 mm, passo 17 mm"
+   ],
+   [
+    "Diametro penne",
+    "da 7 a 14 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso",
+    "48 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "6 penne per ogni incisione",
+   "Si centrano da sole nel solco a V",
+   "Battuta di testa per allineare il testo",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/141.webp": {
+    "it": "Render 3D della dima nera a solchi a V con penne blu e in bambù allineate",
+    "en": "3D render of the black V-groove jig with blue and bamboo pens lined up"
+   }
+  },
+  "seoTitolo": "Dima penne laser 6 posti per xTool F1 · F1 Lite · F2 | INGLY DESIGN",
+  "seoDescrizione": "Dima a V per incidere 6 penne e matite Ø 7-14 mm con xTool F1 · F1 Lite · F2: si centrano da sole. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima penne laser",
+   "pen jig",
+   "incisione penne",
+   "penne bambù incise",
+   "penne personalizzate",
+   "xtool f1 jig",
+   "xtool f2",
+   "dima a v",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 142,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-142",
+  "n": {
+   "it": "Dima per 2 Biglietti da Visita 85 × 55 mm in Metallo e Legno – Laser F1 · F1 Lite · F2",
+   "en": "2-Card Jig for 85 × 55 mm Metal and Wood Business Cards – F1 · F1 Lite · F2 Lasers"
+  },
+  "desc": {
+   "it": "Per incidere biglietti da visita in metallo, legno o PVC due alla volta: le sedi tengono il biglietto fermo e in squadra, così il logo esce sempre centrato.\n\n## Caratteristiche\n- 2 sedi da 85,8 × 55,4 mm, profonde 0,9 mm: vanno bene i formati 85 × 55 mm e 85,6 × 54 mm (carta di credito).\n- Incavi laterali per prendere il biglietto con le dita.\n- Tacche di centratura sui 4 lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm).\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "To engrave metal, wood or PVC business cards two at a time: the pockets keep each card still and square, so the logo always comes out centred.\n\n## Features\n- 2 pockets of 85.8 × 55.4 mm, 0.9 mm deep: fits 85 × 55 mm and 85.6 × 54 mm (credit-card) sizes.\n- Side notches to lift the card with your fingers.\n- Centring notches on 4 sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area).\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 · F1 Lite · F2",
+     "en": "Printed – F1 · F1 Lite · F2"
+    },
+    "price": 10.9,
+    "img": "img/142.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/142.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/142.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "118 × 118 × 2,4 mm"
+   ],
+   [
+    "Sedi",
+    "2 × 85,8 × 55,4 mm, profondità 0,9 mm"
+   ],
+   [
+    "Formati",
+    "85 × 55 mm · 85,6 × 54 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso",
+    "28 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "2 biglietti per ogni incisione",
+   "Formato europeo e carta di credito",
+   "Incavi per le dita",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/142.webp": {
+    "it": "Render 3D della dima nera con biglietti da visita in metallo inseriti nelle sedi",
+    "en": "3D render of the black jig with metal business cards in the pockets"
+   }
+  },
+  "seoTitolo": "Dima biglietti da visita in metallo per xTool F1 · F1 Lite · F2 | INGLY",
+  "seoDescrizione": "Dima per incidere 2 biglietti da visita 85×55 mm in metallo o legno con xTool F1 · F1 Lite · F2. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima biglietti da visita",
+   "business card jig",
+   "biglietti da visita in metallo",
+   "biglietti incisi laser",
+   "xtool f1",
+   "xtool f2",
+   "jig laser",
+   "dima stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 143,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-143",
+  "n": {
+   "it": "Blocco a V Autocentrante per Oggetti Cilindrici Ø 6–50 mm – Laser F1 · F1 Lite · F2",
+   "en": "Self-Centring V-Block for Round Items Ø 6–50 mm – F1 · F1 Lite · F2 Lasers"
+  },
+  "desc": {
+   "it": "Torce, manici di coltelli, chiavette, borracce piccole, tubi: appoggi l'oggetto nel solco a V e il suo asse cade sempre sulla linea centrale della dima. Niente spessori, niente nastro: la grafica esce dritta anche su pezzi tondi.\n\n## Caratteristiche\n- Solco a V a 90° largo 44 mm, profondo 22 mm, per diametri da 6 a 50 mm.\n- Secondo solco trasversale per oggetti corti e per incidere di testa.\n- Tacche di centratura a metà dei lati: allinei la dima con il mirino della macchina.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm). Controlla l'altezza dell'oggetto rispetto alla messa a fuoco della tua macchina.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "Torches, knife handles, USB sticks, small bottles, tubes: lay the item in the V-groove and its axis always falls on the jig's centre line. No shims, no tape: the artwork comes out straight even on round parts.\n\n## Features\n- 90° V-groove 44 mm wide, 22 mm deep, for diameters from 6 to 50 mm.\n- A second cross groove for short items and end engraving.\n- Centring notches mid-side: line the jig up with the machine crosshair.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area). Check the item height against your machine's focus range.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampato – F1 · F1 Lite · F2",
+     "en": "Printed – F1 · F1 Lite · F2"
+    },
+    "price": 16.9,
+    "img": "img/143.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/143.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/143.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "118 × 118 × 24 mm"
+   ],
+   [
+    "Solco a V",
+    "90°, largo 44 mm, profondo 22 mm"
+   ],
+   [
+    "Diametri",
+    "da 6 a 50 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso",
+    "85 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Centra da solo gli oggetti tondi",
+   "Due solchi: lungo e trasversale",
+   "Nessuna vite né nastro",
+   "Stampato o in file STL"
+  ],
+  "altFoto": {
+   "img/143.webp": {
+    "it": "Render 3D del blocco a V nero con un cilindro appoggiato nel solco centrale",
+    "en": "3D render of the black V-block with a cylinder resting in the centre groove"
+   }
+  },
+  "seoTitolo": "Blocco a V autocentrante per xTool F1 · F1 Lite · F2 | INGLY DESIGN",
+  "seoDescrizione": "Blocco a V per centrare oggetti cilindrici Ø da 6 a 50 mm sotto il laser xTool F1 · F1 Lite · F2. Stampato in PLA o file STL.",
+  "keywords": [
+   "dima autocentrante",
+   "blocco a v",
+   "self centering jig",
+   "incisione oggetti cilindrici",
+   "centrare oggetti tondi laser",
+   "xtool f1",
+   "xtool f2",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 144,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-144",
+  "n": {
+   "it": "Dima per 20 Targhette 50 × 30 mm per Laser F1 Ultra · F2 Ultra · F2 Ultra UV – Incisione in Serie",
+   "en": "20-Tag Jig for 50 × 30 mm Tags for F1 Ultra · F2 Ultra · F2 Ultra UV Lasers – Batch Engraving"
+  },
+  "desc": {
+   "it": "Una piastra con 20 sedi per targhette rettangolari da 50 × 30 mm: alluminio anodizzato, legno, piastrine e portachiavi. Metti le targhette nelle sedi, centri la dima con le tacche a metà dei lati e incidi tutta la serie in un colpo solo, sempre nello stesso punto.\n\n## Caratteristiche\n- 20 sedi da 50,6 × 30,6 mm, profonde 1,4 mm: la faccia da incidere resta sopra la dima.\n- Incavo per il dito su ogni sede: la targhetta si toglie senza attrezzi.\n- Tacche di centratura su tutti e quattro i lati e angolo smussato per posarla sempre nello stesso verso.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm).\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "A plate with 20 pockets for 50 × 30 mm rectangular tags: anodised aluminium, wood, ID plates and keyrings. Drop the tags in, centre the jig with the notches on each side and engrave the whole batch in one go, always in the same spot.\n\n## Features\n- 20 pockets of 50.6 × 30.6 mm, 1.4 mm deep: the face to engrave stays above the jig.\n- Finger notch on every pocket: tags come out without tools.\n- Centring notches on all four sides and a chamfered corner so it always goes in the same way round.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area).\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 19.9,
+    "img": "img/144.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/144.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/144.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "230 × 230 × 3,2 mm"
+   ],
+   [
+    "Sedi",
+    "20 × 50,6 × 30,6 mm, profondità 1,4 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso",
+    "116 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "20 targhette per ogni incisione",
+   "Sedi con incavo per il dito",
+   "Tacche di centratura sui 4 lati",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/144.webp": {
+    "it": "Render 3D della dima nera con 20 sedi e targhette rettangolari da 50 × 30 mm",
+    "en": "3D render of the black jig with 20 pockets and 50 × 30 mm rectangular tags"
+   }
+  },
+  "seoTitolo": "Dima 20 targhette 50×30 per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY DESIGN",
+  "seoDescrizione": "Dima per incidere 20 targhette 50 × 30 mm alla volta con xTool F1 Ultra · F2 Ultra · F2 Ultra UV. Stampata in PLA o file STL. Progetto originale INGLY DESIGN.",
+  "keywords": [
+   "dima targhette laser",
+   "jig 50x30",
+   "targhette alluminio incisione",
+   "dima portachiavi",
+   "xtool f1 ultra jig",
+   "xtool f2 ultra jig",
+   "incisione in serie",
+   "dog tag jig",
+   "dima stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 145,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-145",
+  "n": {
+   "it": "Dima Medagliette per Animali Tonde Ø 25 mm e a Osso per Laser F1 Ultra · F2 Ultra · F2 Ultra UV",
+   "en": "Pet Tag Jig for Ø 25 mm Round and Bone Tags for F1 Ultra · F2 Ultra · F2 Ultra UV Lasers"
+  },
+  "desc": {
+   "it": "Per chi incide medagliette per cani e gatti: una dima con 18 sedi tonde da 25 mm e 12 sedi a osso da 38 × 25 mm. Le medagliette restano ferme e allineate, così nome e telefono escono dritti su tutta la serie.\n\n## Caratteristiche\n- 18 sedi tonde Ø 25,6 mm e 12 sedi a osso 38,6 × 25,4 mm, profonde 1,4 mm.\n- Incavo per il dito accanto a ogni sede.\n- Tacche di centratura sui 4 lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm). Misura le tue medagliette: sono pensate per i formati più diffusi da 25 mm tonde e 38 × 25 mm a osso.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "For anyone engraving dog and cat ID tags: a jig with 18 round 25 mm pockets and 12 bone-shaped 38 × 25 mm pockets. Tags stay still and aligned, so name and phone come out straight across the batch.\n\n## Features\n- 18 round pockets Ø 25.6 mm and 12 bone pockets 38.6 × 25.4 mm, 1.4 mm deep.\n- Finger notch next to every pocket.\n- Centring notches on 4 sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area). Measure your tags: the jig fits the most common 25 mm round and 38 × 25 mm bone sizes.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 20.9,
+    "img": "img/145.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/145.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/145.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "230 × 230 × 3,2 mm"
+   ],
+   [
+    "Sedi tonde",
+    "18 × Ø 25,6 mm"
+   ],
+   [
+    "Sedi a osso",
+    "12 × 38,6 × 25,4 mm"
+   ],
+   [
+    "Profondità sedi",
+    "1,4 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso",
+    "119 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "30 medagliette per ogni incisione",
+   "Sedi tonde e a osso",
+   "Incavo per il dito",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/145.webp": {
+    "it": "Render 3D della dima nera con medagliette tonde dorate e argentate e medagliette a osso",
+    "en": "3D render of the black jig with gold and silver round tags and bone-shaped tags"
+   }
+  },
+  "seoTitolo": "Dima medagliette cane tonde e a osso per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY",
+  "seoDescrizione": "Dima per incidere medagliette per animali tonde Ø 25 mm e a osso 38×25 mm con xTool F1 Ultra · F2 Ultra · F2 Ultra UV. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima medagliette cane",
+   "pet tag jig",
+   "medagliette incise",
+   "medaglietta osso",
+   "dima laser medagliette",
+   "xtool f1 ultra",
+   "xtool f2 ultra",
+   "targhetta cane incisa",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 146,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-146",
+  "n": {
+   "it": "Dima Penne a V per 12 Penne e Matite Ø 7–14 mm – Laser F1 Ultra · F2 Ultra · F2 Ultra UV",
+   "en": "V-Groove Pen Jig for 12 Pens and Pencils Ø 7–14 mm – F1 Ultra · F2 Ultra · F2 Ultra UV Lasers"
+  },
+  "desc": {
+   "it": "12 scanalature a V tengono penne, matite e pennarelli da 7 a 14 mm di diametro: la penna si centra da sola nel solco e la battuta in testa allinea tutte le penne allo stesso punto di partenza. Ideale per penne in bambù, legno, metallo verniciato e plastica.\n\n## Caratteristiche\n- 12 solchi a V a 90°, larghi 14 mm e profondi 7 mm, ogni 17 mm.\n- Battuta di testa alta 6 mm: il testo parte sempre dalla stessa distanza dalla punta.\n- Tacche di centratura sui lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm). Le penne lunghe sporgono dalla piastra: conta solo la zona da incidere.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "12 V-grooves hold pens, pencils and markers from 7 to 14 mm across: each pen centres itself in the groove and the end stop lines every pen up at the same start point. Great for bamboo, wood, coated metal and plastic pens.\n\n## Features\n- 12 90° V-grooves, 14 mm wide and 7 mm deep, every 17 mm.\n- 6 mm end stop: the text always starts at the same distance from the tip.\n- Centring notches on the sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area). Long pens stick out of the plate: only the area to engrave matters.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 25.9,
+    "img": "img/146.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/146.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/146.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "230 × 230 × 14 mm (con battuta)"
+   ],
+   [
+    "Solchi",
+    "12 a V 90°, 14 × 7 mm, passo 17 mm"
+   ],
+   [
+    "Diametro penne",
+    "da 7 a 14 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso",
+    "174 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "12 penne per ogni incisione",
+   "Si centrano da sole nel solco a V",
+   "Battuta di testa per allineare il testo",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/146.webp": {
+    "it": "Render 3D della dima nera a solchi a V con penne blu e in bambù allineate",
+    "en": "3D render of the black V-groove jig with blue and bamboo pens lined up"
+   }
+  },
+  "seoTitolo": "Dima penne laser 12 posti per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY DESIGN",
+  "seoDescrizione": "Dima a V per incidere 12 penne e matite Ø 7-14 mm con xTool F1 Ultra · F2 Ultra · F2 Ultra UV: si centrano da sole. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima penne laser",
+   "pen jig",
+   "incisione penne",
+   "penne bambù incise",
+   "penne personalizzate",
+   "xtool f1 ultra jig",
+   "xtool f2 ultra",
+   "dima a v",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 147,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-147",
+  "n": {
+   "it": "Dima per 6 Biglietti da Visita 85 × 55 mm in Metallo e Legno – Laser F1 Ultra · F2 Ultra · F2 Ultra UV",
+   "en": "6-Card Jig for 85 × 55 mm Metal and Wood Business Cards – F1 Ultra · F2 Ultra · F2 Ultra UV Lasers"
+  },
+  "desc": {
+   "it": "Per incidere biglietti da visita in metallo, legno o PVC sei alla volta: le sedi tengono il biglietto fermo e in squadra, così il logo esce sempre centrato.\n\n## Caratteristiche\n- 6 sedi da 85,8 × 55,4 mm, profonde 0,9 mm: vanno bene i formati 85 × 55 mm e 85,6 × 54 mm (carta di credito).\n- Incavi laterali per prendere il biglietto con le dita.\n- Tacche di centratura sui 4 lati e angolo smussato di riferimento.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm).\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "To engrave metal, wood or PVC business cards six at a time: the pockets keep each card still and square, so the logo always comes out centred.\n\n## Features\n- 6 pockets of 85.8 × 55.4 mm, 0.9 mm deep: fits 85 × 55 mm and 85.6 × 54 mm (credit-card) sizes.\n- Side notches to lift the card with your fingers.\n- Centring notches on 4 sides and a chamfered reference corner.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area).\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 18.9,
+    "img": "img/147.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/147.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/147.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "230 × 230 × 2,4 mm"
+   ],
+   [
+    "Sedi",
+    "6 × 85,8 × 55,4 mm, profondità 0,9 mm"
+   ],
+   [
+    "Formati",
+    "85 × 55 mm · 85,6 × 54 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso",
+    "106 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "6 biglietti per ogni incisione",
+   "Formato europeo e carta di credito",
+   "Incavi per le dita",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/147.webp": {
+    "it": "Render 3D della dima nera con biglietti da visita in metallo inseriti nelle sedi",
+    "en": "3D render of the black jig with metal business cards in the pockets"
+   }
+  },
+  "seoTitolo": "Dima biglietti da visita in metallo per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY",
+  "seoDescrizione": "Dima per incidere 6 biglietti da visita 85×55 mm in metallo o legno con xTool F1 Ultra · F2 Ultra · F2 Ultra UV. Stampata in PLA o file STL.",
+  "keywords": [
+   "dima biglietti da visita",
+   "business card jig",
+   "biglietti da visita in metallo",
+   "biglietti incisi laser",
+   "xtool f1 ultra",
+   "xtool f2 ultra",
+   "jig laser",
+   "dima stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 148,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-148",
+  "n": {
+   "it": "Blocco a V Autocentrante per Oggetti Cilindrici Ø 10–70 mm – Laser F1 Ultra · F2 Ultra · F2 Ultra UV",
+   "en": "Self-Centring V-Block for Round Items Ø 10–70 mm – F1 Ultra · F2 Ultra · F2 Ultra UV Lasers"
+  },
+  "desc": {
+   "it": "Torce, manici di coltelli, chiavette, borracce piccole, tubi: appoggi l'oggetto nel solco a V e il suo asse cade sempre sulla linea centrale della dima. Niente spessori, niente nastro: la grafica esce dritta anche su pezzi tondi.\n\n## Caratteristiche\n- Solco a V a 90° largo 56 mm, profondo 28 mm, per diametri da 10 a 70 mm.\n- Secondo solco trasversale per oggetti corti e per incidere di testa.\n- Tacche di centratura a metà dei lati: allinei la dima con il mirino della macchina.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm). Controlla l'altezza dell'oggetto rispetto alla messa a fuoco della tua macchina.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "Torches, knife handles, USB sticks, small bottles, tubes: lay the item in the V-groove and its axis always falls on the jig's centre line. No shims, no tape: the artwork comes out straight even on round parts.\n\n## Features\n- 90° V-groove 56 mm wide, 28 mm deep, for diameters from 10 to 70 mm.\n- A second cross groove for short items and end engraving.\n- Centring notches mid-side: line the jig up with the machine crosshair.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area). Check the item height against your machine's focus range.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampato – F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 25.9,
+    "img": "img/148.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/148.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/148.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "220 × 110 × 30 mm"
+   ],
+   [
+    "Solco a V",
+    "90°, largo 56 mm, profondo 28 mm"
+   ],
+   [
+    "Diametri",
+    "da 10 a 70 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso",
+    "165 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Centra da solo gli oggetti tondi",
+   "Due solchi: lungo e trasversale",
+   "Nessuna vite né nastro",
+   "Stampato o in file STL"
+  ],
+  "altFoto": {
+   "img/148.webp": {
+    "it": "Render 3D del blocco a V nero con un cilindro appoggiato nel solco centrale",
+    "en": "3D render of the black V-block with a cylinder resting in the centre groove"
+   }
+  },
+  "seoTitolo": "Blocco a V autocentrante per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY DESIGN",
+  "seoDescrizione": "Blocco a V per centrare oggetti cilindrici Ø da 10 a 70 mm sotto il laser xTool F1 Ultra · F2 Ultra · F2 Ultra UV. Stampato in PLA o file STL.",
+  "keywords": [
+   "dima autocentrante",
+   "blocco a v",
+   "self centering jig",
+   "incisione oggetti cilindrici",
+   "centrare oggetti tondi laser",
+   "xtool f1 ultra",
+   "xtool f2 ultra",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 149,
+  "cat": "accessori-xtool",
+  "sub": 1,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-149",
+  "n": {
+   "it": "Organizer per Piani della Stampante UV O1 Omni – Porta-Piani e Vaschetta Accessori",
+   "en": "Bed Organiser for the O1 Omni UV Printer – Bed Stand and Accessory Tray"
+  },
+  "desc": {
+   "it": "I piani della Omni in piedi, in ordine e al riparo dai graffi, con gli accessori a portata di mano. Due pettini tengono in verticale il piano standard, il piano mini e un terzo piano; la vaschetta raccoglie spatole, clip, panni e flaconi.\n\n## Cosa c'è nel kit\n- 2 pettini porta-piani con 3 fessure da 9 mm.\n- 1 vaschetta accessori a 3 scomparti.\n\n## Misure\n- Pettine: 120 × 70 × 36 mm, fessure profonde 30 mm.\n- Vaschetta: 170 × 80 × 35 mm.\n\n## Compatibilità\nPiano standard 330 × 420 mm e piano mini 330 × 122 mm della xTool O1 Omni. Prima di ordinare misura lo spessore dei tuoi piani: le fessure sono larghe 9 mm.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "Keep the Omni beds upright, tidy and safe from scratches, with the accessories close at hand. Two combs hold the standard bed, the mini bed and a third bed upright; the tray collects squeegees, clips, cloths and bottles.\n\n## What is in the kit\n- 2 bed-stand combs with three 9 mm slots.\n- 1 accessory tray with 3 compartments.\n\n## Sizes\n- Comb: 120 × 70 × 36 mm, slots 30 mm deep.\n- Tray: 170 × 80 × 35 mm.\n\n## Compatibility\nStandard 330 × 420 mm and mini 330 × 122 mm beds of the xTool O1 Omni. Measure the thickness of your beds before ordering: the slots are 9 mm wide.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampato – kit completo",
+     "en": "Printed – full kit"
+    },
+    "price": 37.9,
+    "img": "img/149.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/149.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/149.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Pettine (×2)",
+    "120 × 70 × 36 mm, 3 fessure da 9 mm"
+   ],
+   [
+    "Vaschetta",
+    "170 × 80 × 35 mm, 3 scomparti"
+   ],
+   [
+    "Compatibilità",
+    "xTool O1 Omni, piano standard e mini"
+   ],
+   [
+    "Peso kit",
+    "248 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Piani in piedi e senza graffi",
+   "Vaschetta per spatole e clip",
+   "Tre fessure per tre piani",
+   "Stampato o in file STL"
+  ],
+  "altFoto": {
+   "img/149.webp": {
+    "it": "Render 3D dei due pettini neri che tengono in piedi i piani della stampante UV, con la vaschetta accessori davanti",
+    "en": "3D render of the two black combs holding the UV printer beds upright, with the accessory tray in front"
+   }
+  },
+  "seoTitolo": "Organizer piani per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Porta-piani e vaschetta accessori per la stampante UV xTool O1 Omni: piani in piedi e in ordine. Stampato in PLA o file STL.",
+  "keywords": [
+   "organizer xtool omni",
+   "porta piani stampante uv",
+   "xtool o1 accessori",
+   "accessori omni",
+   "organizer laboratorio",
+   "supporto piani",
+   "stampa uv",
+   "stl organizer",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 150,
+  "cat": "accessori-xtool",
+  "sub": 6,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-150",
+  "n": {
+   "it": "Supporti per Incidere Palline di Natale Ø 60, 65 e 80 mm – Set da 4 per Laser",
+   "en": "Christmas Bauble Holders for Laser Engraving Ø 60, 65 and 80 mm – Set of 4"
+  },
+  "desc": {
+   "it": "Per incidere nomi e date sulle palline di Natale: la pallina si appoggia nella sede conica e non rotola, con la parte da incidere in alto. Quattro supporti per lavorare in serie.\n\n## Cosa c'è nel set\n- 4 supporti della misura che scegli, con sede conica e 4 segni di allineamento a 90°.\n\n## Misure\n- Per palline Ø 60 mm: supporto Ø 37 × 12 mm.\n- Per palline Ø 65 mm: supporto Ø 40 × 12 mm.\n- Per palline Ø 80 mm: supporto Ø 50 × 12 mm.\n\n## Compatibilità\nTutti i laser e le stampanti UV con abbastanza spazio in altezza per la pallina: controlla l'altezza massima del pezzo nella tua macchina.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "To engrave names and dates on Christmas baubles: the bauble sits in the conical seat and does not roll, with the area to engrave on top. Four holders to work in batches.\n\n## What is in the set\n- 4 holders in the size you choose, with a conical seat and 4 alignment marks at 90°.\n\n## Sizes\n- For Ø 60 mm baubles: Ø 37 × 12 mm holder.\n- For Ø 65 mm baubles: Ø 40 × 12 mm holder.\n- For Ø 80 mm baubles: Ø 50 × 12 mm holder.\n\n## Compatibility\nAny laser or UV printer with enough height for the bauble: check the maximum part height of your machine.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Misura pallina",
+   "en": "Bauble size"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampati – 4 supporti Ø 60 mm",
+     "en": "Printed – 4 holders Ø 60 mm"
+    },
+    "price": 9.9,
+    "img": "img/150.webp"
+   },
+   {
+    "n": {
+     "it": "Stampati – 4 supporti Ø 65 mm",
+     "en": "Printed – 4 holders Ø 65 mm"
+    },
+    "price": 9.9,
+    "img": "img/150.webp"
+   },
+   {
+    "n": {
+     "it": "Stampati – 4 supporti Ø 80 mm",
+     "en": "Printed – 4 holders Ø 80 mm"
+    },
+    "price": 10.9,
+    "img": "img/150.webp"
+   },
+   {
+    "n": {
+     "it": "File STL – tutte e 3 le misure",
+     "en": "STL file – all 3 sizes"
+    },
+    "price": 3.9,
+    "img": "img/150.webp"
+   }
+  ],
+  "price": 3.9,
+  "img": "img/150.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Supporto Ø 60",
+    "Ø 37,2 × 12 mm"
+   ],
+   [
+    "Supporto Ø 65",
+    "Ø 40,3 × 12 mm"
+   ],
+   [
+    "Supporto Ø 80",
+    "Ø 49,6 × 12 mm"
+   ],
+   [
+    "Pezzi",
+    "4 per set"
+   ],
+   [
+    "Compatibilità",
+    "Laser e stampanti UV con spazio in altezza per la pallina"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "La pallina non rotola",
+   "Set da 4 per lavorare in serie",
+   "Tre misure: 60, 65 e 80 mm",
+   "Stampati o in file STL"
+  ],
+  "altFoto": {
+   "img/150.webp": {
+    "it": "Render 3D di due palline di Natale, rossa e dorata, appoggiate sui supporti neri, con un terzo supporto vuoto",
+    "en": "3D render of a red and a gold Christmas bauble on black holders, with a third empty holder"
+   }
+  },
+  "seoTitolo": "Supporti per incidere palline di Natale | INGLY DESIGN",
+  "seoDescrizione": "Supporti per incidere al laser palline di Natale Ø 60, 65 e 80 mm: non rotolano. Set da 4 stampato in PLA o file STL.",
+  "keywords": [
+   "palline di natale personalizzate",
+   "incisione palline natale",
+   "christmas ornament jig",
+   "supporto palline laser",
+   "pallina natale incisa",
+   "dima natale",
+   "jig laser",
+   "stl natale"
+  ]
+ },
+ {
+  "id": 151,
+  "cat": "accessori-xtool",
+  "sub": 6,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-151",
+  "n": {
+   "it": "Kit Fermi per Piano a Nido d'Ape del Laser – 12 Perni in 3 Misure + Squadra 100 mm",
+   "en": "Honeycomb Laser Bed Pin Kit – 12 Pins in 3 Sizes + 100 mm Square"
+  },
+  "desc": {
+   "it": "Fermi da infilare nelle celle del piano a nido d'ape: bloccano compensato, acrilico e cartone prima del taglio e tengono il foglio piatto. La squadra a L da 100 mm fa da battuta per mettere i pezzi sempre nello stesso punto.\n\n## Cosa c'è nel kit\n- 12 perni: 4 con gambo da 4 mm, 4 da 5 mm, 4 da 6 mm, con testa Ø 12 mm.\n- 1 squadra a L 100 × 100 mm, alta 6 mm.\n\n## Come scegliere\nLe celle dei piani a nido d'ape cambiano da marca a marca: per questo nel kit ci sono tre misure di gambo, leggermente conico. Prova quale entra con una leggera pressione nel tuo piano.\n\n## Compatibilità\nLaser con piano a nido d'ape, per esempio xTool P3 e X1 e molti laser a diodo e CO₂.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "Pins that push into the cells of a honeycomb bed: they hold plywood, acrylic and card in place before cutting and keep the sheet flat. The 100 mm L-square works as a stop to place parts in the same spot every time.\n\n## What is in the kit\n- 12 pins: 4 with a 4 mm shank, 4 with 5 mm, 4 with 6 mm, all with a Ø 12 mm head.\n- 1 L-square 100 × 100 mm, 6 mm high.\n\n## How to choose\nHoneycomb cells differ between brands, so the kit has three slightly tapered shank sizes. Try which one fits your bed with light pressure.\n\n## Compatibility\nLasers with a honeycomb bed, for example xTool P3 and X1 and many diode and CO₂ lasers.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampato – 12 perni + squadra",
+     "en": "Printed – 12 pins + square"
+    },
+    "price": 13.9,
+    "img": "img/151.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 3.9,
+    "img": "img/151.webp"
+   }
+  ],
+  "price": 3.9,
+  "img": "img/151.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Perni",
+    "12: gambo 4, 5 e 6 mm (4 per misura), lungo 10 mm, testa Ø 12 × 3 mm"
+   ],
+   [
+    "Squadra",
+    "100 × 100 × 6 mm, braccio largo 10 mm"
+   ],
+   [
+    "Compatibilità",
+    "Piani a nido d'ape: xTool P3, X1 e molti laser a diodo e CO₂"
+   ],
+   [
+    "Peso kit",
+    "13 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Tre misure di gambo nel kit",
+   "Fogli piatti e fermi durante il taglio",
+   "Squadra di battuta inclusa",
+   "Stampato o in file STL"
+  ],
+  "altFoto": {
+   "img/151.webp": {
+    "it": "Render 3D della squadra arancione e dei perni neri sul piano del laser, con un pezzo di legno in battuta",
+    "en": "3D render of the orange square and black pins on the laser bed, with a wooden part against the stop"
+   }
+  },
+  "seoTitolo": "Fermi per piano a nido d'ape laser + squadra | INGLY DESIGN",
+  "seoDescrizione": "Kit di 12 fermi in 3 misure e squadra 100 mm per piani laser a nido d'ape (xTool P3, X1 e altri). Stampato in PLA o file STL.",
+  "keywords": [
+   "fermi nido d'ape",
+   "honeycomb pins",
+   "perni piano laser",
+   "accessori laser",
+   "xtool p3 accessori",
+   "xtool x1 accessori",
+   "squadra laser",
+   "fissaggio fogli laser",
+   "stl laser"
+  ]
+ },
+ {
+  "id": 152,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": true,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-17",
+  "sku": "ING-3D-152",
+  "n": {
+   "it": "Organizer Attrezzi da Banco per Stampante 3D – 6 Scomparti per Spatola, Pinze e Colla",
+   "en": "Desk Tool Organiser for 3D Printers – 6 Compartments for Scraper, Pliers and Glue"
+  },
+  "desc": {
+   "it": "Tutto quello che serve accanto alla stampante 3D in un solo posto: spatola, pinze, pinzette, cutter, colla stick e pennarelli. Gli scomparti alti dietro tengono gli attrezzi lunghi in piedi, quelli bassi davanti si svuotano con una mano.\n\n## Scomparti\n- Dietro (alti 80 mm): 4 scomparti per colla stick, cutter, pennarelli e spatola.\n- Davanti (alti 45 mm): 2 scomparti per pinze e pinzette, aghi e chiavi a brugola.\n\n## Compatibilità\nUniversale: sta sul banco accanto a qualsiasi stampante 3D, laser o stampante UV.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "Everything you need next to the 3D printer in one place: scraper, pliers, tweezers, cutter, glue stick and markers. The tall back compartments keep long tools upright; the low front ones empty with one hand.\n\n## Compartments\n- Back (80 mm tall): 4 compartments for glue stick, cutter, markers and scraper.\n- Front (45 mm tall): 2 compartments for pliers and tweezers, needles and hex keys.\n\n## Compatibility\nUniversal: it sits on the bench next to any 3D printer, laser or UV printer.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampato",
+     "en": "Printed"
+    },
+    "price": 26.9,
+    "img": "img/152.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/152.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/152.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Ingombro",
+    "180 × 100 × 80 mm"
+   ],
+   [
+    "Scomparti",
+    "6 (4 alti 80 mm + 2 bassi 45 mm)"
+   ],
+   [
+    "Pareti",
+    "2,4 mm"
+   ],
+   [
+    "Peso",
+    "182 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "6 scomparti su due altezze",
+   "Attrezzi lunghi sempre in piedi",
+   "Universale per ogni laboratorio",
+   "Stampato o in file STL"
+  ],
+  "altFoto": {
+   "img/152.webp": {
+    "it": "Render 3D dell'organizer nero a sei scomparti con colla, pennarelli, pinze e spatola",
+    "en": "3D render of the black six-compartment organiser with glue, markers, pliers and scraper"
+   }
+  },
+  "seoTitolo": "Organizer attrezzi per stampante 3D | INGLY DESIGN",
+  "seoDescrizione": "Organizer da banco a 6 scomparti per spatola, pinze, colla e cutter accanto alla stampante 3D. Stampato in PLA o file STL.",
+  "keywords": [
+   "organizer stampante 3d",
+   "porta attrezzi stampa 3d",
+   "organizer banco",
+   "accessori stampante 3d",
+   "organizer laboratorio",
+   "bambu lab accessori",
+   "stl organizer",
+   "porta spatola"
+  ]
  }
 ]

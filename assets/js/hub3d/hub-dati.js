@@ -383,10 +383,11 @@ export function foglioProduzione(catalogo){
 export const CAT_XTOOL = 'accessori-xtool';
 const SUB_XTOOL = [
   ['omni-o1'],                                         // 1 O1 Omni (stampa UV)
-  ['f1', 'f1-ultra', 'f2', 'f2-ultra', 'f2-ultra-uv'], // 2 Serie F
-  ['p3', 'p2s', 'p2'],                                 // 3 P3
-  ['x1'],                                              // 4 X1
-];                                                     // 5 altre macchine xTool
+  ['f1', 'f2'],                                        // 2 F1 · F1 Lite · F2 (115 × 115)
+  ['f1-ultra', 'f2-ultra', 'f2-ultra-uv'],             // 3 F1 Ultra · F2 Ultra · F2 Ultra UV (220 × 220)
+  ['p3', 'p2s', 'p2'],                                 // 4 P3
+  ['x1'],                                              // 5 X1
+];                                                     // 6 universali e altre macchine
 export const NOTA_COMPAT = {
   it: 'Accessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.',
   en: 'Compatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.',
@@ -405,7 +406,7 @@ export function categoriaSito(p, CATS = []){
   const xt = (p.compatibilita || []).filter(id => id !== 'universale');
   if (xt.length && cat(CAT_XTOOL)) {
     const i = SUB_XTOOL.findIndex(g => xt.some(id => g.includes(id)));
-    return { cat: CAT_XTOOL, sub: Math.min(i < 0 ? 5 : i + 1, cat(CAT_XTOOL).sub.length || 1) };
+    return { cat: CAT_XTOOL, sub: Math.min(i < 0 ? SUB_XTOOL.length + 1 : i + 1, cat(CAT_XTOOL).sub.length || 1) };
   }
   const s3 = cat('stampa-3d');
   const i = s3 ? s3.sub.findIndex(s => s && s.it === 'Organizer e laboratorio') : -1;

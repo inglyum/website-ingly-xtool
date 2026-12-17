@@ -33,6 +33,7 @@ const suRichiesta = () => PR.etichetta(CONFIG, L);
 /* materiale sempre risolvibile: MAT_ART[mat] mancante faceva crollare l'intero sito */
 const matArt = m => MAT_ART[m] || MAT_ART[Object.keys(MAT_ART)[0]] || { bg:'#3a2f26,#6b543e' };
 import { go, BASE } from './navigation.js';
+import { CAT_MX, schedeMacchine, htmlMacchine } from './macchine-xtool.js';
 
 /* ---- stato ---- */
 export const F={cat:new Set(),mat:new Set(),sub:new Set(),coll:''};
@@ -518,6 +519,8 @@ export function renderAttivi(){
 }
 /* una sola categoria alla volta, dalla riga in alto (senza cambiare pagina) */
 export function soloCat(id){F.cat.clear();F.sub.clear();if(id)F.cat.add(id);renderChips();renderShop()}
+/* scheda «Trova la tua macchina»: categoria + sottocategorie di quella macchina */
+export function macchinaXtool(subs){F.cat.clear();F.sub.clear();F.mat.clear();F.cat.add(CAT_MX);String(subs||'').split(',').map(Number).filter(i=>i>0).forEach(i=>F.sub.add(i));renderChips();renderShop();const g=$('shopGrid');if(g&&g.scrollIntoView)g.scrollIntoView({block:'start',behavior:'smooth'})}
 export function togliFiltro(k,v){
   if(k==='q'&&$('q')) $('q').value='';
   else if(k==='cat') F.cat.delete(v);
@@ -656,6 +659,22 @@ function renderCatalogoAgg(){
 }
 /* Catalogo in vetrina: prodotti visibili, nessun ordine online. Una riga in
    cima allo shop lo dice chiaro e porta al preventivo o a WhatsApp. */
+/* «Trova la tua macchina»: in cima ai risultati quando lo Shop mostra solo
+   la categoria «Accessori per xTool» (vedi macchine-xtool.js). Il contenitore
+   nasce qui, così non serve toccare le pagine statiche. */
+function renderMacchine(){
+  let box=$('shopMx');
+  const solo=F.cat.size===1&&F.cat.has(CAT_MX)&&!F.coll&&!F.mat.size&&!((($('q')&&$('q').value)||'').trim());
+  const html=solo?htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub]}):'';
+  if(!html){ if(box) box.hidden=true; return }
+  if(!box){
+    const ref=$('shopCollBanner'); if(!ref) return;
+    box=document.createElement('div'); box.id='shopMx'; box.className='shop-mx';
+    ref.insertAdjacentElement('afterend',box);
+  }
+  box.hidden=false; box.innerHTML=html;
+}
+
 function renderAvvisoVetrina(){
   const pg=$('page-shop'); if(!pg) return;
   const on=!!(window.INGLY.CATALOGO&&window.INGLY.CATALOGO.vetrina);
@@ -675,6 +694,7 @@ export function renderShop(){
   if(renderCatalogoAgg()) return;
   renderAvvisoVetrina();
   renderOccasioni();
+  renderMacchine();
   let res=filterProducts();
   /* 2026-12-16 — VETRINA AUTOMATICA: con l'ordine «In evidenza» lo Shop mette
      davanti i fissati dal pannello, poi stagione, novità e tendenze

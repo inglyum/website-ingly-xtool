@@ -81,5 +81,30 @@ t(/rel="noopener noreferrer"/.test(PN) && /H\.urlSicuro\(x\.url\)/.test(PN), 'li
 const PNcodice = PN.replace(/\/\*[\s\S]*?\*\//g, '');
 t(/Acquisto non disponibile/.test(PN) && !/checkout|stripe|wa\.me/i.test(PNcodice), 'anteprima shop senza checkout (nessun pagamento, carrello o WhatsApp nel codice)');
 
+console.log('\n=== Dalla scheda allo Shop (prodotto nascosto) ===');
+{
+  const CATS = JSON.parse(R('data/categories.json')), PS = JSON.parse(R('data/products.json'));
+  const sch = (extra = {}) => H.normalizza(Object.assign({ sku: 'T-SITO', name: 'Dima di prova', machine: 'F2', grams: 36, p2: 2.1,
+    source_url: 'https://makerworld.com/en/models/1', license: 'BY-SA', rights: 'Autorizzata' }, extra));
+  const a = H.perSito(sch(), { P: PS, CATS, oggi: '2026-12-17' });
+  t(a.ok && a.prodotto.hidden === true && a.prodotto.hub3d === 'T-SITO' && a.prodotto.id === Math.max(...PS.map(p => p.id)) + 1, 'crea un prodotto NASCOSTO, con id nuovo e legato alla scheda');
+  t(a.ok && a.prodotto.cat === 'accessori-xtool' && a.prodotto.sub === 2, 'una dima per F2 va in «Accessori per xTool» › Serie F (sub da 1)');
+  t(a.ok && a.prodotto.price > 0 && a.prodotto.price >= a.prezzo.valore && /\.90$/.test(a.prodotto.price.toFixed(2)), 'prezzo mai sotto il calcolo, arrotondato a ,90');
+  t(a.ok && a.prodotto.desc.it.includes(H.NOTA_COMPAT.it) && a.prodotto.mat === 'PLA', 'nota «accessorio compatibile, non originale» e materiale valido');
+  const o = H.perSito(sch({ machine: 'O1 Omni' }), { P: PS, CATS });
+  t(o.ok && o.prodotto.sub === 1, 'O1 Omni → sottocategoria 1');
+  const u = H.perSito(sch({ machine: 'universale' }), { P: PS, CATS });
+  const s3 = CATS.find(c => c.id === 'stampa-3d');
+  t(u.ok && u.prodotto.cat === 'stampa-3d' && s3.sub[u.prodotto.sub - 1].it === 'Organizer e laboratorio' && !u.prodotto.desc.it.includes(H.NOTA_COMPAT.it), 'un universale va in Stampa 3D › Organizer e laboratorio, senza nota xTool');
+  const v = H.perSito(sch({ rights: 'Vietata' }), { P: PS, CATS });
+  t(!v.ok && /licenza/i.test(v.motivo), 'licenza che vieta la vendita: nessun prodotto');
+  const d = H.perSito(sch(), { P: PS.concat([{ id: 999, hub3d: 'T-SITO' }]), CATS });
+  t(!d.ok && d.esistente === 999, 'una scheda già nel sito non crea doppioni');
+  const n = H.perSito(sch({ grams: null, p2: null }), { P: PS, CATS });
+  t(!n.ok && /prezzo/i.test(n.motivo), 'senza tempi, grammi o prezzo manuale non si crea (un dato mancante non vale zero)');
+  t(PS.filter(p => p.hub3d).every(p => CATS.some(c => c.id === p.cat)), 'i prodotti già creati dalle schede hanno una categoria esistente');
+  t(/function mettiNelSito/.test(PN) && /s\.P\.push\(r\.prodotto\)/.test(PN) && /markDirty/.test(PN) && /editProd/.test(PN) && /confirm\(/.test(PN), 'il pannello aggiunge alla bozza con conferma e apre l\'editor prodotto per le foto');
+}
+
 console.log(`\n=========== PRODOTTI 3D: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

@@ -3,7 +3,9 @@
    Base funzionale: prototipo V5.1, integrato nel pannello originale.
    - I dati restano nel browser (IndexedDB) e nei backup esportati: NON
      finiscono nel repository pubblico né nel sito.
-   - Nessuna pubblicazione: esportazioni = bozze; checkout assente.
+   - Nessuna pubblicazione diretta: esportazioni = bozze; checkout assente.
+     «Metti nel sito» copia UNA scheda scelta nel catalogo del sito come
+     prodotto nascosto (bozza dell'Admin): va online solo con «Pubblica».
    - Smart Quoter: costi e prezzi suggeriti con parametri modificabili;
      esportazione nel formato catalogo di INGLY OS (Smart Quoter).
    Usa del pannello: modal, closeModal, toast (funzioni globali).
@@ -167,7 +169,7 @@ function editor(sku){
    ${area('h3note', 'Note', p.note)}
    <label class="h3-f"><span><input type="checkbox" id="h3appr" ${p.approvato ? 'checked' : ''} ${H.blocchi(Object.assign({}, p, { approvato: true })).length ? 'disabled' : ''}> Approvo la scheda (possibile solo senza altri blocchi)</span></label>
    <div id="h3err" class="h3-err" hidden></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" id="h3salva">✔ Salva bozza</button>${orig ? '<button type="button" class="btn" id="h3dup">⧉ Duplica</button><button type="button" class="btn err" id="h3arch">Archivia (non cancella)</button>' : ''}<button type="button" class="btn" id="h3chiudi">Chiudi</button></div>`);
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" id="h3salva">✔ Salva bozza</button>${orig ? sitoBottone(orig) : ''}${orig ? '<button type="button" class="btn" id="h3dup">⧉ Duplica</button><button type="button" class="btn err" id="h3arch">Archivia (non cancella)</button>' : ''}<button type="button" class="btn" id="h3chiudi">Chiudi</button></div>`);
   let fotoP = p.fotoProprie.slice();
   const disegnaFoto = () => { $('h3fotolista').innerHTML = fotoP.map((s, i) => `<figure><img src="${esc(s)}" alt="Foto ${i + 1}"><button type="button" class="btn sm err" data-h3fx="${i}" aria-label="Togli foto ${i + 1}">✕</button></figure>`).join(''); $('h3fotolista').querySelectorAll('[data-h3fx]').forEach(b => b.onclick = () => { fotoP.splice(+b.dataset.h3fx, 1); disegnaFoto(); aggiorna(); }); };
   const n = id => { const v = $(id).value; return v === '' ? null : Number(v); };
@@ -225,7 +227,30 @@ function editor(sku){
   if ($('h3dup')) $('h3dup').onclick = async () => { const q = H.normalizza(Object.assign(leggiForm(), { sku: p.sku + '-COPIA', idFonte: '', approvato: false, stato: 'ricerca' })); q.fonte.url = null; STATO.catalogo.push(q); await salva('Duplicata ' + p.sku); g.closeModal(); editor(q.sku); };
   if ($('h3arch')) $('h3arch').onclick = async () => { if (!confirm('Archiviare «' + p.titolo.it + '»? Resta nei backup e si può ripristinare.')) return; orig.archiviato = true; orig.stato = 'ricerca'; await salva('Archiviata ' + p.sku); g.closeModal(); render(); };
   $('h3chiudi').onclick = () => g.closeModal();
+  if ($('h3sito')) $('h3sito').onclick = () => mettiNelSito(leggiForm());
   disegnaFoto(); aggiorna();
+}
+/* ---------- dalla scheda allo Shop ----------
+   Crea il prodotto NASCOSTO nella bozza del sito (S.P dell'Admin) e apre
+   l'editor prodotto per le foto. Va online solo con «Pubblica» (validaBozza). */
+function sito(){ try { return (typeof S !== 'undefined' && S && Array.isArray(S.P) && Array.isArray(S.CATS)) ? S : null; } catch (_) { return null; } }
+function sitoBottone(p){
+  const s = sito(); if (!s) return '';
+  const e = H.nelSito(p, s.P);
+  if (e) return `<button type="button" class="btn" id="h3sito" title="Apri il prodotto nel catalogo del sito">🛒 Nel sito: #${esc(e.id)}${e.hidden ? ' (nascosto)' : ''}</button>`;
+  return `<button type="button" class="btn" id="h3sito" title="Crea il prodotto nascosto nel catalogo del sito">🛒 Metti nel sito</button>`;
+}
+function mettiNelSito(q){
+  const s = sito(); if (!s) { avviso('Catalogo del sito non disponibile in questa pagina'); return; }
+  const apri = id => { g.closeModal(); if (typeof g.editProd === 'function') g.editProd(id); };
+  const r = H.perSito(q, { P: s.P, CATS: s.CATS, par: STATO.parametri });
+  if (!r.ok) { if (r.esistente) apri(r.esistente); else avviso(r.motivo); return; }
+  const c = s.CATS.find(x => x.id === r.prodotto.cat), sub = c && c.sub[r.prodotto.sub - 1];
+  if (!confirm('Creo il prodotto #' + r.prodotto.id + ' nel catalogo del sito, NASCOSTO:\n\n«' + r.prodotto.n.it + '»\nCategoria: ' + (c ? c.n.it : r.prodotto.cat) + (sub ? ' › ' + sub.it : '') + '\nPrezzo: ' + euro(r.prodotto.price) + (r.prezzo && r.prezzo.tipo === 'stima' ? ' (stima: da confermare)' : '') + '\n\nPoi carichi le foto e lo rendi visibile; va online solo con «Pubblica».')) return;
+  s.P.push(r.prodotto);
+  try { g.markDirty(); } catch (_) {}
+  avviso('Prodotto #' + r.prodotto.id + ' creato (nascosto, in bozza): carica le foto');
+  apri(r.prodotto.id);
 }
 /* foto: ridotte a 1600 px in WebP, mai originali enormi nel browser */
 function riduci(file){

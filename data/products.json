@@ -4700,8 +4700,8 @@
  },
  {
   "id": 130,
-  "cat": "stampa-3d",
-  "sub": 7,
+  "cat": "accessori-xtool",
+  "sub": 1,
   "mat": "PLA",
   "icon": "🧩",
   "rev": 0,
@@ -4805,12 +4805,13 @@
    "piano stampa uv",
    "squadra dima",
    "accessori xtool"
-  ]
+  ],
+  "hub3d": "ID-XT-122"
  },
  {
   "id": 131,
-  "cat": "stampa-3d",
-  "sub": 7,
+  "cat": "accessori-xtool",
+  "sub": 1,
   "mat": "PLA",
   "icon": "💳",
   "rev": 0,
@@ -4935,12 +4936,13 @@
    "stampa uv in serie",
    "accessori omni",
    "accessori xtool"
-  ]
+  ],
+  "hub3d": "ID-XT-123"
  },
  {
   "id": 132,
-  "cat": "stampa-3d",
-  "sub": 7,
+  "cat": "accessori-xtool",
+  "sub": 1,
   "mat": "PLA",
   "icon": "⛳",
   "rev": 0,
@@ -5006,12 +5008,13 @@
    "stampa uv",
    "dima stampa uv",
    "gadget golf"
-  ]
+  ],
+  "hub3d": "ID-XT-010"
  },
  {
   "id": 133,
-  "cat": "stampa-3d",
-  "sub": 7,
+  "cat": "accessori-xtool",
+  "sub": 2,
   "mat": "PLA",
   "icon": "🔩",
   "rev": 0,
@@ -5081,12 +5084,13 @@
    "fiber laser jig",
    "laser accessories",
    "laboratorio laser"
-  ]
+  ],
+  "hub3d": "ID-XT-121"
  },
  {
   "id": 134,
-  "cat": "stampa-3d",
-  "sub": 7,
+  "cat": "accessori-xtool",
+  "sub": 3,
   "mat": "PLA",
   "icon": "🧰",
   "rev": 0,
@@ -5147,12 +5151,13 @@
    "laboratorio laser",
    "accessori laser",
    "organizer officina"
-  ]
+  ],
+  "hub3d": "ID-XT-101"
  },
  {
   "id": 135,
   "cat": "stampa-3d",
-  "sub": 8,
+  "sub": 7,
   "mat": "PLA",
   "icon": "🧵",
   "rev": 0,
@@ -5213,12 +5218,13 @@
    "bambu lab",
    "stampante 3d",
    "filamento 3d"
-  ]
+  ],
+  "hub3d": "ID-UN-004"
  },
  {
   "id": 136,
   "cat": "stampa-3d",
-  "sub": 8,
+  "sub": 7,
   "mat": "PLA",
   "icon": "📱",
   "rev": 0,
@@ -5283,12 +5289,13 @@
    "regalo ufficio",
    "stampa 3d",
    "design minimal"
-  ]
+  ],
+  "hub3d": "ID-UN-005"
  },
  {
   "id": 137,
   "cat": "stampa-3d",
-  "sub": 8,
+  "sub": 7,
   "mat": "PLA",
   "icon": "🪛",
   "rev": 0,
@@ -5349,12 +5356,13 @@
    "workshop organizer",
    "stampa 3d",
    "garage organizer"
-  ]
+  ],
+  "hub3d": "ID-UN-111"
  },
  {
   "id": 138,
   "cat": "stampa-3d",
-  "sub": 8,
+  "sub": 7,
   "mat": "PLA",
   "icon": "🗃️",
   "rev": 0,
@@ -5415,6 +5423,7 @@
    "workshop organizer",
    "stampa 3d",
    "organizer ufficio"
-  ]
+  ],
+  "hub3d": "ID-UN-102"
  }
 ]

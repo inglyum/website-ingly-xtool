@@ -454,10 +454,6 @@
         "en": "Miniatures and mascots"
       },
       {
-        "it": "Dime e accessori per laser e UV",
-        "en": "Jigs and accessories for laser and UV"
-      },
-      {
         "it": "Organizer e laboratorio",
         "en": "Organisers and workshop"
       }
@@ -474,6 +470,58 @@
     "imageMeta": {
       "width": 1200,
       "height": 800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "objectFit": "cover"
+    }
+  },
+  {
+    "id": "accessori-xtool",
+    "ic": "🧩",
+    "n": {
+      "it": "Accessori per xTool",
+      "en": "Accessories for xTool"
+    },
+    "s": {
+      "it": "Dime, supporti e organizer stampati in 3D per le tue macchine",
+      "en": "3D-printed jigs, holders and organisers for your machines"
+    },
+    "sub": [
+      {
+        "it": "O1 Omni (stampa UV)",
+        "en": "O1 Omni (UV printing)"
+      },
+      {
+        "it": "Serie F (F1, F2)",
+        "en": "F series (F1, F2)"
+      },
+      {
+        "it": "P3",
+        "en": "P3"
+      },
+      {
+        "it": "X1",
+        "en": "X1"
+      },
+      {
+        "it": "Altre macchine xTool",
+        "en": "Other xTool machines"
+      }
+    ],
+    "icon": "3d",
+    "img": "img/cat-accessori-xtool.webp",
+    "big": "",
+    "bg": "linear-gradient(150deg,#ecebe7,#d9dbe0)",
+    "assetKind": "ingly-original",
+    "isDemo": false,
+    "replaceable": true,
+    "altIT": "Render 3D della dima modulare a griglia INGLY DESIGN sul piano di una stampante UV, con squadra, fermi e pioli arancioni",
+    "altEN": "3D render of the INGLY DESIGN modular grid jig on a UV printer bed, with orange square, stops and pegs",
+    "imageMeta": {
+      "width": 1200,
+      "height": 927,
       "focalPoint": {
         "x": 0.5,
         "y": 0.5

@@ -103,10 +103,13 @@ export function normalizza(r = {}){
   const g = (...k) => { for (const x of k) if (presente(r[x])) return r[x]; return null; };
   const compTesto = testo(g('compatibilitaTesto', 'machine', 'Macchina', 'macchina'));
   const comp = Array.isArray(r.compatibilita) && r.compatibilita.length ? { ids: r.compatibilita.filter(id => MACCHINE.some(m => m.id === id)), ignote: [], escluse: [] } : compatibilita(compTesto);
-  const fonteUrl = testo(g('fonteUrl', 'source', 'Fonte / ricerca', 'fonte'));
+  const p = (o, k) => (o && typeof o === 'object' ? o[k] : null);
+  /* fonte.url / fonte.autore: formato attuale (oggetto «fonte»); source/author: formati
+     vecchi. Bug fino al 2026-12-17: si leggevano solo i vecchi, e ogni scheda
+     salvata o importata perdeva link e autore. */
+  const fonteUrl = testo(p(r.fonte, 'url') ?? g('fonteUrl', 'source', 'Fonte / ricerca') ?? (typeof r.fonte === 'string' ? r.fonte : null));
   const prov = testo(g('provenienza', 'kind', 'Tipo dato'));
   const cat = testo(g('categoria', 'category')) || (comp.ids.length === 1 && comp.ids[0] === 'universale' ? 'Universali' : 'xTool');
-  const p = (o, k) => (o && typeof o === 'object' ? o[k] : null);
   const out = {
     sku: testo(g('sku', 'SKU')),
     idFonte: testo(r.idFonte) || idFonte(fonteUrl),
@@ -129,7 +132,7 @@ export function normalizza(r = {}){
     fonte: {
       url: urlSicuro(fonteUrl) || null,
       piattaforma: piattaforma(fonteUrl),
-      autore: testo(g('autore', 'author', 'Autore')) || null,
+      autore: testo(p(r.fonte, 'autore') ?? g('autore', 'author', 'Autore')) || null,
       download: numero(p(r.fonte, 'download') ?? g('downloads', 'Download')),
       licenza: testo(p(r.fonte, 'licenza') ?? g('license', 'Licenza')) || null,
       verificatoIl: testo(p(r.fonte, 'verificatoIl')) || null,
@@ -304,7 +307,18 @@ export function unisci(esistenti = [], nuovi = []){
     if (p.idFonte && fonti.has(p.idFonte)) { scartati.push({ motivo: 'Stesso modello sorgente: ' + p.idFonte, r }); continue; }
     skus.add(p.sku); if (p.idFonte) fonti.add(p.idFonte); out.push(p); aggiunti.push(p.sku);
   }
-  return { catalogo: out, aggiunti, scartati };
+  /* Completa le schede già presenti: SOLO i dati della fonte che mancano (link,
+     autore, piattaforma), mai sovrascrivere quello che il titolare ha scritto. */
+  const completati = [];
+  for (const r of nuovi) {
+    const n = normalizza(r), e = out.find(x => x.sku === n.sku && !aggiunti.includes(x.sku));
+    if (!e || !n.fonte.url) continue;
+    let fatto = false;
+    for (const k of ['url', 'autore', 'piattaforma']) if (!presente(e.fonte[k]) && presente(n.fonte[k])) { e.fonte[k] = n.fonte[k]; fatto = true; }
+    if (!e.idFonte && n.idFonte && !out.some(x => x !== e && x.idFonte === n.idFonte)) { e.idFonte = n.idFonte; fatto = true; }
+    if (fatto) completati.push(e.sku);
+  }
+  return { catalogo: out, aggiunti, scartati, completati };
 }
 /** Un prodotto resta se è compatibile con almeno una macchina ammessa (o universale). */
 export const ammesso = p => p.compatibilita.length > 0;
@@ -360,4 +374,79 @@ export function bozze(catalogo, canale, par){
 export function foglioProduzione(catalogo){
   const r = catalogo.map(p => ({ SKU: p.sku, Prodotto: p.titolo.it, Materiale: p.materiale, 'Ore P2S': p.produzione.p2s.ore, 'Grammi P2S': p.produzione.p2s.grammi, 'Piatti P2S': p.produzione.p2s.piatti, 'Ore A1': p.produzione.a1.ore, 'Grammi A1': p.produzione.a1.grammi, 'Minuti lavoro': p.produzione.minutiLavoro, 'Slicing verificato': p.produzione.slicingVerificato ? 'sì' : 'no', Prototipo: p.qc.prototipo }));
   return csv(r, Object.keys(r[0] || { SKU: 1 }));
+}
+
+/* ---------- dalla scheda allo Shop (2026-12-17) ----------
+   Il pannello crea il prodotto NASCOSTO nella bozza del sito: le foto si
+   caricano poi dall'editor prodotto e si pubblica con il solito «Pubblica»
+   (validaBozza). Qui solo dati: nessun DOM, nessuna scrittura. */
+export const CAT_XTOOL = 'accessori-xtool';
+const SUB_XTOOL = [
+  ['omni-o1'],                                         // 1 O1 Omni (stampa UV)
+  ['f1', 'f1-ultra', 'f2', 'f2-ultra', 'f2-ultra-uv'], // 2 Serie F
+  ['p3', 'p2s', 'p2'],                                 // 3 P3
+  ['x1'],                                              // 4 X1
+];                                                     // 5 altre macchine xTool
+export const NOTA_COMPAT = {
+  it: 'Accessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.',
+  en: 'Compatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.',
+};
+const SU_ORDINAZIONE = {
+  it: '## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo pezzo per pezzo prima della spedizione. Per più pezzi o per un colore diverso chiedici il preventivo.',
+  en: '## Made to order\nWe print it after you order and check every part before shipping. For several pieces or a different colour, ask us for a quote.',
+};
+/** La licenza permette di vendere il pezzo stampato? (progetto originale o vendita autorizzata) */
+export const vendibile = p => !!p && (p.provenienza === 'Progetto originale' || (p.fonte && p.fonte.venditaFisica === 'Autorizzata'));
+/** Il prodotto del sito già creato da questa scheda (campo `hub3d` = SKU della scheda). */
+export const nelSito = (p, P = []) => (P || []).find(x => x && p && x.hub3d === p.sku) || null;
+/** Categoria e sottocategoria (1..n, regola 3) del sito per una scheda. */
+export function categoriaSito(p, CATS = []){
+  const cat = id => (CATS || []).find(c => c && c.id === id);
+  const xt = (p.compatibilita || []).filter(id => id !== 'universale');
+  if (xt.length && cat(CAT_XTOOL)) {
+    const i = SUB_XTOOL.findIndex(g => xt.some(id => g.includes(id)));
+    return { cat: CAT_XTOOL, sub: Math.min(i < 0 ? 5 : i + 1, cat(CAT_XTOOL).sub.length || 1) };
+  }
+  const s3 = cat('stampa-3d');
+  const i = s3 ? s3.sub.findIndex(s => s && s.it === 'Organizer e laboratorio') : -1;
+  return s3 ? { cat: 'stampa-3d', sub: i < 0 ? 1 : i + 1 } : { cat: (CATS[0] || {}).id || 'casa', sub: 1 };
+}
+/** Prezzo per lo Shop: manuale così com'è, altrimenti mai sotto il calcolo (23,41 → 23,90). */
+export function prezzoSito(p, par = PARAMETRI){
+  const m = prezzoMostrato(p, par);
+  if (!m) return null;
+  return m.tipo === 'manuale' ? m.valore : Math.round((Math.ceil(m.valore + 0.1) - 0.1) * 100) / 100;
+}
+/**
+ * Prodotto del sito (nascosto) da una scheda.
+ * @returns {{ok:true, prodotto:object, prezzo:object}|{ok:false, motivo:string, esistente?:number}}
+ */
+export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date().toISOString().slice(0, 10) } = {}){
+  if (!p || !p.titolo || !String(p.titolo.it || '').trim()) return { ok: false, motivo: 'Manca il nome italiano della scheda' };
+  const gia = nelSito(p, P);
+  if (gia) return { ok: false, motivo: 'Questa scheda è già nel sito come prodotto #' + gia.id, esistente: gia.id };
+  if (!vendibile(p)) return { ok: false, motivo: 'La licenza non permette di vendere il pezzo stampato (vendita fisica: «' + ((p.fonte && p.fonte.venditaFisica) || 'Da verificare') + '»)' };
+  const prezzo = prezzoSito(p, par);
+  if (!(prezzo > 0)) return { ok: false, motivo: 'Manca il prezzo: inserisci tempi e grammi (P2S o A1) oppure un prezzo manuale' };
+  const { cat, sub } = categoriaSito(p, CATS);
+  const id = Math.max(0, ...(P || []).map(x => +x.id || 0)) + 1;
+  const xt = cat === CAT_XTOOL;
+  const macchine = (p.compatibilita || []).filter(x => x !== 'universale').map(nomeMacchina);
+  const desc = L => [String((p.descrizione && p.descrizione[L]) || '').trim(), xt ? NOTA_COMPAT[L] : '', SU_ORDINAZIONE[L]].filter(Boolean).join('\n\n');
+  const misure = [];
+  if (macchine.length) misure.push(['Compatibilità', macchine.join(', ')]);
+  if (p.componenti) misure.push(['Da aggiungere', p.componenti]);
+  if (p.provenienza !== 'Progetto originale' && p.fonte && p.fonte.licenza) misure.push(['Licenza del modello', 'CC ' + p.fonte.licenza + (p.fonte.autore ? ' – ' + p.fonte.autore : '')]);
+  misure.push(['Produzione', 'Su ordinazione']);
+  const seo = p.seo || {};
+  const prodotto = {
+    id, cat, sub, mat: 'PLA', icon: '🧩', price: prezzo, rev: 0, prod: 7, hidden: true, personalizzabile: false,
+    tag: 'New', coll: ['new'], creato: oggi, sku: 'ING-3D-' + id, hub3d: p.sku,
+    n: { it: String(p.titolo.it).trim(), en: String((p.titolo.en || p.titolo.it)).trim() },
+    desc: { it: desc('it'), en: desc('en') }, misure,
+  };
+  if (seo.titolo) prodotto.seoTitolo = /INGLY DESIGN/.test(seo.titolo) ? seo.titolo : seo.titolo + ' | INGLY DESIGN';
+  if (seo.descrizione) prodotto.seoDescrizione = seo.descrizione;
+  if (Array.isArray(seo.keywords) && seo.keywords.length) prodotto.keywords = seo.keywords.slice(0, 13);
+  return { ok: true, prodotto, prezzo: prezzoMostrato(p, par) };
 }

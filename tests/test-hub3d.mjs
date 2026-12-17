@@ -41,6 +41,7 @@ console.log('\n=== Macchine ===');
 t(JSON.stringify(H.compatibilita('F1/F2 Ultra').ids) === '["f1-ultra","f2-ultra"]', '«F1/F2 Ultra» = F1 Ultra + F2 Ultra');
 t(JSON.stringify(H.compatibilita('P2/P2S').ids) === '["p2","p2s"]' && JSON.stringify(H.compatibilita('RA2/RA3').ids) === '["ra2-pro","ra3"]', 'P2/P2S e RA2/RA3 riconosciuti');
 t(H.compatibilita('D1 Pro').ids.length === 0 && H.compatibilita('D1 Pro').escluse[0] === 'd1 pro' && H.compatibilita('M1 Ultra, F2').ids.join() === 'f2', 'macchine escluse scartate, multi-compatibili tenuti');
+t(H.compatibilita('X1').ids.join() === 'x1' && H.compatibilita('F2 e X1').ids.join() === 'f2,x1' && H.compatibilita('X1 Carbon').ids.length === 0, 'xTool X1 riconosciuta; «X1 Carbon» (stampante Bambu) no');
 t(H.MACCHINE.find(m => m.id === 'omni-o1').nome === 'xTool O1 Omni Printer' && !H.MACCHINE.find(m => m.id === 'ra2-pro').verificato, 'nomi ufficiali verificati (O1 Omni Printer); RA2 Pro segnato da verificare');
 
 console.log('\n=== Fonte, licenza, controlli ===');

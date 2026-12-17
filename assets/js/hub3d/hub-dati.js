@@ -26,6 +26,9 @@ export const MACCHINE = [
   { id: 'p3', nome: 'xTool P3', alias: ['p3'], verificato: true },
   { id: 'p2s', nome: 'xTool P2S', alias: ['p2s'], verificato: true },
   { id: 'p2', nome: 'xTool P2', alias: ['p2'], verificato: true },
+  /* X1: in laboratorio (data/macchine.json); nome dalla pagina prodotto xtool.eu, 2026-12-17.
+     «X1 Carbon» nei tag MakerWorld è una stampante Bambu: non corrisponde (alias esatto). */
+  { id: 'x1', nome: 'xTool X1', alias: ['x1'], verificato: true, fonte: 'https://www.xtool.eu/products/xtool-x1-laser-cutter-and-engraver' },
   { id: 'f1-ultra', nome: 'xTool F1 Ultra', alias: ['f1 ultra'], verificato: true },
   { id: 'f1', nome: 'xTool F1', alias: ['f1'], verificato: true },
   { id: 's1', nome: 'xTool S1', alias: ['s1'], verificato: true },

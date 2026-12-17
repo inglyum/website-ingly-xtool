@@ -81,6 +81,22 @@ t(/rel="noopener noreferrer"/.test(PN) && /H\.urlSicuro\(x\.url\)/.test(PN), 'li
 const PNcodice = PN.replace(/\/\*[\s\S]*?\*\//g, '');
 t(/Acquisto non disponibile/.test(PN) && !/checkout|stripe|wa\.me/i.test(PNcodice), 'anteprima shop senza checkout (nessun pagamento, carrello o WhatsApp nel codice)');
 
+console.log('\n=== Fonte: link e autore non si perdono (bug 2026-12-17) ===');
+{
+  const r = { sku: 'T-F', titolo: { it: 'Prova', en: 'Test' }, fonte: { url: 'https://makerworld.com/en/models/997762', autore: 'Autore Prova', licenza: 'BY-SA', venditaFisica: 'Autorizzata' } };
+  const n = H.normalizza(r), n2 = H.normalizza(JSON.parse(JSON.stringify(n)));
+  t(n.fonte.url === r.fonte.url && n.fonte.autore === 'Autore Prova' && n.fonte.piattaforma === 'MakerWorld', 'normalizza legge fonte.url e fonte.autore (formato attuale)');
+  t(n2.fonte.url === r.fonte.url && n2.fonte.autore === 'Autore Prova', 'una scheda salvata di nuovo conserva link e autore');
+  t(H.normalizza({ sku: 'V', name: 'Vecchio', source: 'https://www.printables.com/model/1', author: 'A' }).fonte.autore === 'A', 'i formati vecchi (source/author) restano leggibili');
+  const rotta = JSON.parse(JSON.stringify(n)); rotta.fonte.url = null; rotta.fonte.autore = null; rotta.fonte.piattaforma = null; rotta.note = 'scritta dal titolare';
+  const u = H.unisci([rotta], [Object.assign({}, r, { note: 'dal file' })]);
+  const e = u.catalogo.find(x => x.sku === 'T-F');
+  t(u.aggiunti.length === 0 && u.completati.join() === 'T-F' && e.fonte.url === r.fonte.url && e.fonte.autore === 'Autore Prova', 'reimportando il file si completano link e autore mancanti');
+  t(e.note === 'scritta dal titolare', 'il completamento non sovrascrive nient\'altro');
+  const altra = JSON.parse(JSON.stringify(n)); altra.fonte.autore = 'Corretto a mano';
+  t(H.unisci([altra], [r]).catalogo[0].fonte.autore === 'Corretto a mano', 'un autore già scritto non viene cambiato');
+}
+
 console.log('\n=== Dalla scheda allo Shop (prodotto nascosto) ===');
 {
   const CATS = JSON.parse(R('data/categories.json')), PS = JSON.parse(R('data/products.json'));

@@ -103,10 +103,13 @@ export function normalizza(r = {}){
   const g = (...k) => { for (const x of k) if (presente(r[x])) return r[x]; return null; };
   const compTesto = testo(g('compatibilitaTesto', 'machine', 'Macchina', 'macchina'));
   const comp = Array.isArray(r.compatibilita) && r.compatibilita.length ? { ids: r.compatibilita.filter(id => MACCHINE.some(m => m.id === id)), ignote: [], escluse: [] } : compatibilita(compTesto);
-  const fonteUrl = testo(g('fonteUrl', 'source', 'Fonte / ricerca', 'fonte'));
+  const p = (o, k) => (o && typeof o === 'object' ? o[k] : null);
+  /* fonte.url / fonte.autore: formato attuale (oggetto «fonte»); source/author: formati
+     vecchi. Bug fino al 2026-12-17: si leggevano solo i vecchi, e ogni scheda
+     salvata o importata perdeva link e autore. */
+  const fonteUrl = testo(p(r.fonte, 'url') ?? g('fonteUrl', 'source', 'Fonte / ricerca') ?? (typeof r.fonte === 'string' ? r.fonte : null));
   const prov = testo(g('provenienza', 'kind', 'Tipo dato'));
   const cat = testo(g('categoria', 'category')) || (comp.ids.length === 1 && comp.ids[0] === 'universale' ? 'Universali' : 'xTool');
-  const p = (o, k) => (o && typeof o === 'object' ? o[k] : null);
   const out = {
     sku: testo(g('sku', 'SKU')),
     idFonte: testo(r.idFonte) || idFonte(fonteUrl),
@@ -129,7 +132,7 @@ export function normalizza(r = {}){
     fonte: {
       url: urlSicuro(fonteUrl) || null,
       piattaforma: piattaforma(fonteUrl),
-      autore: testo(g('autore', 'author', 'Autore')) || null,
+      autore: testo(p(r.fonte, 'autore') ?? g('autore', 'author', 'Autore')) || null,
       download: numero(p(r.fonte, 'download') ?? g('downloads', 'Download')),
       licenza: testo(p(r.fonte, 'licenza') ?? g('license', 'Licenza')) || null,
       verificatoIl: testo(p(r.fonte, 'verificatoIl')) || null,
@@ -304,7 +307,18 @@ export function unisci(esistenti = [], nuovi = []){
     if (p.idFonte && fonti.has(p.idFonte)) { scartati.push({ motivo: 'Stesso modello sorgente: ' + p.idFonte, r }); continue; }
     skus.add(p.sku); if (p.idFonte) fonti.add(p.idFonte); out.push(p); aggiunti.push(p.sku);
   }
-  return { catalogo: out, aggiunti, scartati };
+  /* Completa le schede già presenti: SOLO i dati della fonte che mancano (link,
+     autore, piattaforma), mai sovrascrivere quello che il titolare ha scritto. */
+  const completati = [];
+  for (const r of nuovi) {
+    const n = normalizza(r), e = out.find(x => x.sku === n.sku && !aggiunti.includes(x.sku));
+    if (!e || !n.fonte.url) continue;
+    let fatto = false;
+    for (const k of ['url', 'autore', 'piattaforma']) if (!presente(e.fonte[k]) && presente(n.fonte[k])) { e.fonte[k] = n.fonte[k]; fatto = true; }
+    if (!e.idFonte && n.idFonte && !out.some(x => x !== e && x.idFonte === n.idFonte)) { e.idFonte = n.idFonte; fatto = true; }
+    if (fatto) completati.push(e.sku);
+  }
+  return { catalogo: out, aggiunti, scartati, completati };
 }
 /** Un prodotto resta se è compatibile con almeno una macchina ammessa (o universale). */
 export const ammesso = p => p.compatibilita.length > 0;

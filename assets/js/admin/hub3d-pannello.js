@@ -305,9 +305,10 @@ function dati(c){
       if (/\.xlsx$/i.test(f.name)) voci = await leggiXLSX(f); else if (/\.csv$/i.test(f.name)) voci = H.leggiCSV(await f.text()); else { const d = H.leggiJSON(await f.text()); voci = d.voci; par = d.parametri; }
     } catch (e) { $('h3impesito').innerHTML = '<p class="h3-err">✖ ' + esc(e.message) + '</p>'; return; }
     const u = H.unisci(STATO.catalogo, voci);
-    $('h3impesito').innerHTML = `<p><b>${u.aggiunti.length}</b> nuove schede · <b>${u.scartati.length}</b> saltate</p>${u.scartati.length ? '<details><summary>Saltate</summary><ul>' + u.scartati.slice(0, 200).map(s => '<li>' + esc(s.motivo) + '</li>').join('') + '</ul></details>' : ''}
-      ${u.aggiunti.length ? '<button type="button" class="btn pri" id="h3impok">Aggiungi ' + u.aggiunti.length + ' schede come bozze</button>' : ''}`;
-    if ($('h3impok')) $('h3impok').onclick = async () => { const prima = STATO.catalogo.length; STATO.catalogo = u.catalogo; if (par && !STATO.catalogo.length) STATO.parametri = H.parametri(par); await salva('Import ' + f.name + ': ' + (STATO.catalogo.length - prima) + ' schede'); avviso('Import completato'); render(); };
+    const nc = (u.completati || []).length, cosa = [u.aggiunti.length ? 'aggiungi ' + u.aggiunti.length + ' schede come bozze' : '', nc ? 'completa link e autore di ' + nc + ' schede' : ''].filter(Boolean).join(' e ');
+    $('h3impesito').innerHTML = `<p><b>${u.aggiunti.length}</b> nuove schede · <b>${nc}</b> da completare (solo link e autore mancanti) · <b>${u.scartati.length}</b> saltate</p>${u.scartati.length ? '<details><summary>Saltate</summary><ul>' + u.scartati.slice(0, 200).map(s => '<li>' + esc(s.motivo) + '</li>').join('') + '</ul></details>' : ''}
+      ${cosa ? '<button type="button" class="btn pri" id="h3impok">' + esc(cosa.charAt(0).toUpperCase() + cosa.slice(1)) + '</button>' : ''}`;
+    if ($('h3impok')) $('h3impok').onclick = async () => { const prima = STATO.catalogo.length; STATO.catalogo = u.catalogo; if (par && !STATO.catalogo.length) STATO.parametri = H.parametri(par); await salva('Import ' + f.name + ': ' + (STATO.catalogo.length - prima) + ' schede nuove, ' + nc + ' completate'); avviso('Import completato'); render(); };
   };
   $('h3bk').onclick = () => scarica('ingly-prodotti-3d-backup-' + oggi() + '.json', JSON.stringify(Object.assign(H.backup(STATO.catalogo, STATO.parametri), { registro: STATO.registro })));
   $('h3bsito').onclick = () => { const b = H.bozze(STATO.catalogo, 'sito', STATO.parametri); scarica('bozze-sito-prodotti-3d.json', JSON.stringify(b, null, 1)); avviso(b.length + ' schede idonee'); };

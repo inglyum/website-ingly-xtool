@@ -1,6 +1,7 @@
 /* «Trova la tua macchina» + dime originali INGLY (prodotti 139–152). */
 import { readFileSync } from 'fs';
-import { schedeMacchine, htmlMacchine, hrefMacchina, disegno, CAT_MX } from '../assets/js/macchine-xtool.js';
+import { schedeMacchine, htmlMacchine, hrefMacchina, disegno, htmlXtoolAgg, CAT_MX } from '../assets/js/macchine-xtool.js';
+import { applicaCatalogo, statoXtool } from '../assets/js/catalogo-stato.js';
 
 let ok = 0, ko = 0;
 const t = (c, m) => { if (c) { ok++; console.log('  ✔', m); } else { ko++; console.log('  ✘', m); } };
@@ -43,7 +44,7 @@ t(['mxKick', 'mxH', 'mxIntro', 'mxProdotto', 'mxProdotti'].every(k => TX.it[k] &
 console.log('\n=== Dime originali 139–152 ===');
 const N = P.filter(p => p.id >= 139 && p.id <= 152);
 t(N.length === 14, '14 prodotti nuovi');
-t(N.every(p => p.hidden === true), 'tutti NASCOSTI fino all\'ok');
+t(N.filter(p => p.id !== 152).every(p => p.hidden === false) && N.find(p => p.id === 152).hidden === true, 'pubblicati 139–151 (152, fuori sezione, resta nascosto)');
 t(N.every(p => K.MV[p.img] && K.MV[p.img].join() === '400,800'), 'foto con varianti 400/800 nella mappa MV');
 t(N.every(p => p.imgIndicativa === true && /Render 3D/.test(p.altFoto[p.img].it)), 'foto segnate come render indicativi');
 t(N.every(p => p.opzioni.some(o => /STL/.test(o.n.it)) && p.opzioni.some(o => /Stampat/.test(o.n.it))), 'ogni prodotto: versione stampata e file STL');
@@ -52,6 +53,26 @@ t(N.every(p => p.desc.it.includes('Progetto originale INGLY DESIGN') && p.desc.e
 t(N.filter(p => p.cat === CAT_MX).every(p => p.desc.it.includes('non è un ricambio originale') || p.id === 150), 'nota «compatibile, non originale» sugli accessori xTool');
 t(N.every(p => p.misure.some(m => /Ingombro|Supporto|Perni|Pettine/.test(m[0])) && p.keywords.length >= 8), 'misure e parole chiave presenti');
 t(N.every(p => !/makerworld|printables|thingiverse/i.test(JSON.stringify(p))), 'nessun riferimento a file di terzi');
+
+console.log('\n=== Interruttore «Accessori per xTool» (pannello) ===');
+const CFG = R('data/config.json');
+t(CFG.accessoriXtool && CFG.accessoriXtool.stato === 'attivo', 'config: sezione accesa di default');
+t(statoXtool({}).stato === 'attivo' && statoXtool({ accessoriXtool: { stato: 'boh' } }).stato === 'attivo', 'stato sconosciuto o assente → attivo');
+t(statoXtool({ accessoriXtool: { stato: 'aggiornamento' } }, 'en').titolo.length > 5, 'titolo predefinito anche in inglese');
+const prova = stato => applicaCatalogo({ CONFIG: { accessoriXtool: { stato } }, CATS: JSON.parse(JSON.stringify(CATS)), P: JSON.parse(JSON.stringify(P)), MV: K.MV });
+const vis = D => D.P.filter(p => p.cat === CAT_MX && !p.hidden).length;
+const altri = D => D.P.filter(p => p.cat !== CAT_MX && !p.hidden).length;
+const A = prova('attivo'), G = prova('aggiornamento'), O = prova('spento');
+t(vis(A) >= 15 && A.CATS.some(c => c.id === CAT_MX) && A.CATALOGO.xtool === 'attivo', 'attivo: categoria e dime visibili (' + vis(A) + ')');
+t(vis(G) === 0 && G.CATS.some(c => c.id === CAT_MX) && G.CATALOGO.xtool === 'aggiornamento', 'in aggiornamento: categoria resta, dime nascoste');
+t(vis(O) === 0 && !O.CATS.some(c => c.id === CAT_MX) && O.CATALOGO.xtool === 'spento', 'spento: categoria e dime spariscono');
+t(altri(A) === altri(G) && altri(A) === altri(O), 'il resto del catalogo non cambia (' + altri(A) + ' prodotti)');
+const avv = htmlXtoolAgg(statoXtool({ accessoriXtool: { stato: 'aggiornamento', titolo: { it: 'Titolo <b>prova</b>' } } }), { T, wa: 'https://wa.me/393296904627' });
+t(/aria-labelledby="mxAggH"/.test(avv) && /href="https:\/\/wa\.me\/393296904627\?text=/.test(avv), 'avviso con titolo accessibile e pulsante WhatsApp');
+t(!/<b>prova/.test(avv), 'testi del pannello escapati');
+t(['mxAggStato', 'mxAggWa', 'mxAggWaMsg'].every(k => TX.it[k] && TX.en[k]), 'testi avviso IT/EN');
+const ADM = readFileSync(new URL('../admin.html', import.meta.url), 'utf8');
+t(['attivo', 'aggiornamento', 'spento'].every(v => ADM.includes('name="xtStato" value="' + v + '"')) && ADM.includes('id="xtStatoSave"') && /accessoriXtool=\{stato:v/.test(ADM), 'pannello: interruttore a tre stati che salva config.accessoriXtool');
 
 console.log(`\n=========== MACCHINE XTOOL: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

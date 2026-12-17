@@ -1611,6 +1611,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       </div>
     </div>
 
+    <!-- 2026-12-17 — interruttore della sezione «Accessori per xTool»
+         (config.accessoriXtool, letto da assets/js/catalogo-stato.js) -->
+    <div class="card" id="xtStatoCard" style="border:2px solid var(--accent)">
+      <h3>🧩 Accessori per xTool</h3>
+      <p class="hint" style="margin-bottom:14px">Accendi o spegni tutta la sezione «Accessori per xTool»: categoria, dime, schede «Trova la tua macchina» e voce nel menu. Il resto del catalogo non cambia. <span id="xtConta"></span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px" role="radiogroup" aria-label="Stato degli accessori per xTool">
+        <label class="chip" style="cursor:pointer;padding:10px 14px"><input type="radio" name="xtStato" value="attivo" style="width:auto"> ✅ Attivo</label>
+        <label class="chip" style="cursor:pointer;padding:10px 14px"><input type="radio" name="xtStato" value="aggiornamento" style="width:auto"> 🛠️ In aggiornamento</label>
+        <label class="chip" style="cursor:pointer;padding:10px 14px"><input type="radio" name="xtStato" value="spento" style="width:auto"> ⛔ Spento</label>
+      </div>
+      <div id="xtAggCampi">
+        <p class="hint" style="margin:0 0 10px">In aggiornamento: la categoria resta tra i filtri dello Shop ma le dime non si vedono (né nel menu in alto); al loro posto un avviso con il pulsante WhatsApp. Vuoto = testo standard.</p>
+        <div class="row c2">
+          <div><label>Titolo (IT)</label><input type="text" id="xtAggTitIT" placeholder="Accessori per xTool in aggiornamento"></div>
+          <div><label>Titolo (EN)</label><input type="text" id="xtAggTitEN" placeholder="xTool accessories are being updated"></div>
+        </div>
+        <div class="row c2" style="margin-top:8px">
+          <div><label>Messaggio (IT)</label><textarea id="xtAggMsgIT" rows="2" placeholder="Stiamo provando le nuove dime sulle nostre macchine…"></textarea></div>
+          <div><label>Messaggio (EN)</label><textarea id="xtAggMsgEN" rows="2" placeholder="We are testing the new jigs on our machines…"></textarea></div>
+        </div>
+      </div>
+      <p class="hint" id="xtSpentoNota" style="margin:0 0 10px">Spento: la categoria e i suoi prodotti spariscono dal sito (non vengono cancellati). Riaccendi quando vuoi.</p>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="xtStatoSave">💾 Salva e pubblica</button>
+        <span class="hint" id="xtStatoOut"></span>
+      </div>
+    </div>
+
     <div class="card" id="statCard">
       <h3>📈 Statistiche (GoatCounter)</h3>
       <p class="hint" style="margin-bottom:12px">Senza cookie: non serve il banner del consenso. Crea un account gratuito su <b>goatcounter.com</b>, scegli il codice del sito (es. <span class="mono">inglydesign</span>) e scrivilo qui. Vuoto = statistiche spente. Oltre alle visite conta: preventivi inviati, click su WhatsApp, uso dell'anteprima 3D, richieste demo.</p>
@@ -6866,6 +6894,31 @@ function renderSet(){
    markDirty();out.textContent='Salvataggio…';
    try{
     await pubFile('data/config.json',JSON.stringify(S.CONFIG,null,1),'🛍️ Catalogo: '+({aggiornamento:'in aggiornamento',vetrina:'vetrina senza ordini'}[stato]||'online')+(nascoste.length?' · nascoste: '+nascoste.join(', '):''));
+    out.innerHTML='<span style="color:var(--ok)">✔ Pubblicato! Online tra 1–2 minuti.</span>';
+   }catch(e){out.innerHTML='<span style="color:var(--err)">✖ '+esc(e.message)+'</span>'}
+  };
+ })();
+ /* --- Accessori per xTool: attivo / in aggiornamento / spento (config.accessoriXtool) --- */
+ (function(){
+  if(!$('xtStatoCard'))return;
+  const x=S.CONFIG.accessoriXtool||{};
+  const loc=(v,k)=>(v&&v[k])||'';
+  const stato=['attivo','aggiornamento','spento'].includes(x.stato)?x.stato:'attivo';
+  document.querySelectorAll('input[name=xtStato]').forEach(r=>{r.checked=r.value===stato});
+  $('xtAggTitIT').value=loc(x.titolo,'it');$('xtAggTitEN').value=loc(x.titolo,'en');
+  $('xtAggMsgIT').value=loc(x.messaggio,'it');$('xtAggMsgEN').value=loc(x.messaggio,'en');
+  const pr=S.P.filter(p=>p.cat==='accessori-xtool');
+  $('xtConta').textContent='Prodotti nella sezione: '+pr.length+' ('+pr.filter(p=>!p.hidden).length+' non nascosti da te).';
+  const campi=()=>{const v=(document.querySelector('input[name=xtStato]:checked')||{}).value;$('xtAggCampi').hidden=v!=='aggiornamento';$('xtSpentoNota').hidden=v!=='spento'};
+  campi();document.querySelectorAll('input[name=xtStato]').forEach(r=>r.onchange=campi);
+  $('xtStatoSave').onclick=async()=>{
+   const out=$('xtStatoOut');
+   const v=(document.querySelector('input[name=xtStato]:checked')||{}).value||'attivo';
+   const bi=(a,b)=>{const it=$(a).value.trim(),en=$(b).value.trim();return (it||en)?{it,en:en||it}:undefined};
+   S.CONFIG.accessoriXtool={stato:v,titolo:bi('xtAggTitIT','xtAggTitEN'),messaggio:bi('xtAggMsgIT','xtAggMsgEN')};
+   markDirty();out.textContent='Salvataggio…';
+   try{
+    await pubFile('data/config.json',JSON.stringify(S.CONFIG,null,1),'🧩 Accessori per xTool: '+({attivo:'attivi',aggiornamento:'in aggiornamento',spento:'spenti'}[v]));
     out.innerHTML='<span style="color:var(--ok)">✔ Pubblicato! Online tra 1–2 minuti.</span>';
    }catch(e){out.innerHTML='<span style="color:var(--err)">✖ '+esc(e.message)+'</span>'}
   };

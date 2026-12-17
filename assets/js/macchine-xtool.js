@@ -73,3 +73,17 @@ export function htmlMacchine(schede, { T = k => k, base = '', attive = [] } = {}
     <div class="mx-grid">${schede.map(card).join('')}</div>
   </section>`;
 }
+
+/**
+ * Sezione «in aggiornamento» (pannello → Catalogo online → Accessori per xTool):
+ * al posto delle schede un avviso con WhatsApp. `s` = statoXtool(CONFIG, L).
+ */
+export function htmlXtoolAgg(s, { T = k => k, wa = '' } = {}) {
+  const link = wa ? `${wa}${wa.includes('?') ? '&' : '?'}text=${encodeURIComponent(T('mxAggWaMsg'))}` : '';
+  return `<section class="mx mx-agg" aria-labelledby="mxAggH">
+    <p class="mx-kick"><span class="mx-punto" aria-hidden="true"></span>${esc(T('mxAggStato'))}</p>
+    <h2 id="mxAggH">${esc(s.titolo)}</h2>
+    <p class="mx-intro">${esc(s.messaggio)}</p>
+    ${link ? `<a class="btn btn-primary" href="${esc(link)}" target="_blank" rel="noopener">${esc(T('mxAggWa'))}</a>` : ''}
+  </section>`;
+}

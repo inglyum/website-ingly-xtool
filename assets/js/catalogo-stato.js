@@ -13,6 +13,13 @@
      fiera, rispondiamo al rientro»), scritto dall'Admin. Si vedono solo i
      prodotti con una foto vera (se la mappa MV delle immagini è disponibile).
 
+   - accessoriXtool.stato (2026-12-17): interruttore della sezione
+     «Accessori per xTool», indipendente dal resto del catalogo:
+       "attivo"        → categoria e prodotti come da schede (predefinito);
+       "aggiornamento" → la categoria resta, i suoi prodotti si nascondono e
+                         lo Shop mostra un avviso «in aggiornamento»;
+       "spento"        → categoria e prodotti spariscono dal sito.
+
    Lavora sugli stessi array (splice, non riassegna): chi ne tiene già un
    riferimento vede il risultato. Funzione pura sui dati, verificata in
    tests/test-catalogo-stato.mjs. Gira DOPO healData, non lo sostituisce. */
@@ -32,6 +39,21 @@ export function statoCatalogo(cfg = {}, L = 'it') {
       ? 'We are photographing and pricing the new pieces. Custom orders, quotes and the xTool Lab stay open: write to us and we reply the same day.'
       : 'Stiamo fotografando e prezzando i nuovi pezzi. Lavori su misura, preventivi e Lab xTool restano aperti: scrivici e ti rispondiamo in giornata.'),
     rientro: loc(c.rientro, L),
+    xtool: statoXtool(cfg, L),
+  };
+}
+
+export const CAT_XTOOL = 'accessori-xtool';
+export const STATI_XTOOL = ['attivo', 'aggiornamento', 'spento'];
+/** Stato della sezione «Accessori per xTool» (config.accessoriXtool). */
+export function statoXtool(cfg = {}, L = 'it') {
+  const x = (cfg && cfg.accessoriXtool) || {};
+  return {
+    stato: STATI_XTOOL.includes(x.stato) ? x.stato : 'attivo',
+    titolo: loc(x.titolo, L) || (L === 'en' ? 'xTool accessories are being updated' : 'Accessori per xTool in aggiornamento'),
+    messaggio: loc(x.messaggio, L) || (L === 'en'
+      ? 'We are testing the new jigs on our machines. Write to us on WhatsApp for one now or for the STL file.'
+      : 'Stiamo provando le nuove dime sulle nostre macchine. Scrivici su WhatsApp se ne vuoi una subito o se ti serve il file STL.'),
   };
 }
 
@@ -43,11 +65,13 @@ export function applicaCatalogo(D = {}) {
     /* mai nascondere TUTTE le categorie per sbaglio: per spegnere tutto
        c'è lo stato «aggiornamento», che mostra un pannello e non un vuoto */
     const nasc = new Set(s.nascoste.filter(id => cats.some(c => c && c.id === id)));
+    if (s.xtool.stato === 'spento' && cats.some(c => c && c.id === CAT_XTOOL)) nasc.add(CAT_XTOOL);
     if (nasc.size && nasc.size >= cats.length) nasc.clear();
     if (nasc.size) {
       for (let i = cats.length - 1; i >= 0; i--) if (cats[i] && nasc.has(cats[i].id)) cats.splice(i, 1);
       prod.forEach(p => { if (p && nasc.has(p.cat)) p.hidden = true; });
     }
+    if (s.xtool.stato === 'aggiornamento') prod.forEach(p => { if (p && p.cat === CAT_XTOOL) p.hidden = true; });
     if (s.aggiornamento) prod.forEach(p => { if (p) p.hidden = true; });
     /* in vetrina si mostra solo ciò che si può guardare: un prodotto senza
        foto reale (non presente nella mappa MV delle immagini del sito)
@@ -62,7 +86,7 @@ export function applicaCatalogo(D = {}) {
       const im = String(p.img || '');
       if (!im || (!/^https:\/\//i.test(im) && !mv[im])) { p.hidden = true; senzaFoto++; }
     });
-    D.CATALOGO = { aggiornamento: s.aggiornamento, vetrina: s.vetrina, senzaFoto, nascoste: [...nasc] };
+    D.CATALOGO = { aggiornamento: s.aggiornamento, vetrina: s.vetrina, senzaFoto, nascoste: [...nasc], xtool: s.xtool.stato };
   } catch (e) { console.warn('[INGLY] applicaCatalogo:', e); }
   return D;
 }
@@ -83,6 +107,7 @@ export function visibilita(D = {}) {
     if (c && !c.hidden) { out.set(p.id, { online: true, motivo: 'Online nello Shop' }); return; }
     let motivo = 'Manca la foto';
     if (p.hidden === true) motivo = 'Nascosto da te';
+    else if (p.cat === CAT_XTOOL && s.xtool.stato !== 'attivo') motivo = s.xtool.stato === 'spento' ? 'Accessori xTool spenti' : 'Accessori xTool in aggiornamento';
     else if (nasc.has(p.cat)) motivo = 'Categoria spenta';
     else if (s.aggiornamento) motivo = 'Catalogo in aggiornamento';
     out.set(p.id, { online: false, motivo });

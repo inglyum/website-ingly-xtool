@@ -132,6 +132,19 @@ const via = (base, p) => String(base || '').replace(/\/+$/, '') + '/' + String(p
 /** Una colonna del pannello: titolo, voci, e dove porta «vedi tutto». */
 const col = (titolo, voci, tutto) => ({ titolo, voci: voci.filter(v => v && v.n), tutto });
 
+/** Colonna «Accessori per le tue xTool»: [] se nello Shop non c'è nulla da mostrare. */
+export const CAT_ACCESSORI_XTOOL = 'accessori-xtool';
+function accessoriXtool(D, L, base, t) {
+  const cat = (D.CATS || []).find(c => c && c.id === CAT_ACCESSORI_XTOOL);
+  if (!cat) return [];
+  const vivi = (D.P || []).filter(p => p && p.cat === CAT_ACCESSORI_XTOOL && !p.hidden);
+  if (!vivi.length) return [];
+  const voci = (cat.sub || []).map((s, i) => vivi.some(p => p.sub === i + 1)
+    ? { n: L10n(s, L), href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL + '&sub=' + (i + 1)), nota: String(vivi.filter(p => p.sub === i + 1).length) } : null);
+  return [col(t('Accessori per le tue xTool', 'Accessories for your xTool'), voci,
+    { n: t('Tutti gli accessori', 'All accessories'), href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL) })];
+}
+
 /**
  * Il contenuto di una famiglia, costruito dai dati veri del sito.
  * @returns {{colonne:Array, evidenza:object|null}}
@@ -294,7 +307,11 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
         col(t('Assistenza xTool', 'xTool support'), [
           { n: t('In tutta Italia e in Europa', 'Across Italy and Europe'), href: via(base, 'assistenza-xtool-palermo/') },
           { n: t('Le macchine del laboratorio', 'The machines in our workshop'), href: via(base, 'macchine') }
-        ])
+        ]),
+        /* Accessori stampati in 3D per le xTool (2026-12-17): la colonna c'è solo
+           quando nello Shop almeno un accessorio è visibile, così il menu non
+           porta mai a una categoria vuota. Una voce per macchina con prodotti. */
+        ...accessoriXtool(D, L, base, t)
       ],
       evidenza: {
         occhiello: t('xTool Squad · Pro Hub', 'xTool Squad · Pro Hub'),

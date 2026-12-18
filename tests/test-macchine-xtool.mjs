@@ -20,6 +20,7 @@ console.log('\n=== Schede: tutte le macchine, anche senza prodotti ===');
 const S0 = schedeMacchine({ CATS, P }, 'it');
 t(S0.length === cat.macchine.length && ['m2', 'wonderpress'].every(id => S0.some(m => m.id === id && m.conta === 0)), 'tutte le macchine compaiono (M2 e WonderPress senza prodotti: «in arrivo»)');
 t(cat.macchine.every(m => m.img && existsSync(new URL('../' + m.img, import.meta.url))), 'ogni macchina ha la sua foto e il file esiste');
+t(cat.macchine.every(m => { const b = readFileSync(new URL('../' + m.img, import.meta.url)); return b.length > 15000 && b.toString('latin1', 8, 12) === 'WEBP'; }), 'foto macchine in alta risoluzione (WebP)');
 t(Object.keys(K.MV).filter(k => k.startsWith('img/mx-')).every(k => K.MV[k].every(w => existsSync(new URL('../' + k.replace(/\.webp$/, '-' + w + '.webp'), import.meta.url)))), 'varianti MV delle foto macchine tutte presenti (regola 2)');
 const vivi = P.map(p => (p.cat === CAT_MX ? Object.assign({}, p, { hidden: false }) : p));
 const S = schedeMacchine({ CATS, P: vivi }, 'it'), by = id => S.find(m => m.id === id);
@@ -42,7 +43,7 @@ t((h.match(/data-action="mx-macchina"/g) || []).length === conProd.length && h.i
 t(senza.length >= 2 && (h.match(/mx-card--presto" href="https:\/\/wa\.me\//g) || []).length === senza.length, 'macchine senza prodotti → WhatsApp «Accessori in arrivo»');
 t(htmlMacchine(senza, { T }) === '', 'senza numero WhatsApp le schede vuote non compaiono');
 t((h.match(/aria-current="true"/g) || []).length === 2, 'F1 e F2 (sub 2) risultano attive');
-t((h.match(/<img src="img\/mx-[a-z0-9-]+\.webp"/g) || []).length === S.length && /srcset="img\/mx-p3-400\.webp 400w"/.test(h) && !/mx-f1-400/.test(h), 'foto macchine locali; srcset solo per le varianti esistenti');
+t((h.match(/<img src="img\/mx-[a-z0-9-]+\.webp"/g) || []).length === S.length && /srcset="img\/mx-p3-400\.webp 400w, img\/mx-p3-800\.webp 800w"/.test(h) && !/mx-f1-800/.test(h), 'foto macchine locali; srcset solo per le varianti esistenti');
 t(/<img [^>]*alt=""/.test(h), 'foto decorative (il nome è già nel testo)');
 t(htmlMacchine([{ id: 'a', n: 'A', sub: [1], forma: 'f', colore: 'verde', conta: 1, img: '' }], { T }).includes('<svg'), 'senza foto: disegno INGLY di riserva');
 t(htmlMacchine([{ id: 'a', n: '<b>', nota: '"x"', sub: [1], forma: 'f', colore: 'verde', conta: 1 }], { T }).includes('&lt;b&gt;'), 'i testi sono protetti (escape)');

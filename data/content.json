@@ -4400,13 +4400,41 @@
    800
   ],
   "img/mx-p3.webp": [
-   400
+   400,
+   800
   ],
   "img/mx-wonderpress.webp": [
-   400
+   400,
+   800
   ],
   "img/mx-x1.webp": [
+   400,
+   800
+  ],
+  "img/mx-f1.webp": [
    400
+  ],
+  "img/mx-f2.webp": [
+   400
+  ],
+  "img/mx-f1-ultra.webp": [
+   400
+  ],
+  "img/mx-f2-ultra.webp": [
+   400,
+   800
+  ],
+  "img/mx-f2-ultra-uv.webp": [
+   400,
+   800
+  ],
+  "img/mx-omni-o1.webp": [
+   400,
+   800
+  ],
+  "img/mx-m2.webp": [
+   400,
+   800
   ]
  },
  "FOCAL": {

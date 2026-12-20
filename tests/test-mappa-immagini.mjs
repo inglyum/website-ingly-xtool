@@ -77,7 +77,7 @@ console.log('\n=== Prodotti: quelli che lo Shop mostra davvero ===');
 const PV = J('products'), V = visibilita({ P: PV, CATS: J('categories'), CONFIG: J('config'), MV: C.MV });
 const online = [...V.values()].filter(v => v.online).length;
 t(online > 0 && online < PV.length, 'il pannello conta i prodotti online come lo Shop (' + online + ' su ' + PV.length + ')');
-t([...V.values()].filter(v => !v.online).every(v => ['Manca la foto', 'Nascosto da te', 'Categoria spenta', 'Catalogo in aggiornamento'].includes(v.motivo)), 'ogni prodotto non visibile ha il suo motivo');
+t([...V.values()].filter(v => !v.online).every(v => ['Manca la foto', 'Nascosto da te', 'Categoria spenta', 'Catalogo in aggiornamento', 'Bozza · diritti da verificare'].includes(v.motivo)), 'ogni prodotto non visibile ha il suo motivo');
 t(PV.filter(p => !p.hidden).length === J('products').filter(p => !p.hidden).length, 'il calcolo non modifica i dati veri');
 const senzaImg = J('products'); const p2 = senzaImg.find(p => p.id === 2); delete p2.img;
 t(visibilita({ P: senzaImg, CATS: J('categories'), CONFIG: J('config'), MV: C.MV }).get(2).online === false, 'senza p.img il sito nasconde il prodotto (per questo il pannello non lo cancella più)');

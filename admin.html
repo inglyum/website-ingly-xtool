@@ -515,6 +515,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
         <option value="nofoto">Senza foto</option>
         <option value="nodesc">Senza descrizione</option>
         <option value="hidden">Nascosti</option>
+        <option value="bozze">⚖️ Bozze progetti di terzi</option>
         <option value="hero">In evidenza</option>
       </select>
       <span id="pCount" class="hint" style="align-self:center;white-space:nowrap"></span>
@@ -2838,13 +2839,18 @@ function updateBulkBar(){
  /* aggiorna checkbox nella tabella */
  document.querySelectorAll('.psel-cb').forEach(cb=>{cb.checked=BULK_SEL.has(+cb.dataset.id)});
 }
+/* Bozze di progetti di terzi: stessa regola del sito (catalogo-stato.js →
+   bloccataDiritti). Finché i diritti non sono confermati il pannello non le
+   rende visibili, e «Pubblica» si blocca se qualcuno ci prova a mano. */
+function bzBloccata(p){const b=p&&p.bozzaDiritti;if(!b||typeof b!=='object')return false;return !(b.stato==='approvata'&&String(b.approvazione||'').trim().length>=10)}
+function bzAvviso(p){toast('#'+p.id+': bozza con diritti da verificare — prima conferma i diritti nella scheda (sezione «Progetto di terzi»)')}
 function runBulk(){
  const action=($('bulkAction')||{}).value||''; if(!action||!BULK_SEL.size) return;
  if(action==='del'&&!confirm('Eliminare '+BULK_SEL.size+' prodotti? Operazione irreversibile.')) return;
  BULK_SEL.forEach(id=>{
   const idx=(S.P||[]).findIndex(p=>p.id===id); if(idx===-1) return;
   if(action==='hide') S.P[idx].hidden=true;
-  else if(action==='show') S.P[idx].hidden=false;
+  else if(action==='show'){ if(bzBloccata(S.P[idx])) bzAvviso(S.P[idx]); else S.P[idx].hidden=false; }
   else if(action==='hero'){if(!S.CONFIG.heroFeatured)S.CONFIG.heroFeatured=[];if(!S.CONFIG.heroFeatured.includes(id))S.CONFIG.heroFeatured.push(id);}
   else if(action==='unhero'){S.CONFIG.heroFeatured=(S.CONFIG.heroFeatured||[]).filter(x=>x!==id);}
   else if(action==='del') S.P.splice(idx,1);
@@ -3046,6 +3052,7 @@ function renderProd(){
   if(sf==='nofoto')return fotoProdottoMancante(p);
   if(sf==='nodesc')return !p.desc||!p.desc.it||p.desc.it.trim()==='';
   if(sf==='hidden')return !!p.hidden;
+  if(sf==='bozze')return !!p.bozzaDiritti;
   if(sf==='hero')return (S.CONFIG.heroFeatured||[]).includes(p.id);
   return true;
  });
@@ -3058,11 +3065,11 @@ function renderProd(){
    return `<article class="pcarta${v.online?'':' off'}" data-pid="${p.id}">
     <button type="button" class="pcarta-foto" data-edit="${p.id}" aria-label="Modifica ${esc(p.n.it)}">${foto?`<img src="${esc(imgPreviewSrc(p.img||'img/'+p.id+'.webp'))}" alt="" loading="lazy" onerror="this.style.opacity=.15">`:`<span class="pcarta-vuota"><span>${esc(p.icon||'📷')}</span>Manca la foto<small>Clicca per caricarla</small></span>`}
      <span class="pcarta-stato ${v.online?'ok':'off'}">${v.online?'● Online':'○ '+esc(v.motivo||'Non visibile')}</span>${p.imgIndicativa?'<span class="pcarta-ind">Indicativa</span>':''}${foto?`<span class="pcarta-nfoto" title="Foto del prodotto">📷 ${1+((p.gallery||[]).length)}</span>`:''}${((h)=>h?`<span class="pcarta-infos">${h}</span>`:'')(`${(p.opzioni||[]).length>1?`<span class="pcarta-info pcarta-var" title="Varianti: ${esc((p.opzioni||[]).map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · '))}${p.opzioni2&&p.opzioni2.valori?' × '+esc(p.opzioni2.valori.map(o=>o&&o.n&&o.n.it).filter(Boolean).join(' · ')):''}">🎛 ${(p.opzioni||[]).length}${p.opzioni2&&(p.opzioni2.valori||[]).length>1?'×'+p.opzioni2.valori.length:''}</span>`:''}${(p.seoTitolo&&p.seoDescrizione&&(p.keywords||[]).length)?'<span class="pcarta-info pcarta-seo" title="Titolo, meta e parole chiave per Google compilati">SEO ✓</span>':''}${(p.hidden&&p.sostituitoDa!=null)?`<span class="pcarta-info pcarta-sost" title="Il vecchio link porta al prodotto #${esc(p.sostituitoDa)}">↪ #${esc(p.sostituitoDa)}</span>`:''}`)}</button>
-    <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">€${p.price}</span></div>
-     <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
+    <div class="pcarta-corpo"><div class="pcarta-cat">#${p.id} · ${cat?esc(cat.n.it):esc(p.cat)}</div><div class="pcarta-nome" title="${esc(p.n.it)}">${esc(p.n.it)}</div><div class="pcarta-prezzo"><span class="qprice" data-qid="${p.id}" title="Doppio clic per cambiare il prezzo">${p.price==null||p.price===''?'<span class="hint">prezzo da definire</span>':'€'+p.price}</span></div>
+     <div class="pcarta-azioni"><button type="button" class="btn sm pri" data-edit="${p.id}">✎ Modifica</button><button type="button" class="btn sm" data-ptoggle="${p.id}" title="${bzBloccata(p)?'Bloccata: prima conferma i diritti nella scheda':p.hidden?'Mostra sul sito':'Nascondi dal sito'}">${bzBloccata(p)?'🔒 Bloccata':p.hidden?'👁 Mostra':'🚫 Nascondi'}</button><button type="button" class="btn sm" data-phero="${p.id}" title="${hero?'Togli da In evidenza':'Metti In evidenza'}">${hero?'⭐':'☆'}</button>${v.online?`<a class="btn sm" href="${esc(LIVE()+'product/'+p.id+'/')}" target="_blank" rel="noopener" title="Apri nello Shop">↗</a>`:''}</div></div>
    </article>`}).join('')||'<div class="card"><p class="hint">Nessun prodotto con questi filtri.</p></div>';
   grid.querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();editProd(+b.dataset.edit)});
-  grid.querySelectorAll('[data-ptoggle]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=(S.P||[]).find(x=>x.id===+b.dataset.ptoggle);if(!p)return;p.hidden=!p.hidden;markDirty();renderProd();toast(p.hidden?`#${p.id} nascosto dal sito`:`#${p.id} di nuovo visibile${fotoProdottoMancante(p)?' — ma senza foto il sito lo tiene nascosto':''}`)});
+  grid.querySelectorAll('[data-ptoggle]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=(S.P||[]).find(x=>x.id===+b.dataset.ptoggle);if(!p)return;if(p.hidden&&bzBloccata(p)){bzAvviso(p);return}p.hidden=!p.hidden;markDirty();renderProd();toast(p.hidden?`#${p.id} nascosto dal sito`:`#${p.id} di nuovo visibile${fotoProdottoMancante(p)?' — ma senza foto il sito lo tiene nascosto':''}`)});
   grid.querySelectorAll('[data-phero]').forEach(b=>b.onclick=e=>{e.stopPropagation();const pid=+b.dataset.phero;S.CONFIG.heroFeatured=S.CONFIG.heroFeatured||[];const i=S.CONFIG.heroFeatured.indexOf(pid);if(i>=0)S.CONFIG.heroFeatured.splice(i,1);else S.CONFIG.heroFeatured.push(pid);markDirty();renderProd()});
  }
  $('pTable').innerHTML=`<tr>
@@ -3092,11 +3099,11 @@ function renderProd(){
    <td class="mono" style="color:var(--soft)">${p.id}</td>
    <td><b>${esc(p.n.it)}</b>${(()=>{const v=VIS.get(p.id)||{};return v.online?'<span class="chip ok" style="margin-left:6px;font-size:10px">online</span>':'<span class="chip warn" style="margin-left:6px;font-size:10px">'+esc(v.motivo||'non visibile')+'</span>'})()}</td>
    <td class="hint" style="font-size:12px">${cat?esc(cat.ic)+' '+esc(cat.n.it):esc(p.cat)}</td>
-   <td style="font-weight:600" title="Doppio click per modificare il prezzo"><span class="qprice" data-qid="${p.id}">€${p.price}</span></td>
+   <td style="font-weight:600" title="Doppio click per modificare il prezzo"><span class="qprice" data-qid="${p.id}">${p.price==null||p.price===''?'<span class="hint">—</span>':'€'+p.price}</span></td>
    <td class="hint" style="font-size:12px">${esc(p.mat||'')}</td>
    <td style="text-align:center">${hasPhoto?'<span style="color:var(--ok)">✔</span>':'<span style="color:var(--err)">✗</span>'}</td>
    <td style="text-align:center">${hasDesc?'<span style="color:var(--ok)">✔</span>':'<span style="color:var(--warn)">—</span>'}</td>
-   <td style="text-align:center"><button class="btn sm" data-ptoggle="${p.id}" title="${p.hidden?'Mostra prodotto':'Nascondi prodotto'}" style="padding:2px 6px;min-width:0;font-size:14px">${p.hidden?'🚫':'✅'}</button></td>
+   <td style="text-align:center"><button class="btn sm" data-ptoggle="${p.id}" title="${bzBloccata(p)?'Bloccata: diritti da verificare':p.hidden?'Mostra prodotto':'Nascondi prodotto'}" style="padding:2px 6px;min-width:0;font-size:14px">${bzBloccata(p)?'🔒':p.hidden?'🚫':'✅'}</button></td>
    <td style="text-align:center"><button class="btn sm" data-phero="${p.id}" title="${isHero?'Rimuovi da evidenza':'Metti in evidenza'}" style="padding:2px 6px;min-width:0;font-size:14px">${isHero?'⭐':'☆'}</button></td>
    <td><button class="btn sm" data-edit="${p.id}" style="padding:3px 10px">✎</button></td></tr>`;
  }).join('');
@@ -3119,6 +3126,7 @@ function renderProd(){
  $('pTable').querySelectorAll('[data-ptoggle]').forEach(b=>b.onclick=e=>{
   e.stopPropagation();
   const p=(S.P||[]).find(x=>x.id===+b.dataset.ptoggle);if(!p)return;
+  if(p.hidden&&bzBloccata(p)){bzAvviso(p);return}
   p.hidden=!p.hidden;markDirty();renderProd();
   toast(p.hidden?`#${p.id} nascosto`:`#${p.id} visibile`)});
 
@@ -3314,6 +3322,13 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <div id="ep_rellist" style="margin-top:6px">${(p.rel||[]).map((rid,k)=>{const rp=(S.P||[]).find(x=>x.id===rid);
     return `<span class="chip" style="margin:0 6px 6px 0">${rp?esc(rp.n.it):'#'+rid} <button class="btn sm err" data-relx="${k}" style="padding:0 6px;margin-left:4px">✕</button></span>`}).join('')||'<span class="hint">Nessuno: il sito riempie da solo con prodotti simili.</span>'}</div>
   <hr class="hr">
+  ${p.bozzaDiritti?(()=>{const b=p.bozzaDiritti;return `<div class="card" id="ep_bozza" style="border:2px solid var(--warn);margin:0 0 14px">
+   <h3 style="margin-top:0">⚖️ Progetto di terzi · ${esc(b.ref||'')}</h3>
+   <p class="hint" style="margin:0 0 8px">Design originale: <b>${esc(b.autore||'—')}</b> — «${esc(b.titoloOriginale||'')}»${b.url?` · <a href="${esc(b.url)}" target="_blank" rel="noopener">pagina MakerWorld ↗</a>`:''}<br>Licenza indicata: <b>${esc(b.licenza||'—')}</b>${b.macchine&&b.macchine.length?' · Macchine: '+esc(b.macchine.join(', ')):''}${b.gruppo?' · Gruppo: '+esc(b.gruppo):''}</p>
+   <p class="hint" style="margin:0 0 10px">Finché i diritti non sono confermati la scheda resta <b>nascosta ovunque</b> (Shop, ricerca, carrello, sitemap) e non ha prezzo. Le foto e i file MakerWorld non si usano nel sito.</p>
+   <div class="row c2"><div><label>Stato dei diritti</label><select id="ep_bz_stato"><option value="da-verificare"${b.stato!=='approvata'?' selected':''}>Da verificare — bozza bloccata</option><option value="approvata"${b.stato==='approvata'?' selected':''}>Approvata — ho l'autorizzazione</option></select></div>
+   <div><label>Autorizzazione (obbligatoria per approvare)</label><textarea id="ep_bz_nota" rows="2" placeholder="Es. licenza commerciale MakerWorld del 12/01/2027, oppure email dell'autore del …; prototipo stampato e misurato il …">${esc(b.approvazione||'')}</textarea></div></div>
+  </div>`})():''}
   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px">
    <input type="checkbox" id="ep_hidden" style="width:18px;height:18px;accent-color:var(--err)" ${p.hidden?'checked':''}>
    <span><b>Prodotto nascosto</b> — non appare nel catalogo né nei filtri (utile per bozze o prodotti esauriti)</span>
@@ -3382,6 +3397,11 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   fresh.prod=+$('ep_prod').value||fresh.prod;
   fresh.rev=+$('ep_rev').value||0;
   const hid=$('ep_hidden');if(hid)fresh.hidden=hid.checked;
+  if(fresh.bozzaDiritti){const st=$('ep_bz_stato'),no=$('ep_bz_nota');
+   if(st)fresh.bozzaDiritti.stato=st.value==='approvata'?'approvata':'da-verificare';
+   if(no)fresh.bozzaDiritti.approvazione=no.value.trim();
+   if(fresh.bozzaDiritti.stato==='approvata'&&fresh.bozzaDiritti.approvazione.length<10){fresh.bozzaDiritti.stato='da-verificare';toast('Per approvare scrivi l\'autorizzazione (almeno una frase): la bozza resta bloccata.')}
+   if(bzBloccata(fresh)&&!fresh.hidden){fresh.hidden=true;toast('#'+fresh.id+': resta nascosto finché i diritti non sono confermati.')}}
   {const so=$('ep_sost');if(so){const v=+so.value;(v&&v!==fresh.id)?fresh.sostituitoDa=v:delete fresh.sostituitoDa}}
   /* `personalizzabile` si scrive solo se è vero: un `false` su 97 record
      sarebbe rumore in 97 righe di dati corretti */
@@ -4958,7 +4978,9 @@ function validaBozza(){
   const c=cats.find(x=>x.id===p.cat);
   if(!c)err.push('Prodotto #'+p.id+': categoria «'+p.cat+'» inesistente.');
   else if(!(p.sub>=1)||p.sub>c.sub.length)err.push('Prodotto #'+p.id+': sottocategoria fuori scala.');
-  if(!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
+  if(bzBloccata(p)&&!p.hidden)err.push('Prodotto #'+p.id+': è una bozza di un progetto di terzi con diritti da verificare e non può essere visibile.');
+  if(p.bozzaDiritti&&/makerworld|bblmw|bambulab/i.test(String(p.img||'')+JSON.stringify(p.gallery||[])))err.push('Prodotto #'+p.id+': usa immagini prese da MakerWorld, non ammesse.');
+  if(!bzBloccata(p)&&!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
   if(p.sostituitoDa!=null){const n=prods.find(x=>x.id===+p.sostituitoDa);
    if(!n)warn.push('Prodotto #'+p.id+': «sostituito da» #'+p.sostituitoDa+' che non esiste.');
    else if(n.hidden)warn.push('Prodotto #'+p.id+': «sostituito da» #'+n.id+' che è nascosto: il vecchio link porterà allo Shop.');

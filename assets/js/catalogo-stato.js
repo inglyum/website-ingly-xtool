@@ -57,11 +57,22 @@ export function statoXtool(cfg = {}, L = 'it') {
   };
 }
 
+/* Bozze di progetti di terzi (bozzaDiritti): finché i diritti di vendita e
+   d'uso delle immagini non sono confermati (stato 'approvata' + nota di
+   autorizzazione) il prodotto resta nascosto ovunque: Shop, scheda, ricerca,
+   carrello, sitemap e pagine statiche. Un'etichetta non basta: è il dato. */
+export function bloccataDiritti(p) {
+  const b = p && p.bozzaDiritti;
+  if (!b || typeof b !== 'object') return false;
+  return !(b.stato === 'approvata' && String(b.approvazione || '').trim().length >= 10);
+}
+
 export function applicaCatalogo(D = {}) {
   try {
     const s = statoCatalogo(D.CONFIG);
     const cats = Array.isArray(D.CATS) ? D.CATS : [];
     const prod = Array.isArray(D.P) ? D.P : [];
+    prod.forEach(p => { if (bloccataDiritti(p)) p.hidden = true; });
     /* mai nascondere TUTTE le categorie per sbaglio: per spegnere tutto
        c'è lo stato «aggiornamento», che mostra un pannello e non un vuoto */
     const nasc = new Set(s.nascoste.filter(id => cats.some(c => c && c.id === id)));
@@ -106,7 +117,8 @@ export function visibilita(D = {}) {
     const c = copia.P[i];
     if (c && !c.hidden) { out.set(p.id, { online: true, motivo: 'Online nello Shop' }); return; }
     let motivo = 'Manca la foto';
-    if (p.hidden === true) motivo = 'Nascosto da te';
+    if (bloccataDiritti(p)) motivo = 'Bozza · diritti da verificare';
+    else if (p.hidden === true) motivo = 'Nascosto da te';
     else if (p.cat === CAT_XTOOL && s.xtool.stato !== 'attivo') motivo = s.xtool.stato === 'spento' ? 'Accessori xTool spenti' : 'Accessori xTool in aggiornamento';
     else if (nasc.has(p.cat)) motivo = 'Categoria spenta';
     else if (s.aggiornamento) motivo = 'Catalogo in aggiornamento';

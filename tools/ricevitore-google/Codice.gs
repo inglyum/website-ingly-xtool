@@ -61,31 +61,41 @@ function doPost(e) {
     var id = 'R' + Utilities.formatDate(adesso, 'Europe/Rome', 'yyMMdd-HHmmss') + '-' +
       Math.floor(Math.random() * 900 + 100);
 
-    /* 1. file → Drive (cartella privata, mai condivisa) */
-    var blob = [], totale = 0, cartellaUrl = '';
-    if (file.length) {
-      var sotto = cartella_().createFolder(id + ' · ' + (campi.nome || campi.email || 'senza nome').slice(0, 60));
-      cartellaUrl = sotto.getUrl();
-      file.forEach(function (f, i) {
-        if (!f || typeof f.dati !== 'string') return;
-        var byte = Utilities.base64Decode(f.dati);
-        totale += byte.length;
-        if (totale > MAX_BYTE_TOTALI) return;
-        var nome = String(f.nome || ('file-' + (i + 1))).replace(/[^\w.\- ]+/g, '-').slice(0, 120);
-        var b = Utilities.newBlob(byte, String(f.tipo || 'application/octet-stream').slice(0, 100), nome);
-        sotto.createFile(b);
-        blob.push(b);
-      });
+    /* 1. file: prima letti, poi salvati su Drive. Se Drive è pieno o non
+       risponde, la richiesta va avanti lo stesso: i file viaggiano nell'email. */
+    var blob = [], totale = 0, cartellaUrl = '', statoDrive = file.length ? 'ok' : '';
+    file.forEach(function (f, i) {
+      if (!f || typeof f.dati !== 'string') return;
+      var byte = Utilities.base64Decode(f.dati);
+      if (totale + byte.length > MAX_BYTE_TOTALI) return;
+      totale += byte.length;
+      var nome = String(f.nome || ('file-' + (i + 1))).replace(/[^\w.\- ]+/g, '-').slice(0, 120);
+      blob.push(Utilities.newBlob(byte, String(f.tipo || 'application/octet-stream').slice(0, 100), nome));
+    });
+    if (blob.length) {
+      try {
+        var sotto = cartella_().createFolder(id + ' · ' + (campi.nome || campi.email || 'senza nome').slice(0, 60));
+        cartellaUrl = sotto.getUrl();
+        blob.forEach(function (b) { sotto.createFile(b); });
+      } catch (errDrive) {
+        statoDrive = 'ERRORE: ' + String(errDrive).slice(0, 150);
+      }
     }
 
     /* 2. registro nel Foglio (prima dell'email: anche se l'email fallisce, la richiesta resta) */
-    var foglio = foglio_();
-    var riga = foglio.getLastRow() + 1;
-    foglio.appendRow([
-      adesso, id, tipo, campi.nome || '', emailCliente, campi.telefono || '',
-      campi.descrizione || '', JSON.stringify(campi), blob.length, cartellaUrl,
-      String(dati.pagina || '').slice(0, 300), lingua, ''
-    ]);
+    var foglio = null, riga = 0, statoFoglio = 'ok';
+    try {
+      foglio = foglio_();
+      riga = foglio.getLastRow() + 1;
+      foglio.appendRow([
+        adesso, id, tipo, campi.nome || '', emailCliente, campi.telefono || '',
+        campi.descrizione || '', JSON.stringify(campi), blob.length, cartellaUrl || statoDrive,
+        String(dati.pagina || '').slice(0, 300), lingua, ''
+      ]);
+    } catch (errFoglio) {
+      foglio = null;
+      statoFoglio = 'ERRORE: ' + String(errFoglio).slice(0, 150);
+    }
 
     /* 3. email a te */
     var statoEmail = 'inviata';
@@ -97,7 +107,9 @@ function doPost(e) {
       var opzioni = {
         to: Session.getEffectiveUser().getEmail(),
         subject: oggetto,
-        htmlBody: corpoEmail_(id, tipo, campi, blob, cartellaUrl, dati.pagina, adesso),
+        htmlBody: corpoEmail_(id, tipo, campi, blob, cartellaUrl, dati.pagina, adesso) +
+          (statoDrive.indexOf('ERRORE') === 0 || statoFoglio !== 'ok' ? '<p style="color:#b00">⚠️ Spazio Google pieno o servizio non disponibile: ' +
+          esc_((statoDrive.indexOf('ERRORE') === 0 ? 'file non salvati su Drive (sono allegati qui). ' : '') + (statoFoglio !== 'ok' ? 'richiesta non scritta nel Foglio.' : '')) + '</p>' : ''),
         name: 'Sito INGLY DESIGN'
       };
       if (emailCliente) opzioni.replyTo = emailCliente;
@@ -106,7 +118,8 @@ function doPost(e) {
     } catch (errEmail) {
       statoEmail = 'ERRORE: ' + String(errEmail).slice(0, 200);
     }
-    foglio.getRange(riga, 13).setValue(statoEmail);
+    if (foglio) { try { foglio.getRange(riga, 13).setValue(statoEmail); } catch (x) {} }
+    if (!foglio && statoEmail !== 'inviata') return risposta_({ ok: false, errore: 'salvataggio' });
 
     /* 4. conferma al cliente (testo fisso: nessuno può usarla per mandare messaggi suoi) */
     if (RISPOSTA_AL_CLIENTE && emailCliente && tipo !== 'prova' && puoiRispondere_(emailCliente)) {

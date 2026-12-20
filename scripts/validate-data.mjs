@@ -22,7 +22,16 @@ if (P && Array.isArray(P)) {
 
   P.forEach(p => {
     if (!p.n || !String(p.n.it || '').trim()) errors.push(`Prodotto #${p.id}: nome italiano mancante`);
-    if (!(p.price > 0)) errors.push(`Prodotto #${p.id}: prezzo non valido (${p.price})`);
+    /* bozze di progetti di terzi: niente prezzo finché i diritti non sono
+       confermati, e MAI visibili (vedi bloccataDiritti in catalogo-stato.js) */
+    const bz = p.bozzaDiritti && typeof p.bozzaDiritti === 'object' ? p.bozzaDiritti : null;
+    const bloccata = bz && !(bz.stato === 'approvata' && String(bz.approvazione || '').trim().length >= 10);
+    if (bloccata && !p.hidden) errors.push(`Prodotto #${p.id}: bozza con diritti da verificare resa visibile (${bz.ref || ''})`);
+    if (bz && bz.stato === 'approvata' && String(bz.approvazione || '').trim().length < 10)
+      errors.push(`Prodotto #${p.id}: bozza approvata senza nota di autorizzazione`);
+    if (bz && /makerworld|bblmw|bambulab/i.test(String(p.img || '') + JSON.stringify(p.gallery || [])))
+      errors.push(`Prodotto #${p.id}: immagini prese da MakerWorld non ammesse`);
+    if (!(p.price > 0) && !(bloccata && p.hidden)) errors.push(`Prodotto #${p.id}: prezzo non valido (${p.price})`);
     if (CATS && !CATS.some(c => c.id === p.cat)) errors.push(`Prodotto #${p.id}: categoria "${p.cat}" inesistente`);
     if (CATS) {
       const c = CATS.find(c => c.id === p.cat);

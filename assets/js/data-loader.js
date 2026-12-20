@@ -13,7 +13,7 @@ const FILES=['config','texts','social','products','categories','content','materi
 const KEY={config:'CONFIG',texts:'D',social:'SOCIALS',products:'P',categories:'CATS',
   materiali:'MATERIALI',tecnologie:'TECNOLOGIE',macchine:'MACCHINE',corsi:'CORSI',collezioni:'COLLEZIONI',immagini:'IMMAGINI','immagini-macchine':'IMMAGINI_MACCHINE',digitale:'DIGITALE'};
 
-import { applicaCatalogo } from './catalogo-stato.js';
+import { applicaCatalogo, bloccataDiritti } from './catalogo-stato.js';
 import * as VAR from './varianti.js';
 export const dataStatus={mode:'',version:null,missing:[],warnings:[]};
 
@@ -36,6 +36,8 @@ function healData(e){
         p.mat=ci||first;
       }
       if(!e.MATN[p.mat])e.MATN[p.mat]={it:p.mat,en:p.mat};
+      /* bozza di un progetto di terzi con diritti da verificare: mai visibile */
+      if(bloccataDiritti(p)&&!p.hidden){heal.push('prodotto #'+p.id+': bozza con diritti da verificare -> nascosta');p.hidden=true}
       const c=(e.CATS||[]).find(x=>x.id===p.cat);
       if(c&&(!(p.sub>=1)||p.sub>c.sub.length)){heal.push('prodotto #'+p.id+': sottocategoria fuori scala -> 1');p.sub=1}
       if(!p.n)p.n={it:'Prodotto '+p.id,en:'Product '+p.id};

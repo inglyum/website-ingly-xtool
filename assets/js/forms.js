@@ -11,6 +11,7 @@
    pubblico, e si può sostituire con il codice anonimo che FormSubmit fornisce. */
 import { $, T, toast, L } from './utils.js';
 import { quoteFallback } from './quote-lead-fallback.js';
+import { urlRicevitore, pacchettoRichiesta, inviaRicevitore } from './ricevitore-google.js';
 const { D, CONFIG } = window.INGLY;
 
 export function renderUrg(){
@@ -110,6 +111,36 @@ async function send(form, key, okMsg, oggetto, options={}){
   const honey = form.querySelector('[name="_honey"]');
   if(honey && honey.value){ toast(okMsg); form.reset(); return; }
   if(pesoAllegati(form) > MAX_ALLEGATI){ toast(T('qfFileTroppo')); return; }
+
+  /* 1° scelta: il ricevitore Google del titolare (Foglio + Drive + email).
+     Se non risponde, nessuna richiesta persa in silenzio: si offre WhatsApp
+     con i dati già scritti. */
+  const google = urlRicevitore(CONFIG);
+  if(google){
+    const btn=form.querySelector('button[type="submit"],button:not([type])');
+    const label=btn?btn.textContent:'';
+    if(btn){ btn.disabled=true; btn.textContent=T('formsInvio'); }
+    let esito = { ok:false };
+    try{
+      const pacchetto = await pacchettoRichiesta(form, {
+        tipo: options.quote ? 'preventivo' : 'newsletter', lingua: L,
+        oggetto: oggetto || '', pagina: location.href.split('#')[0].slice(0, 300)
+      });
+      esito = await inviaRicevitore(google, pacchetto);
+    }catch(e){ esito = { ok:false }; }
+    if(esito.ok){
+      form.querySelector('[data-ingly-quote-fallback]')?.remove();
+      toast(okMsg);
+      if(options.quote){ salvaRiepilogo(form); mostraConferma(form, 'qOk', leggiRiepilogo()); }
+      form.reset();
+    }else{
+      console.error('[INGLY] invio modulo non riuscito', esito.errore);
+      if(options.quote) quoteFallback(form,CONFIG,{business:!!options.business,language:L});
+      else toast(T('formsErr'));
+    }
+    if(btn){ btn.disabled=false; btn.textContent=label; }
+    return;
+  }
 
   const url=endpoint(key);
   if(!url){

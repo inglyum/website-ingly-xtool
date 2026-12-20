@@ -1284,6 +1284,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
         <div><label>WhatsApp (link)</label><input type="url" data-b="CONFIG.whatsapp"></div>
       </div>
       <label>Copyright</label><input type="text" data-b="CONFIG.copyright">
+      <div class="card" id="grCard" style="margin:14px 0;border:2px solid var(--ok,#2e9d5b)">
+        <h3 style="margin-top:0">📥 Ricevitore Google (consigliato) — preventivi, file e iscrizioni</h3>
+        <p class="hint">Ogni richiesta del sito ti arriva per email, i file del cliente vengono salvati in una cartella del tuo Google Drive e tutto resta anche in un Foglio Google (copia di sicurezza: nessuna richiesta si perde). Gira sul tuo account Google: niente servizi esterni, niente chiavi nel sito. Quando è collegato ha la precedenza su FormSubmit e Formspree.</p>
+        <label>Indirizzo dell'App web (finisce con /exec)</label>
+        <input type="url" id="grUrl" data-b="CONFIG.moduli.googleScript" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+        <div class="hint" id="grStato" style="margin-top:4px"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
+          <button type="button" class="btn" id="grVerifica">🔌 Verifica collegamento</button>
+          <button type="button" class="btn pri" id="grProva">✉️ Invia richiesta di prova (con un file)</button>
+        </div>
+        <div class="hint" id="grOut" style="margin-top:8px" role="status" aria-live="polite"></div>
+        <details style="margin-top:10px"><summary class="hint" style="cursor:pointer"><b>Come installarlo (una volta sola, circa 5 minuti, dal computer)</b></summary>
+          <ol class="hint" style="margin:10px 0 0 18px;line-height:1.8">
+            <li>Apri <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → Nuovo progetto</a> con il tuo account Google.</li>
+            <li>Cancella tutto il testo che c'è e incolla il codice: <button type="button" class="btn" id="grCopia" style="padding:2px 10px">📋 Copia il codice</button></li>
+            <li>Rinomina il progetto «INGLY ricevitore» e premi 💾 Salva.</li>
+            <li>In alto scegli la funzione <b>installa</b> e premi <b>▶ Esegui</b>. Google chiede i permessi: <b>Rivedi autorizzazioni</b> → scegli il tuo account → <b>Avanzate</b> → <b>Vai a INGLY ricevitore</b> → <b>Consenti</b>. Ti arriva un'email «ricevitore installato».</li>
+            <li>Premi <b>Esegui il deployment → Nuovo deployment</b> → ⚙️ tipo <b>App web</b>. Esegui come: <b>Me</b>. Chi può accedere: <b>Chiunque</b>. Premi <b>Esegui il deployment</b>.</li>
+            <li>Copia l'<b>URL dell'app web</b> (finisce con /exec), incollalo qui sopra, premi <b>Verifica collegamento</b> e poi <b>Invia richiesta di prova</b>.</li>
+            <li>Se la prova ti arriva per email, premi <b>Pubblica</b>: da quel momento il sito usa il ricevitore.</li>
+          </ol>
+          <p class="hint">Se un giorno modifichi il codice: <b>Gestisci deployment → ✏️ → Versione: Nuova versione</b>, così l'indirizzo resta lo stesso.</p>
+        </details>
+      </div>
       <div class="card" id="fsCard" style="margin:14px 0;border:2px solid var(--accent)">
         <h3 style="margin-top:0">📨 Preventivi e iscrizioni via email (FormSubmit)</h3>
         <p class="hint">Gratis, senza account. Ogni preventivo (con gli allegati, fino a 10 MB) e ogni iscrizione alla newsletter arriva a questa email.</p>
@@ -2159,6 +2183,37 @@ function caricaVideo(cb){const inp=document.createElement('input');inp.type='fil
 document.addEventListener('click',e=>{const b=e.target.closest('#heroVideoUp,#ep_videoUp');if(!b)return;
  const campo=$(b.id==='heroVideoUp'?'heroVideo':'ep_video');if(!campo)return;
  caricaVideo(p=>{campo.value=p;campo.dispatchEvent(new Event('input',{bubbles:true}));campo.dispatchEvent(new Event('change',{bubbles:true}))})});
+/* Contatti → Ricevitore Google: stesso controllo del sito (assets/js/ricevitore-google.js) */
+const GR_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/;
+function grUrl(){return String((S.CONFIG.moduli||{}).googleScript||'').trim()}
+function grStato(){const o=$('grStato');if(!o)return;const u=grUrl();
+ o.innerHTML=!u?'Non collegato: le richieste usano FormSubmit qui sotto.':(GR_RE.test(u)?'✅ Indirizzo valido: dopo «Pubblica» il sito invia le richieste qui.':'⚠️ L\'indirizzo non sembra giusto: deve iniziare con https://script.google.com/macros/s/ e finire con /exec. Finché non è corretto il sito usa FormSubmit.')}
+function grB64(t){return btoa(unescape(encodeURIComponent(t)))}
+document.addEventListener('input',e=>{if(e.target.id==='grUrl')setTimeout(grStato,0)});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('#grVerifica,#grProva,#grCopia');if(!b)return;
+ const out=$('grOut');
+ if(b.id==='grCopia'){
+  try{const r=await fetch('tools/ricevitore-google/Codice.gs',{cache:'no-store'});if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());out.textContent='✅ Codice copiato: incollalo nell\'editor di Apps Script.'}
+  catch(_){out.innerHTML='Non riesco a copiarlo da qui: aprilo da <a href="https://github.com/inglyum/website-ingly-xtool/blob/main/tools/ricevitore-google/Codice.gs" target="_blank" rel="noopener">GitHub</a> e copia tutto il testo.'}
+  return}
+ const u=grUrl();if(!GR_RE.test(u)){out.textContent='Incolla prima l\'indirizzo dell\'App web (finisce con /exec).';return}
+ b.disabled=true;out.textContent='⏳ Attendo la risposta di Google…';
+ try{
+  if(b.id==='grVerifica'){
+   const r=await fetch(u,{redirect:'follow'});const j=await r.json();
+   out.innerHTML=j&&j.servizio==='ingly-ricevitore'?'✅ Collegato: il ricevitore risponde (versione '+esc(j.versione)+').':'⚠️ Risponde, ma non è il ricevitore INGLY. Controlla l\'indirizzo.';
+  }else{
+   const quando=new Date().toLocaleString('it-IT');
+   const corpo={tipo:'prova',lingua:'it',oggetto:'',pagina:location.href.split('#')[0],honey:'',
+    campi:{nome:'Prova dal pannello',email:S.CONFIG.email||'',descrizione:'Richiesta di prova inviata dal pannello il '+quando+' per verificare che preventivi e file arrivino.'},
+    file:[{nome:'prova-allegato.txt',tipo:'text/plain',dati:grB64('File di prova del pannello INGLY — '+quando)}]};
+   const r=await fetch(u,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corpo)});
+   const j=await r.json();
+   out.innerHTML=j&&j.ok?('✅ Ricevuta da Google (codice <b>'+esc(j.id)+'</b>). '+(j.email===false?'⚠️ Però l\'email non è partita: controlla il Foglio «INGLY — Registro richieste dal sito».':'Controlla la posta: ti arriva «INGLY — richiesta di PROVA», con il file allegato. Trovi la richiesta anche nel Foglio e il file su Drive.')):'⚠️ Il ricevitore ha risposto con un errore: '+esc((j&&j.errore)||'sconosciuto');
+  }
+ }catch(_){out.innerHTML='⚠️ Nessuna risposta valida. Controlla che il deployment sia «App web», eseguito come <b>Me</b>, accesso <b>Chiunque</b>, e di aver copiato l\'URL che finisce con /exec.'}
+ b.disabled=false});
 /* Contatti → Moduli: prova di invio FormSubmit e spunta di attivazione */
 const FS_RE_EMAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i,FS_RE_COD=/^[A-Za-z0-9]{16,64}$/;
 /* stessa scelta del sito (assets/js/forms.js → destinatarioFormSubmit) */
@@ -2481,7 +2536,7 @@ function go(v){
  VIEW=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.nit').forEach(x=>x.classList.toggle('on',x.dataset.go===v));
  $('vtitle').textContent=TITLES[v]||'';
- const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
+ const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();grStato();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
 /* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
@@ -2652,10 +2707,11 @@ function renderBloccanti(){
  /* 1. il modulo scollegato è il danno più grande: la richiesta del cliente
        non arriva a nessuno, e nessuno se ne accorge */
  /* FormSubmit (email) collega preventivo e newsletter insieme; Formspree resta un'alternativa */
- const fsDest=String(moduli.email||CFG.email||'').trim(), fsOk=!!fsDest&&moduli.attivato===true;
+ const grOk=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/.test(String(moduli.googleScript||'').trim());
+ const fsDest=String(moduli.email||CFG.email||'').trim(), fsOk=grOk||(!!fsDest&&moduli.attivato===true);
  if(!String(moduli.formspreePreventivo||'').trim()&&!fsOk)
    v.push({g:'grave', t:fsDest?'Il modulo preventivi via email aspetta la tua attivazione':'Il modulo preventivi non è collegato',
-     d:fsDest?'Le richieste partono verso '+fsDest+', ma FormSubmit le consegna solo dopo che hai premuto «Activate Form» nella email di attivazione.':'Chi compila «Richiedi preventivo» non raggiunge nessuno.',
+     d:(fsDest?'Le richieste partono verso '+fsDest+', ma FormSubmit le consegna solo dopo che hai premuto «Activate Form» nella email di attivazione.':'Chi compila «Richiedi preventivo» non raggiunge nessuno.')+' Soluzione consigliata: collega il Ricevitore Google (Contatti → 📥 Ricevitore Google).',
      b:'Attiva ora', go:'contacts'});
  if(!String(moduli.formspreeNewsletter||'').trim()&&!fsOk&&!fsDest)
    v.push({g:'medio', t:'La newsletter non è collegata',

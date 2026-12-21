@@ -116,7 +116,7 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .h3-flusso{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.h3-fase{display:flex;flex-direction:column;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit}.h3-fase b{font-size:20px}
 .h3-macchine{display:flex;gap:6px;flex-wrap:wrap}.h3-chip{display:inline-block;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin:2px 4px 2px 0}.h3-chipbtn{cursor:pointer;background:transparent;color:inherit;font:inherit;font-size:12px}.h3-warn{border-color:var(--warn);color:var(--warn)}
 .h3-lic{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;margin:4px 0}.h3-ok{background:rgba(22,140,80,.15);color:#178a52}.h3-no{background:rgba(200,50,50,.13);color:#c03838}.h3-dub{background:rgba(200,150,30,.16);color:#a06d10}
-.h3-filtri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.h3-filtri input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit}.h3-filtri select{width:auto;flex:0 1 auto;max-width:100%}.h3-check{display:flex;gap:6px;align-items:center;font-size:13px}
+.h3-filtri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.h3-filtri input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit}.h3-filtri select{width:auto;flex:0 1 auto;max-width:100%}.h3-vuoto{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}.h3-vuoto p{max-width:640px;margin:6px auto 0}.h3-check{display:flex;gap:6px;align-items:center;font-size:13px}
 .h3-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.h3-scheda{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}.h3-scheda h4{margin:2px 0;font-size:14px;line-height:1.3}
 .h3-apri{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}.h3-scheda img,.h3-vuota{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:rgba(127,127,127,.12)}.h3-vuota{display:grid;place-items:center;font-size:12px;opacity:.7}
 .h3-num{font-size:13px;margin:2px 0}.h3-stima{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(127,127,127,.18);font-weight:600}.h3-sel{font-size:11px;font-weight:700;color:#a06d10}
@@ -1832,6 +1832,17 @@ function modal(html){
   const first=windowBox.querySelector('input:not([type="hidden"]),select,textarea,button');
   (first||windowBox).focus({preventScroll:true});
 }
+/* 2026-12-21: CONFERME DENTRO IL PANNELLO. confirm() del browser, nei browser
+   interni alle app sul telefono (Instagram, Facebook, Gmail, alcune webview),
+   spesso non compare e risponde «Annulla» da solo: «Pubblica» si fermava senza
+   dire niente. chiedi() mostra la domanda nel pannello e restituisce una Promise. */
+function chiedi(testo,{si='Continua',no='Annulla',titolo='Conferma'}={}){
+ return new Promise(res=>{let fatto=false;const fine=v=>{if(fatto)return;fatto=true;closeModal();res(v)};
+  modal(`<h3>${esc(titolo)}</h3><div style="white-space:pre-line;line-height:1.6;font-size:14px">${esc(testo)}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn pri" id="chSi">${esc(si)}</button><button type="button" class="btn" id="chNo">${esc(no)}</button></div>`);
+  $('chSi').onclick=()=>fine(true);$('chNo').onclick=()=>fine(false);
+  const ovl=$('ovl');const guarda=setInterval(()=>{if(!ovl.classList.contains('on')){clearInterval(guarda);fine(false)}},400);
+ })}
 function closeModal(){
  $('ovl').classList.remove('on');
  /* la scheda non è più aperta: il salvataggio automatico non deve più avere
@@ -2370,7 +2381,7 @@ async function generaPagineStatiche(){
   const guscio=await fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{
     if(!r.ok)throw new Error('index.html non leggibile');return r.text()});
   const r=generaSito({cfg:S.CONFIG,prodotti:S.P||[],categorie:S.CATS||[],contenuti:S.C||{},testi:S.D||{},
-    materiali:S.MAT||{},tecnologie:S.TEC||{},macchine:S.MAC||{},corsi:S.COR||{},collezioni:S.COLL||{collezioni:[]}},guscio);
+    materiali:S.MAT||{},tecnologie:S.TEC||{},macchine:S.MAC||{},immaginiMacchine:S.IMGMAC||{},corsi:S.COR||{},collezioni:S.COLL||{collezioni:[]}},guscio);
   if(r.problemi.length)throw new Error(r.problemi.slice(0,3).join('; '));
   const out={};for(const p in r.pagine)out[p]={text:r.pagine[p]};
   return out;
@@ -3228,7 +3239,11 @@ function schedUpdate(){
 
 $('pSearch').oninput=renderProd;$('pCatF').onchange=renderProd;
 if($('pStatusF'))$('pStatusF').onchange=renderProd;
-$('pNew').onclick=()=>{const id=Math.max(0,...(S.P||[]).map(p=>p.id))+1;
+/* 2026-12-21: numero del prodotto nuovo. Non si riusano i numeri dei prodotti
+   eliminati (le dime #130–#181): Google, le cache e i link condivisi li conoscono
+   ancora. CONFIG.ultimoIdProdotto ricorda il più alto mai usato. */
+function nuovoIdProdotto(){const id=Math.max(+(S.CONFIG&&S.CONFIG.ultimoIdProdotto)||0,...(S.P||[]).map(p=>+p.id||0))+1;if(S.CONFIG)S.CONFIG.ultimoIdProdotto=id;return id}
+$('pNew').onclick=()=>{const id=nuovoIdProdotto();
  S.P.push({id,cat:(S.CATS[0]||{}).id||'casa',sub:1,n:{it:'Nuovo prodotto',en:'New product'},mat:'Legno',price:10,icon:'✨',rev:0,prod:3,creato:new Date().toISOString().slice(0,10)});markDirty();editProd(id)};
 function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  const gal=(p.gallery||[]);
@@ -3632,7 +3647,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   gatherFields();markDirty();closeModal();renderProd();
   toast('«'+nome+'» salvato ✔ — premi «Pubblica» per metterlo online');
  };
- $('ep_dup').onclick=()=>{const nid=Math.max(...S.P.map(x=>x.id))+1;const c=JSON.parse(jstr(p));c.id=nid;c.n.it+=' (copia)';delete c.img;delete c.gallery;c.creato=new Date().toISOString().slice(0,10);S.P.push(c);markDirty();closeModal();renderProd();toast('Duplicato come #'+nid)};
+ $('ep_dup').onclick=()=>{const nid=nuovoIdProdotto();const c=JSON.parse(jstr(p));c.id=nid;c.n.it+=' (copia)';delete c.img;delete c.gallery;c.creato=new Date().toISOString().slice(0,10);S.P.push(c);markDirty();closeModal();renderProd();toast('Duplicato come #'+nid)};
  $('ep_del').onclick=()=>{const used=(S.CONFIG.heroFeatured||[]).includes(p.id);
   if(!confirm('Eliminare «'+p.n.it+'»?'+(used?'\nATTENZIONE: è tra i prodotti in evidenza della Hero — verrà rimosso anche da lì.':'')))return;
   S.P=S.P.filter(x=>x.id!==id);if(used)S.CONFIG.heroFeatured=S.CONFIG.heroFeatured.filter(x=>x!==id);
@@ -6408,9 +6423,16 @@ $('pubGo').onclick=async()=>{
   toast('Pubblicazione bloccata: '+v.err.length+' errori da correggere');
   return;
  }
- if(v.warn.length&&!confirm('Ci sono '+v.warn.length+' avvisi non bloccanti:\n\n· '+v.warn.slice(0,6).join('\n· ')+
-   (v.warn.length>6?'\n· …e altri '+(v.warn.length-6):'')+'\n\nPubblicare comunque?'))return;
- if(!token())return toast('Configura prima il token in Impostazioni');
+ /* gli avvisi NON bloccanti sono già elencati in questa pagina: niente finestra
+    di conferma (nei browser delle app sul telefono rispondeva «Annulla» da sola) */
+ if(!token()){
+  modal(`<h3>🔑 Manca il collegamento a GitHub</h3>
+   <p class="hint" style="line-height:1.6">Per pubblicare il pannello usa il tuo token GitHub. Su questo dispositivo non c'è (o il browser l'ha dimenticato chiudendo la scheda).</p>
+   <ol style="margin:10px 0 0 18px;line-height:1.7;font-size:13.4px"><li>Apri <b>Impostazioni</b> e incolla il token.</li><li>Spunta <b>«Ricorda su questo dispositivo»</b> se il pannello lo usi sempre da qui.</li><li>Torna qui e premi di nuovo <b>Pubblica</b>: le modifiche in bozza restano.</li></ol>
+   <div style="display:flex;gap:8px;margin-top:16px"><button type="button" class="btn pri" id="ntGo">⚙️ Vai a Impostazioni</button><button type="button" class="btn" onclick="closeModal()">Chiudi</button></div>`);
+  $('ntGo').onclick=()=>{closeModal();go('set')};
+  return;
+ }
  const btn=$('pubGo');btn.disabled=true;const state={};const step=(id,st,x)=>{state[id]=st;renderPipe(state);if(x)setTimeout(()=>{const e=$('psx_'+id);if(e)e.textContent=' — '+x},0)};
  const fail=(id,msg)=>{step(id,'fail');statoPub('errore',msg);$('pubOut').innerHTML='<span style="color:var(--err)">✖ '+esc(msg)+'</span><br>Il sito online NON è stato toccato: nessun commit parziale è possibile con questo motore.';btn.disabled=false};
  try{
@@ -6429,9 +6451,9 @@ $('pubGo').onclick=async()=>{
    if(pre.length){
     const refU=await gh(`/git/ref/heads/${SET.branch}`);
     const unione=await unisciRemoto(pre,refU.object.sha);
-    if(unione.conflitti.length&&!confirm('Questi campi sono stati cambiati sia da te sia su GitHub:\n\n'+
+    if(unione.conflitti.length&&!await chiedi('Questi campi sono stati cambiati sia da te sia su GitHub:\n\n'+
       unione.conflitti.slice(0,12).map(c=>'· '+c).join('\n')+(unione.conflitti.length>12?'\n· …':'')+
-      '\n\nOK = tieni la TUA versione per questi campi (il resto è già unito)\nAnnulla = fermati e ricarica l\'Admin')){
+      '\n\nContinua = tieni la TUA versione per questi campi (il resto è già unito)\nAnnulla = fermati e ricarica l\'Admin',{titolo:'Modifiche da due parti',si:'Tieni la mia versione'})){
      return fail('prep','Pubblicazione annullata: ricarica l\'Admin per ripartire dai dati aggiornati.');
     }
     if(unione.uniti.length)step('prep','run','unite novità da GitHub: '+unione.uniti.join(', '));
@@ -6506,10 +6528,10 @@ $('pubGo').onclick=async()=>{
   const drift=await remoteDrift(ch,head);
   if(drift.length){
    const el=drift.map(f=>'· data/'+f+'.json').join('\n');
-   if(!confirm('ATTENZIONE — sul repository questi file sono CAMBIATI dopo che l\'Admin ha caricato i dati:\n\n'+el+
+   if(!await chiedi('Sul repository questi file sono CAMBIATI dopo che l\'Admin ha caricato i dati:\n\n'+el+
      '\n\nSe pubblichi ora, quelle modifiche verranno sovrascritte e andranno perse.\n\n'+
      'Annulla = fermati e ricarica l\'Admin per riprendere i dati aggiornati (consigliato)\n'+
-     'OK = pubblica comunque e sovrascrivi')){
+     'Continua = pubblica comunque e sovrascrivi',{titolo:'⚠️ Dati più recenti su GitHub',si:'Pubblica e sovrascrivi',no:'Fermati (consigliato)'})){
     return fail('prep','Pubblicazione annullata: sul repository ci sono dati più recenti ('+drift.join(', ')+'). Ricarica l\'Admin prima di ripubblicare.');
    }
   }

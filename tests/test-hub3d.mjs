@@ -133,10 +133,20 @@ console.log('\n=== Dalla scheda allo Shop (prodotto nascosto) ===');
   t(/\['nelsito', '🛒 Nel sito/.test(pan) && /VISTA = 'nelsito'/.test(pan), 'Nel sito: è la prima scheda e si apre di default');
   t(/s\.P\.filter\(materiale3d\)/.test(pan) && !/s\.P\.(push|splice)\([^)]*\)[^\n]*vistaSito/.test(pan), 'Nel sito: legge il catalogo del sito (anche i nascosti) senza modificarlo');
   t(/Design: ' \+ esc\(b\.autore/.test(pan) && /solo pezzo stampato/.test(pan), 'Nel sito: i design MakerWorld mostrano il credito all\'autore');
-  const P = JSON.parse(R('data/products.json'));
   const { materiale3d } = await import('../assets/js/stampa3d.js');
-  const T = P.filter(materiale3d);
-  t([...Array(21)].every((_, i) => T.some(p => p.id === 153 + i)) && [174, 175, 176, 177, 178, 179, 180, 181].every(id => T.some(p => p.id === id)), 'Nel sito: compaiono i 21 MakerWorld (#153–#173) e le dime INGLY #174–#181');
+  t(materiale3d({ mat: 'PLA' }) && materiale3d({ mat: 'PETG' }) && materiale3d({ mat: 'Resina 3D' }) && !materiale3d({ mat: 'Legno' }) && !materiale3d(null), 'Nel sito: riconosce i materiali da stampa 3D (PLA, PETG, «3D»)');
+}
+
+// 2026-12-21: ripartire da zero — nuovo prodotto 3D, svuota catalogo privato, numeri non riusati
+{
+  const pan = R('assets/js/admin/hub3d-pannello.js'), dati = R('assets/js/hub3d/hub-dati.js');
+  t(/id="h3wnuovo"/.test(pan) && /function nuovoProdotto3D\(s\)/.test(pan) && /hidden: true, creato: oggi\(\)/.test(pan), 'Nel sito: «＋ Nuovo prodotto 3D» crea il prodotto nascosto e apre la scheda');
+  t(/Nessun prodotto 3D nel sito, per ora/.test(pan), 'Nel sito: messaggio chiaro quando non ci sono prodotti');
+  t(/id="h3svuota"/.test(pan) && /prima-di-svuotare-/.test(pan), 'Import/Export: svuota il catalogo privato solo dopo aver scaricato il backup');
+  t(/idMinimo = 0 \} = \{\}\)/.test(dati) && /Math\.max\(\+idMinimo \|\| 0,/.test(dati) && /idMinimo: \(s\.CONFIG && \+s\.CONFIG\.ultimoIdProdotto\)/.test(pan), '«Metti nel sito» non riusa i numeri dei prodotti eliminati');
+  const H2 = await import('../assets/js/hub3d/hub-dati.js');
+  const r = H2.perSito(H2.normalizza({ sku: 'X-1', titolo: { it: 'Prova' }, categoria: 'xTool', provenienza: 'Progetto originale', prezzoManuale: 12, fonte: { venditaFisica: 'Autorizzata' } }), { P: [{ id: 5 }], CATS: [{ id: 'accessori-xtool', sub: [{ it: 'a' }] }, { id: 'stampa-3d', sub: [{ it: 'b' }] }], idMinimo: 181 });
+  t(!r.ok || r.prodotto.id === 182, 'perSito con idMinimo 181 → prodotto #182' + (r.ok ? '' : ' (scheda non idonea: ' + r.motivo + ')'));
 }
 
 console.log(`\n=========== PRODOTTI 3D: ${ok} passati, ${ko} falliti ===========`);

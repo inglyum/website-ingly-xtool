@@ -4093,6 +4093,10 @@
    400,
    800
   ],
+  "img/cat-accessori-xtool.webp": [
+   400,
+   800
+  ],
   "img/cat-accessori.webp": [
    400,
    800
@@ -4202,6 +4206,43 @@
    800
   ],
   "img/mondo-stampa-uv.webp": [
+   400,
+   800
+  ],
+  "img/mx-f1-ultra.webp": [
+   400
+  ],
+  "img/mx-f1.webp": [
+   400
+  ],
+  "img/mx-f2-ultra-uv.webp": [
+   400,
+   800
+  ],
+  "img/mx-f2-ultra.webp": [
+   400,
+   800
+  ],
+  "img/mx-f2.webp": [
+   400
+  ],
+  "img/mx-m2.webp": [
+   400,
+   800
+  ],
+  "img/mx-omni-o1.webp": [
+   400,
+   800
+  ],
+  "img/mx-p3.webp": [
+   400,
+   800
+  ],
+  "img/mx-wonderpress.webp": [
+   400,
+   800
+  ],
+  "img/mx-x1.webp": [
    400,
    800
   ],
@@ -4318,239 +4359,6 @@
   ],
   "img/sponsor-3.webp": [
    400
-  ],
-  "img/130.webp": [
-   400,
-   800
-  ],
-  "img/130-g1.webp": [
-   400,
-   800
-  ],
-  "img/130-g2.webp": [
-   400,
-   800
-  ],
-  "img/131.webp": [
-   400,
-   800
-  ],
-  "img/131-g1.webp": [
-   400,
-   800
-  ],
-  "img/cat-accessori-xtool.webp": [
-   400,
-   800
-  ],
-  "img/139.webp": [
-   400,
-   800
-  ],
-  "img/140.webp": [
-   400,
-   800
-  ],
-  "img/141.webp": [
-   400,
-   800
-  ],
-  "img/142.webp": [
-   400,
-   800
-  ],
-  "img/143.webp": [
-   400,
-   800
-  ],
-  "img/144.webp": [
-   400,
-   800
-  ],
-  "img/145.webp": [
-   400,
-   800
-  ],
-  "img/146.webp": [
-   400,
-   800
-  ],
-  "img/147.webp": [
-   400,
-   800
-  ],
-  "img/148.webp": [
-   400,
-   800
-  ],
-  "img/149.webp": [
-   400,
-   800
-  ],
-  "img/150.webp": [
-   400,
-   800
-  ],
-  "img/151.webp": [
-   400,
-   800
-  ],
-  "img/152.webp": [
-   400,
-   800
-  ],
-  "img/mx-p3.webp": [
-   400,
-   800
-  ],
-  "img/mx-wonderpress.webp": [
-   400,
-   800
-  ],
-  "img/mx-x1.webp": [
-   400,
-   800
-  ],
-  "img/mx-f1.webp": [
-   400
-  ],
-  "img/mx-f2.webp": [
-   400
-  ],
-  "img/mx-f1-ultra.webp": [
-   400
-  ],
-  "img/mx-f2-ultra.webp": [
-   400,
-   800
-  ],
-  "img/mx-f2-ultra-uv.webp": [
-   400,
-   800
-  ],
-  "img/mx-omni-o1.webp": [
-   400,
-   800
-  ],
-  "img/mx-m2.webp": [
-   400,
-   800
-  ],
-  "img/174.webp": [
-   400,
-   800
-  ],
-  "img/176.webp": [
-   400,
-   800
-  ],
-  "img/175.webp": [
-   400,
-   800
-  ],
-  "img/177.webp": [
-   400,
-   800
-  ],
-  "img/178.webp": [
-   400,
-   800
-  ],
-  "img/179.webp": [
-   400,
-   800
-  ],
-  "img/180.webp": [
-   400,
-   800
-  ],
-  "img/181.webp": [
-   400,
-   800
-  ],
-  "img/153.webp": [
-   400,
-   800
-  ],
-  "img/154.webp": [
-   400,
-   800
-  ],
-  "img/155.webp": [
-   400,
-   800
-  ],
-  "img/156.webp": [
-   400,
-   800
-  ],
-  "img/157.webp": [
-   400,
-   800
-  ],
-  "img/158.webp": [
-   400,
-   800
-  ],
-  "img/159.webp": [
-   400,
-   800
-  ],
-  "img/160.webp": [
-   400,
-   800
-  ],
-  "img/161.webp": [
-   400,
-   800
-  ],
-  "img/162.webp": [
-   400,
-   800
-  ],
-  "img/163.webp": [
-   400,
-   800
-  ],
-  "img/164.webp": [
-   400,
-   800
-  ],
-  "img/165.webp": [
-   400,
-   800
-  ],
-  "img/166.webp": [
-   400,
-   800
-  ],
-  "img/167.webp": [
-   400,
-   800
-  ],
-  "img/168.webp": [
-   400,
-   800
-  ],
-  "img/169.webp": [
-   400,
-   800
-  ],
-  "img/170.webp": [
-   400,
-   800
-  ],
-  "img/171.webp": [
-   400,
-   800
-  ],
-  "img/172.webp": [
-   400,
-   800
-  ],
-  "img/173.webp": [
-   400,
-   800
   ]
  },
  "FOCAL": {

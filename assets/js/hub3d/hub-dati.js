@@ -422,7 +422,7 @@ export function prezzoSito(p, par = PARAMETRI){
  * Prodotto del sito (nascosto) da una scheda.
  * @returns {{ok:true, prodotto:object, prezzo:object}|{ok:false, motivo:string, esistente?:number}}
  */
-export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date().toISOString().slice(0, 10) } = {}){
+export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date().toISOString().slice(0, 10), idMinimo = 0 } = {}){
   if (!p || !p.titolo || !String(p.titolo.it || '').trim()) return { ok: false, motivo: 'Manca il nome italiano della scheda' };
   const gia = nelSito(p, P);
   if (gia) return { ok: false, motivo: 'Questa scheda è già nel sito come prodotto #' + gia.id, esistente: gia.id };
@@ -430,7 +430,8 @@ export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date
   const prezzo = prezzoSito(p, par);
   if (!(prezzo > 0)) return { ok: false, motivo: 'Manca il prezzo: inserisci tempi e grammi (P2S o A1) oppure un prezzo manuale' };
   const { cat, sub } = categoriaSito(p, CATS);
-  const id = Math.max(0, ...(P || []).map(x => +x.id || 0)) + 1;
+  /* i numeri dei prodotti eliminati non si riusano: idMinimo = il più alto mai usato */
+  const id = Math.max(+idMinimo || 0, ...(P || []).map(x => +x.id || 0)) + 1;
   const xt = cat === CAT_XTOOL;
   const macchine = (p.compatibilita || []).filter(x => x !== 'universale').map(nomeMacchina);
   const desc = L => [String((p.descrizione && p.descrizione[L]) || '').trim(), xt ? NOTA_COMPAT[L] : '', SU_ORDINAZIONE[L]].filter(Boolean).join('\n\n');

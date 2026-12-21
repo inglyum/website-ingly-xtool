@@ -26,6 +26,24 @@
 
 const loc = (v, L) => (v && typeof v === 'object') ? (v[L] || v.it || '') : (v || '');
 
+/* 2026-12-21: avviso «Catalogo in vetrina» — UNA sola funzione per il sito (products.js)
+   e per le pagine statiche (prerender-sito.js). Nasceva solo dal JavaScript, in cima
+   allo Shop, a caricamento finito: spingeva giù la pagina di 128 px (CLS 0,15 sui
+   telefoni). Ora è già nella pagina statica, e il JavaScript lo riscrive uguale. */
+const escV = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export function htmlAvvisoVetrina(s = {}, { T = k => k, wa = 'https://wa.me/393296904627' } = {}) {
+  const w = String(wa || 'https://wa.me/393296904627');
+  const msg = encodeURIComponent(T('catAggWaMsg'));
+  return `<div class="wrap cat-vetrina__in">
+    <p class="cat-vetrina__testo"><strong>${T('vetrinaTitolo')}</strong> ${escV(s.avviso || T('vetrinaTesto'))}</p>
+    <p class="cat-vetrina__azioni"><a href="${escV(w)}${w.includes('?') ? '&' : '?'}text=${msg}" target="_blank" rel="noopener">${T('catAggWa')}</a><button type="button" data-action="go" data-arg="quote">${T('catAggQuote')}</button></p>
+  </div>`;
+}
+export function asideAvvisoVetrina(s, opt = {}) {
+  const T = opt.T || (k => k);
+  return `<aside id="catVetrina" class="cat-vetrina" aria-label="${escV(T('vetrinaEtichetta'))}">${htmlAvvisoVetrina(s, opt)}</aside>`;
+}
+
 export function statoCatalogo(cfg = {}, L = 'it') {
   const c = (cfg && cfg.catalogo) || {};
   const agg = c.stato === 'aggiornamento';

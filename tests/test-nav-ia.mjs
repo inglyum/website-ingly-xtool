@@ -247,7 +247,7 @@ console.log('\n=== ACCESSORI PER XTOOL NEL MENU MONDO XTOOL ===');
   const nascosti = P.map(p => p.cat === IA.CAT_ACCESSORI_XTOOL ? Object.assign({}, p, { hidden: true }) : p);
   check('categoria «Accessori per xTool» presente nei dati', D.CATS.some(c => c.id === IA.CAT_ACCESSORI_XTOOL));
   check('senza accessori visibili il menu non mostra la colonna (niente categoria vuota)', !colAcc(Object.assign({}, D, { P: nascosti })));
-  const uno = nascosti.map(p => p.id === 133 ? Object.assign({}, p, { hidden: false }) : p);
+  const uno = nascosti.concat([{ id: 9133, cat: IA.CAT_ACCESSORI_XTOOL, sub: 2, mat: 'PLA', n: { it: 'Accessorio di prova', en: 'Test accessory' }, hidden: false }]);
   const c = colAcc(Object.assign({}, D, { P: uno }));
   check('con un accessorio visibile compare la colonna', !!c);
   check('una voce solo per le macchine con prodotti, con il filtro sottocategoria da 1', !!c && c.voci.length === 1 && /shop\?cat=accessori-xtool&sub=2$/.test(c.voci[0].href) && c.voci[0].nota === '1');

@@ -15,7 +15,7 @@ import * as S3D from './stampa3d.js';
 import * as VERT from './verticali.js';
 import * as PR from './prezzi.js';
 import * as LAB from './lab.js';
-import { applicaCatalogo } from './catalogo-stato.js';
+import { applicaCatalogo, statoCatalogo, asideAvvisoVetrina } from './catalogo-stato.js';
 import * as CL from './collezioni.js';
 import { dominio, normalizzaLink } from './indirizzo-vero.js';
 
@@ -35,6 +35,10 @@ export function generaSito(dati, guscio){
   const azienda = S.azienda || 'INGLY DESIGN';
   const L = 'it';
   const T = k => (testi[L] && testi[L][k]) || '';
+  /* avviso «Catalogo in vetrina» già nelle pagine con lo Shop attivo (niente scatto al caricamento) */
+  const STATO_CAT = statoCatalogo(cfg, L);
+  const ASIDE_VETRINA = STATO_CAT.vetrina ? asideAvvisoVetrina(STATO_CAT, { T, wa: cfg.whatsapp }) : '';
+  const conAvvisoVetrina = html => ASIDE_VETRINA && !html.includes('id="catVetrina"') ? html.replace(/(<section class="page active(?: coll-attiva)?" id="page-shop">)/, '$1' + ASIDE_VETRINA) : html;
 
   const MATN = contenuti.MATN || {};
   const nomeMateriale = m => (MATN[m] && MATN[m][L]) || m || '';
@@ -247,7 +251,10 @@ export function generaSito(dati, guscio){
                : paginaSito(voce.pagina);
     if(!/<h1>/.test(html)) problemi.push(voce.file + ': manca il titolo principale');
     if(html.includes('<title></title>')) problemi.push(voce.file + ': titolo vuoto');
-    pagine[voce.file] = normalizzaLink(html, base);   /* indirizzo vero: senza www, barra finale */
+    /* pagine di una raccolta: lo Shop nasce già in modalità raccolta (classe coll-attiva,
+       che nasconde l'intestazione generica), come la rende il JavaScript: niente salto */
+    const html2 = voce.pagina === 'collezione' ? html.replace('<section class="page active" id="page-shop">', '<section class="page active coll-attiva" id="page-shop">') : html;
+    pagine[voce.file] = normalizzaLink(conAvvisoVetrina(html2), base);   /* indirizzo vero: senza www, barra finale */
   }
   /* 2026-12-13 — prodotti nascosti e SOSTITUITI da uno nuovo: il vecchio
      indirizzo (già su Google, nei messaggi WhatsApp) porta al nuovo invece di

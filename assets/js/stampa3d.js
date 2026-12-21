@@ -78,7 +78,8 @@ export const lingua = (v, L = 'it') => (v == null ? '' : typeof v === 'string' ?
 const soloTesto = s => String(s).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /** I prodotti del catalogo nati dalla stampa 3D (materiale PLA/PETG o «3D» nel materiale). */
-export const prodotti3d = (P = []) => (P || []).filter(p => p && !p.hidden && /PLA|PETG|3D/i.test(String(p.mat || '')));
+export const materiale3d = p => !!p && /PLA|PETG|3D/i.test(String(p.mat || ''));
+export const prodotti3d = (P = []) => (P || []).filter(p => p && !p.hidden && materiale3d(p));
 
 /** Testo del preventivo precompilato: da qui la richiesta arriva già incanalata. */
 export const ideaPreventivo = L => (L === 'en' ? '3D printing: ' : 'Stampa 3D: ');

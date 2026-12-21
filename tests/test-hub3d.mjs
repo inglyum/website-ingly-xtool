@@ -126,5 +126,18 @@ console.log('\n=== Dalla scheda allo Shop (prodotto nascosto) ===');
   t(/function mettiNelSito/.test(PN) && /s\.P\.push\(r\.prodotto\)/.test(PN) && /markDirty/.test(PN) && /editProd/.test(PN) && /confirm\(/.test(PN), 'il pannello aggiunge alla bozza con conferma e apre l\'editor prodotto per le foto');
 }
 
+// 2026-12-21: scheda «Nel sito» — i prodotti 3D del catalogo del sito, stessa regola della pagina Stampa 3D
+{
+  const pan = R('assets/js/admin/hub3d-pannello.js'), s3 = R('assets/js/stampa3d.js');
+  t(/import \{ materiale3d \} from '\.\.\/stampa3d\.js'/.test(pan) && /export const prodotti3d = [^\n]*materiale3d\(p\)/.test(s3), 'Nel sito: pannello e pagina Stampa 3D usano la stessa regola (materiale3d)');
+  t(/\['nelsito', '🛒 Nel sito/.test(pan) && /VISTA = 'nelsito'/.test(pan), 'Nel sito: è la prima scheda e si apre di default');
+  t(/s\.P\.filter\(materiale3d\)/.test(pan) && !/s\.P\.(push|splice)\([^)]*\)[^\n]*vistaSito/.test(pan), 'Nel sito: legge il catalogo del sito (anche i nascosti) senza modificarlo');
+  t(/Design: ' \+ esc\(b\.autore/.test(pan) && /solo pezzo stampato/.test(pan), 'Nel sito: i design MakerWorld mostrano il credito all\'autore');
+  const P = JSON.parse(R('data/products.json'));
+  const { materiale3d } = await import('../assets/js/stampa3d.js');
+  const T = P.filter(materiale3d);
+  t([...Array(21)].every((_, i) => T.some(p => p.id === 153 + i)) && [174, 175, 176, 177, 178, 179, 180, 181].every(id => T.some(p => p.id === id)), 'Nel sito: compaiono i 21 MakerWorld (#153–#173) e le dime INGLY #174–#181');
+}
+
 console.log(`\n=========== PRODOTTI 3D: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

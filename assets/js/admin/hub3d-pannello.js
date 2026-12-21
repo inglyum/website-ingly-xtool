@@ -11,6 +11,7 @@
    Usa del pannello: modal, closeModal, toast (funzioni globali).
    ========================================================================= */
 import * as H from '../hub3d/hub-dati.js';
+import { materiale3d } from '../stampa3d.js';
 
 const g = globalThis;
 const $ = id => document.getElementById(id);
@@ -31,7 +32,7 @@ async function scrivi(v){
   catch (_) { try { localStorage.setItem('ingly-hub3d', JSON.stringify(v)); return true; } catch (e) { avviso('Spazio del browser esaurito: esporta un backup e riduci le foto'); return false; } }
 }
 
-let STATO = null, VISTA = 'panoramica', FILTRO = { q: '', cat: '', mac: '', stato: '', lic: '', sel: false, ord: 'domanda' }, TAB = 'griglia', box = null;
+let STATO = null, VISTA = 'nelsito', FSITO = { q: '', gruppo: '', cat: '', online: false }, FILTRO = { q: '', cat: '', mac: '', stato: '', lic: '', sel: false, ord: 'domanda' }, TAB = 'griglia', box = null;
 
 async function carica(){
   if (STATO) return STATO;
@@ -67,12 +68,12 @@ function filtrati(){
 export async function render(el){
   box = el || box; if (!box) return;
   await carica();
-  const tabs = [['panoramica', '📊 Panoramica'], ['catalogo', '🗂 Catalogo'], ['quoter', '🧮 Smart Quoter'], ['dati', '⇅ Import / Export'], ['shop', '🛍 Anteprima shop']];
+  const tabs = [['nelsito', '🛒 Nel sito (' + nelSito().length + ')'], ['panoramica', '📊 Panoramica'], ['catalogo', '🗂 Catalogo'], ['quoter', '🧮 Smart Quoter'], ['dati', '⇅ Import / Export'], ['shop', '🛍 Anteprima shop']];
   box.innerHTML = `<div class="card h3-testa"><h3>🧩 Prodotti 3D — accessori xTool e universali</h3>
-    <p class="hint">Catalogo <b>privato</b> in preparazione: ricerca, licenza, prototipo, controllo qualità, approvazione. Nessun prodotto viene pubblicato da qui; i dati restano in questo browser e nei backup che esporti (mai nel sito pubblico).</p>
+    <p class="hint"><b>«Nel sito»</b> mostra i prodotti stampati in 3D già nel catalogo del sito (gli stessi della pagina pubblica Stampa 3D). Le altre schede sono il catalogo <b>privato</b> in preparazione: ricerca, licenza, prototipo, controllo qualità, approvazione. Nessun prodotto viene pubblicato da qui; i dati restano in questo browser e nei backup che esporti (mai nel sito pubblico).</p>
     <div class="h3-tabs" role="tablist">${tabs.map(([id, t]) => `<button type="button" role="tab" class="btn sm${VISTA === id ? ' pri' : ''}" aria-selected="${VISTA === id}" data-h3v="${id}">${t}</button>`).join('')}</div></div><div id="h3Corpo"></div>`;
   box.querySelectorAll('[data-h3v]').forEach(b => b.onclick = () => { VISTA = b.dataset.h3v; render(); });
-  ({ panoramica, catalogo, quoter, dati, shop })[VISTA]($('h3Corpo'));
+  ({ nelsito: vistaSito, panoramica, catalogo, quoter, dati, shop })[VISTA]($('h3Corpo'));
 }
 
 function panoramica(c){
@@ -84,7 +85,7 @@ function panoramica(c){
   c.innerHTML = `<div class="h3-kpi">
     <div class="card"><b>${L.length}</b><span>schede</span></div><div class="card"><b>${cat.xTool || 0} / ${cat.Universali || 0}</b><span>xTool / universali</span></div>
     <div class="card"><b>${lic.Autorizzata || 0}</b><span>licenza che consente la vendita</span></div><div class="card"><b>${lic.Vietata || 0}</b><span>vendita vietata (serve permesso o progetto originale)</span></div>
-    <div class="card"><b>${conCosto}</b><span>con costo calcolabile</span></div><div class="card"><b>${pronti}</b><span>pronte per approvazione</span></div><div class="card"><b>0</b><span>pubblicate</span></div></div>
+    <div class="card"><b>${conCosto}</b><span>con costo calcolabile</span></div><div class="card"><b>${pronti}</b><span>pronte per approvazione</span></div><div class="card"><b>${nelSito().filter(p => p._v.online).length}</b><span>online nel sito (scheda «Nel sito»)</span></div></div>
     <div class="card"><h3>Avanzamento</h3><div class="h3-flusso">${H.STATI.map(s => `<button type="button" class="h3-fase" data-h3stato="${s.id}"><b>${st[s.id] || 0}</b><span>${s.nome}</span></button>`).join('<span aria-hidden="true">→</span>')}</div>
     <p class="hint">Ogni passaggio richiede i suoi controlli: fonte → licenza provata → misure e slicing verificati → prototipo approvato e foto proprie → approvazione finale.</p></div>
     <div class="card"><h3>Per macchina</h3><div class="h3-macchine">${H.MACCHINE.map(m => `<button type="button" class="h3-chip h3-chipbtn" data-h3mac="${m.id}">${esc(m.nome.replace(/^xTool /, ''))} <b>${mac[m.id] || 0}</b>${m.verificato ? '' : ' <i title="nome da verificare su xtool.com">?</i>'}</button>`).join('')}</div>
@@ -123,6 +124,56 @@ function catalogo(c){
   leg('h3q', 'q'); leg('h3cat', 'cat'); leg('h3mac', 'mac'); leg('h3st', 'stato'); leg('h3lic', 'lic');
   $('h3vista').onclick = () => { TAB = TAB === 'griglia' ? 'tabella' : 'griglia'; catalogo(c); };
   $('h3nuovo').onclick = () => editor(null);
+  disegna();
+}
+
+/* ---------- nel sito: i prodotti 3D del catalogo del sito (S.P) ----------
+   Stessa regola della pagina pubblica Stampa 3D (materiale PLA/PETG/3D, vedi
+   stampa3d.js). Qui si vedono anche i nascosti. Sola lettura: si modificano
+   con «✎ Modifica» (editor prodotto del pannello) e vanno online con «Pubblica». */
+function visSito(){ try { if (typeof g.visibilitaProdotti === 'function') return g.visibilitaProdotti(); } catch (_) {} try { if (typeof visibilitaProdotti === 'function') return visibilitaProdotti(); } catch (_) {} return null; }
+function nelSito(){
+  const s = sito(); if (!s) return [];
+  const V = visSito();
+  return s.P.filter(materiale3d).map(p => Object.assign({}, p, { _v: (V && V.get(p.id)) || { online: !p.hidden, motivo: p.hidden ? 'Nascosto da te' : 'Online nello Shop' } })).sort((a, b) => (b._v.online - a._v.online) || (b.id - a.id));
+}
+const terzi = p => !!(p && p.bozzaDiritti);
+/* prezzo come sul sito: con le opzioni (es. stampata / file STL) mostra l'intervallo */
+function prezzoSito(p){
+  const v = (Array.isArray(p.opzioni) ? p.opzioni.map(o => Number(o && o.price)) : []).filter(n => n > 0);
+  if (v.length > 1) { const lo = Math.min(...v), hi = Math.max(...v); if (lo !== hi) return euro(lo) + ' – ' + euro(hi) + ' <span class="h3-stima">' + v.length + ' versioni</span>'; }
+  return p.price == null || p.price === '' ? 'Prezzo da definire' : euro(p.price);
+}
+function fotoSito(p){ const path = p.img || 'img/' + p.id + '.webp'; try { if (typeof prodImgSrc === 'function') return prodImgSrc(p); } catch (_) {} return path; }
+function liveSito(){ try { if (typeof LIVE === 'function') return LIVE(); } catch (_) {} return ''; }
+function vistaSito(c){
+  const s = sito();
+  if (!s) { c.innerHTML = '<div class="card"><p class="hint">Catalogo del sito non disponibile in questa pagina.</p></div>'; return; }
+  const T = nelSito(), on = T.filter(p => p._v.online).length, nT = T.filter(terzi).length;
+  const cats = [...new Set(T.map(p => p.cat))].map(id => s.CATS.find(x => x.id === id) || { id, n: { it: id } });
+  c.innerHTML = `<div class="card"><h3>🛒 Prodotti 3D nel sito</h3>
+    <p class="hint"><b>${T.length}</b> prodotti stampati in 3D nel catalogo del sito: <b>${on}</b> online, ${T.length - on} non visibili. ${T.length - nT} progetti INGLY, ${nT} design MakerWorld venduti come pezzo stampato (licenza commerciale, con il credito all'autore; i file restano dell'autore). Sono gli stessi della pagina pubblica <a href="${esc(liveSito() + 'stampa-3d/')}" target="_blank" rel="noopener">Stampa 3D ↗</a>.</p>
+    <div class="h3-filtri"><input type="search" id="h3wq" placeholder="Cerca nome, #, autore" value="${esc(FSITO.q)}" aria-label="Cerca nei prodotti del sito">
+    <select id="h3wg" aria-label="Provenienza"><option value="">Tutte le provenienze</option><option value="ingly"${FSITO.gruppo === 'ingly' ? ' selected' : ''}>Progetti INGLY</option><option value="terzi"${FSITO.gruppo === 'terzi' ? ' selected' : ''}>Design MakerWorld</option></select>
+    <select id="h3wc" aria-label="Categoria del sito"><option value="">Tutte le categorie</option>${cats.map(x => `<option value="${esc(x.id)}"${FSITO.cat === x.id ? ' selected' : ''}>${esc((x.n && x.n.it) || x.id)}</option>`).join('')}</select>
+    <label class="h3-check"><input type="checkbox" id="h3won" ${FSITO.online ? 'checked' : ''}> Solo online</label></div>
+    <p class="hint" id="h3wconta"></p><div id="h3wlista" class="h3-griglia"></div></div>`;
+  const disegna = () => {
+    const q = FSITO.q.toLowerCase();
+    const L = T.filter(p => (!FSITO.online || p._v.online) && (!FSITO.cat || p.cat === FSITO.cat) && (!FSITO.gruppo || (FSITO.gruppo === 'terzi') === terzi(p))
+      && (!q || ['#' + p.id, (p.n && p.n.it) || '', (p.n && p.n.en) || '', p.sku || '', (p.bozzaDiritti && p.bozzaDiritti.autore) || ''].join(' ').toLowerCase().includes(q)));
+    $('h3wconta').textContent = L.length + ' su ' + T.length;
+    $('h3wlista').innerHTML = L.map(p => { const cat = s.CATS.find(x => x.id === p.cat), sub = cat && cat.sub && cat.sub[p.sub - 1], b = p.bozzaDiritti;
+      return `<article class="h3-scheda"><button type="button" class="h3-apri" data-h3w="${p.id}" aria-label="Modifica ${esc(p.n && p.n.it)}"><img src="${esc(fotoSito(p))}" alt="" loading="lazy" onerror="this.style.opacity=.15"></button>
+        <small>#${esc(p.id)} · ${esc(cat ? cat.n.it : p.cat)}${sub ? ' › ' + esc(sub.it) : ''}</small><h4>${esc(p.n && p.n.it)}</h4>
+        <div><span class="h3-lic h3-${p._v.online ? 'ok' : 'dub'}">${p._v.online ? '● Online' : '○ ' + esc(p._v.motivo || 'Non visibile')}</span>${p.imgIndicativa ? ' <span class="h3-chip">Foto indicativa (render)</span>' : ''}</div>
+        <p class="h3-num">${prezzoSito(p)}</p>
+        <small class="hint">${b ? 'Design: ' + esc(b.autore || '—') + ' (MakerWorld) · solo pezzo stampato' : 'Progetto originale INGLY'}</small>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn sm pri" data-h3w="${p.id}">✎ Modifica</button>${p._v.online ? `<a class="btn sm" href="${esc(liveSito() + 'product/' + p.id + '/')}" target="_blank" rel="noopener">↗ Sul sito</a>` : ''}</div></article>`; }).join('') || '<p class="hint">Nessun prodotto con questi filtri.</p>';
+    $('h3wlista').querySelectorAll('[data-h3w]').forEach(x => x.onclick = () => { if (typeof g.editProd === 'function') g.editProd(+x.dataset.h3w); else avviso('Editor prodotto non disponibile'); });
+  };
+  const leg = (id, k, v = el => el.value) => { $(id).oninput = $(id).onchange = () => { FSITO[k] = v($(id)); disegna(); }; };
+  leg('h3wq', 'q'); leg('h3wg', 'gruppo'); leg('h3wc', 'cat'); leg('h3won', 'online', el => el.checked);
   disegna();
 }
 

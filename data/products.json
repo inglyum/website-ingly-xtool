@@ -8819,5 +8819,319 @@
    "stl omni",
    "accessori xtool"
   ]
+ },
+ {
+  "id": 179,
+  "cat": "accessori-xtool",
+  "sub": 2,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-21",
+  "sku": "ING-3D-179",
+  "n": {
+   "it": "Griglia Regolabile con Pioli e Fermi per Laser F1 · F1 Lite · F2 – Dima Universale per Pezzi di Ogni Forma",
+   "en": "Adjustable Peg Grid with Stops for F1 · F1 Lite · F2 Lasers – Universal Jig for Parts of Any Shape"
+  },
+  "desc": {
+   "it": "Una dima che si adatta al pezzo invece di stamparne una nuova ogni volta: portachiavi apribottiglie, targhette sagomate, pezzi di legno di forme strane, campioni. Infili i pioli nei fori, appoggi squadre e fermi dove servono e giri l'eccentrico per stringere il pezzo contro la battuta. La serie esce sempre nello stesso punto.\n\n## Cosa c'è nel kit\n- 1 piastra forata 118 × 118 × 4 mm con 25 fori Ø 5,3 mm ogni 20 mm.\n- 8 pioli, 2 squadre a L da 60 mm, 1 fermo dritto da 100 mm e 2 fermi eccentrici.\n- Tacche di centratura a metà dei lati e angolo smussato di riferimento.\n\n## Come si usa\nAppoggi il pezzo contro la squadra, metti l'eccentrico nel foro più vicino e lo giri: la corsa è di 6 mm, abbastanza per stringere il pezzo da qualsiasi foro. I pezzi della griglia sono gli stessi della griglia per la O1 Omni: si possono scambiare.\n\n## Compatibilità\nxTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm). La piastra alza il pezzo di 4 mm: tienine conto nella messa a fuoco.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "A jig that adapts to the part instead of printing a new one every time: bottle-opener keyrings, shaped tags, odd wooden parts, samples. Push the pins into the holes, place squares and stops where you need them and turn the eccentric to clamp the part against the stop. Every piece in the batch lands in the same spot.\n\n## What is in the kit\n- 1 perforated 118 × 118 × 4 mm plate with 25 Ø 5.3 mm holes every 20 mm.\n- 8 pins, two 60 mm L-squares, one 100 mm straight stop and 2 eccentric clamps.\n- Centring notches mid-side and a chamfered reference corner.\n\n## How to use it\nPush the part against the square, put the eccentric in the nearest hole and turn it: it travels 6 mm, enough to clamp the part from any hole. The parts are the same as the O1 Omni grid, so they are interchangeable.\n\n## Compatibility\nxTool F1, F1 Lite and F2 (115 × 115 mm work area). The plate lifts the part by 4 mm: allow for it when focusing.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – kit completo F1 · F1 Lite · F2",
+     "en": "Printed – full kit F1 · F1 Lite · F2"
+    },
+    "price": 18.9,
+    "img": "img/179.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/179.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/179.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Piastra",
+    "118 × 118 × 4 mm, 25 fori Ø 5,3 mm, passo 20 mm"
+   ],
+   [
+    "Accessori",
+    "8 pioli, 2 squadre a L da 60 mm, 1 fermo dritto da 100 mm e 2 fermi eccentrici"
+   ],
+   [
+    "Fermo eccentrico",
+    "Ø 24 mm, corsa 6 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1, F1 Lite e F2 (area di lavoro 115 × 115 mm)"
+   ],
+   [
+    "Peso kit",
+    "57 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Una dima per pezzi di ogni forma",
+   "Eccentrico che stringe il pezzo",
+   "Accessori compatibili con la griglia Omni",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/179.webp": {
+    "it": "Render 3D della griglia nera forata con squadra arancione, fermo eccentrico e un portachiavi in legno bloccato",
+    "en": "3D render of the black perforated grid with an orange square, eccentric clamp and a wooden keyring held in place"
+   }
+  },
+  "seoTitolo": "Griglia regolabile con pioli per xTool F1 · F1 Lite · F2 | INGLY DESIGN",
+  "seoDescrizione": "Dima universale a griglia con pioli, squadre ed eccentrici per bloccare pezzi di ogni forma sotto il laser xTool F1 · F1 Lite · F2. PLA o file STL.",
+  "keywords": [
+   "dima universale laser",
+   "griglia pioli laser",
+   "dima regolabile",
+   "portachiavi apribottiglie incisione",
+   "xtool f1 jig",
+   "xtool f2 jig",
+   "fixture laser",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 180,
+  "cat": "accessori-xtool",
+  "sub": 3,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-21",
+  "sku": "ING-3D-180",
+  "n": {
+   "it": "Griglia Regolabile con Pioli e Fermi per Laser F1 Ultra · F2 Ultra · F2 Ultra UV – Dima Universale per Pezzi di Ogni Forma",
+   "en": "Adjustable Peg Grid with Stops for F1 Ultra · F2 Ultra · F2 Ultra UV Lasers – Universal Jig for Parts of Any Shape"
+  },
+  "desc": {
+   "it": "Una dima che si adatta al pezzo invece di stamparne una nuova ogni volta: portachiavi apribottiglie, targhette sagomate, pezzi di legno di forme strane, campioni. Infili i pioli nei fori, appoggi squadre e fermi dove servono e giri l'eccentrico per stringere il pezzo contro la battuta. La serie esce sempre nello stesso punto.\n\n## Cosa c'è nel kit\n- 1 piastra forata 230 × 230 × 4 mm con 121 fori Ø 5,3 mm ogni 20 mm.\n- 12 pioli, 2 squadre a L da 60 mm, 2 fermi dritti da 100 mm, 1 fermo dritto da 200 mm e 2 fermi eccentrici.\n- Tacche di centratura a metà dei lati e angolo smussato di riferimento.\n\n## Come si usa\nAppoggi il pezzo contro la squadra, metti l'eccentrico nel foro più vicino e lo giri: la corsa è di 6 mm, abbastanza per stringere il pezzo da qualsiasi foro. I pezzi della griglia sono gli stessi della griglia per la O1 Omni: si possono scambiare.\n\n## Compatibilità\nxTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm). La piastra alza il pezzo di 4 mm: tienine conto nella messa a fuoco.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "A jig that adapts to the part instead of printing a new one every time: bottle-opener keyrings, shaped tags, odd wooden parts, samples. Push the pins into the holes, place squares and stops where you need them and turn the eccentric to clamp the part against the stop. Every piece in the batch lands in the same spot.\n\n## What is in the kit\n- 1 perforated 230 × 230 × 4 mm plate with 121 Ø 5.3 mm holes every 20 mm.\n- 12 pins, two 60 mm L-squares, two 100 mm straight stops, one 200 mm straight stop and 2 eccentric clamps.\n- Centring notches mid-side and a chamfered reference corner.\n\n## How to use it\nPush the part against the square, put the eccentric in the nearest hole and turn it: it travels 6 mm, enough to clamp the part from any hole. The parts are the same as the O1 Omni grid, so they are interchangeable.\n\n## Compatibility\nxTool F1 Ultra, F2 Ultra and F2 Ultra UV (220 × 220 mm work area). The plate lifts the part by 4 mm: allow for it when focusing.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – kit completo F1 Ultra · F2 Ultra · F2 Ultra UV",
+     "en": "Printed – full kit F1 Ultra · F2 Ultra · F2 Ultra UV"
+    },
+    "price": 32.9,
+    "img": "img/180.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/180.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/180.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Piastra",
+    "230 × 230 × 4 mm, 121 fori Ø 5,3 mm, passo 20 mm"
+   ],
+   [
+    "Accessori",
+    "12 pioli, 2 squadre a L da 60 mm, 2 fermi dritti da 100 mm, 1 fermo dritto da 200 mm e 2 fermi eccentrici"
+   ],
+   [
+    "Fermo eccentrico",
+    "Ø 24 mm, corsa 6 mm"
+   ],
+   [
+    "Compatibilità",
+    "xTool F1 Ultra, F2 Ultra e F2 Ultra UV (area di lavoro 220 × 220 mm)"
+   ],
+   [
+    "Peso kit",
+    "164 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Una dima per pezzi di ogni forma",
+   "Eccentrico che stringe il pezzo",
+   "Accessori compatibili con la griglia Omni",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/180.webp": {
+    "it": "Render 3D della griglia nera grande con squadre, fermi e tre pezzi in legno bloccati",
+    "en": "3D render of the large black grid with squares, stops and three wooden parts clamped"
+   }
+  },
+  "seoTitolo": "Griglia regolabile con pioli per xTool F1 Ultra · F2 Ultra · F2 Ultra UV | INGLY DESIGN",
+  "seoDescrizione": "Dima universale a griglia con pioli, squadre ed eccentrici per bloccare pezzi di ogni forma sotto il laser xTool F1 Ultra · F2 Ultra · F2 Ultra UV. PLA o file STL.",
+  "keywords": [
+   "dima universale laser",
+   "griglia pioli laser",
+   "dima regolabile",
+   "portachiavi apribottiglie incisione",
+   "xtool f1 ultra jig",
+   "xtool f2 ultra jig",
+   "fixture laser",
+   "jig stl",
+   "accessori xtool"
+  ]
+ },
+ {
+  "id": 181,
+  "cat": "accessori-xtool",
+  "sub": 6,
+  "mat": "PLA",
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 7,
+  "hidden": false,
+  "personalizzabile": false,
+  "tag": "New",
+  "coll": [
+   "new"
+  ],
+  "creato": "2026-12-21",
+  "sku": "ING-3D-181",
+  "n": {
+   "it": "Squadra a Croce Scorrevole per Piano Laser – Rotaia 200 mm con Cursore a 90° e Tacche ogni 10 mm",
+   "en": "Sliding Cross Square for Laser Beds – 200 mm Rail with 90° Slider and 10 mm Marks"
+  },
+  "desc": {
+   "it": "Una battuta a L che si regola: la rotaia da 200 mm fa da riferimento su un lato, il cursore scorre e porta un braccio a 90° lungo 120 mm che fa da secondo lato. Metti il pezzo nell'angolo e lo ritrovi sempre lì, anche con formati diversi, senza nastro né spilli.\n\n## Caratteristiche\n- Rotaia 200 × 24 × 10 mm con guida a coda di rondine: il cursore non si sfila verso l'alto e scorre senza gioco.\n- Cursore con braccio 120 mm, alto 14 mm, che arriva fino al piano: anche i pezzi sottili battono contro il braccio.\n- Tacche ogni 10 mm (più lunghe ogni 50 mm) per rimettere il cursore nello stesso punto.\n- Si stampa senza supporti: pareti della guida inclinate a 27°.\n\n## Compatibilità\nUniversale: piani a nido d'ape, lame e piani lisci di laser a diodo e CO₂ con almeno 200 × 150 mm di spazio libero. Controlla che i 14 mm di altezza non tocchino la testa del laser negli spostamenti.\n\nAccessorio compatibile stampato in 3D da INGLY DESIGN: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\nProgetto originale INGLY DESIGN, disegnato da zero sulle misure degli oggetti da incidere.\n\n## Stampato o file STL\n- **Stampato**: te lo stampiamo noi in PLA nero opaco, su ordinazione, e lo controlliamo prima della spedizione.\n- **File STL**: ricevi il file per stamparlo da te. Te lo inviamo dopo il pagamento. Uso personale: non si possono rivendere il file né le stampe.",
+   "en": "An adjustable L-stop: the 200 mm rail is the reference on one side, the slider runs along it and carries a 120 mm arm at 90° as the second side. Put the part in the corner and find it there every time, even with different sizes, with no tape or pins.\n\n## Features\n- 200 × 24 × 10 mm rail with a dovetail guide: the slider cannot lift out and runs without play.\n- Slider with a 120 mm arm, 14 mm high, reaching down to the bed: even thin parts butt against it.\n- Marks every 10 mm (longer every 50 mm) to put the slider back in the same place.\n- Prints without supports: guide walls angled at 27°.\n\n## Compatibility\nUniversal: honeycomb, blade and flat beds of diode and CO₂ lasers with at least 200 × 150 mm of free space. Check the 14 mm height does not touch the laser head while it moves.\n\nCompatible accessory 3D printed by INGLY DESIGN: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\nOriginal INGLY DESIGN project, drawn from scratch around the size of the items you engrave.\n\n## Printed or STL file\n- **Printed**: we print it for you in matte black PLA, made to order, and check it before shipping.\n- **STL file**: you get the file to print it yourself. We send it after payment. Personal use: the file and its prints may not be resold."
+  },
+  "opzioniEtichetta": {
+   "it": "Versione",
+   "en": "Version"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "Stampata – rotaia + cursore",
+     "en": "Printed – rail + slider"
+    },
+    "price": 11.9,
+    "img": "img/181.webp"
+   },
+   {
+    "n": {
+     "it": "File STL (stampalo tu)",
+     "en": "STL file (print it yourself)"
+    },
+    "price": 4.9,
+    "img": "img/181.webp"
+   }
+  ],
+  "price": 4.9,
+  "img": "img/181.webp",
+  "imgIndicativa": true,
+  "misure": [
+   [
+    "Rotaia",
+    "200 × 24 × 10 mm, guida a coda di rondine"
+   ],
+   [
+    "Cursore",
+    "30 × 39 mm, braccio 120 × 12 × 14 mm"
+   ],
+   [
+    "Tacche",
+    "ogni 10 mm, lunghe ogni 50 mm"
+   ],
+   [
+    "Compatibilità",
+    "Laser a diodo e CO₂ con piano a nido d'ape, a lame o liscio"
+   ],
+   [
+    "Peso",
+    "34 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione (stampato) · file STL dopo il pagamento"
+   ]
+  ],
+  "caratteristiche": [
+   "Battuta a L regolabile",
+   "Il cursore non si sfila",
+   "Tacche ogni 10 mm",
+   "Stampata o in file STL"
+  ],
+  "altFoto": {
+   "img/181.webp": {
+    "it": "Render 3D della rotaia nera con il cursore arancione a 90° e una tavoletta di legno in battuta sul piano del laser",
+    "en": "3D render of the black rail with the orange 90° slider and a wooden board against it on the laser bed"
+   }
+  },
+  "seoTitolo": "Squadra a croce scorrevole per piano laser | INGLY DESIGN",
+  "seoDescrizione": "Squadra a L regolabile con rotaia 200 mm e cursore a 90° per posizionare i pezzi sul piano del laser. Stampata in PLA o file STL.",
+  "keywords": [
+   "squadra laser",
+   "squadra scorrevole",
+   "battuta piano laser",
+   "accessori laser",
+   "posizionamento pezzi laser",
+   "xtool accessori",
+   "jig laser",
+   "stl laser"
+  ]
  }
 ]

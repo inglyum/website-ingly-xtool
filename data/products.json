@@ -6912,10 +6912,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 67.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3494649",
   "n": {
@@ -6923,11 +6925,11 @@
    "en": "xTool Omni O1 Small Bed Modular Jig Kit"
   },
   "desc": {
-   "it": "Set di componenti progettati per organizzare il piano piccolo e cambiare la dima secondo il formato del pezzo. Gli inserti del profilo includono configurazioni per carte, gettoni e piccoli oggetti.\n\n## Riferimenti del progetto\n- Piatto piccolo O1 Omni\n- Inserti per carte e gettoni\n- Componenti illustrati separatamente\n\n## Progetto di riferimento (bozza interna)\nDesign originale: SrGrinch — «Supports and Jigs for Xtool Omni01 Small Bed» su MakerWorld: https://makerworld.com/en/models/3494649-supports-and-jigs-for-xtool-omni01-small-bed?from=recommend#profileId-3991462 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Modular brackets and inserts for the O1 Omni small bed, with layouts for cards, tokens and small objects in the selected source profile.\n\n## Reference project (internal draft)\nOriginal design: SrGrinch — \"Supports and Jigs for Xtool Omni01 Small Bed\" on MakerWorld: https://makerworld.com/en/models/3494649-supports-and-jigs-for-xtool-omni01-small-bed?from=recommend#profileId-3991462 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Set di componenti progettati per organizzare il piano piccolo e cambiare la dima secondo il formato del pezzo. Gli inserti del profilo includono configurazioni per carte, gettoni e piccoli oggetti.\n\n## Riferimenti del progetto\n- Piatto piccolo O1 Omni\n- Inserti per carte e gettoni\n- Componenti illustrati separatamente\n\n## Cosa ricevi\n- 17 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 508 g.\n\n## Design\nProgetto di **SrGrinch**, pubblicato su MakerWorld: https://makerworld.com/en/models/3494649-supports-and-jigs-for-xtool-omni01-small-bed\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Modular brackets and inserts for the O1 Omni small bed, with layouts for cards, tokens and small objects in the selected source profile.\n\n## What you get\n- 17 printed parts, as in the original project, in matte black PLA.\n- Total weight about 508 g.\n\n## Design\nDesigned by **SrGrinch**, published on MakerWorld: https://makerworld.com/en/models/3494649-supports-and-jigs-for-xtool-omni01-small-bed\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3494649",
    "slug": "kit-dime-piatto-piccolo-xtool-o1",
    "macchine": [
@@ -6965,8 +6967,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/153.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/153.webp": {
+    "it": "Render del pezzo stampato: Kit dime modulari piatto piccolo per xTool Omni O1 (design SrGrinch)",
+    "en": "Render of the printed part: xTool Omni O1 Small Bed Modular Jig Kit (design SrGrinch)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "17"
+   ],
+   [
+    "Peso",
+    "508 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "SrGrinch (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Kit dime modulari piatto piccolo per xTool Omni O1 | INGLY DESIGN",
+  "seoDescrizione": "Sistema di supporti e inserti per il piatto piccolo Omni. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dime piatto piccolo xTool Omni",
+   "kit jig Omni O1",
+   "small bed UV fixture",
+   "dima gettoni carte UV",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 154,
@@ -6976,10 +7019,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 34.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3444797",
   "n": {
@@ -6987,11 +7032,11 @@
    "en": "xTool F1/F2 Christmas Ornament & Sphere Jig"
   },
   "desc": {
-   "it": "Supporti sagomati pensati per posizionare sfere e decorazioni natalizie di diversi diametri. La base accoglie il relativo inserto; la geometria lascia spazio al gancio o al collo della decorazione.\n\n## Riferimenti del progetto\n- Diametri nominali indicati: 40, 50, 55, 60, 65, 70, 80, 100 mm\n- Base e supporti intercambiabili\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Christmas Ornament Jig» su MakerWorld: https://makerworld.com/en/models/3444797-xtool-f1-f2-laser-christmas-ornament-jig#profileId-3928813 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A base with interchangeable cradles for spherical ornaments in different sizes. Cutouts accommodate ornament caps or necks, subject to fit checks.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Christmas Ornament Jig\" on MakerWorld: https://makerworld.com/en/models/3444797-xtool-f1-f2-laser-christmas-ornament-jig#profileId-3928813 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Supporti sagomati pensati per posizionare sfere e decorazioni natalizie di diversi diametri. La base accoglie il relativo inserto; la geometria lascia spazio al gancio o al collo della decorazione.\n\n## Riferimenti del progetto\n- Diametri nominali indicati: 40, 50, 55, 60, 65, 70, 80, 100 mm\n- Base e supporti intercambiabili\n\n## Cosa ricevi\n- 9 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 197 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3444797-xtool-f1-f2-laser-christmas-ornament-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A base with interchangeable cradles for spherical ornaments in different sizes. Cutouts accommodate ornament caps or necks, subject to fit checks.\n\n## What you get\n- 9 printed parts, as in the original project, in matte black PLA.\n- Total weight about 197 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3444797-xtool-f1-f2-laser-christmas-ornament-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3444797",
    "slug": "dima-palline-natalizie-xtool-f1-f2",
    "macchine": [
@@ -7030,8 +7075,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/154.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/154.webp": {
+    "it": "Render del pezzo stampato: Dima sfere e palline natalizie per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Christmas Ornament & Sphere Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "9"
+   ],
+   [
+    "Peso",
+    "197 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima sfere e palline natalizie per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Base con supporti intercambiabili per palline e oggetti sferici. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima palline Natale xTool F2",
+   "dima sfere incisione laser",
+   "supporto addobbi natalizi",
+   "ornament jig laser F1",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 155,
@@ -7041,10 +7127,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 10.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2568847",
   "n": {
@@ -7052,11 +7140,11 @@
    "en": "xTool F1/F2 Round Cork Coaster Jig 90 mm"
   },
   "desc": {
-   "it": "Una dima piana dedicata a sottobicchieri circolari in sughero, progettata per predisporre il riferimento prima di eseguire lavorazioni ripetute su formati uguali.\n\n## Riferimenti del progetto\n- Diametro nominale: 90 mm\n- Sede circolare\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Cork Coaster Jig (90 mm)» su MakerWorld: https://makerworld.com/en/models/2568847-xtool-f1-f2-laser-cork-coaster-jig-90-mm#profileId-2831444 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A flat circular locating jig for nominal 90 mm cork coasters, intended to help prepare repeatable engraving setups.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Cork Coaster Jig (90 mm)\" on MakerWorld: https://makerworld.com/en/models/2568847-xtool-f1-f2-laser-cork-coaster-jig-90-mm#profileId-2831444 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Una dima piana dedicata a sottobicchieri circolari in sughero, progettata per predisporre il riferimento prima di eseguire lavorazioni ripetute su formati uguali.\n\n## Riferimenti del progetto\n- Diametro nominale: 90 mm\n- Sede circolare\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 31 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2568847-xtool-f1-f2-laser-cork-coaster-jig-90-mm\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A flat circular locating jig for nominal 90 mm cork coasters, intended to help prepare repeatable engraving setups.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 31 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2568847-xtool-f1-f2-laser-cork-coaster-jig-90-mm\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2568847",
    "slug": "dima-sottobicchiere-sughero-90-xtool-f1-f2",
    "macchine": [
@@ -7095,8 +7183,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/155.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/155.webp": {
+    "it": "Render del pezzo stampato: Dima sottobicchiere sughero tondo Ø 90 mm per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Round Cork Coaster Jig 90 mm (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "31 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima sottobicchiere sughero tondo Ø 90 mm per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Alloggiamento rotondo per sottobicchieri in sughero Ø 90 mm. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima sottobicchiere sughero 90 mm",
+   "dima tonda F1 F2",
+   "incisione sottobicchieri laser",
+   "cork coaster jig xTool",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 156,
@@ -7106,10 +7235,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 12.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2515094",
   "n": {
@@ -7117,11 +7248,11 @@
    "en": "xTool F1/F2 Keychain Bottle Opener Jig"
   },
   "desc": {
-   "it": "Alloggiamenti sagomati per predisporre portachiavi apribottiglie del formato compatibile prima dell'incisione. Pensata per uniformare il posizionamento di piccoli articoli personalizzati.\n\n## Riferimenti del progetto\n- Per portachiavi apribottiglie del formato sorgente\n- Alloggiamenti sagomati\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Keychain Bottle Opener Jig» su MakerWorld: https://makerworld.com/en/models/2515094-xtool-f1-f2-laser-keychain-bottle-opener-jig#profileId-2766332 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped locating fixture for compatible bottle-opener keychains before engraving. Designed to organize small personalization batches.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Keychain Bottle Opener Jig\" on MakerWorld: https://makerworld.com/en/models/2515094-xtool-f1-f2-laser-keychain-bottle-opener-jig#profileId-2766332 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Alloggiamenti sagomati per predisporre portachiavi apribottiglie del formato compatibile prima dell'incisione. Pensata per uniformare il posizionamento di piccoli articoli personalizzati.\n\n## Riferimenti del progetto\n- Per portachiavi apribottiglie del formato sorgente\n- Alloggiamenti sagomati\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 41 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2515094-xtool-f1-f2-laser-keychain-bottle-opener-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped locating fixture for compatible bottle-opener keychains before engraving. Designed to organize small personalization batches.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 41 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2515094-xtool-f1-f2-laser-keychain-bottle-opener-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2515094",
    "slug": "dima-portachiavi-apribottiglie-xtool-f1-f2",
    "macchine": [
@@ -7160,8 +7291,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/156.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/156.webp": {
+    "it": "Render del pezzo stampato: Dima portachiavi apribottiglie per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Keychain Bottle Opener Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "41 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima portachiavi apribottiglie per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Dima di posizionamento per portachiavi con apribottiglie. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima portachiavi apribottiglie xTool",
+   "dima gadget laser F2",
+   "keychain bottle opener jig",
+   "dima accessori personalizzati",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 157,
@@ -7171,10 +7343,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 25.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3367354",
   "n": {
@@ -7182,11 +7356,11 @@
    "en": "xTool F1/F2 Adjustable Round Object V-Jig"
   },
   "desc": {
-   "it": "Il sistema di piastre con altezze diverse permette di predisporre appoggi per oggetti di sezione tonda. L'autore prevede inserti antiscivolo in TPU sulle superfici d'appoggio; la configurazione va scelta misurando l'oggetto.\n\n## Riferimenti del progetto\n- Piastre con differenza di altezza nominale 5 mm\n- Inserti TPU previsti dal progetto\n- Pezzi selezionati nel render\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Round Object Jig» su MakerWorld: https://makerworld.com/en/models/3367354-xtool-f1-f2-laser-round-object-jig#profileId-3847719 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A V-shaped support system with height variants for rounded objects. The source design uses TPU grip inserts; choose the appropriate configuration after measuring the actual workpiece.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Round Object Jig\" on MakerWorld: https://makerworld.com/en/models/3367354-xtool-f1-f2-laser-round-object-jig#profileId-3847719 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Il sistema di piastre con altezze diverse permette di predisporre appoggi per oggetti di sezione tonda. L'autore prevede inserti antiscivolo in TPU sulle superfici d'appoggio; la configurazione va scelta misurando l'oggetto.\n\n## Riferimenti del progetto\n- Piastre con differenza di altezza nominale 5 mm\n- Inserti TPU previsti dal progetto\n- Pezzi selezionati nel render\n\n## Cosa ricevi\n- 41 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 101 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3367354-xtool-f1-f2-laser-round-object-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A V-shaped support system with height variants for rounded objects. The source design uses TPU grip inserts; choose the appropriate configuration after measuring the actual workpiece.\n\n## What you get\n- 41 printed parts, as in the original project, in matte black PLA.\n- Total weight about 101 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3367354-xtool-f1-f2-laser-round-object-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3367354",
    "slug": "dima-v-oggetti-tondi-xtool-f1-f2",
    "macchine": [
@@ -7225,8 +7399,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/157.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/157.webp": {
+    "it": "Render del pezzo stampato: Dima a V regolabile per oggetti tondi xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Adjustable Round Object V-Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "41"
+   ],
+   [
+    "Peso",
+    "101 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima a V regolabile per oggetti tondi xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Base e piastre a V per predisporre oggetti cilindrici o tondeggianti. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima a V xTool F2",
+   "supporto oggetti tondi laser",
+   "dima cilindri bicchieri",
+   "jig oggetti rotondi F1",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 158,
@@ -7236,10 +7451,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 11.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3430735",
   "n": {
@@ -7247,11 +7464,11 @@
    "en": "xTool F1/F2 Round Slate Coaster Jig 102 mm"
   },
   "desc": {
-   "it": "Dima piana a sede circolare per predisporre il posizionamento del sottobicchiere prima dell'incisione. Ideale come riferimento di centratura per formati nominali uniformi, previa misurazione del pezzo reale.\n\n## Riferimenti del progetto\n- Diametro pezzo nominale: circa 102 mm\n- Sede circolare\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Round Slate Coaster Jig (102 mm)» su MakerWorld: https://makerworld.com/en/models/3430735-xtool-f1-f2-laser-round-slate-coaster-jig-102-mm#profileId-3911301 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A circular locating fixture for round slate coasters with an approximate nominal diameter of 102 mm, intended for consistent setup before engraving.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Round Slate Coaster Jig (102 mm)\" on MakerWorld: https://makerworld.com/en/models/3430735-xtool-f1-f2-laser-round-slate-coaster-jig-102-mm#profileId-3911301 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Dima piana a sede circolare per predisporre il posizionamento del sottobicchiere prima dell'incisione. Ideale come riferimento di centratura per formati nominali uniformi, previa misurazione del pezzo reale.\n\n## Riferimenti del progetto\n- Diametro pezzo nominale: circa 102 mm\n- Sede circolare\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 37 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3430735-xtool-f1-f2-laser-round-slate-coaster-jig-102-mm\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A circular locating fixture for round slate coasters with an approximate nominal diameter of 102 mm, intended for consistent setup before engraving.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 37 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3430735-xtool-f1-f2-laser-round-slate-coaster-jig-102-mm\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3430735",
    "slug": "dima-sottobicchiere-ardesia-102-xtool-f1-f2",
    "macchine": [
@@ -7290,8 +7507,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/158.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/158.webp": {
+    "it": "Render del pezzo stampato: Dima sottobicchiere ardesia tondo 102 mm per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Round Slate Coaster Jig 102 mm (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "37 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima sottobicchiere ardesia tondo 102 mm per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Alloggiamento circolare per sottobicchieri in ardesia da circa 102 mm. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima ardesia 102 mm",
+   "dima sottobicchieri xTool F2",
+   "round slate coaster jig",
+   "incisione laser ardesia",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 159,
@@ -7301,10 +7559,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 20.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2515139",
   "n": {
@@ -7312,11 +7572,11 @@
    "en": "xTool F1/F2 Self-Centering Jig"
   },
   "desc": {
-   "it": "Kit con base, rotore, perno e ganasce mobili, progettato per facilitare la centratura di oggetti rotondi durante il setup. Gli elementi TPU previsti dall'autore contribuiscono al contatto con il pezzo. Richiede assemblaggio e verifica del movimento.\n\n## Riferimenti del progetto\n- Base e rotore\n- Ganasce e inserti TPU\n- Richiede assemblaggio e verifica\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Self Centering Jig» su MakerWorld: https://makerworld.com/en/models/2515139-xtool-f1-f2-laser-self-centering-jig#profileId-2766392 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A base, rotor, pin and moving-jaw kit for centering rounded objects during setup. The source design includes TPU contact elements and requires assembly and motion checks.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Self Centering Jig\" on MakerWorld: https://makerworld.com/en/models/2515139-xtool-f1-f2-laser-self-centering-jig#profileId-2766392 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Kit con base, rotore, perno e ganasce mobili, progettato per facilitare la centratura di oggetti rotondi durante il setup. Gli elementi TPU previsti dall'autore contribuiscono al contatto con il pezzo. Richiede assemblaggio e verifica del movimento.\n\n## Riferimenti del progetto\n- Base e rotore\n- Ganasce e inserti TPU\n- Richiede assemblaggio e verifica\n\n## Cosa ricevi\n- 11 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 59 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2515139-xtool-f1-f2-laser-self-centering-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A base, rotor, pin and moving-jaw kit for centering rounded objects during setup. The source design includes TPU contact elements and requires assembly and motion checks.\n\n## What you get\n- 11 printed parts, as in the original project, in matte black PLA.\n- Total weight about 59 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2515139-xtool-f1-f2-laser-self-centering-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2515139",
    "slug": "dima-autocentrante-xtool-f1-f2",
    "macchine": [
@@ -7355,8 +7615,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/159.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/159.webp": {
+    "it": "Render del pezzo stampato: Dima autocentrante per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Self-Centering Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "11"
+   ],
+   [
+    "Peso",
+    "59 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima autocentrante per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Meccanismo a rotore e ganasce per predisporre oggetti rotondi. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima autocentrante xTool F2",
+   "self centering jig F1",
+   "centratore oggetti rotondi laser",
+   "dima ganasce regolabili",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 160,
@@ -7366,10 +7667,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 10.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3250114",
   "n": {
@@ -7377,11 +7680,11 @@
    "en": "xTool F1/F2 Square Cork Coaster Jig 90 mm"
   },
   "desc": {
-   "it": "Dima sagomata per predisporre la posizione di sottobicchieri quadrati in sughero o bambù del formato nominale indicato. Consente di creare un riferimento di appoggio prima dell'incisione.\n\n## Riferimenti del progetto\n- Formato nominale: 90 × 90 mm\n- Sottobicchiere quadrato\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Square Cork Coaster Jig (90 mm)» su MakerWorld: https://makerworld.com/en/models/3250114-xtool-f1-f2-laser-square-cork-coaster-jig-90-mm#profileId-3683345 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped fixture for nominal 90 × 90 mm square cork or bamboo coasters, to establish a locating reference before laser engraving.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Square Cork Coaster Jig (90 mm)\" on MakerWorld: https://makerworld.com/en/models/3250114-xtool-f1-f2-laser-square-cork-coaster-jig-90-mm#profileId-3683345 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Dima sagomata per predisporre la posizione di sottobicchieri quadrati in sughero o bambù del formato nominale indicato. Consente di creare un riferimento di appoggio prima dell'incisione.\n\n## Riferimenti del progetto\n- Formato nominale: 90 × 90 mm\n- Sottobicchiere quadrato\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 30 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3250114-xtool-f1-f2-laser-square-cork-coaster-jig-90-mm\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped fixture for nominal 90 × 90 mm square cork or bamboo coasters, to establish a locating reference before laser engraving.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 30 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3250114-xtool-f1-f2-laser-square-cork-coaster-jig-90-mm\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3250114",
    "slug": "dima-sottobicchiere-quadrato-90-xtool-f1-f2",
    "macchine": [
@@ -7420,8 +7723,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/160.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/160.webp": {
+    "it": "Render del pezzo stampato: Dima sottobicchiere quadrato 90 × 90 mm per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Square Cork Coaster Jig 90 mm (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "30 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima sottobicchiere quadrato 90 × 90 mm per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Alloggiamento quadrato per sottobicchieri in sughero da 90 mm. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima sughero quadrata 90x90",
+   "sottobicchiere xTool F2",
+   "dima bambù laser",
+   "square coaster jig",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 161,
@@ -7431,10 +7775,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 12.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2515116",
   "n": {
@@ -7442,11 +7788,11 @@
    "en": "xTool F1/F2 Stainless Steel Pen Jig Ø 7.5 mm"
   },
   "desc": {
-   "it": "Supporto specifico per predisporre penne in acciaio del formato di riferimento in posizione stabile. Il progetto prevede una zona rialzata centrale per facilitare la preparazione del punto di messa a fuoco.\n\n## Riferimenti del progetto\n- Diametro nominale penna: 7,5 mm\n- Zona rialzata centrale\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Stainless Steel Pen Jig» su MakerWorld: https://makerworld.com/en/models/2515116-xtool-f1-f2-laser-stainless-steel-pen-jig#profileId-2766361 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped fixture for nominal 7.5 mm stainless steel pens, with a raised central area in the source design to assist focus setup.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Stainless Steel Pen Jig\" on MakerWorld: https://makerworld.com/en/models/2515116-xtool-f1-f2-laser-stainless-steel-pen-jig#profileId-2766361 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Supporto specifico per predisporre penne in acciaio del formato di riferimento in posizione stabile. Il progetto prevede una zona rialzata centrale per facilitare la preparazione del punto di messa a fuoco.\n\n## Riferimenti del progetto\n- Diametro nominale penna: 7,5 mm\n- Zona rialzata centrale\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 46 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2515116-xtool-f1-f2-laser-stainless-steel-pen-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped fixture for nominal 7.5 mm stainless steel pens, with a raised central area in the source design to assist focus setup.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 46 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2515116-xtool-f1-f2-laser-stainless-steel-pen-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2515116",
    "slug": "dima-penne-acciaio-xtool-f1-f2",
    "macchine": [
@@ -7485,8 +7831,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/161.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/161.webp": {
+    "it": "Render del pezzo stampato: Dima penne acciaio Ø 7,5 mm per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Stainless Steel Pen Jig Ø 7.5 mm (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "46 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima penne acciaio Ø 7,5 mm per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Dima sagomata per penne in acciaio di diametro nominale 7,5 mm. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima penne acciaio xTool F2",
+   "pen jig laser 7.5 mm",
+   "supporto penne incisione",
+   "dima penne personalizzate",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 162,
@@ -7496,10 +7883,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 13.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2568802",
   "n": {
@@ -7507,11 +7896,11 @@
    "en": "xTool F1/F2 Wine Cork Stopper Jig"
   },
   "desc": {
-   "it": "Dima dedicata ai tappi a testa larga, progettata per la predisposizione di lavorazioni sulla testa o sul fianco. I formati di riferimento indicati dall'autore sono corpo Ø 19,5 mm e testa in legno Ø 29,5 mm.\n\n## Riferimenti del progetto\n- Corpo nominale: Ø 19,5 mm\n- Testa nominale: Ø 29,5 mm, altezza 12,5 mm\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Wine Cork Jig» su MakerWorld: https://makerworld.com/en/models/2568802-xtool-f1-f2-laser-wine-cork-jig#profileId-2831388 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped fixture for wide-headed wine stoppers, designed to prepare top or side customization. Source nominal dimensions are 19.5 mm body diameter and 29.5 mm wooden head diameter.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Wine Cork Jig\" on MakerWorld: https://makerworld.com/en/models/2568802-xtool-f1-f2-laser-wine-cork-jig#profileId-2831388 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Dima dedicata ai tappi a testa larga, progettata per la predisposizione di lavorazioni sulla testa o sul fianco. I formati di riferimento indicati dall'autore sono corpo Ø 19,5 mm e testa in legno Ø 29,5 mm.\n\n## Riferimenti del progetto\n- Corpo nominale: Ø 19,5 mm\n- Testa nominale: Ø 29,5 mm, altezza 12,5 mm\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 54 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2568802-xtool-f1-f2-laser-wine-cork-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped fixture for wide-headed wine stoppers, designed to prepare top or side customization. Source nominal dimensions are 19.5 mm body diameter and 29.5 mm wooden head diameter.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 54 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2568802-xtool-f1-f2-laser-wine-cork-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2568802",
    "slug": "dima-tappi-vino-xtool-f1-f2",
    "macchine": [
@@ -7550,8 +7939,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/162.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/162.webp": {
+    "it": "Render del pezzo stampato: Dima tappi da vino per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Wine Cork Stopper Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "54 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima tappi da vino per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Supporto sagomato per il posizionamento dei tappi da personalizzare. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima tappi vino xTool F2",
+   "supporto tappi incisione laser",
+   "wine cork jig F1",
+   "dima tappo legno",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 163,
@@ -7561,10 +7991,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 12.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2502404",
   "n": {
@@ -7572,11 +8004,11 @@
    "en": "xTool F1/F2 Wooden Keychain Opener Jig"
   },
   "desc": {
-   "it": "Dima dedicata ai portachiavi apribottiglie in legno del modello compatibile, con sedi sagomate che aiutano a predisporre i riferimenti di incisione durante la preparazione.\n\n## Riferimenti del progetto\n- Per formato apribottiglie in legno del progetto\n- Sedi sagomate\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F1/F2 Laser Wooden Keychain Opener Jig» su MakerWorld: https://makerworld.com/en/models/2502404-xtool-f1-f2-laser-wooden-keychain-opener-jig#profileId-2750956 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped fixture for compatible wooden bottle-opener keychains. Locating pockets help establish engraving references when preparing workpieces.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F1/F2 Laser Wooden Keychain Opener Jig\" on MakerWorld: https://makerworld.com/en/models/2502404-xtool-f1-f2-laser-wooden-keychain-opener-jig#profileId-2750956 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Dima dedicata ai portachiavi apribottiglie in legno del modello compatibile, con sedi sagomate che aiutano a predisporre i riferimenti di incisione durante la preparazione.\n\n## Riferimenti del progetto\n- Per formato apribottiglie in legno del progetto\n- Sedi sagomate\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 44 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2502404-xtool-f1-f2-laser-wooden-keychain-opener-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped fixture for compatible wooden bottle-opener keychains. Locating pockets help establish engraving references when preparing workpieces.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 44 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2502404-xtool-f1-f2-laser-wooden-keychain-opener-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2502404",
    "slug": "dima-portachiavi-apribottiglie-legno-xtool-f1-f2",
    "macchine": [
@@ -7615,8 +8047,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/163.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/163.webp": {
+    "it": "Render del pezzo stampato: Dima portachiavi apribottiglie in legno per xTool F1/F2 (design lufree.cz)",
+    "en": "Render of the printed part: xTool F1/F2 Wooden Keychain Opener Jig (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "44 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima portachiavi apribottiglie in legno per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Supporto sagomato per portachiavi apribottiglie in legno. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima portachiavi legno xTool",
+   "dima apribottiglie legno laser",
+   "wooden keychain jig",
+   "dima gadget personalizzati F2",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 164,
@@ -7626,10 +8099,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 30.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-2620969",
   "n": {
@@ -7637,11 +8112,11 @@
    "en": "xTool F2 Modular Laser Riser"
   },
   "desc": {
-   "it": "Progetto di rialzo con elementi di sostegno e piedini. L'autore indica un incremento nominale di 30 mm, oltre ai piedini in TPU. La stabilità, le condizioni di impiego e la compatibilità con protezioni e procedure della macchina devono essere validate prima dell'uso.\n\n## Riferimenti del progetto\n- Rialzo nominale indicato: 30 mm\n- Piedini TPU previsti\n- Viti M3 × 10 indicate dall'autore\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool F2 Laser Riser» su MakerWorld: https://makerworld.com/en/models/2620969-xtool-f2-laser-riser#profileId-2892905 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A modular riser concept for the F2 with support components and feet. The designer indicates a nominal 30 mm rise plus TPU feet; stability and compatibility with machine safeguards require validation.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool F2 Laser Riser\" on MakerWorld: https://makerworld.com/en/models/2620969-xtool-f2-laser-riser#profileId-2892905 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Progetto di rialzo con elementi di sostegno e piedini. L'autore indica un incremento nominale di 30 mm, oltre ai piedini in TPU. La stabilità, le condizioni di impiego e la compatibilità con protezioni e procedure della macchina devono essere validate prima dell'uso.\n\n## Riferimenti del progetto\n- Rialzo nominale indicato: 30 mm\n- Piedini TPU previsti\n- Viti M3 × 10 indicate dall'autore\n\n## Cosa ricevi\n- 7 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 146 g.\n\n## Sicurezza\nCon il rialzo la macchina lavora più in alto: usa sempre le protezioni e gli occhiali indicati dal produttore e non lasciarla mai incustodita.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/2620969-xtool-f2-laser-riser\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A modular riser concept for the F2 with support components and feet. The designer indicates a nominal 30 mm rise plus TPU feet; stability and compatibility with machine safeguards require validation.\n\n## What you get\n- 7 printed parts, as in the original project, in matte black PLA.\n- Total weight about 146 g.\n\n## Safety\nWith the riser the machine works higher up: always use the protection and goggles specified by the maker and never leave it unattended.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/2620969-xtool-f2-laser-riser\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-2620969",
    "slug": "rialzo-modulare-xtool-f2",
    "macchine": [
@@ -7679,8 +8154,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/164.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/164.webp": {
+    "it": "Render del pezzo stampato: Rialzo per xTool F2 – sistema modulare (design lufree.cz)",
+    "en": "Render of the printed part: xTool F2 Modular Laser Riser (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "7"
+   ],
+   [
+    "Peso",
+    "146 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Rialzo per xTool F2 – sistema modulare | INGLY DESIGN",
+  "seoDescrizione": "Componenti per un rialzo dedicato alla F2, da validare. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "rialzo xTool F2",
+   "supporto F2 RA3",
+   "base rialzata laser F2",
+   "laser riser xTool",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 165,
@@ -7690,10 +8206,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 59.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3452763",
   "n": {
@@ -7701,11 +8219,11 @@
    "en": "xTool O1 Omni Desk Organizer"
   },
   "desc": {
-   "it": "Organizer strutturato per custodire entrambi i piatti della O1 Omni e piccoli accessori. La divisione in scomparti aiuta a mantenere una postazione più ordinata, con gli elementi di ricambio a portata di mano.\n\n## Riferimenti del progetto\n- Per xTool O1 Omni\n- Due componenti nel profilo originale\n\n## Progetto di riferimento (bozza interna)\nDesign originale: Jchavis8063 — «XTool O1 Omni Desk Organizer» su MakerWorld: https://makerworld.com/en/models/3452763-xtool-o1-omni-desk-organizer#profileId-3938936 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Benchtop storage system for both O1 Omni build plates and small accessories. Separate compartments help keep the UV printing workstation tidy.\n\n## Reference project (internal draft)\nOriginal design: Jchavis8063 — \"XTool O1 Omni Desk Organizer\" on MakerWorld: https://makerworld.com/en/models/3452763-xtool-o1-omni-desk-organizer#profileId-3938936 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Organizer strutturato per custodire entrambi i piatti della O1 Omni e piccoli accessori. La divisione in scomparti aiuta a mantenere una postazione più ordinata, con gli elementi di ricambio a portata di mano.\n\n## Riferimenti del progetto\n- Per xTool O1 Omni\n- Due componenti nel profilo originale\n\n## Cosa ricevi\n- 2 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 484 g.\n\n## Design\nProgetto di **Jchavis8063**, pubblicato su MakerWorld: https://makerworld.com/en/models/3452763-xtool-o1-omni-desk-organizer\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Benchtop storage system for both O1 Omni build plates and small accessories. Separate compartments help keep the UV printing workstation tidy.\n\n## What you get\n- 2 printed parts, as in the original project, in matte black PLA.\n- Total weight about 484 g.\n\n## Design\nDesigned by **Jchavis8063**, published on MakerWorld: https://makerworld.com/en/models/3452763-xtool-o1-omni-desk-organizer\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3452763",
    "slug": "organizer-banco-xtool-o1-omni",
    "macchine": [
@@ -7743,8 +8261,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/165.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/165.webp": {
+    "it": "Render del pezzo stampato: Organizer da banco per xTool O1 Omni (design Jchavis8063)",
+    "en": "Render of the printed part: xTool O1 Omni Desk Organizer (design Jchavis8063)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "2"
+   ],
+   [
+    "Peso",
+    "484 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "Jchavis8063 (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Organizer da banco per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Stazione da banco per piatti e accessori della stampante UV. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "organizer xTool O1 Omni",
+   "porta piatti Omni O1",
+   "accessori stampante UV",
+   "organizer laboratorio stampa 3D",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 166,
@@ -7754,10 +8313,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 15.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3403727",
   "n": {
@@ -7765,11 +8326,11 @@
    "en": "xTool O1 Omni Large Plate Multi-Jig Frame"
   },
   "desc": {
-   "it": "Il progetto prevede elementi da unire come un puzzle per predisporre più sedi dedicate alle dime F2/O1 compatibili. Pensato per organizzare lavorazioni UV con inserti separati e configurazioni ripetibili.\n\n## Riferimenti del progetto\n- Piatto standard grande O1 Omni\n- Autore indica fino a nove sedi compatibili\n- Componenti da replicare e assemblare secondo fonte\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool O1 Omni Printer Big Plate \"Jig-jig\"» su MakerWorld: https://makerworld.com/en/models/3403727-xtool-o1-omni-printer-big-plate-jig-jig#profileId-3875870 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A puzzle-style multi-part frame for locating compatible F2/O1 jigs on the larger Omni build plate. Intended for repeatable multi-position UV layouts.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool O1 Omni Printer Big Plate \"Jig-jig\"\" on MakerWorld: https://makerworld.com/en/models/3403727-xtool-o1-omni-printer-big-plate-jig-jig#profileId-3875870 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Il progetto prevede elementi da unire come un puzzle per predisporre più sedi dedicate alle dime F2/O1 compatibili. Pensato per organizzare lavorazioni UV con inserti separati e configurazioni ripetibili.\n\n## Riferimenti del progetto\n- Piatto standard grande O1 Omni\n- Autore indica fino a nove sedi compatibili\n- Componenti da replicare e assemblare secondo fonte\n\n## Cosa ricevi\n- 3 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 71 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3403727-xtool-o1-omni-printer-big-plate-jig-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A puzzle-style multi-part frame for locating compatible F2/O1 jigs on the larger Omni build plate. Intended for repeatable multi-position UV layouts.\n\n## What you get\n- 3 printed parts, as in the original project, in matte black PLA.\n- Total weight about 71 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3403727-xtool-o1-omni-printer-big-plate-jig-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3403727",
    "slug": "telaio-porta-dime-multiplo-xtool-o1",
    "macchine": [
@@ -7807,8 +8368,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/166.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/166.webp": {
+    "it": "Render del pezzo stampato: Telaio porta dime multiplo per piatto grande xTool O1 Omni (design lufree.cz)",
+    "en": "Render of the printed part: xTool O1 Omni Large Plate Multi-Jig Frame (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "3"
+   ],
+   [
+    "Peso",
+    "71 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Telaio porta dime multiplo per piatto grande xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Telaio multiparte per affiancare dime compatibili sul piano grande. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "telaio porta dime xTool O1",
+   "dima multipla UV",
+   "jig jig big plate Omni",
+   "supporto dime F2 O1",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 167,
@@ -7818,10 +8420,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 10.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3403858",
   "n": {
@@ -7829,11 +8433,11 @@
    "en": "xTool O1 Omni Ceramic Coaster Jig – Square & Round"
   },
   "desc": {
-   "it": "Un unico alloggiamento progettato per formati quadrati 100 × 100 mm e tondi di diametro nominale 103 mm. Aiuta a predisporre riferimenti ripetibili durante il setup della stampa UV.\n\n## Riferimenti del progetto\n- Quadrato nominale: 100 × 100 mm\n- Tondo nominale: Ø 103 mm\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool O1 Omni Printer Ceramic Coaster square/round» su MakerWorld: https://makerworld.com/en/models/3403858-xtool-o1-omni-printer-ceramic-coaster-square-round#profileId-3876035 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A combined positioning jig designed for 100 × 100 mm square ceramic coasters or nominal 103 mm round coasters, for UV printing setup.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool O1 Omni Printer Ceramic Coaster square/round\" on MakerWorld: https://makerworld.com/en/models/3403858-xtool-o1-omni-printer-ceramic-coaster-square-round#profileId-3876035 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Un unico alloggiamento progettato per formati quadrati 100 × 100 mm e tondi di diametro nominale 103 mm. Aiuta a predisporre riferimenti ripetibili durante il setup della stampa UV.\n\n## Riferimenti del progetto\n- Quadrato nominale: 100 × 100 mm\n- Tondo nominale: Ø 103 mm\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 29 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3403858-xtool-o1-omni-printer-ceramic-coaster-square-round\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A combined positioning jig designed for 100 × 100 mm square ceramic coasters or nominal 103 mm round coasters, for UV printing setup.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 29 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3403858-xtool-o1-omni-printer-ceramic-coaster-square-round\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3403858",
    "slug": "dima-sottobicchieri-ceramica-xtool-o1",
    "macchine": [
@@ -7871,8 +8475,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/167.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/167.webp": {
+    "it": "Render del pezzo stampato: Dima sottobicchieri ceramici 100 × 100 / 103 mm per xTool O1 Omni (design lufree.cz)",
+    "en": "Render of the printed part: xTool O1 Omni Ceramic Coaster Jig – Square & Round (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "29 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima sottobicchieri ceramici 100 × 100 / 103 mm per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Dima combinata per sottobicchieri ceramici quadrati e tondi. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima sottobicchieri ceramica Omni",
+   "dima UV 100x100",
+   "dima tonda 103 mm",
+   "coaster jig xTool O1",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 168,
@@ -7882,10 +8527,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 10.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3399115",
   "n": {
@@ -7893,11 +8540,11 @@
    "en": "xTool O1 Omni Ceramic Fridge Magnet Jig 70 × 50 mm"
   },
   "desc": {
-   "it": "Dima sagomata per posizionare magneti da frigorifero in ceramica prima della personalizzazione sulla O1 Omni. Il formato nominale permette di preparare un riferimento per piccoli lotti di pezzi uguali.\n\n## Riferimenti del progetto\n- Formato nominale: 70 × 50 mm\n- Magnete ceramico rettangolare\n\n## Progetto di riferimento (bozza interna)\nDesign originale: lufree.cz — «xTool O1 Omni Printer Ceramic Fridge Magnet Jig» su MakerWorld: https://makerworld.com/en/models/3399115-xtool-o1-omni-printer-ceramic-fridge-magnet-jig#profileId-3869881 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A rectangular fixture for nominal 70 × 50 mm ceramic fridge magnets, designed to locate blanks before UV customization on the O1 Omni.\n\n## Reference project (internal draft)\nOriginal design: lufree.cz — \"xTool O1 Omni Printer Ceramic Fridge Magnet Jig\" on MakerWorld: https://makerworld.com/en/models/3399115-xtool-o1-omni-printer-ceramic-fridge-magnet-jig#profileId-3869881 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Dima sagomata per posizionare magneti da frigorifero in ceramica prima della personalizzazione sulla O1 Omni. Il formato nominale permette di preparare un riferimento per piccoli lotti di pezzi uguali.\n\n## Riferimenti del progetto\n- Formato nominale: 70 × 50 mm\n- Magnete ceramico rettangolare\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 30 g.\n\n## Design\nProgetto di **lufree.cz**, pubblicato su MakerWorld: https://makerworld.com/en/models/3399115-xtool-o1-omni-printer-ceramic-fridge-magnet-jig\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A rectangular fixture for nominal 70 × 50 mm ceramic fridge magnets, designed to locate blanks before UV customization on the O1 Omni.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 30 g.\n\n## Design\nDesigned by **lufree.cz**, published on MakerWorld: https://makerworld.com/en/models/3399115-xtool-o1-omni-printer-ceramic-fridge-magnet-jig\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3399115",
    "slug": "dima-magnete-ceramico-70x50-xtool-o1",
    "macchine": [
@@ -7935,8 +8582,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/168.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/168.webp": {
+    "it": "Render del pezzo stampato: Dima magnete ceramico 70 × 50 mm per xTool O1 Omni (design lufree.cz)",
+    "en": "Render of the printed part: xTool O1 Omni Ceramic Fridge Magnet Jig 70 × 50 mm (design lufree.cz)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "30 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "lufree.cz (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Dima magnete ceramico 70 × 50 mm per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Alloggiamento rettangolare per magneti in ceramica 70 × 50 mm. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima calamite ceramica xTool O1",
+   "magneti 70x50 stampa UV",
+   "fridge magnet jig Omni",
+   "dime magneti personalizzati",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 169,
@@ -7948,8 +8636,10 @@
   "prod": 7,
   "hidden": true,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 92.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3281331",
   "n": {
@@ -7957,11 +8647,11 @@
    "en": "xTool Omni O1 Dual Build Plate & Door Holder"
   },
   "desc": {
-   "it": "Organizzazione verticale degli elementi della O1 Omni quando non sono installati. Il supporto prevede sedi dedicate per conservare i due piatti e gli sportelli, con accesso dal fianco della postazione.\n\n## Riferimenti del progetto\n- Progetto per due sportelli e due piatti\n- Profilo 3MF selezionato: verificare volume di stampa\n\n## Progetto di riferimento (bozza interna)\nDesign originale: Troiano27 — «Xtool Omni O1 Dual Build Plate & Dual Door Holder» su MakerWorld: https://makerworld.com/en/models/3281331-xtool-omni-o1-dual-build-plate-dual-door-holder?from=search#profileId-3721930 (licenza: MakerWorld Exclusive License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Vertical storage rack for the O1 Omni removable doors and build plates, with dedicated slots for organizing components beside the workstation.\n\n## Reference project (internal draft)\nOriginal design: Troiano27 — \"Xtool Omni O1 Dual Build Plate & Dual Door Holder\" on MakerWorld: https://makerworld.com/en/models/3281331-xtool-omni-o1-dual-build-plate-dual-door-holder?from=search#profileId-3721930 (licence: MakerWorld Exclusive License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Organizzazione verticale degli elementi della O1 Omni quando non sono installati. Il supporto prevede sedi dedicate per conservare i due piatti e gli sportelli, con accesso dal fianco della postazione.\n\n## Riferimenti del progetto\n- Progetto per due sportelli e due piatti\n- Profilo 3MF selezionato: verificare volume di stampa\n\n## Cosa ricevi\n- 1 pezzo stampato, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 779 g.\n\n## Design\nProgetto di **Troiano27**, pubblicato su MakerWorld: https://makerworld.com/en/models/3281331-xtool-omni-o1-dual-build-plate-dual-door-holder\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Vertical storage rack for the O1 Omni removable doors and build plates, with dedicated slots for organizing components beside the workstation.\n\n## What you get\n- 1 printed part, as in the original project, in matte black PLA.\n- Total weight about 779 g.\n\n## Design\nDesigned by **Troiano27**, published on MakerWorld: https://makerworld.com/en/models/3281331-xtool-omni-o1-dual-build-plate-dual-door-holder\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3281331",
    "slug": "porta-piatti-sportelli-xtool-omni-o1",
    "macchine": [
@@ -7999,8 +8689,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/169.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/169.webp": {
+    "it": "Render del pezzo stampato: Porta piatti e sportelli per xTool Omni O1 (design Troiano27)",
+    "en": "Render of the printed part: xTool Omni O1 Dual Build Plate & Door Holder (design Troiano27)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "1"
+   ],
+   [
+    "Peso",
+    "779 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "Troiano27 (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Porta piatti e sportelli per xTool Omni O1 | INGLY DESIGN",
+  "seoDescrizione": "Portaoggetti verticale per le piastre e gli sportelli rimovibili. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "porta piatti xTool Omni",
+   "porta sportelli O1",
+   "supporto piastre Omni O1",
+   "organizer accessori UV",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 170,
@@ -8010,10 +8741,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 96.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3289132",
   "n": {
@@ -8021,11 +8754,11 @@
    "en": "xTool O1 Omni Large Plate Modular Jig System"
   },
   "desc": {
-   "it": "Sistema di posizionamento composto da elementi di telaio e inserti intercambiabili, pensato per formati diversi di oggetti e lavorazioni ripetute sulla stampante UV. Il progetto include moduli dedicati, tra gli altri, a monete, biglietti, listelli e metri pieghevoli.\n\n## Riferimenti del progetto\n- Piatto grande O1 Omni\n- Moduli intercambiabili\n- Componenti illustrati in vista separata\n\n## Progetto di riferimento (bozza interna)\nDesign originale: AM3D — «xTool Omni O1 large plate Mounting System» su MakerWorld: https://makerworld.com/en/models/3289132-xtool-omni-o1-large-plate-mounting-system?from=search#profileId-3732022 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Modular frame and interchangeable inserts for the O1 Omni large build plate. The source design includes modules for coins, cards, bars and folding rules.\n\n## Reference project (internal draft)\nOriginal design: AM3D — \"xTool Omni O1 large plate Mounting System\" on MakerWorld: https://makerworld.com/en/models/3289132-xtool-omni-o1-large-plate-mounting-system?from=search#profileId-3732022 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Sistema di posizionamento composto da elementi di telaio e inserti intercambiabili, pensato per formati diversi di oggetti e lavorazioni ripetute sulla stampante UV. Il progetto include moduli dedicati, tra gli altri, a monete, biglietti, listelli e metri pieghevoli.\n\n## Riferimenti del progetto\n- Piatto grande O1 Omni\n- Moduli intercambiabili\n- Componenti illustrati in vista separata\n\n## Cosa ricevi\n- 23 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 788 g.\n\n## Design\nProgetto di **AM3D**, pubblicato su MakerWorld: https://makerworld.com/en/models/3289132-xtool-omni-o1-large-plate-mounting-system\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Modular frame and interchangeable inserts for the O1 Omni large build plate. The source design includes modules for coins, cards, bars and folding rules.\n\n## What you get\n- 23 printed parts, as in the original project, in matte black PLA.\n- Total weight about 788 g.\n\n## Design\nDesigned by **AM3D**, published on MakerWorld: https://makerworld.com/en/models/3289132-xtool-omni-o1-large-plate-mounting-system\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3289132",
    "slug": "sistema-modulare-piatto-grande-xtool-o1",
    "macchine": [
@@ -8063,8 +8796,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/170.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/170.webp": {
+    "it": "Render del pezzo stampato: Sistema modulare piatto grande per xTool O1 Omni (design AM3D)",
+    "en": "Render of the printed part: xTool O1 Omni Large Plate Modular Jig System (design AM3D)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "23"
+   ],
+   [
+    "Peso",
+    "788 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "AM3D (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Sistema modulare piatto grande per xTool O1 Omni | INGLY DESIGN",
+  "seoDescrizione": "Telaio e inserti modulari per il piano grande della O1 Omni. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "dima piatto grande xTool O1",
+   "sistema modulare Omni UV",
+   "jig big plate xTool",
+   "dime stampa UV in serie",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 171,
@@ -8074,10 +8848,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 99.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3071060",
   "n": {
@@ -8085,11 +8861,11 @@
    "en": "xTool RA3 Lite Storage Organizer for M2"
   },
   "desc": {
-   "it": "Un sistema di organizzazione da banco con alloggiamenti dedicati ai componenti del rotary. Pensato per tenere ordinati gli accessori quando non sono montati sulla macchina, ottimizzando lo spazio della postazione.\n\n## Riferimenti del progetto\n- Per rotary RA3 Lite xTool M2\n- Vaschetta e componenti separati\n\n## Progetto di riferimento (bozza interna)\nDesign originale: Laser3DCNC — «xTool RA3 Lite Storage Tray for xTool M2» su MakerWorld: https://makerworld.com/en/models/3071060-xtool-ra3-lite-storage-tray-for-xtool-m2#profileId-3457256 (licenza: Standard Digital File License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "A shaped benchtop organizer for the RA3 Lite rotary and its accessories when not in use. Dedicated compartments help group parts at the workbench.\n\n## Reference project (internal draft)\nOriginal design: Laser3DCNC — \"xTool RA3 Lite Storage Tray for xTool M2\" on MakerWorld: https://makerworld.com/en/models/3071060-xtool-ra3-lite-storage-tray-for-xtool-m2#profileId-3457256 (licence: Standard Digital File License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Un sistema di organizzazione da banco con alloggiamenti dedicati ai componenti del rotary. Pensato per tenere ordinati gli accessori quando non sono montati sulla macchina, ottimizzando lo spazio della postazione.\n\n## Riferimenti del progetto\n- Per rotary RA3 Lite xTool M2\n- Vaschetta e componenti separati\n\n## Cosa ricevi\n- 4 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 827 g.\n\n## Design\nProgetto di **Laser3DCNC**, pubblicato su MakerWorld: https://makerworld.com/en/models/3071060-xtool-ra3-lite-storage-tray-for-xtool-m2\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "A shaped benchtop organizer for the RA3 Lite rotary and its accessories when not in use. Dedicated compartments help group parts at the workbench.\n\n## What you get\n- 4 printed parts, as in the original project, in matte black PLA.\n- Total weight about 827 g.\n\n## Design\nDesigned by **Laser3DCNC**, published on MakerWorld: https://makerworld.com/en/models/3071060-xtool-ra3-lite-storage-tray-for-xtool-m2\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3071060",
    "slug": "organizer-xtool-ra3-lite-m2",
    "macchine": [
@@ -8128,8 +8904,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/171.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/171.webp": {
+    "it": "Render del pezzo stampato: Organizer per xTool RA3 Lite – M2 (design Laser3DCNC)",
+    "en": "Render of the printed part: xTool RA3 Lite Storage Organizer for M2 (design Laser3DCNC)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "4"
+   ],
+   [
+    "Peso",
+    "827 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "Laser3DCNC (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Organizer per xTool RA3 Lite – M2 | INGLY DESIGN",
+  "seoDescrizione": "Vassoio portaccessori sagomato per riporre il rotary RA3 Lite. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "organizer RA3 Lite",
+   "vassoio rotary xTool M2",
+   "portaccessori rotativo xTool",
+   "accessori stampa 3D M2",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 172,
@@ -8139,10 +8956,12 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
+  "hidden": false,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 116.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3755980",
   "n": {
@@ -8150,11 +8969,11 @@
    "en": "xTool X1 Laser Module Swap Stand"
   },
   "desc": {
-   "it": "Progetto di supporti a morsetto con bracci regolabili dedicati alla workstation ufficiale X1. È concepito come ausilio durante il montaggio e lo smontaggio del modulo; l'utilizzo richiede verifica meccanica specifica e conferma delle procedure del costruttore.\n\n## Riferimenti del progetto\n- Workstation ufficiale X1\n- Barra indicata dall'autore: 40 × 40 mm\n- Regolazione prevista dal progetto\n\n## Progetto di riferimento (bozza interna)\nDesign originale: bento3d — «xTool X1 Laser Module Swap Stand» su MakerWorld: https://makerworld.com/en/models/3755980-xtool-x1-laser-module-swap-stand?from=search#profileId-4322413 (licenza: MakerWorld Exclusive License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Rail-clamp stand concept with adjustable shelf arms for the official X1 workstation. Designed as a module-change aid; mechanical capacity and manufacturer procedures must be validated before any use.\n\n## Reference project (internal draft)\nOriginal design: bento3d — \"xTool X1 Laser Module Swap Stand\" on MakerWorld: https://makerworld.com/en/models/3755980-xtool-x1-laser-module-swap-stand?from=search#profileId-4322413 (licence: MakerWorld Exclusive License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Progetto di supporti a morsetto con bracci regolabili dedicati alla workstation ufficiale X1. È concepito come ausilio durante il montaggio e lo smontaggio del modulo; l'utilizzo richiede verifica meccanica specifica e conferma delle procedure del costruttore.\n\n## Riferimenti del progetto\n- Workstation ufficiale X1\n- Barra indicata dall'autore: 40 × 40 mm\n- Regolazione prevista dal progetto\n\n## Cosa ricevi\n- 10 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 878 g.\n\n## Design\nProgetto di **bento3d**, pubblicato su MakerWorld: https://makerworld.com/en/models/3755980-xtool-x1-laser-module-swap-stand\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Rail-clamp stand concept with adjustable shelf arms for the official X1 workstation. Designed as a module-change aid; mechanical capacity and manufacturer procedures must be validated before any use.\n\n## What you get\n- 10 printed parts, as in the original project, in matte black PLA.\n- Total weight about 878 g.\n\n## Design\nDesigned by **bento3d**, published on MakerWorld: https://makerworld.com/en/models/3755980-xtool-x1-laser-module-swap-stand\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3755980",
    "slug": "supporto-cambio-modulo-xtool-x1",
    "macchine": [
@@ -8192,8 +9011,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/172.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/172.webp": {
+    "it": "Render del pezzo stampato: Supporto cambio modulo laser per xTool X1 (design bento3d)",
+    "en": "Render of the printed part: xTool X1 Laser Module Swap Stand (design bento3d)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "10"
+   ],
+   [
+    "Peso",
+    "878 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "bento3d (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Supporto cambio modulo laser per xTool X1 | INGLY DESIGN",
+  "seoDescrizione": "Componenti di supporto per il cambio del modulo X1 sulla workstation. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "supporto cambio modulo xTool X1",
+   "laser module swap stand",
+   "morsetto workstation X1",
+   "accessori manutenzione xTool",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 173,
@@ -8205,8 +9065,10 @@
   "prod": 7,
   "hidden": true,
   "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "coll": [
+   "new"
+  ],
+  "price": 18.9,
   "creato": "2026-12-20",
   "sku": "REF-MW-3661055",
   "n": {
@@ -8214,11 +9076,11 @@
    "en": "xTool X1 Sliding Cross Square"
   },
   "desc": {
-   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.\n\n## Riferimenti del progetto\n- Guida a croce mobile\n- Componenti da assemblare\n\n## Progetto di riferimento (bozza interna)\nDesign originale: Batmanfan67 — «xTool X1 Sliding Cross Square» su MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square?from=search#profileId-4201939 (licenza: MakerWorld Exclusive License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine.\n\n## Reference project (internal draft)\nOriginal design: Batmanfan67 — \"xTool X1 Sliding Cross Square\" on MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square?from=search#profileId-4201939 (licence: MakerWorld Exclusive License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
+   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.\n\n## Riferimenti del progetto\n- Guida a croce mobile\n- Componenti da assemblare\n\n## Cosa ricevi\n- 3 pezzi stampati, come nel progetto originale, in PLA nero opaco.\n- Peso totale circa 101 g.\n\n## Design\nProgetto di **Batmanfan67**, pubblicato su MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square\nLo stampiamo noi con licenza commerciale MakerWorld: vendiamo il pezzo stampato, non il file.\n\nAccessorio compatibile stampato in 3D: non è un ricambio originale e non è prodotto né approvato dal produttore della macchina. Il nome della macchina serve solo a indicare la compatibilità.\n\n## Su ordinazione\nLo stampiamo dopo il tuo ordine e lo controlliamo prima della spedizione. Per un colore diverso chiedici il preventivo.",
+   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine.\n\n## What you get\n- 3 printed parts, as in the original project, in matte black PLA.\n- Total weight about 101 g.\n\n## Design\nDesigned by **Batmanfan67**, published on MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square\nWe print it under a MakerWorld commercial licence: we sell the printed part, not the file.\n\nCompatible accessory 3D printed: it is not an original spare part and is not made or endorsed by the machine maker. The machine name is used only to state compatibility.\n\n## Made to order\nWe print it after your order and check it before shipping. Ask us for a quote for a different colour."
   },
   "bozzaDiritti": {
-   "stato": "da-verificare",
+   "stato": "approvata",
    "ref": "REF-MW-3661055",
    "slug": "squadra-croce-scorrevole-xtool-x1",
    "macchine": [
@@ -8256,8 +9118,49 @@
      "3D printed jig"
     ]
    },
-   "approvazione": ""
-  }
+   "approvazione": "Licenza commerciale MakerWorld dichiarata dal titolare INGLY DESIGN il 21/12/2026: si vende solo il pezzo stampato, i file restano dell'autore."
+  },
+  "tag": "New",
+  "img": "img/173.webp",
+  "imgIndicativa": true,
+  "altFoto": {
+   "img/173.webp": {
+    "it": "Render del pezzo stampato: Squadra a croce scorrevole per xTool X1 (design Batmanfan67)",
+    "en": "Render of the printed part: xTool X1 Sliding Cross Square (design Batmanfan67)"
+   }
+  },
+  "misure": [
+   [
+    "Pezzi",
+    "3"
+   ],
+   [
+    "Peso",
+    "101 g"
+   ],
+   [
+    "Materiale",
+    "PLA nero opaco"
+   ],
+   [
+    "Design",
+    "Batmanfan67 (MakerWorld)"
+   ],
+   [
+    "Produzione",
+    "Su ordinazione, solo pezzo stampato"
+   ]
+  ],
+  "seoTitolo": "Squadra a croce scorrevole per xTool X1 | INGLY DESIGN",
+  "seoDescrizione": "Guida scorrevole per allineare il materiale sul piano di lavoro. Stampato su ordinazione da INGLY DESIGN.",
+  "keywords": [
+   "squadra scorrevole xTool X1",
+   "dima allineamento laser",
+   "guida posizionamento materiale",
+   "cross square X1",
+   "accessori xTool",
+   "dime stampa 3D"
+  ]
  },
  {
   "id": 174,

@@ -23,7 +23,8 @@ export const ORDINE = [
   'atelier-foundation.css', 'notte-oro.css', 'ingly-user-loader.css',
   'signature-showcase.css', 'maison-reference.css', 'ingly-studio-refinement.css',
   'ingly-josefin-studio.css', 'ingly-responsive-theme.css', 'foundation-components.css',
-  'real-photography.css', 'ingly-immersive-2026.css', 'ux-fluidity-sprint16.css',
+  'real-photography.css', 'ingly-immersive-2026.css',
+  'ux-fluidity-sprint16.css', 'prima-dopo.css',
   'brand-system-2026.css', 'restyle-2026.css'
 ];
 

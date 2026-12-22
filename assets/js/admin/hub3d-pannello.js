@@ -156,7 +156,8 @@ function vistaSito(c){
     <div class="h3-filtri"><input type="search" id="h3wq" placeholder="Cerca nome, #, autore" value="${esc(FSITO.q)}" aria-label="Cerca nei prodotti del sito">
     <select id="h3wg" aria-label="Provenienza"><option value="">Tutte le provenienze</option><option value="ingly"${FSITO.gruppo === 'ingly' ? ' selected' : ''}>Progetti INGLY</option><option value="terzi"${FSITO.gruppo === 'terzi' ? ' selected' : ''}>Design MakerWorld</option></select>
     <select id="h3wc" aria-label="Categoria del sito"><option value="">Tutte le categorie</option>${cats.map(x => `<option value="${esc(x.id)}"${FSITO.cat === x.id ? ' selected' : ''}>${esc((x.n && x.n.it) || x.id)}</option>`).join('')}</select>
-    <label class="h3-check"><input type="checkbox" id="h3won" ${FSITO.online ? 'checked' : ''}> Solo online</label></div>
+    <label class="h3-check"><input type="checkbox" id="h3won" ${FSITO.online ? 'checked' : ''}> Solo online</label>
+    <button type="button" class="btn sm pri" id="h3wnuovo">＋ Nuovo prodotto 3D</button></div>
     <p class="hint" id="h3wconta"></p><div id="h3wlista" class="h3-griglia"></div></div>`;
   const disegna = () => {
     const q = FSITO.q.toLowerCase();
@@ -169,12 +170,41 @@ function vistaSito(c){
         <div><span class="h3-lic h3-${p._v.online ? 'ok' : 'dub'}">${p._v.online ? '● Online' : '○ ' + esc(p._v.motivo || 'Non visibile')}</span>${p.imgIndicativa ? ' <span class="h3-chip">Foto indicativa (render)</span>' : ''}</div>
         <p class="h3-num">${prezzoSito(p)}</p>
         <small class="hint">${b ? 'Design: ' + esc(b.autore || '—') + ' (MakerWorld) · solo pezzo stampato' : 'Progetto originale INGLY'}</small>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn sm pri" data-h3w="${p.id}">✎ Modifica</button>${p._v.online ? `<a class="btn sm" href="${esc(liveSito() + 'product/' + p.id + '/')}" target="_blank" rel="noopener">↗ Sul sito</a>` : ''}</div></article>`; }).join('') || '<p class="hint">Nessun prodotto con questi filtri.</p>';
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn sm pri" data-h3w="${p.id}">✎ Modifica</button>${p._v.online ? `<a class="btn sm" href="${esc(liveSito() + 'product/' + p.id + '/')}" target="_blank" rel="noopener">↗ Sul sito</a>` : ''}</div></article>`; }).join('') || (T.length ? '<p class="hint">Nessun prodotto con questi filtri.</p>' : `<div class="h3-vuoto"><b>Nessun prodotto 3D nel sito, per ora.</b><p class="hint">Inseriscili uno a uno con <b>＋ Nuovo prodotto 3D</b>: nasce <b>nascosto</b> nella categoria che scegli, carichi foto, prezzo e descrizione, lo rendi visibile e va online solo con <b>Pubblica</b>. Le categorie «Stampa 3D su misura» e «Accessori per xTool» restano pronte.</p></div>`);
     $('h3wlista').querySelectorAll('[data-h3w]').forEach(x => x.onclick = () => { if (typeof g.editProd === 'function') g.editProd(+x.dataset.h3w); else avviso('Editor prodotto non disponibile'); });
   };
+  $('h3wnuovo').onclick = () => nuovoProdotto3D(s);
   const leg = (id, k, v = el => el.value) => { $(id).oninput = $(id).onchange = () => { FSITO[k] = v($(id)); disegna(); }; };
   leg('h3wq', 'q'); leg('h3wg', 'gruppo'); leg('h3wc', 'cat'); leg('h3won', 'online', el => el.checked);
   disegna();
+}
+
+/* Nuovo prodotto 3D nel catalogo del sito: nasce NASCOSTO, materiale PLA,
+   nella categoria scelta; si completa nell'editor prodotto del pannello. */
+function nuovoProdotto3D(s){
+  const cats = ['stampa-3d', 'accessori-xtool'].map(id => s.CATS.find(c => c.id === id)).filter(Boolean);
+  if (!cats.length) { avviso('Categorie 3D non trovate'); return; }
+  g.modal(`<h3>＋ Nuovo prodotto 3D</h3><p class="hint">Nasce <b>nascosto</b>: lo completi (foto, prezzo, descrizione) e lo rendi visibile quando è pronto. Va online solo con «Pubblica».</p>
+    <div class="h3-campi"><label class="h3-f h3-larga"><span>Nome (italiano) *</span><input id="h3nn" maxlength="140" placeholder="Es. Dima per 12 portachiavi – xTool F1"></label>
+    <label class="h3-f"><span>Categoria</span><select id="h3nc">${cats.map(c => `<option value="${esc(c.id)}">${esc(c.n.it)}</option>`).join('')}</select></label>
+    <label class="h3-f"><span>Sottocategoria</span><select id="h3ns"></select></label>
+    <label class="h3-f"><span>Materiale</span><select id="h3nm">${['PLA', 'PETG', 'PLA/PETG'].map(m => `<option>${m}</option>`).join('')}</select></label></div>
+    <p class="hint" id="h3nerr" style="color:var(--err)"></p>
+    <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn pri" id="h3nok">Crea e apri la scheda</button><button type="button" class="btn" id="h3nno">Annulla</button></div>`);
+  const subs = () => { const c = cats.find(x => x.id === $('h3nc').value) || cats[0]; $('h3ns').innerHTML = (c.sub || []).map((x, i) => `<option value="${i + 1}">${i + 1} · ${esc(x.it)}</option>`).join(''); };
+  $('h3nc').onchange = subs; subs();
+  $('h3nno').onclick = () => g.closeModal();
+  $('h3nok').onclick = () => {
+    const nome = $('h3nn').value.trim();
+    if (nome.length < 3) { $('h3nerr').textContent = 'Scrivi il nome del prodotto (almeno 3 caratteri).'; $('h3nn').focus(); return; }
+    const id = typeof g.nuovoIdProdotto === 'function' ? g.nuovoIdProdotto() : Math.max(+(s.CONFIG && s.CONFIG.ultimoIdProdotto) || 0, ...s.P.map(p => +p.id || 0)) + 1;
+    if (s.CONFIG) s.CONFIG.ultimoIdProdotto = Math.max(+s.CONFIG.ultimoIdProdotto || 0, id);
+    s.P.push({ id, cat: $('h3nc').value, sub: +$('h3ns').value || 1, n: { it: nome, en: nome }, mat: $('h3nm').value, price: null, icon: '🧩', rev: 0, prod: 3, hidden: true, creato: oggi() });
+    try { g.markDirty(); } catch (_) {}
+    g.closeModal(); avviso('Prodotto #' + id + ' creato (nascosto, in bozza)');
+    if (typeof g.editProd === 'function') g.editProd(id); else render();
+  };
+  setTimeout(() => { const n = $('h3nn'); if (n) n.focus(); }, 0);
 }
 
 /* ---------- scheda ---------- */
@@ -294,11 +324,12 @@ function sitoBottone(p){
 function mettiNelSito(q){
   const s = sito(); if (!s) { avviso('Catalogo del sito non disponibile in questa pagina'); return; }
   const apri = id => { g.closeModal(); if (typeof g.editProd === 'function') g.editProd(id); };
-  const r = H.perSito(q, { P: s.P, CATS: s.CATS, par: STATO.parametri });
+  const r = H.perSito(q, { P: s.P, CATS: s.CATS, par: STATO.parametri, idMinimo: (s.CONFIG && +s.CONFIG.ultimoIdProdotto) || 0 });
   if (!r.ok) { if (r.esistente) apri(r.esistente); else avviso(r.motivo); return; }
   const c = s.CATS.find(x => x.id === r.prodotto.cat), sub = c && c.sub[r.prodotto.sub - 1];
   if (!confirm('Creo il prodotto #' + r.prodotto.id + ' nel catalogo del sito, NASCOSTO:\n\n«' + r.prodotto.n.it + '»\nCategoria: ' + (c ? c.n.it : r.prodotto.cat) + (sub ? ' › ' + sub.it : '') + '\nPrezzo: ' + euro(r.prodotto.price) + (r.prezzo && r.prezzo.tipo === 'stima' ? ' (stima: da confermare)' : '') + '\n\nPoi carichi le foto e lo rendi visibile; va online solo con «Pubblica».')) return;
   s.P.push(r.prodotto);
+  if (s.CONFIG) s.CONFIG.ultimoIdProdotto = Math.max(+s.CONFIG.ultimoIdProdotto || 0, r.prodotto.id);
   try { g.markDirty(); } catch (_) {}
   avviso('Prodotto #' + r.prodotto.id + ' creato (nascosto, in bozza): carica le foto');
   apri(r.prodotto.id);
@@ -349,7 +380,9 @@ function dati(c){
     <div class="card"><h3>⬇ Esporta</h3><div style="display:flex;gap:8px;flex-wrap:wrap">
     <button type="button" class="btn pri" id="h3bk">Backup completo (JSON, foto incluse)</button><button type="button" class="btn" id="h3bsito">Bozze sito</button><button type="button" class="btn" id="h3betsy">Bozze Etsy</button></div>
     <p class="hint">Le bozze includono solo schede senza blocchi e restano non pubblicate. Il sync con Etsy e la pubblicazione automatica sono spenti.</p></div>
-    <div class="card"><h3>↺ Ripristina un backup</h3><p class="hint">Sostituisce il catalogo di questo browser con quello del file. Prima ti scarico in automatico una copia di quello attuale.</p><input type="file" id="h3rip" accept=".json"></div>`;
+    <div class="card"><h3>↺ Ripristina un backup</h3><p class="hint">Sostituisce il catalogo di questo browser con quello del file. Prima ti scarico in automatico una copia di quello attuale.</p><input type="file" id="h3rip" accept=".json"></div>
+    <div class="card"><h3>🧹 Svuota il catalogo privato</h3><p class="hint">Toglie da <b>questo browser</b> tutte le schede in preparazione (${STATO.catalogo.length}). Prima ti scarico in automatico un backup completo, che puoi ripristinare qui sopra. Non tocca il sito né i prodotti del catalogo del sito.</p>
+    <button type="button" class="btn" id="h3svuota" ${STATO.catalogo.length ? '' : 'disabled'}>Svuota (con backup)</button></div>`;
   $('h3imp').onchange = async () => {
     const f = $('h3imp').files[0]; if (!f) return; let voci = [], par = null;
     try {
@@ -364,6 +397,14 @@ function dati(c){
   $('h3bk').onclick = () => scarica('ingly-prodotti-3d-backup-' + oggi() + '.json', JSON.stringify(Object.assign(H.backup(STATO.catalogo, STATO.parametri), { registro: STATO.registro })));
   $('h3bsito').onclick = () => { const b = H.bozze(STATO.catalogo, 'sito', STATO.parametri); scarica('bozze-sito-prodotti-3d.json', JSON.stringify(b, null, 1)); avviso(b.length + ' schede idonee'); };
   $('h3betsy').onclick = () => { const b = H.bozze(STATO.catalogo, 'etsy', STATO.parametri); scarica('bozze-etsy-prodotti-3d.json', JSON.stringify(b, null, 1)); avviso(b.length + ' schede idonee'); };
+  $('h3svuota').onclick = async () => {
+    const n = STATO.catalogo.length; if (!n) return;
+    const domanda = 'Svuotare il catalogo privato di questo browser (' + n + ' schede)?\nPrima scarico il backup completo.';
+    const si = typeof g.chiedi === 'function' ? await g.chiedi(domanda, { titolo: '🧹 Svuota il catalogo privato', si: 'Scarica backup e svuota' }) : confirm(domanda);
+    if (!si) return;
+    scarica('ingly-prodotti-3d-prima-di-svuotare-' + oggi() + '.json', JSON.stringify(Object.assign(H.backup(STATO.catalogo, STATO.parametri), { registro: STATO.registro })));
+    STATO.catalogo = []; await salva('Catalogo privato svuotato (' + n + ' schede, backup scaricato)'); avviso('Catalogo privato svuotato: backup scaricato'); render();
+  };
   $('h3rip').onchange = async () => {
     const f = $('h3rip').files[0]; if (!f) return;
     try { const d = H.leggiJSON(await f.text()); const u = H.unisci([], d.voci); if (!confirm('Sostituire il catalogo di questo browser con ' + u.catalogo.length + ' schede del file?')) return;

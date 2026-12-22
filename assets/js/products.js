@@ -17,7 +17,7 @@ import { descHtml } from './testo-ricco.js';
 import * as CM from './commerce.js';
 import {canAddUnits,reconcileStock,trackedStock,reservedUnits} from './stock-guards.js';
 import * as CL from './collezioni.js';
-import { statoCatalogo } from './catalogo-stato.js';
+import { statoCatalogo, htmlAvvisoVetrina } from './catalogo-stato.js';
 import { applicaAtmosfera } from './atmosfere.js';
 import { applicaMosaico } from './hero-mosaico.js';
 import { applicaRecensioneGoogle } from './social.js';
@@ -667,20 +667,23 @@ function renderCatalogoAgg(){
    la categoria «Accessori per xTool» (vedi macchine-xtool.js). Il contenitore
    nasce qui, così non serve toccare le pagine statiche. */
 function renderMacchine(){
-  let box=$('shopMx');
+  let box=$('shopMx'),SCHEDE_MX=null;
   const solo=F.cat.size===1&&F.cat.has(CAT_MX)&&!F.coll&&!F.mat.size&&!((($('q')&&$('q').value)||'').trim());
   /* sezione «in aggiornamento» dal pannello: avviso al posto delle schede */
   const agg=solo&&window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento';
   const html=!solo?'':agg?htmlXtoolAgg(statoCatalogo(CONFIG,L).xtool,{T,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')})
-    :htmlMacchine(schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub],mv:(window.INGLY||{}).MV,src:imgV,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
+    :htmlMacchine(SCHEDE_MX=schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub],mv:(window.INGLY||{}).MV,src:imgV,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
   if(!html){ if(box) box.hidden=true; return false }
+  /* categoria ancora vuota: le schede delle macchine dicono già «accessori in arrivo · chiedici»,
+     sotto non serve il messaggio «nessun risultato» */
+  const vuota=!agg&&Array.isArray(SCHEDE_MX)&&!SCHEDE_MX.some(m=>m.conta>0);
   if(!box){
     const ref=$('shopCollBanner'); if(!ref) return !!agg;
     box=document.createElement('div'); box.id='shopMx'; box.className='shop-mx';
     ref.insertAdjacentElement('afterend',box);
   }
   box.hidden=false; box.innerHTML=html;
-  return !!agg;   /* true = c'è l'avviso: la griglia vuota non dice «nessun risultato» */
+  return !!agg||vuota;   /* true = avviso o categoria vuota: la griglia vuota non dice «nessun risultato» */
 }
 
 function renderAvvisoVetrina(){
@@ -690,13 +693,10 @@ function renderAvvisoVetrina(){
   let box=$('catVetrina');
   if(!on){ if(box) box.remove(); return; }
   const s=statoCatalogo(CONFIG,L);
-  const wa=String(CONFIG.whatsapp||'https://wa.me/393296904627');
-  const msg=encodeURIComponent(T('catAggWaMsg'));
+  const html=htmlAvvisoVetrina(s,{T,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
   if(!box){ box=document.createElement('aside'); box.id='catVetrina'; box.className='cat-vetrina'; box.setAttribute('aria-label',T('vetrinaEtichetta')); pg.prepend(box); }
-  box.innerHTML=`<div class="wrap cat-vetrina__in">
-    <p class="cat-vetrina__testo"><strong>${T('vetrinaTitolo')}</strong> ${escapeMarkup(s.avviso||T('vetrinaTesto'))}</p>
-    <p class="cat-vetrina__azioni"><a href="${escapeMarkup(wa)}${wa.includes('?')?'&':'?'}text=${msg}" target="_blank" rel="noopener">${T('catAggWa')}</a><button type="button" data-action="go" data-arg="quote">${T('catAggQuote')}</button></p>
-  </div>`;
+  /* già nella pagina statica con lo stesso testo: si riscrive solo se cambia (niente scatti) */
+  if(box.innerHTML!==html) box.innerHTML=html;
 }
 export function renderShop(){
   if(renderCatalogoAgg()) return;

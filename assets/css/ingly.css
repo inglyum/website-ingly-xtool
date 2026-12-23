@@ -10445,7 +10445,7 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 .wrap.phero{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
 
 /* modulo preventivo: link a «Prova la tua foto incisa» e allegati arrivati da lì */
-.q-prova-link{display:inline-block;margin-top:8px;font-weight:600;font-size:14px;color:var(--brand-gold-ink,var(--ink));text-decoration:underline;text-underline-offset:3px}
+.q-prova-link{display:block;width:fit-content;margin-top:8px;font-weight:600;font-size:14px;color:var(--brand-gold-ink,var(--ink));text-decoration:underline;text-underline-offset:3px}
 .q-prova-allegati{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:rgba(23,115,61,.12);color:var(--ink,#111);font-size:14px;font-weight:600}
 :root[data-mode="dark"] .q-prova-allegati{background:rgba(64,190,110,.16)}
 

@@ -21,7 +21,7 @@ const voci = SM.vociSitemap({ prodotti: P, contenuti: C, collezioni: J('data/col
   lab: { MATERIALI: J('data/materiali.json'), TECNOLOGIE: J('data/tecnologie.json'), MACCHINE: J('data/macchine.json'), CORSI: J('data/corsi.json'), CONFIG: cfg } });
 const { xml } = SM.xmlSitemap(voci, { base, lastmod });
 t(xml === sitemap, 'la sitemap dell\'Admin è identica a quella della build (' + voci.length + ' pagine)');
-for (const f of ['xtool/index.html', 'litofania.html', 'prova-incisione.html', 'assistenza-xtool-palermo/index.html'])
+for (const f of ['xtool/index.html', 'litofania.html', 'prova-incisione.html', 'prova-cover.html', 'assistenza-xtool-palermo/index.html'])
   t(voci.some(v => v.file === f), 'in sitemap anche ' + f);
 t(SM.robotsTxt(base) === readFileSync('robots.txt', 'utf8'), 'robots.txt dell\'Admin identico a quello pubblicato');
 t(SM.CRAWLER_AI.every(n => readFileSync('robots.txt', 'utf8').includes('User-agent: ' + n + '\n')), 'robots.txt apre a tutti i motori AI');

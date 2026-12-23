@@ -260,6 +260,7 @@ const defaults=[
 {id:'scatola-incastri',modulo:'scatola-incastri',nome:{it:'Scatola a incastri',en:'Finger-joint Box'},descrizione:{it:'Cinque pannelli con denti e cave parametriche.',en:'Five panels with parametric finger joints.'},categoria:'Scatole e packaging',icona:'▣',attivo:true,ordine:5},
 {id:'ornamento',modulo:'ornamento',nome:{it:'Ornamenti e Gift Tag',en:'Ornaments & Gift Tags'},descrizione:{it:'Sagome per ricorrenze con foro per nastro e testo inciso.',en:'Occasion shapes with hanging hole and engraved text.'},categoria:'Feste e stagioni',icona:'❋',attivo:true,ordine:6},
 {id:'prova-incisione',modulo:'link-interno',nome:{it:'Prova la tua foto incisa',en:'Try your engraved photo'},descrizione:{it:'Carica una foto e vedila incisa su legno, metallo, vetro e altri materiali; poi chiedi il preventivo con la foto già allegata.',en:'Upload a photo and see it engraved on wood, metal, glass and more; then ask for a quote with the photo attached.'},categoria:'Foto e regali',icona:'◐',attivo:true,ordine:0,url:'prova-incisione.html'},
+{id:'prova-cover',modulo:'link-interno',nome:{it:'Prova la tua cover',en:'Try your phone case'},descrizione:{it:'Scegli iPhone o Samsung, carica una foto e guarda come viene la cover stampata in UV; poi chiedi il preventivo con anteprima e file di stampa già allegati.',en:'Pick an iPhone or Samsung, upload a photo and see your UV-printed case; then ask for a quote with preview and print file attached.'},categoria:'Foto e regali',icona:'▯',attivo:true,ordine:0,url:'prova-cover.html'},
 {id:'litofania',modulo:'link-interno',nome:{it:'Litofania 3D dalla tua foto',en:'3D lithophane from your photo'},descrizione:{it:'La foto diventa un pannello da stampare in 3D che si accende in controluce. Scarichi il file STL o la stampiamo noi.',en:'Your photo becomes a 3D-printable panel that lights up when backlit. Download the STL file or have us print it.'},categoria:'Stampa 3D',icona:'◫',attivo:true,ordine:1,url:'litofania.html'},
 {id:'print-cut',modulo:'link-interno',nome:{it:'Print & Cut Studio',en:'Print & Cut Studio'},descrizione:{it:'Dall’immagine trasparente alla sagoma SVG dimensionata, senza upload esterni.',en:'Convert a transparent image into a measured SVG outline, all on your device.'},categoria:'Stampa e taglio',icona:'✂',attivo:true,ordine:9,url:'print-cut.html'},
 /* 2026-11-28: i migliori generatori professionali del web (laser e stampa 3D), aperti in una nuova scheda */
@@ -278,7 +279,7 @@ const defaults=[
 {id:'ingranaggio',modulo:'ingranaggio',nome:{it:'Ingranaggio parametrico',en:'Parametric Gear'},descrizione:{it:'Ruota dentata decorativa con denti, modulo e foro regolabili.',en:'Decorative gear with adjustable teeth, module and bore.'},categoria:'Meccanica e design',icona:'⚙',attivo:true,ordine:7}
 ].concat(GN.catalogo.map((x,i)=>Object.assign({modulo:x.id,attivo:true,ordine:11+i},x)));
 /* pagine-strumento del sito apribili dal catalogo: elenco chiuso */
-const PAGINE_INTERNE=['print-cut.html','prova-incisione.html','litofania.html'];
+const PAGINE_INTERNE=['print-cut.html','prova-incisione.html','prova-cover.html','litofania.html'];
 /* materiali consigliati per il generatore aperto: content.json → FORNITURE, logica in assets/js/forniture.js */
 let FORN=null,fornMod=null;
 function renderForn(){

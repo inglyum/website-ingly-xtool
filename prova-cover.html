@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1221">
+<title>Prova la tua cover personalizzata — INGLY DESIGN</title>
+<meta name="description" content="Cover personalizzata con stampa UV per iPhone e Samsung Galaxy: scegli il modello, carica una foto e guarda subito come viene la tua cover. Anteprima sul tuo dispositivo, poi chiedi il preventivo o scrivici su WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="assets/images/ingly-logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root,:root[data-mode=dark]{color-scheme:dark;--bg:#0b1221;--panel:#142238;--panel2:#1a2b46;--text:#f3f8ff;--muted:#bdcce0;--border:rgba(129,173,236,.25);--blue:#75c7ff;--green:#58e6b1;--shine:rgba(47,153,240,.2);--shadow:0 20px 50px rgba(2,9,22,.3)}
+:root[data-mode=light]{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f1f7ff;--text:#162540;--muted:#476080;--border:rgba(31,94,158,.22);--blue:#095f9e;--green:#076e52;--shine:rgba(34,130,235,.1);--shadow:0 15px 42px rgba(27,80,123,.12)}
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse 60% 45% at 83% 4%,var(--shine),transparent),linear-gradient(165deg,var(--bg),var(--panel2) 80%,var(--bg));color:var(--text);font:16px/1.55 'Josefin Sans',system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1190px,calc(100% - 36px));margin-inline:auto}
+header{border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0;z-index:10}
+.header{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:76px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand small{display:block;font-size:.72rem;font-weight:500;letter-spacing:.07em;color:var(--muted)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);padding:11px 16px;font-weight:700;min-height:44px}
+.btn.primary{background:linear-gradient(110deg,#65ebb7,#76c4ff,#c4b4ff);color:#071627;border-color:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.toggle[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px}
+.intro{padding:clamp(36px,6vw,75px) 0 28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.78rem;color:var(--blue);font-weight:700}
+h1{font-size:clamp(2.25rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.04em;margin:10px 0 18px}
+h1 span{background:linear-gradient(100deg,var(--green),var(--blue));background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro p{color:var(--muted);max-width:770px;font-size:clamp(1rem,1.4vw,1.14rem)}
+.workspace{display:grid;grid-template-columns:minmax(295px,.82fr) minmax(0,1.18fr);gap:20px;padding-bottom:65px;align-items:start}
+.panel{border:1px solid var(--border);border-radius:22px;background:var(--panel);box-shadow:var(--shadow);padding:clamp(18px,2.4vw,28px);min-width:0}
+.panel h2{font-size:1.45rem;line-height:1.2;margin:0 0 18px}
+.field{margin-bottom:18px}.field label{display:block;font-weight:700;margin:0 0 7px}
+.field input,.field select{display:block;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px}
+.field input[type=range]{padding:0;accent-color:var(--blue)}
+.field small,.hint{color:var(--muted);font-size:.87rem}
+.inline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed var(--border);border-radius:15px;padding:18px;transition:border-color .2s;background:var(--panel2)}
+.drop:focus-within{border-color:var(--blue)}
+.panel .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.preview{min-height:400px;display:grid;place-items:center;border:1px solid var(--border);border-radius:16px;background-image:linear-gradient(45deg,var(--panel2) 25%,transparent 25%),linear-gradient(-45deg,var(--panel2) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--panel2) 75%),linear-gradient(-45deg,transparent 75%,var(--panel2) 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;overflow:hidden;padding:20px}
+.preview svg{display:block;max-width:100%;width:100%;height:auto;max-height:540px}
+.empty{color:var(--muted);text-align:center;max-width:280px}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;font-size:.88rem;color:var(--muted)}
+.status{margin-top:18px;min-height:46px;border:1px solid var(--border);background:var(--panel2);padding:12px;border-radius:11px}
+.status[data-error=true]{border-color:#d74b6a;color:var(--text)}
+.notice{margin-top:24px;padding:17px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);border-radius:0;font-size:.9rem}
+footer{border-top:1px solid var(--border);padding:22px 0 32px;color:var(--muted);font-size:.88rem}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}.preview{min-height:310px}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1190px)}.header{padding:10px 0;flex-wrap:wrap}.brand img{width:36px;height:36px}.actions{width:100%;justify-content:flex-end}.intro{padding:30px 0 20px}.inline{grid-template-columns:1fr}.panel{padding:17px}.preview{min-height:240px}.panel .toolbar>.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- Prova la tua cover ---- */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;border:1px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--panel2);font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:7px}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.seg label:has(input:checked){outline:2px solid var(--blue);outline-offset:-2px;background:var(--panel)}
+.seg label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.seg i{width:16px;height:16px;border-radius:50%;border:1px solid var(--border);display:inline-block}
+.fs{border:0;padding:0;margin:0 0 18px}.fs legend{font-weight:700;margin:0 0 8px;padding:0}
+.drop{position:relative}.drop.over{border-color:var(--blue)}
+.drop input[type=file]{padding:10px;background:var(--panel)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn.sm{padding:8px 12px;min-height:40px;font-size:.92rem}
+.field label.check,.check{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;margin:0}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+.field input[type=color]{height:46px;padding:4px;cursor:pointer}
+.anteprima{position:sticky;top:88px;align-self:start}
+.stage{position:relative;min-height:360px;display:grid;place-items:center;border:1px solid var(--border);border-radius:16px;padding:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,var(--panel2),var(--bg));perspective:1100px;outline:none}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1);will-change:transform}
+.stage canvas{display:block;touch-action:none;max-width:100%;height:auto;max-height:min(600px,calc(100vh - 290px));cursor:grab}
+.stage canvas.drag{cursor:grabbing}
+.stage .empty{color:var(--muted);text-align:center;max-width:320px;position:absolute;inset:auto 20px 22px;margin:auto;pointer-events:none}
+.qual{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700}
+.qual[data-q=ottima]{color:var(--green)}.qual[data-q=buona]{color:var(--blue)}.qual[data-q=bassa]{color:#ff8a8a;border-color:#d74b6a}
+.qual[hidden]{display:none}
+.price{font-size:1.05rem;font-weight:700}
+.tips{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem}
+@media(max-width:880px){.anteprima{position:static}.stage{min-height:0}.stage canvas{max-height:62vh}}
+@media(prefers-reduced-motion:reduce){.tilt{transform:none!important;transition:none}}
+</style>
+<script>try{const s=localStorage.getItem('ingly_mode');if(s==='light'||s==='dark')document.documentElement.dataset.mode=s}catch(_){}</script>
+</head>
+<body>
+<header><div class="wrap header">
+ <a href="./" class="brand"><img src="assets/images/ingly-logo.svg" alt="INGLY DESIGN"><span>INGLY DESIGN<small data-i18n="kicker">PROVA LA TUA COVER</small></span></a>
+ <div class="actions">
+  <a href="generatori.html" class="btn" data-i18n="back">← Tutti i generatori</a>
+  <button type="button" class="btn toggle" id="langSwitch" aria-label="Switch language">EN</button>
+  <button type="button" class="btn toggle" id="modeSwitch" aria-label="Cambia modalità chiara o scura">◐</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <span class="eyebrow">INGLY DESIGN / UV PRINT PREVIEW</span>
+  <h1 data-i18n="title">La tua foto.<br><span>Sulla tua cover.</span></h1>
+  <p data-i18n="intro">Scegli il telefono, carica una foto e guarda subito come viene la tua cover stampata in UV: colori pieni e brillanti, anche il bianco. L'anteprima si crea sul tuo dispositivo: la foto non viene inviata a nessuno finché non scegli tu di mandarcela.</p>
+ </div>
+ <div class="workspace">
+  <section class="panel" aria-labelledby="settingsTitle">
+   <h2 id="settingsTitle" data-i18n="settings">La tua cover</h2>
+   <fieldset class="fs"><legend data-i18n="brand">1. Marca</legend><div class="seg" id="marche"></div></fieldset>
+   <fieldset class="fs"><legend data-i18n="model">2. Modello</legend><div class="seg" id="modelli"></div>
+    <small class="hint" data-i18n="modelNote">Non trovi il tuo telefono? Scrivicelo nel preventivo: facciamo cover anche per altri modelli.</small></fieldset>
+   <div class="field drop" id="drop"><label for="photo" data-i18n="file">3. La tua foto</label>
+    <input type="file" id="photo" accept="image/*">
+    <small data-i18n="fileNote">JPG, PNG, WebP o HEIC · massimo 30 MB · puoi anche trascinarla o incollarla qui.</small>
+    <div class="row2">
+     <button type="button" class="btn sm" id="fit" disabled data-i18n="fit">Riempi la cover</button>
+     <button type="button" class="btn sm" id="center" disabled data-i18n="center">Centra</button>
+     <button type="button" class="btn sm" id="rot90" disabled data-i18n="rot90">Ruota 90°</button>
+    </div>
+   </div>
+   <div class="field"><label for="zoom"><span data-i18n="zoom">Ingrandimento</span> · <output id="zoomOut">100%</output></label><input type="range" id="zoom" min="50" max="400" value="100" disabled></div>
+   <div class="field"><label for="rot"><span data-i18n="rot">Rotazione</span> · <output id="rotOut">0°</output></label><input type="range" id="rot" min="-180" max="180" value="0" disabled></div>
+   <fieldset class="fs"><legend data-i18n="case">4. Cover</legend><div class="seg" id="covers"></div></fieldset>
+   <div class="field"><label class="check"><input type="checkbox" id="base" checked> <span data-i18n="base">Base bianca sotto la stampa</span></label>
+    <small class="hint" data-i18n="baseNote">Sulla cover trasparente il bianco rende i colori pieni. Senza, la foto resta un po' trasparente e lascia vedere il telefono.</small></div>
+   <fieldset class="fs"><legend data-i18n="finish">5. Finitura</legend><div class="seg" id="finiture"></div></fieldset>
+   <div class="inline">
+    <div class="field"><label class="check"><input type="checkbox" id="bgOn"> <span data-i18n="bg">Colore di fondo</span></label></div>
+    <div class="field"><input type="color" id="bgCol" value="#f3e9d8" aria-label="Colore di fondo" disabled></div>
+   </div>
+   <div class="field"><label for="txt" data-i18n="text">6. Testo (facoltativo)</label>
+    <input type="text" id="txt" maxlength="30" autocomplete="off" data-ph="textPh" placeholder="Es. un nome o una data"></div>
+   <div class="inline" id="txtOpts">
+    <div class="field"><label for="font" data-i18n="font">Carattere</label><select id="font"></select></div>
+    <div class="field"><label for="txtCol" data-i18n="color">Colore</label><input type="color" id="txtCol" value="#ffffff"></div>
+   </div>
+   <div class="inline">
+    <div class="field"><label for="txtSize"><span data-i18n="size">Dimensione</span></label><input type="range" id="txtSize" min="5" max="22" value="10"></div>
+    <div class="field"><label for="txtPos"><span data-i18n="pos">Posizione</span></label><input type="range" id="txtPos" min="35" max="95" value="82"></div>
+   </div>
+   <div class="toolbar">
+    <button type="button" class="btn primary" id="toQuote" disabled data-i18n="toQuote">Chiedi il preventivo con questa cover</button>
+    <button type="button" class="btn" id="wa" disabled data-i18n="wa">Invia su WhatsApp</button>
+    <button type="button" class="btn" id="download" disabled data-i18n="download">Scarica l'anteprima</button>
+   </div>
+   <div class="notice" data-i18n="notice">Anteprima indicativa: sagoma e fotocamere sono semplificate e i colori sullo schermo possono variare. Prima di stampare ti confermiamo modello, resa e prezzo.</div>
+  </section>
+  <section class="panel anteprima" aria-labelledby="previewTitle">
+   <h2 id="previewTitle" data-i18n="previewTitle">Anteprima</h2>
+   <div class="stage" id="stage" tabindex="0" aria-describedby="stageHelp">
+    <div class="tilt" id="tilt"><canvas id="tela" role="img" aria-label="Anteprima della cover"></canvas></div>
+    <p class="empty" id="empty" data-i18n="empty">Carica una foto: la vedrai qui sulla cover del tuo telefono.</p>
+   </div>
+   <p class="hint" id="stageHelp" data-i18n="help">Trascina la foto per spostarla, usa la rotellina o due dita per ingrandirla. Da tastiera: frecce per spostare, + e − per ingrandire.</p>
+   <div class="stats"><span id="modelName">—</span><span class="qual" id="qual" hidden></span><span class="price" id="price" hidden></span></div>
+   <div class="field" style="margin-top:12px"><label class="check"><input type="checkbox" id="guides"> <span data-i18n="guides">Mostra i margini di stampa</span></label></div>
+   <div class="status" id="status" role="status" aria-live="polite" data-i18n="ready">Pronto. La foto resta sul tuo dispositivo.</div>
+   <ul class="tips">
+    <li data-i18n="tip1">Meglio una foto verticale e nitida: la cover è alta circa il doppio di quanto è larga.</li>
+    <li data-i18n="tip2">Tieni volti e scritte lontani dalla zona delle fotocamere: lì la cover è aperta.</li>
+    <li data-i18n="tip3">Usa solo foto tue o che hai il diritto di usare (niente loghi o personaggi di altri).</li>
+   </ul>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap">INGLY DESIGN · <span data-i18n="foot">Anteprima originale INGLY, creata sul tuo dispositivo.</span></div></footer>
+<script type="module" src="assets/js/prova-cover.js"></script>
+</body>
+</html>

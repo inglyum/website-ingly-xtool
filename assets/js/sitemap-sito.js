@@ -35,6 +35,7 @@ export const PAGINE_FISSE = [
   { file: 'generatori.html', pagina: 'tool', id: 'generatori' },
   { file: 'print-cut.html', pagina: 'tool', id: 'print-cut' },
   { file: 'prova-incisione.html', pagina: 'tool', id: 'prova-incisione' },
+  { file: 'prova-cover.html', pagina: 'tool', id: 'prova-cover' },
   { file: 'litofania.html', pagina: 'tool', id: 'litofania' },
   { file: 'assistenza-xtool-palermo/index.html', pagina: 'assistenza', id: 'assistenza-xtool' },
   { file: 'xtool/index.html', pagina: 'assistenza', id: 'mondo-xtool' },

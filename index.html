@@ -163,7 +163,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=e01d038e9a">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=c366824eb7">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -1424,7 +1424,8 @@ setTimeout(function(){
         <input class="txtin" name="attachment" id="cf" type="file" multiple
           accept="image/*,.pdf,.svg,.ai,.eps,.dxf,.dwg,.cdr,.zip">
         <small class="hint" data-i18n="qfFileNota">Logo, foto o disegno: fino a 10 MB in tutto.</small>
-        <a class="q-prova-link" href="prova-incisione.html" data-i18n="qProvaLink">Vuoi vedere prima come viene? Prova la tua foto incisa →</a></div>
+        <a class="q-prova-link" href="prova-incisione.html" data-i18n="qProvaLink">Vuoi vedere prima come viene? Prova la tua foto incisa →</a>
+        <a class="q-prova-link" href="prova-cover.html" data-i18n="qProvaCover">Una cover con la tua foto? Prova la cover stampata UV →</a></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="q-honey">
       <div class="full"><label for="cd" data-i18n="qfD">Descrizione del progetto</label><textarea class="txtin" name="descrizione" id="cd" required data-ph="qfDPh" placeholder="Cosa vuoi realizzare? Dimensioni, quantità, occasione…"></textarea></div>
       <div><label data-i18n="qfM">Materiale desiderato</label><select class="txtin" name="materiale" id="cm"><option>Legno</option><option>Plexiglass</option><option>Metallo</option><option>Pelle</option><option>Vetro</option><option>Bamboo</option><option>MDF</option><option>PLA/PETG (3D)</option><option data-i18n="qfM2">Consigliatemi voi</option></select></div>

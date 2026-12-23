@@ -23,6 +23,7 @@ import { PAGINE_STATICHE } from './rotte.js';
 import { soloTesto } from './seo-engine.js';
 import * as VAR from './varianti.js';
 import { descHtml } from './testo-ricco.js';
+import { testoProva } from './pagine-seo.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -53,7 +54,7 @@ export function indirizzo(pagina, opt = {}){
 export function corpoProdotto(p = {}, opt = {}){
   /* `prezzo`: come scrivere il prezzo. Con i prezzi spenti dall'Admin diventa
      «Prezzo su richiesta», come nel sito: testo e dati per Google concordano */
-  const { L = 'it', categoria = '', materiale = '', azienda = 'INGLY DESIGN', prezzo: scriviPrezzo = prezzo } = opt;
+  const { L = 'it', categoria = '', materiale = '', azienda = 'INGLY DESIGN', prezzo: scriviPrezzo = prezzo, base = '' } = opt;
   const nome = (p.n && p.n[L]) || '';
   const desc = testo((p.desc && p.desc[L]) || '');
   const righe = [];
@@ -89,6 +90,9 @@ export function corpoProdotto(p = {}, opt = {}){
         '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || '') + '</td></tr>').join('') +
       '</tbody></table>');
   }
+  /* strumento «guarda prima come viene» collegato dal pannello */
+  const prova = testoProva(p, L);
+  if(prova) righe.push('<p><a href="' + esc(base) + '/' + esc(p.prova) + '">' + esc(prova) + '</a></p>');
   righe.push('<p>Realizzato da ' + esc(azienda) + '.</p>');
   return righe.join('\n');
 }

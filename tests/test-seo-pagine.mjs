@@ -122,7 +122,7 @@ else {
 }
 
 console.log('\n=== IL TITOLO CHE GOOGLE LEGGE DAVVERO ===');
-import('../assets/js/seo-engine.js').then(ENG => {
+import('../assets/js/seo-engine.js').then(async ENG => {
   /* IL DIFETTO: i testi dell'Admin contengono marcatori — «Il tuo
      brand,<br>marcato per sempre.» — e togliendo i tag senza mettere niente
      al loro posto le parole si incollavano. Nei risultati di Google si
@@ -161,6 +161,45 @@ import('../assets/js/seo-engine.js').then(ENG => {
     check(file + ': il primo titolo non parla di manutenzione',
       !/manutenzione|maintenance/i.test(primoH1), primoH1.replace(/\s+/g,' ').slice(0,60));
   }
+
+  /* ---------- 2026-12-23: ogni pagina il suo titolo e la sua descrizione ---------- */
+  console.log('\n=== TITOLI E DESCRIZIONI PER PAGINA ===');
+  const meta = file => { const h = readFileSync(file, 'utf8');
+    return { t: (h.match(/<title>([^<]*)<\/title>/) || [])[1] || '', d: (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '' }; };
+  const SEZIONI = ['shop', 'digital', 'business', 'portfolio', 'about', 'faq', 'quote', 'personalizza'].filter(p => existsSync(p + '/index.html'));
+  const descr = SEZIONI.map(p => meta(p + '/index.html').d);
+  check('le pagine principali non ripetono la stessa descrizione', new Set(descr).size === descr.length, descr.length + ' pagine');
+  check('nessuna pagina principale usa la descrizione della home', descr.every(d => d !== (CFG.seo || {}).descrizione));
+  if(existsSync('personalizza/index.html')){
+    const pm = meta('personalizza/index.html'); const ph = readFileSync('personalizza/index.html', 'utf8');
+    check('«personalizza» ha un titolo vero', /Personalizza il tuo regalo/.test(pm.t) && !/^personalizza —/.test(pm.t), pm.t);
+    check('«personalizza» collega gli strumenti di anteprima', /prova-cover\.html/.test(ph) && /prova-incisione\.html/.test(ph));
+  }
+  const PS = await import('../assets/js/pagine-seo.js');
+  check('pagine-seo: ogni descrizione IT ha la sua versione EN', Object.keys(PS.DESCRIZIONI_PAGINE.it).every(k => PS.DESCRIZIONI_PAGINE.en[k]));
+  check('pagine-seo: link «prova» solo verso strumenti del sito', PS.testoProva({ prova: 'https://evil.example' }) === '' && PS.testoProva({ prova: 'prova-cover.html' }).length > 10 && PS.testoProva({ prova: 'constructor' }) === '');
+  const SEO_RT = readFileSync('assets/js/seo.js', 'utf8');
+  check('il sito aperto nel browser usa le stesse descrizioni (seo.js)', /PSEO\.descrizionePagina\(page,L\)/.test(SEO_RT));
+
+  console.log('\n=== COVER, STAMPA UV E AZIENDA ===');
+  if(existsSync('tecnologie/uv/index.html')){
+    const uv = readFileSync('tecnologie/uv/index.html', 'utf8');
+    check('Stampa UV: cita le cover personalizzate e collega la prova cover', /Cover per telefono personalizzate/.test(uv) && /href="[^"]*\/prova-cover\.html"/.test(uv));
+  }
+  check('piè di pagina: link «Cover personalizzate»', /href="prova-cover\.html" data-i18n="ftCover"/.test(readFileSync('index.html', 'utf8')));
+  const SCHE = await import('../assets/js/schema-engine.js');
+  const org = SCHE.organizzazione(CFG, { base: 'https://inglydesign.it' });
+  check('azienda: knowsAbout con cover, portachiavi, stampa 3D e xTool', ['Cover per telefono', 'Portachiavi', 'Stampa 3D', 'xTool'].every(k => (org.knowsAbout || []).some(x => x.includes(k))));
+  check('azienda: zone servite con Palermo', (org.areaServed || []).some(z => z.name === 'Palermo'));
+  const statico = blocchi(readFileSync('index.html', 'utf8')).find(b => b['@id'] && /organizzazione/.test(b['@id'])) || {};
+  check('home statica: LocalBusiness a Palermo con competenze', statico.address && statico.address.addressLocality === 'Palermo' && Array.isArray(statico.knowsAbout));
+  for(const f of ['prova-incisione.html', 'litofania.html', 'print-cut.html', 'prova-cover.html']){
+    const h = readFileSync(f, 'utf8');
+    const ld = blocchi(h);
+    check(f + ': canonical, Open Graph e dati strutturati validi', h.includes('<link rel="canonical" href="https://inglydesign.it/' + f + '">') && /og:image/.test(h) && ld.length >= 1 && ld.every(x => !x.__rotto));
+  }
+  const llms = readFileSync('llms.txt', 'utf8');
+  check('llms.txt: cover personalizzate tra le creazioni', /Cover personalizzate con la tua foto/.test(llms));
 
   console.log(`\n=========== SEO PAGINE: ${pass} passati, ${fail} falliti ===========`);
   process.exit(fail ? 1 : 0);

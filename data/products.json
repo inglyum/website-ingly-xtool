@@ -2194,7 +2194,8 @@
   ],
   "prod": 7,
   "hidden": false,
-  "personalizzabile": true
+  "personalizzabile": true,
+  "prova": "prova-cover.html"
  },
  {
   "id": 52,

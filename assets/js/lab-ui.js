@@ -12,6 +12,7 @@
       persona nell'Admin: un apice storto non deve diventare codice. */
 
 import * as LAB from './lab.js';
+import { testoProva } from './pagine-seo.js';
 import { observeAll } from './animations.js';
 import { BASE } from './navigation.js';
 /* Il carrello è quello del sito: una riga del Lab ci entra come le altre. */
@@ -217,6 +218,7 @@ export function renderTecnologia(id, L, cardProdotto) {
 
     ${LAB.listaLingua(t.applicazioni, L).length
       ? `<h3 class="vert-tit">${t2('Cosa possiamo creare', 'What we can make', L)}</h3>${chips(LAB.listaLingua(t.applicazioni, L))}` : ''}
+    ${testoProva(t, L) ? `<a class="q-prova-link" href="${t.prova}">${esc(testoProva(t, L))}</a>` : ''}
 
     ${macs.length ? `<h3 class="vert-tit">${t2('Con quali macchine', 'On which machines', L)}</h3>
       ${chips(macs.map(x => LAB.lingua(x.n, L)))}` : ''}

@@ -47,7 +47,7 @@ t('testi alternativi delle categorie in inglese vero', lista.filter(c => c.altEN
 const gen = readFileSync('generatori.html', 'utf8');
 t('Studio: ricerca, zoom e titolo tradotti', ['searchAria:', 'zoomIn:', 'docTitle:', 'data-gi18n-title='].every(s => gen.includes(s)));
 t('Studio: niente emoji come icone nei pulsanti', !/🔗|▦ Riempi/.test(gen));
-t('Prova incisione e Print & Cut: titolo in inglese', /Try your engraved photo/.test(readFileSync('assets/js/prova-incisione.js', 'utf8')) && /SVG outline generator/.test(readFileSync('assets/js/print-cut-ui.js', 'utf8')));
+t('Prova incisione e Print & Cut: titolo in inglese', /Laser-engraved photo: free preview/.test(readFileSync('assets/js/prova-incisione.js', 'utf8')) && /SVG outline generator/.test(readFileSync('assets/js/print-cut-ui.js', 'utf8')));
 t('icona carrello: nome italiano di base', /aria-label="Carrello" data-action="open-cart"/.test(readFileSync('index.html', 'utf8')));
 
 w.close();

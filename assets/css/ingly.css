@@ -8150,37 +8150,78 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
 .pd__passi li::before{content:counter(pd,decimal-leading-zero);display:block;font-weight:700;color:var(--rs-gold);margin-bottom:2px}
 .pd__cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 
-/* ---------- il confronto ---------- */
-.pd__figura{margin:0}
+/* ---------- il confronto: «Laser Reveal» ----------
+   --pos (percentuale) e --p (numero) li scrive prima-dopo.js; --calore (0–1) sale
+   mentre la linea si muove e scende quando si ferma; --rx/--ry/--mx/--my solo col mouse. */
+.pd__figura{margin:0;perspective:1200px}
 .pd__confronto{
-  --pos:30%;
+  --pos:30%;--p:30;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;
   position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;
   background:var(--rs-bg-2);border:1px solid var(--rs-line);
   touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;isolation:isolate;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;
+  transition:transform .6s var(--ease,cubic-bezier(.16,1,.3,1)),box-shadow .6s var(--ease,ease);
+  box-shadow:0 18px 50px -24px var(--rs-overlay);
 }
+.pd__confronto.pd--sopra{transition:transform .18s ease-out,box-shadow .4s ease;box-shadow:0 34px 70px -28px var(--rs-overlay)}
 .pd__confronto img.pd__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .pd__dopo{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos));z-index:1}
+/* il legno appena inciso: un bordo di brace sul lato «dopo», che si raffredda */
+.pd__linea::after{
+  content:"";position:absolute;top:0;bottom:0;left:1px;width:26px;pointer-events:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rs-ember) 80%,transparent),color-mix(in srgb,var(--rs-gold) 35%,transparent) 35%,transparent);
+  opacity:var(--calore);
+}
 .pd__linea{
-  position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;z-index:3;
+  --calore:0;
+  position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;z-index:3;will-change:transform;
   background:var(--rs-gold);box-shadow:0 0 12px 2px var(--rs-gold-soft);pointer-events:none;
 }
-/* durante la passata la linea è un raggio laser: più luminosa, con un bagliore */
-.pd--passata .pd__linea{background:var(--rs-ember);box-shadow:0 0 10px 3px var(--rs-ember),0 0 34px 8px var(--rs-gold-soft)}
+/* il raggio: più caldo e luminoso quanto più la linea corre */
+.pd__linea::before{
+  content:"";position:absolute;top:0;bottom:0;left:-11px;width:24px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rs-ember) 55%,transparent) 42%,var(--rs-ember) 50%,color-mix(in srgb,var(--rs-ember) 55%,transparent) 58%,transparent);opacity:var(--calore);
+}
+.pd--incide .pd__linea{background:color-mix(in srgb,var(--rs-ember) calc(var(--calore) * 100%),var(--rs-gold))}
+.pd__scintille{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+/* riflesso di luce che segue il mouse */
+.pd__confronto::after{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(60% 60% at var(--mx) var(--my),color-mix(in srgb,var(--rs-bg) 22%,transparent),transparent 65%);
+  opacity:0;transition:opacity .4s ease;
+}
+/* la fusione «soft-light» costa: solo mentre il mouse è sopra */
+.pd__confronto.pd--sopra::after{opacity:1;mix-blend-mode:soft-light;background:radial-gradient(60% 60% at var(--mx) var(--my),color-mix(in srgb,var(--rs-bg) 38%,transparent),transparent 65%)}
 .pd__maniglia{
   position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
   display:grid;place-items:center;background:var(--rs-gold);color:var(--rs-on-gold);
-  box-shadow:0 6px 20px var(--rs-overlay);transition:transform var(--dur,.25s) ease;
+  box-shadow:0 6px 20px var(--rs-overlay),0 0 0 calc(var(--calore) * 8px) color-mix(in srgb,var(--rs-ember) 35%,transparent);
+  transition:transform var(--dur,.25s) ease;
 }
-.pd--trascina .pd__maniglia{transform:scale(1.08)}
+.pd__maniglia svg{position:relative;z-index:1}
+/* finché nessuno l'ha toccata, la maniglia «respira»: invita a trascinare */
+.pd__confronto:not([data-pd-toccato]) .pd__maniglia::after{
+  content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--rs-gold);
+  animation:pdRespiro 2.4s cubic-bezier(.16,1,.3,1) infinite;
+}
+@keyframes pdRespiro{0%{transform:scale(.85);opacity:.9}70%,100%{transform:scale(1.45);opacity:0}}
+.pd--trascina .pd__maniglia{transform:scale(1.1)}
+.pd__suggerimento{
+  position:absolute;left:var(--pos);top:calc(50% + 34px);z-index:4;transform:translateX(-50%);pointer-events:none;
+  padding:5px 11px;border-radius:999px;font-size:var(--fs-2xs);font-weight:700;letter-spacing:var(--ls-caps);text-transform:uppercase;
+  background:var(--rs-bar-bg);color:var(--rs-bar-ink);transition:opacity .4s ease;
+}
+.pd__confronto[data-pd-toccato] .pd__suggerimento{opacity:0}
 .pd__etich{
   position:absolute;top:14px;z-index:4;padding:6px 12px;border-radius:999px;pointer-events:none;
   font-size:var(--fs-2xs);font-weight:700;letter-spacing:var(--ls-caps);text-transform:uppercase;
-  background:var(--rs-bar-bg);color:var(--rs-bar-ink);
+  background:var(--rs-bar-bg);color:var(--rs-bar-ink);transition:opacity .25s ease;
 }
-.pd__etich--prima{left:14px}
-.pd__etich--dopo{right:14px;background:var(--rs-gold);color:var(--rs-on-gold)}
+/* l'etichetta sparisce quando la linea le passa sopra */
+.pd__etich--prima{left:14px;opacity:clamp(0,calc((var(--p) - 12) / 14),1)}
+.pd__etich--dopo{right:14px;background:var(--rs-gold);color:var(--rs-on-gold);opacity:clamp(0,calc((88 - var(--p)) / 14),1)}
 /* la barra per la tastiera: invisibile ma raggiungibile con Tab */
-.pd__range{position:absolute;inset:auto 0 0 0;width:100%;height:44px;margin:0;opacity:0;z-index:5;cursor:ew-resize;pointer-events:none}
+.pd__range{position:absolute;inset:auto 0 0 0;width:100%;height:44px;margin:0;opacity:0;z-index:6;cursor:ew-resize;pointer-events:none}
 .pd__confronto:has(.pd__range:focus-visible){outline:3px solid var(--rs-focus);outline-offset:3px}
 .pd__didascalia{margin-top:12px;font-size:var(--fs-sm);line-height:var(--lh-snug);color:var(--rs-muted)}
 .pd__didascalia-tec{font-weight:700;color:var(--rs-gold);margin-right:4px}
@@ -8199,7 +8240,9 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
   .pd__cta .btn{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .pd__maniglia,.pd__esempio{transition:none}
+  .pd__maniglia,.pd__esempio,.pd__confronto,.pd__etich,.pd__suggerimento{transition:none}
+  .pd__confronto{transform:none}
+  .pd__confronto:not([data-pd-toccato]) .pd__maniglia::after{animation:none;opacity:0}
 }
 
 /* ==== brand-system-2026.css ==== */

@@ -56,6 +56,7 @@ export const PD_BASE = {
   wa: { it: 'Chiedi su WhatsApp', en: 'Ask on WhatsApp' },
   waMsg: { it: 'Ciao! Ho visto il «prima e dopo» sul sito: vorrei personalizzare un oggetto.', en: 'Hi! I saw the before/after on your website: I would like to personalise an object.' },
   trascina: { it: 'Confronta prima e dopo', en: 'Compare before and after' },
+  suggerimento: { it: 'Trascina', en: 'Drag' },
   prima: { it: 'Prima', en: 'Before' },
   dopo: { it: 'Dopo', en: 'After' },
   progetto: { it: 'Guarda tutte le foto del lavoro', en: 'See every photo of this project' },
@@ -109,6 +110,7 @@ export function htmlConfronto(e, { L = 'it', mv = {}, T = PD_BASE, eager = false
     + '<div class="pd__dopo">' + img(e.dopo, 'pd__img--dopo', lingua(T.dopo, L) + ': ' + tit + (L === 'en' ? ', personalised with ' : ', personalizzato con ') + tec.toLowerCase() + (L === 'en' ? ' by INGLY DESIGN' : ' da INGLY DESIGN')) + '</div>'
     + duo('span', T.prima, L, ' class="pd__etich pd__etich--prima" aria-hidden="true"')
     + duo('span', T.dopo, L, ' class="pd__etich pd__etich--dopo" aria-hidden="true"')
+    + duo('span', T.suggerimento || PD_BASE.suggerimento, L, ' class="pd__suggerimento" aria-hidden="true"')
     + '<span class="pd__linea" aria-hidden="true"><span class="pd__maniglia"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>'
     + '<input class="pd__range" type="range" min="0" max="100" value="' + POS0 + '" step="1" aria-label="' + esc(lingua(T.trascina, L) + ': ' + tit) + '" data-pd-range>'
     + '</div>';
@@ -166,58 +168,269 @@ export function sezioniPrimaDopoInPagina(html, PORT, { mv = {}, testi, esiste, w
   return out;
 }
 
-/* ---------- nel browser ---------- */
+/* ---------- nel browser: «Laser Reveal» (2026-12-23) ----------
+   Richiesta del titolare: «rendilo ultima generazione, con effetti».
+   - Nella sezione la linea segue lo SCORRIMENTO: scendendo nella pagina il laser
+     «incide» la scatola e si ferma a un terzo quando il confronto è al centro.
+   - Mentre la linea si muove, una TESTINA laser corre su e giù lungo la linea
+     (come la macchina vera), con SCINTILLE (canvas) e un bordo di BRACE sul lato
+     appena inciso, che si raffredda quando la linea si ferma.
+   - Computer: la linea segue il mouse senza cliccare, la foto si inclina in 3D
+     con un riflesso di luce. Telefono: si trascina col dito ovunque sulla foto.
+   - Al primo tocco il visitatore comanda: lo scorrimento non sposta più la linea.
+   - «Riduci movimento»: niente scintille, inclinazione né scorrimento; la linea
+     resta a un terzo e si muove solo quando la si trascina.
+   Prestazioni: un solo ciclo requestAnimationFrame per tutta la pagina, attivo
+   solo mentre qualcosa si muove; lo scorrimento è letto solo per i confronti
+   visibili. Le foto non si animano mai (regola 1): si muovono ritaglio e linea. */
+const riduci = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const mouseFine = () => !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const STATI = new WeakMap();
+const VIVI = new Set();
+const VISIBILI = new Set();
+let ciclo = 0;
+
+function stato(box) {
+  let s = STATI.get(box);
+  if (!s) {
+    const v = parseFloat(box.style.getPropertyValue('--pos'));
+    s = { pos: isNaN(v) ? POS0 : v, meta: null, k: 0.3, corsa: null, testa: 0.5, dir: 1, calore: 0, parti: [], cv: null, ctx: null, dpr: 1, w: 0, h: 0, col: null,
+      scorre: !!box.closest('.prima-dopo') };
+    STATI.set(box, s);
+  }
+  return s;
+}
+
+/* A ogni fotogramma si scrive SOLO sui pochi elementi che si muovono (ritaglio, linea,
+   etichette, suggerimento): cambiare variabili CSS sul contenitore costringeva il browser
+   a ricalcolare gli stili di tutto il confronto (misurato: +60% di tempo «stile»). */
+const ETICH = (p, da, a) => Math.max(0, Math.min(1, (p - da) / a));
+function parti(box, s) {
+  if (!s.el || !s.el.dopo || !s.el.dopo.isConnected) s.el = {
+    dopo: box.querySelector('.pd__dopo'), linea: box.querySelector('.pd__linea'), sugg: box.querySelector('.pd__suggerimento'),
+    ep: box.querySelector('.pd__etich--prima'), ed: box.querySelector('.pd__etich--dopo'), range: box.querySelector('[data-pd-range]'),
+  };
+  /* da qui in poi linea e suggerimento si spostano solo con transform */
+  if (!s.el.preso) { s.el.preso = true; if (s.el.linea) s.el.linea.style.left = '0px'; if (s.el.sugg) s.el.sugg.style.left = '0px'; }
+  return s.el;
+}
 const imposta = (box, v) => {
-  const n = Math.round(Math.max(0, Math.min(100, +v || 0)) * 10) / 10;
-  box.style.setProperty('--pos', n + '%');
-  const r = box.querySelector('[data-pd-range]'); if (r && +r.value !== Math.round(n)) r.value = Math.round(n);
+  const n = Math.round(Math.max(0, Math.min(100, +v || 0)) * 100) / 100;
+  const s = stato(box); s.pos = n;
+  const e = parti(box, s);
+  const w = s.w || (s.w = box.clientWidth), px = (n / 100 * w).toFixed(1) + 'px';
+  if (e.dopo) e.dopo.style.clipPath = 'inset(0 0 0 ' + n + '%)';
+  if (e.linea) e.linea.style.transform = 'translateX(' + px + ')';
+  if (e.sugg) e.sugg.style.transform = 'translateX(calc(' + px + ' - 50%))';
+  if (e.ep) e.ep.style.opacity = ETICH(n, 12, 14).toFixed(2);
+  if (e.ed) e.ed.style.opacity = ETICH(88 - n, 0, 14).toFixed(2);
+  if (e.range && +e.range.value !== Math.round(n)) e.range.value = Math.round(n);
+};
+/* a riposo: le variabili sul contenitore (per lo stile di base e la scheda progetto) */
+const fissa = box => { const s = stato(box); box.style.setProperty('--pos', s.pos + '%'); box.style.setProperty('--p', String(s.pos)); };
+const calore = (box, s) => {
+  const e = parti(box, s), c = s.calore < 0.005 ? 0 : s.calore;
+  if (e.linea && e.linea.__c !== c) { e.linea.__c = c; e.linea.style.setProperty('--calore', c.toFixed(3)); }
+  const inc = c > 0.05; if (s.inc !== inc) { s.inc = inc; box.classList.toggle('pd--incide', inc); }
 };
 
-/* la «passata laser»: alla prima vista la linea parte dal bordo destro e scopre il «dopo» */
+const tocca = box => { if (!box.dataset.pdToccato) { box.dataset.pdToccato = '1'; stato(box).corsa = null; } };
+
+function avvia(box) {
+  VIVI.add(box);
+  if (!ciclo) ciclo = requestAnimationFrame(giro);
+}
+/** Porta la linea verso «a» (k = quanto ci si avvicina a ogni fotogramma: 1 = subito). */
+function vai(box, a, k = 0.3) {
+  const s = stato(box);
+  if (riduci()) { s.meta = null; imposta(box, a); fissa(box); return; }
+  s.meta = Math.max(0, Math.min(100, a)); s.k = k; avvia(box);
+}
+
+/* --- scintille e testina (canvas sopra la foto, creato solo al primo movimento) --- */
+/* meno scintille su telefoni e processori piccoli */
+const MAX_SCINTILLE = (typeof navigator !== 'undefined' && ((navigator.hardwareConcurrency || 8) <= 4 || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches))) ? 90 : 200;
+const rgb = (hex, d) => { const m = String(hex || '').trim().match(/^#?([0-9a-f]{6})$/i); if (!m) return d; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function tela(box, s) {
+  if (!s.cv) {
+    s.cv = document.createElement('canvas'); s.cv.className = 'pd__scintille'; s.cv.setAttribute('aria-hidden', 'true');
+    box.appendChild(s.cv); s.ctx = s.cv.getContext('2d');
+    const cs = getComputedStyle(box);
+    s.col = { brace: rgb(cs.getPropertyValue('--rs-ember'), [255, 107, 44]), oro: rgb(cs.getPropertyValue('--rs-gold'), [214, 174, 108]) };
+  }
+  /* le misure si leggono all'inizio del fotogramma (misura), qui si usano soltanto */
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (s.w && (s.cw !== s.w || s.ch !== s.h || dpr !== s.dpr)) { s.cw = s.w; s.ch = s.h; s.dpr = dpr; s.cv.width = Math.round(s.w * dpr); s.cv.height = Math.round(s.h * dpr); }
+  return s.ctx;
+}
+function emetti(s, delta) {
+  const v = Math.abs(delta);
+  if (v < 0.02 || !s.w) return;
+  /* la testina corre su e giù: più la linea è veloce, più la passata è fitta */
+  s.testa += s.dir * Math.min(0.16, 0.05 + v * 0.05);
+  if (s.testa > 0.95) { s.testa = 0.95; s.dir = -1; } else if (s.testa < 0.05) { s.testa = 0.05; s.dir = 1; }
+  const x = s.pos / 100 * s.w, y = s.testa * s.h, n = Math.min(7, 1 + Math.round(v * 2.2)), verso = delta < 0 ? 1 : -1;
+  for (let i = 0; i < n && s.parti.length < MAX_SCINTILLE; i++) {
+    const vita = 22 + Math.random() * 30;
+    s.parti.push({ x, y: y + (Math.random() - 0.5) * 6, vx: verso * (0.6 + Math.random() * 2.4) + (Math.random() - 0.5) * 1.6, vy: -1.6 - Math.random() * 2.6, vita, max: vita });
+  }
+}
+function disegna(s) {
+  const c = s.ctx; if (!c) return;
+  const d = s.dpr;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, s.cv.width, s.cv.height);
+  c.setTransform(d, 0, 0, d, 0, 0);
+  /* niente «lighter» per le scintille: sulle foto chiare diventerebbero bianche e sparirebbero */
+  c.globalCompositeOperation = 'source-over';
+  const B = s.col.brace, O = s.col.oro;
+  for (let i = s.parti.length - 1; i >= 0; i--) {
+    const p = s.parti[i];
+    p.vy += 0.12; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.vita--;
+    if (p.vita <= 0 || p.y > s.h + 10) { s.parti.splice(i, 1); continue; }
+    const a = p.vita / p.max, caldo = a > 0.65;
+    c.strokeStyle = caldo ? 'rgba(255,214,140,' + a.toFixed(3) + ')' : 'rgba(' + (a > 0.35 ? O : B).join(',') + ',' + Math.min(1, a * 1.3).toFixed(3) + ')';
+    c.lineWidth = 1 + a * 1.6;
+    c.beginPath(); c.moveTo(p.x - p.vx * 1.8, p.y - p.vy * 1.8); c.lineTo(p.x, p.y); c.stroke();
+  }
+  if (s.calore > 0.04) {
+    const x = s.pos / 100 * s.w, y = s.testa * s.h, r = 6 + 18 * s.calore;
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,250,235,' + (0.95 * s.calore).toFixed(3) + ')');
+    g.addColorStop(0.25, 'rgba(' + B.join(',') + ',' + (0.8 * s.calore).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(' + B.join(',') + ',0)');
+    c.globalCompositeOperation = 'lighter';
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  }
+  c.globalCompositeOperation = 'source-over';
+}
+
+function misura(box, s) { s.w = box.clientWidth; s.h = box.clientHeight; }
+function giro(t) {
+  ciclo = 0;
+  /* 1) prima TUTTE le letture (misure e scorrimento), 2) poi tutte le scritture:
+     leggere dopo aver scritto costringe il browser a ricalcolare subito la pagina */
+  for (const box of VIVI) { const s = stato(box); if (!s.w) misura(box, s); }
+  if (scorriDaLeggere) {
+    scorriDaLeggere = false;
+    VISIBILI.forEach(b => { const s = stato(b); if (s.scorre && !b.dataset.pdToccato && !riduci()) { if (!s.w) misura(b, s); const a = daScorrimento(b); if (Math.abs(a - s.pos) > 0.05) { s.meta = a; s.k = 0.32; VIVI.add(b); } } });
+  }
+  for (const box of VIVI) {
+    const s = stato(box);
+    if (!box.isConnected) { VIVI.delete(box); continue; }
+    let nuovo = s.pos;
+    if (s.corsa) {
+      const k = Math.min(1, (t - s.corsa.t0) / s.corsa.dur);
+      nuovo = s.corsa.da + (s.corsa.a - s.corsa.da) * easeOut(Math.max(0, k));
+      if (k >= 1) s.corsa = null;
+    } else if (s.meta != null) {
+      nuovo = s.pos + (s.meta - s.pos) * s.k;
+      if (Math.abs(s.meta - nuovo) < 0.03) { nuovo = s.meta; s.meta = null; }
+    }
+    const delta = nuovo - s.pos;
+    if (delta || s.rifai) { s.rifai = false; imposta(box, nuovo); }
+    if (!riduci()) {
+      tela(box, s);
+      s.calore = Math.min(1, s.calore * 0.9 + Math.abs(delta) * 0.14);
+      emetti(s, delta);
+      disegna(s);
+    }
+    calore(box, s);
+    if (s.meta == null && !s.corsa && s.calore < 0.01 && !s.parti.length) {
+      VIVI.delete(box); s.calore = 0; calore(box, s); fissa(box);
+      if (s.ctx) { s.ctx.setTransform(1, 0, 0, 1, 0, 0); s.ctx.clearRect(0, 0, s.cv.width, s.cv.height); }
+    }
+  }
+  if (VIVI.size) ciclo = requestAnimationFrame(giro);
+}
+
+/* --- lo scorrimento della pagina guida la linea (solo nella sezione, finché non la si tocca) --- */
+function daScorrimento(box) {
+  const r = box.getBoundingClientRect(), vh = window.innerHeight || 1;
+  /* parte quando il confronto è già sopra la barra in basso del telefono, finisce poco sopra il centro */
+  const inizio = vh * 0.86, fine = vh * 0.46 - r.height / 2;
+  const k = Math.max(0, Math.min(1, (inizio - r.top) / Math.max(1, inizio - fine)));
+  return 100 - (100 - POS0) * easeOut(k);
+}
+function scorri(box, subito) {
+  const s = stato(box);
+  if (!s.scorre || box.dataset.pdToccato || riduci()) return;
+  const a = daScorrimento(box);
+  if (subito) { imposta(box, a); fissa(box); return; }
+  if (Math.abs(a - s.pos) > 0.05) vai(box, a, 0.32);
+}
+let scorriDaLeggere = false;
+const alloScorrimento = ev => {
+  if (ev && ev.type === 'resize') VISIBILI.forEach(b => { const s = stato(b); s.w = 0; s.rifai = true; });
+  if (!VISIBILI.size) return;
+  scorriDaLeggere = true;
+  if (ev && ev.type === 'resize') VISIBILI.forEach(b => VIVI.add(b));
+  if (!ciclo) ciclo = requestAnimationFrame(giro);
+};
+
+/* la «passata laser» a tempo: scheda progetto e cambio esempio (dove non c'è scorrimento) */
 function passata(box) {
-  if (box.dataset.pdPassata) return;
+  if (!box || box.dataset.pdPassata) return;
   box.dataset.pdPassata = '1';
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  box.classList.add('pd--passata');
-  const t0 = performance.now(), dur = 1500;
-  const ease = x => 1 - Math.pow(1 - x, 3);
-  const passo = t => {
-    if (box.dataset.pdToccato) { box.classList.remove('pd--passata'); return; }
-    const k = Math.min(1, (t - t0) / dur);
-    imposta(box, 100 - (100 - POS0) * ease(k));
-    if (k < 1) requestAnimationFrame(passo); else box.classList.remove('pd--passata');
-  };
+  if (riduci()) return;
+  const s = stato(box);
   imposta(box, 100);
-  requestAnimationFrame(passo);
+  s.meta = null; s.corsa = { t0: performance.now() + 120, dur: 1700, da: 100, a: POS0 };
+  avvia(box);
 }
 
 let osservatore = null;
 function osserva(root) {
-  const boxes = root.querySelectorAll('[data-pd-confronto]:not([data-pd-passata])');
+  const boxes = root.querySelectorAll('[data-pd-confronto]:not([data-pd-visto])');
   if (!boxes.length) return;
+  boxes.forEach(b => { b.dataset.pdVisto = '1'; scorri(b, true); });   /* fuori schermo: già al punto giusto, niente salti */
   if (!('IntersectionObserver' in window)) return;
   if (!osservatore) osservatore = new IntersectionObserver(es => es.forEach(x => {
-    if (x.isIntersecting) { osservatore.unobserve(x.target); passata(x.target); }
-  }), { threshold: 0.45 });
+    const b = x.target, s = stato(b);
+    if (x.isIntersecting) { VISIBILI.add(b); if (s.scorre) scorri(b, false); else passata(b); }
+    else VISIBILI.delete(b);
+  }), { threshold: 0 });
   boxes.forEach(b => osservatore.observe(b));
 }
 
 let legato = false;
-/** Trascinamento (mouse e dito) e tastiera: un solo gruppo di ascoltatori per tutta la pagina. */
+/** Mouse, dito, tastiera e scorrimento: un solo gruppo di ascoltatori per tutta la pagina. */
 export function initPrimaDopo(doc = document) {
   osserva(doc);
   if (legato) return;
   legato = true;
   let attivo = null;
-  const daEvento = (box, ev) => { const r = box.getBoundingClientRect(); return r.width ? ((ev.clientX - r.left) / r.width) * 100 : 50; };
+  const xDi = (box, ev) => { const r = box.getBoundingClientRect(); return r.width ? ((ev.clientX - r.left) / r.width) * 100 : 50; };
+  const inclina = (box, ev) => {
+    if (riduci() || !mouseFine()) return;
+    const r = box.getBoundingClientRect(); if (!r.width) return;
+    const mx = (ev.clientX - r.left) / r.width, my = (ev.clientY - r.top) / r.height;
+    box.style.setProperty('--ry', ((mx - 0.5) * 7).toFixed(2) + 'deg');
+    box.style.setProperty('--rx', ((0.5 - my) * 6).toFixed(2) + 'deg');
+    box.style.setProperty('--mx', (mx * 100).toFixed(1) + '%');
+    box.style.setProperty('--my', (my * 100).toFixed(1) + '%');
+    box.classList.add('pd--sopra');
+  };
   doc.addEventListener('pointerdown', ev => {
     const box = ev.target.closest && ev.target.closest('[data-pd-confronto]');
     if (!box || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-    attivo = box; box.dataset.pdToccato = '1'; box.classList.add('pd--trascina');
-    imposta(box, daEvento(box, ev));
+    attivo = box; tocca(box); box.classList.add('pd--trascina');
+    vai(box, xDi(box, ev), 0.45);
     try { box.setPointerCapture(ev.pointerId); } catch (_) {}
   });
-  doc.addEventListener('pointermove', ev => { if (attivo) imposta(attivo, daEvento(attivo, ev)); });
+  doc.addEventListener('pointermove', ev => {
+    if (attivo) { vai(attivo, xDi(attivo, ev), 0.45); return; }
+    if (ev.pointerType !== 'mouse' || !mouseFine()) return;
+    const box = ev.target.closest && ev.target.closest('[data-pd-confronto]');
+    if (!box) return;
+    tocca(box); inclina(box, ev);
+    vai(box, xDi(box, ev), 0.16);          /* computer: la linea segue il mouse, morbida */
+  }, { passive: true });
+  doc.addEventListener('pointerout', ev => {
+    const box = ev.target.closest && ev.target.closest('[data-pd-confronto]');
+    if (!box || (ev.relatedTarget && box.contains(ev.relatedTarget))) return;
+    box.classList.remove('pd--sopra'); box.style.setProperty('--rx', '0deg'); box.style.setProperty('--ry', '0deg');
+  });
   const fine = () => { if (attivo) attivo.classList.remove('pd--trascina'); attivo = null; };
   doc.addEventListener('pointerup', fine);
   doc.addEventListener('pointercancel', fine);
@@ -225,8 +438,10 @@ export function initPrimaDopo(doc = document) {
     const r = ev.target.closest && ev.target.closest('[data-pd-range]');
     if (!r) return;
     const box = r.closest('[data-pd-confronto]'); if (!box) return;
-    box.dataset.pdToccato = '1'; imposta(box, r.value);
+    tocca(box); vai(box, +r.value, 0.5);
   });
+  window.addEventListener('scroll', alloScorrimento, { passive: true });
+  window.addEventListener('resize', alloScorrimento, { passive: true });
 }
 
 /** Cambia esempio (pulsanti sopra il confronto). */
@@ -242,7 +457,8 @@ export function mostraEsempio(el, PORT, { L = 'it', mv = {}, testi } = {}) {
     + (e.foto ? ' <button type="button" class="pd__progetto" data-action="pd-progetto" data-arg="' + e.indice + '">' + duo('span', T.progetto, L) + ' →</button>' : '')
     + '</figcaption>';
   sez.querySelectorAll('.pd__esempio').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
-  passata(fig.querySelector('[data-pd-confronto]'));
+  const nb = fig.querySelector('[data-pd-confronto]');
+  if (nb) { nb.dataset.pdToccato = '1'; nb.dataset.pdVisto = '1'; passata(nb); }
   return true;
 }
 

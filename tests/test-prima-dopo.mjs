@@ -60,5 +60,17 @@ const css = readFileSync('assets/css/prima-dopo.css', 'utf8');
 t(!/img[^{]*\{[^}]*animation/.test(css), 'nessuna animazione sulle foto (regola 1)');
 t(readFileSync('assets/css/ingly.css', 'utf8').includes('.pd__confronto{'), 'stile nel foglio unico del sito');
 
+console.log('\n=== Laser Reveal (effetti) ===');
+const js = readFileSync('assets/js/prima-dopo.js', 'utf8');
+t(/pd__suggerimento/.test(h) && /Trascina/.test(h), 'invito «Trascina» sulla maniglia finché nessuno tocca');
+t(/function daScorrimento\(box\)/.test(js) && /s\.scorre = |scorre: !!box\.closest\('\.prima-dopo'\)/.test(js), 'nella sezione la linea segue lo scorrimento; nella scheda progetto passata a tempo');
+t(/function emetti\(s, delta\)/.test(js) && /MAX_SCINTILLE/.test(js) && /\? 90 : 200/.test(js), 'scintille dalla testina laser, con un tetto (più basso sui telefoni)');
+t(/const riduci = \(\) =>/.test(js) && /if \(riduci\(\)\) \{ s\.meta = null; imposta\(box, a\)/.test(js) && /if \(!riduci\(\)\) \{\s*tela\(box, s\)/.test(js), '«riduci movimento»: niente scintille né corse, la linea va dove la porti');
+t(/prefers-reduced-motion:reduce\)\{[^]*\.pd__confronto\{transform:none\}[^]*animation:none/.test(css), 'CSS: con «riduci movimento» niente inclinazione né maniglia che respira');
+t(/1\) prima TUTTE le letture/.test(js) && !/imposta\(box, nuovo\);\s*\}?\s*if \(!riduci\(\)\) \{\s*tela\(box, s\);[^}]*clientWidth/.test(js), 'un fotogramma: prima le misure, poi le scritture (niente ricalcoli forzati)');
+t(/e\.dopo\.style\.clipPath = /.test(js) && /e\.linea\.style\.transform = 'translateX\('/.test(js) && !/box\.style\.setProperty\('--calore'/.test(js), 'a ogni fotogramma si scrive solo su ritaglio, linea ed etichette');
+t(!/filter\s*:\s*blur/.test(css) && !/mix-blend-mode/.test(css.replace(/\.pd__confronto\.pd--sopra::after\{[^}]*\}/, '')), 'niente sfocature né fusioni costose durante il movimento');
+t(/\.pd__scintille\{[^}]*pointer-events:none/.test(css) && /setAttribute\('aria-hidden', 'true'\)/.test(js), 'le scintille non bloccano il dito e non disturbano i lettori di schermo');
+
 console.log(`\n=========== PRIMA E DOPO: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

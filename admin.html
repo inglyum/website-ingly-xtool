@@ -403,6 +403,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 </style>
 
 <link rel="stylesheet" href="assets/css/admin-notte-oro.css">
+<style id="pd-admin">
+/* Prima → Dopo nel pannello: il confronto vero del sito accanto ai comandi */
+.pdadm-testa{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pdadm-griglia{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:20px;align-items:start}
+.pdadm-vista .pd__confronto{max-width:360px}
+.pdadm-vuoto{aspect-ratio:1/1;max-width:360px;border:1px dashed var(--line);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mut,#9aa3b5);font-size:13px;line-height:1.5}
+.pdadm-foto label{margin-top:0}
+.pdadm-mini{width:100%;aspect-ratio:1/1;max-width:150px;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut,#9aa3b5);margin:4px 0}
+.pdadm-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.pdadm-foto .hint.mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.pdadm-bt{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:820px){.pdadm-griglia{grid-template-columns:1fr}.pdadm-vista .pd__confronto,.pdadm-vuoto{max-width:none}}
+</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -808,6 +822,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     </div>
   </section>
   <!-- ============ PORTFOLIO ============ -->
+  <section class="view" id="v-pd"><div id="pdAdmin"></div></section>
   <section class="view" id="v-port">
     <div class="card"><h3>📸 Instagram</h3>
       <div class="row c2">
@@ -818,7 +833,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <button class="btn pri" id="ptBulk">📷 Carica più foto</button>
       <button class="btn" id="ptLib">🗂 Dalla libreria</button>
       <button class="btn" id="ptCat">📦 Dal catalogo</button>
-      <button class="btn" id="ptNew">➕ Tessera vuota</button></div>
+      <button class="btn" id="ptNew">➕ Tessera vuota</button>
+      <button class="btn" data-go="pd">↔️ Prima → Dopo</button></div>
     <div class="searchrow" id="ptSelBar" style="display:none;background:rgba(220,50,50,.08);border:1px solid rgba(220,50,50,.25);border-radius:10px;padding:10px 16px">
       <span id="ptSelCount" style="font-weight:600;color:var(--err)">0 selezionate</span>
       <span style="margin-left:auto"></span>
@@ -2374,15 +2390,31 @@ function loadLegacyScripts(){window.INGLY={};return new Promise((res,rej)=>{cons
    Stessa logica di scripts/prerender.mjs, ma eseguita qui perché l'Admin è
    l'unico che pubblica: così le pagine nascono nello stesso commit dei dati e
    non possono restare indietro. I moduli sono ES: si caricano al volo. */
+/* La sezione «Prima → Dopo» è scritta DENTRO l'HTML della home e di Personalizza
+   (la vede subito chi apre il sito, e la legge Google). Prima la riscriveva solo
+   la build da riga di comando: cambiando una foto dal pannello, la pagina mostrava
+   per un attimo la foto vecchia. Stessa funzione della build (scripts/build.mjs). */
+async function conPrimaDopo(html){
+ const PDm=await import('./assets/js/prima-dopo.js');
+ const elenco=(elencoImmagini().file)||[];const imgs=new Set(elenco.map(n=>'img/'+n));
+ return PDm.sezioniPrimaDopoInPagina(html,(S.C&&S.C.PORT)||[],{mv:(S.C&&S.C.MV)||{},testi:S.C&&S.C.PRIMADOPO,
+  esiste:elenco.length?(p=>imgs.has(p)):undefined,wa:S.CONFIG&&S.CONFIG.whatsapp});
+}
 async function generaPagineStatiche(){
   /* Stesso generatore del build (assets/js/prerender-sito.js): l'Admin e
      `node scripts/prerender.mjs` producono pagine identiche. */
   const {generaSito}=await import('./assets/js/prerender-sito.js');
-  const guscio=await fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{
+  const vecchio=await fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{
     if(!r.ok)throw new Error('index.html non leggibile');return r.text()});
+  const guscio=await conPrimaDopo(vecchio);
   const r=generaSito({cfg:S.CONFIG,prodotti:S.P||[],categorie:S.CATS||[],contenuti:S.C||{},testi:S.D||{},
     materiali:S.MAT||{},tecnologie:S.TEC||{},macchine:S.MAC||{},immaginiMacchine:S.IMGMAC||{},corsi:S.COR||{},collezioni:S.COLL||{collezioni:[]}},guscio);
   if(r.problemi.length)throw new Error(r.problemi.slice(0,3).join('; '));
+  /* «Prima → Dopo» si vede solo in home (scritta a parte) e in Personalizza: nelle
+     altre pagine la copia nascosta resta com'era, così una foto cambiata non
+     riscrive tutte le pagine del sito (il sito la aggiorna comunque all'apertura). */
+  if(guscio!==vecchio){const {copiaSezioniPrimaDopo}=await import('./assets/js/prima-dopo.js');
+   for(const p in r.pagine)if(p!=='personalizza/index.html')r.pagine[p]=copiaSezioniPrimaDopo(vecchio,r.pagine[p])}
   const out={};for(const p in r.pagine)out[p]={text:r.pagine[p]};
   return out;
 }
@@ -2444,7 +2476,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
  ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['hub3d','🧩','Prodotti 3D'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
- ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
+ ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['pd','↔️','Prima → Dopo'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
 /* Telefono: il menu laterale diventa un pannello che si apre con «☰ Menu»,
@@ -2548,7 +2580,7 @@ function go(v){
  VIEW=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.nit').forEach(x=>x.classList.toggle('on',x.dataset.go===v));
  $('vtitle').textContent=TITLES[v]||'';
- const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();grStato();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
+ const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},pd:renderPD,biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();grStato();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
 /* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
@@ -4197,7 +4229,8 @@ const isVariant=p=>/-(400|800)\.webp$/.test(p);
 const parentOf=p=>p.replace(/-(400|800)\.webp$/,'.webp');
 $('mScan').onclick=scanRepo;
 function referencedPaths(){const set=new Set();(S.P||[]).forEach(p=>{set.add(p.img||'img/'+p.id+'.webp');(p.gallery||[]).forEach(g=>set.add(g))});
- ((S.C&&S.C.PORT)||[]).forEach(t=>{if(t[3])set.add(t[3])});
+ ((S.C&&S.C.PORT)||[]).forEach(t=>{if(t[3])set.add(t[3]);const D=t[5]&&typeof t[5]==='object'?t[5]:null;
+  if(D){if(D.prima)set.add(D.prima);if(D.dopo)set.add(D.dopo);(Array.isArray(D.foto)?D.foto:[]).forEach(p=>set.add(p))}});
  (S.CATS||[]).forEach(c=>{if(c.img)set.add(c.img)});
  const am=S.CONFIG&&S.CONFIG.aboutMedia;if(am&&am.tipo==='immagine'&&am.src)set.add(am.src);
  (((S.C&&S.C.THEMES)||{}).temi||[]).forEach(t=>Object.values(t.art||{}).forEach(p=>set.add(p)));
@@ -4677,6 +4710,102 @@ $('ptCat').onclick=()=>{const chosen=new Set();
  $('pcOk').onclick=()=>{[...chosen].forEach(id=>{const p=S.P.find(x=>x.id===id);if(!p)return;
    S.C.PORT.push([p.icon||'✨',{it:p.n.it,en:p.n.en},PORT_BG[S.C.PORT.length%PORT_BG.length],p.img||('img/'+p.id+'.webp'),''])});
   markDirty();closeModal();renderPort();toast(chosen.size+' tessere aggiunte dal catalogo')}};
+/* ===== PRIMA → DOPO: pagina dedicata (2026-12-23) =====
+   Richiesta del titolare: «il pannello deve essere sincronizzato e poter io
+   cambiare le foto prima e dopo». Qui si vede lo STESSO confronto del sito
+   (stesso modulo assets/js/prima-dopo.js, stesso CSS) per ogni lavoro, e si
+   cambiano foto PRIMA e DOPO, ordine, tecnica, didascalie e testi della sezione.
+   I dati sono quelli del Portfolio (PORT[i][5]) e content.json → PRIMADOPO:
+   la scheda del Portfolio e questa pagina modificano la stessa cosa.
+   Le foto si ritagliano QUADRATE (come il confronto sul sito) e ogni nuova foto
+   ha un nome nuovo: così nessuna cache può mostrare ancora quella vecchia. */
+let PDM=null;const PD_NUOVI=new Set();
+const PD_VARS='--rs-gold:#c9a24a;--rs-ember:#d9531c;--rs-line:rgba(255,255,255,.16);--rs-ink:#f3ece1;--rs-gold-soft:rgba(214,174,108,.12);--rs-muted:#b7aa97;--rs-on-gold:#17110a;--rs-bg:#f7f2ea;--rs-bg-2:#1c1813;--rs-bar-ink:#f7f2ea;--rs-bar-bg:#06161a;--rs-overlay:rgba(0,0,0,.38);--rs-focus:#f4c48b;--fs-xs:11px;--fs-2xs:.6875rem;--fs-sm:.875rem;--fs-lg:18px;--lh-tight:1.15;--lh-snug:1.3;--lh-base:1.6;--ls-caps:.14em;--dur:.3s;--ease:cubic-bezier(.16,1,.3,1)';
+const PD_TESTI=[['titolo','Titolo'],['enfasi','Titolo, parte in evidenza'],['testo','Testo introduttivo',1],['laser','Riga «Incisione laser»',1],['uv','Riga «Stampa UV»',1],['cta','Pulsante principale'],['waMsg','Messaggio WhatsApp precompilato',1]];
+const pdDati=t=>{if(!t[5]||typeof t[5]!=='object'||Array.isArray(t[5])){while(t.length<5)t.push('');t[5]={}}return t[5]};
+const pdNomeFoto=(i,campo)=>'img/proj-'+(i+1)+'-'+campo+'-'+Date.now().toString(36);
+/* stesso ordine del sito: ordinePD, poi la posizione nel Portfolio */
+function pdLavori(){const PT=S.C.PORT||[];
+ return PT.map((t,i)=>({t,i,D:(t&&t[5]&&typeof t[5]==='object')?t[5]:null}))
+  .filter(x=>x.D&&(x.D.prima||x.D.dopo)||PD_NUOVI.has(x.i))
+  .sort((a,b)=>{const oa=a.D&&Number.isFinite(+a.D.ordinePD)&&a.D.ordinePD!==''?+a.D.ordinePD:Infinity,ob=b.D&&Number.isFinite(+b.D.ordinePD)&&b.D.ordinePD!==''?+b.D.ordinePD:Infinity;return (oa-ob)||(a.i-b.i)})}
+function pdStato(D){if(!D||!D.prima||!D.dopo)return ['🟠','Manca la foto '+(!D||!D.prima?(!D||!D.dopo?'PRIMA e DOPO':'PRIMA'):'DOPO')+': non compare ancora sul sito'];
+ return D.inHome===false?['⚪','Solo nel Portfolio']:['🟢','Sul sito: home, Personalizza e Portfolio']}
+async function renderPD(){
+ const box=$('pdAdmin');if(!box)return;
+ if(!PDM){try{PDM=await import('./assets/js/prima-dopo.js')}catch(e){box.innerHTML='<div class="card"><h3>↔️ Prima → Dopo</h3><p class="hint">Non disponibile: ricarica la pagina.</p></div>';return}}
+ if(!document.getElementById('pdAdmCss')){const l=document.createElement('link');l.id='pdAdmCss';l.rel='stylesheet';l.href='assets/css/prima-dopo.css';document.head.appendChild(l)}
+ S.C.PORT=S.C.PORT||[];
+ const T=PDM.testiPD(S.C.PRIMADOPO),PT0=S.C.PRIMADOPO||{};
+ const lav=pdLavori(),sulSito=PDM.esempiPD(S.C.PORT).length;
+ /* foto citate nei dati ma assenti nella cartella img/ (né in coda di pubblicazione) */
+ const presenti=new Set(((elencoImmagini().file)||[]).map(n=>'img/'+n));
+ const manca=p=>presenti.size>0&&!presenti.has(p)&&!MEDIA.some(m=>m.path===p);
+ const foto=(x,campo)=>{const p=x.D&&x.D[campo];const nome=campo==='prima'?'PRIMA':'DOPO';
+  return `<div class="pdadm-foto"><label>Foto ${nome}</label>
+   <div class="pdadm-mini">${p?`<img src="${esc(imgPreviewSrc(p))}" alt="" onerror="this.style.opacity=.2">`:'<span>nessuna foto</span>'}</div>
+   ${p?`<div class="hint mono" title="${esc(p)}">${esc(p.split('/').pop())}</div>`:''}
+   ${p&&manca(p)?'<div class="hint" style="color:var(--err,#e66)">⚠️ File non trovato: ricaricala</div>':''}
+   <div class="pdadm-bt"><button type="button" class="btn sm pri" data-pd-up="${x.i},${campo}">📷 ${p?'Cambia':'Carica'}</button><button type="button" class="btn sm" data-pd-lib="${x.i},${campo}">🗂 Libreria</button></div></div>`};
+ const vista=x=>{const D=x.D||{};if(!D.prima||!D.dopo)return '<div class="pdadm-vuoto">Carica la foto PRIMA e la foto DOPO:<br>qui vedrai il confronto come sul sito.</div>';
+  const e={indice:x.i,titolo:x.t[1]&&typeof x.t[1]==='object'?x.t[1]:{it:String(x.t[1]||''),en:String(x.t[1]||'')},prima:imgPreviewSrc(D.prima),dopo:imgPreviewSrc(D.dopo),tecnica:PDM.TECNICHE[D.tecnica]?D.tecnica:'laser',didascalia:null,foto:0};
+  return PDM.htmlConfronto(e,{L:'it',mv:{},T,eager:true,sizes:'360px'})};
+ box.innerHTML=`<div class="card"><h3>↔️ Prima → Dopo <span class="chip">${sulSito} sul sito</span></h3>
+  <p class="hint">La sezione della home e di <b>Personalizza</b> che mostra come un oggetto semplice diventa un pezzo unico. Qui sotto vedi il confronto <b>esattamente come sul sito</b>: trascina la linea per provarlo.
+  Per cambiare una foto premi <b>📷 Cambia</b>: la ritagli quadrata (inquadra l'oggetto come nell'altra foto) e il confronto si aggiorna subito.
+  Le modifiche sono in <b>bozza</b>: le vedi sul sito con <b>👁 Anteprima</b> e vanno online con <b>Pubblica tutto</b> (home, Personalizza e Portfolio insieme).</p>
+  <div class="pdadm-bt"><button type="button" class="btn pri" id="pdNuovo">＋ Nuovo prima → dopo</button><button type="button" class="btn" id="pdAnteprima">👁 Anteprima sul sito</button><button type="button" class="btn" data-go="port">🏆 Vai al Portfolio</button></div></div>
+ ${lav.length?'':'<div class="card"><p class="hint">Nessun lavoro con foto prima e dopo. Premi «＋ Nuovo prima → dopo».</p></div>'}
+ ${lav.map((x,k)=>{const D=x.D||{},st=pdStato(x.D),tit=x.t[1]&&typeof x.t[1]==='object'?x.t[1]:{it:String(x.t[1]||''),en:''};
+  return `<article class="card pdadm-item" data-pd-item="${x.i}">
+  <div class="pdadm-testa"><b>${k+1}. ${esc(tit.it||'Senza titolo')}</b><span class="chip" title="${esc(st[1])}">${st[0]} ${esc(st[1])}</span>
+   <span style="margin-left:auto;display:flex;gap:4px"><button type="button" class="btn sm" data-pd-mv="${x.i},-1" aria-label="Sposta su"${k===0?' disabled':''}>↑</button><button type="button" class="btn sm" data-pd-mv="${x.i},1" aria-label="Sposta giù"${k===lav.length-1?' disabled':''}>↓</button></span></div>
+  <div class="pdadm-griglia">
+   <div class="pdadm pdadm-vista" style="${PD_VARS}">${vista(x)}</div>
+   <div>
+    <div class="row c2">${foto(x,'prima')}${foto(x,'dopo')}</div>
+    <div class="pdadm-bt" style="margin:6px 0 10px"><button type="button" class="btn sm" data-pd-swap="${x.i}"${D.prima&&D.dopo?'':' disabled'}>⇄ Scambia prima e dopo</button></div>
+    <div class="row c2"><div><label>Titolo (IT)</label><input type="text" data-pd-f="${x.i},tit,it" value="${esc(tit.it||'')}"></div><div><label>Title (EN)</label><input type="text" data-pd-f="${x.i},tit,en" value="${esc(tit.en||'')}"></div></div>
+    <div class="row c2"><div><label>Tecnica</label><select data-pd-f="${x.i},tecnica">${[['laser','Incisione laser'],['uv','Stampa UV'],['laser-uv','Laser + stampa UV']].map(o=>`<option value="${o[0]}"${(D.tecnica||'laser')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+     <div><label>Dove compare</label><select data-pd-f="${x.i},inHome"><option value="1">Home, Personalizza e Portfolio</option><option value="0"${D.inHome===false?' selected':''}>Solo nel Portfolio</option></select></div></div>
+    <div class="row c2"><div><label>Didascalia (IT)</label><input type="text" data-pd-f="${x.i},did,it" value="${esc((D.didascalia&&D.didascalia.it)||'')}" placeholder="Cosa abbiamo inciso o stampato"></div><div><label>Caption (EN)</label><input type="text" data-pd-f="${x.i},did,en" value="${esc((D.didascalia&&D.didascalia.en)||'')}"></div></div>
+    <div class="pdadm-bt" style="margin-top:10px"><button type="button" class="btn sm" data-pd-edit="${x.i}">✎ Scheda completa del lavoro</button><button type="button" class="btn sm err" data-pd-del="${x.i}">✕ Togli dal Prima → Dopo</button></div>
+   </div></div></article>`}).join('')}
+ <div class="card"><h3>✍️ Testi della sezione</h3>
+  <p class="hint">Vuoto = testo di serie (lo vedi in grigio). Valgono per la home e per Personalizza.</p>
+  <label style="display:flex;gap:8px;align-items:center;margin:6px 0 12px"><input type="checkbox" id="pdAttiva" style="width:auto"${T.attivo?' checked':''}> Mostra la sezione «Prima → Dopo» sul sito</label>
+  ${PD_TESTI.map(([k,lab,lungo])=>{const v=PT0[k]||{},b=PDM.PD_BASE[k]||{};const campo=(lg)=>lungo?`<textarea data-pd-t="${k},${lg}" style="min-height:58px" placeholder="${esc(b[lg]||'')}">${esc(v[lg]||'')}</textarea>`:`<input type="text" data-pd-t="${k},${lg}" value="${esc(v[lg]||'')}" placeholder="${esc(b[lg]||'')}">`;
+   return `<div class="row c2"><div><label>${lab} (IT)</label>${campo('it')}</div><div><label>${lab} (EN)</label>${campo('en')}</div></div>`}).join('')}
+ </div>`;
+ PDM.initPrimaDopo(document);
+ const lista=()=>pdLavori().filter(x=>x.D&&(x.D.prima||x.D.dopo));
+ const cambia=(i,campo,path)=>{const t=S.C.PORT[i];if(!t)return;const D=pdDati(t);D[campo]=path;
+  if(campo==='dopo'&&!t[3])t[3]=path;PD_NUOVI.delete(i);markDirty();renderPD()};
+ box.querySelectorAll('[data-pd-up]').forEach(b=>b.onclick=()=>{const [i,campo]=b.dataset.pdUp.split(',');
+  pickImage(pdNomeFoto(+i,campo),path=>cambia(+i,campo,path),'prodotto')});
+ box.querySelectorAll('[data-pd-lib]').forEach(b=>b.onclick=()=>{const [i,campo]=b.dataset.pdLib.split(',');
+  pickFromLibrary(sel=>{if(sel&&sel.length)cambia(+i,campo,sel[0])})});
+ box.querySelectorAll('[data-pd-swap]').forEach(b=>b.onclick=()=>{const D=pdDati(S.C.PORT[+b.dataset.pdSwap]);[D.prima,D.dopo]=[D.dopo,D.prima];markDirty();renderPD()});
+ box.querySelectorAll('[data-pd-edit]').forEach(b=>b.onclick=()=>editPort(+b.dataset.pdEdit));
+ box.querySelectorAll('[data-pd-del]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.pdDel;
+  if(!await chiedi('Togliere questo lavoro dalla sezione «Prima → Dopo»?\n\nIl lavoro resta nel Portfolio con la sua copertina; si tolgono solo i collegamenti alle foto PRIMA e DOPO (i file restano nella Media Library).',{titolo:'Togli dal Prima → Dopo',si:'Togli',no:'Annulla'}))return;
+  const D=pdDati(S.C.PORT[i]);['prima','dopo','inHome','didascalia','ordinePD'].forEach(k=>delete D[k]);PD_NUOVI.delete(i);markDirty();renderPD()});
+ box.querySelectorAll('[data-pd-mv]').forEach(b=>b.onclick=()=>{const [i,d]=b.dataset.pdMv.split(',').map(Number);const L=lista();const k=L.findIndex(x=>x.i===i),j=k+d;
+  if(k<0||j<0||j>=L.length)return;[L[k],L[j]]=[L[j],L[k]];L.forEach((x,n)=>{pdDati(x.t).ordinePD=n+1});markDirty();renderPD()});
+ box.querySelectorAll('[data-pd-f]').forEach(el=>el.onchange=()=>{const [i,campo,lg]=el.dataset.pdF.split(',');const t=S.C.PORT[+i];if(!t)return;const D=pdDati(t);const v=el.value.trim();
+  if(campo==='tit'){if(!t[1]||typeof t[1]!=='object')t[1]={it:String(t[1]||''),en:String(t[1]||'')};t[1][lg]=v;if(lg==='it'&&!t[1].en)t[1].en=v}
+  else if(campo==='tecnica')D.tecnica=v;
+  else if(campo==='inHome'){if(v==='0')D.inHome=false;else delete D.inHome}
+  else if(campo==='did'){const o=Object.assign({it:'',en:''},D.didascalia||{});o[lg]=v;if(o.it)D.didascalia={it:o.it,en:o.en||o.it};else delete D.didascalia}
+  markDirty();if(campo!=='did')renderPD()});
+ const salvaTesti=()=>{const o={};if(!$('pdAttiva').checked)o.attivo=false;
+  PD_TESTI.forEach(([k])=>{const it=(box.querySelector(`[data-pd-t="${k},it"]`).value||'').trim(),en=(box.querySelector(`[data-pd-t="${k},en"]`).value||'').trim();if(it)o[k]={it,en:en||it}});
+  if(Object.keys(o).length)S.C.PRIMADOPO=o;else delete S.C.PRIMADOPO;markDirty()};
+ box.querySelectorAll('[data-pd-t]').forEach(el=>el.onchange=salvaTesti);$('pdAttiva').onchange=salvaTesti;
+ $('pdNuovo').onclick=()=>{S.C.PORT.push(['✨',{it:'Nuovo prima → dopo',en:'New before → after'},'#e8d5b0,#c9a876','','',{tecnica:'laser'}]);const i=S.C.PORT.length-1;PD_NUOVI.add(i);markDirty();renderPD();
+  setTimeout(()=>{const el=box.querySelector('[data-pd-item="'+i+'"]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},60)};
+ $('pdAnteprima').onclick=()=>openAdminPreview();
+}
 function editPort(i){const t=S.C.PORT[i];
  const D=(t[5]&&typeof t[5]==='object')?t[5]:{};
  modal(`<h3>✎ Tessera portfolio</h3>
@@ -4745,8 +4874,9 @@ function editPort(i){const t=S.C.PORT[i];
   sel.forEach(s=>{if(!D.foto.includes(s))D.foto.push(s)});t[5]=D;markDirty();editPort(i)});
  document.querySelectorAll('[data-pjx]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pjx;
   MEDIA=MEDIA.filter(m=>m.path!==D.foto[k]);D.foto.splice(k,1);t[5]=D;markDirty();editPort(i)});
- $('pj_ba').onclick=()=>pickImage('img/proj-'+(i+1)+'-prima',path=>{D.prima=path;t[5]=D;markDirty();editPort(i)},'portfolio');
- $('pj_bb').onclick=()=>pickImage('img/proj-'+(i+1)+'-dopo',path=>{D.dopo=path;t[5]=D;markDirty();editPort(i)},'portfolio');
+ /* quadrate come il confronto del sito, e con un nome nuovo: nessuna cache mostra la foto vecchia */
+ $('pj_ba').onclick=()=>pickImage(pdNomeFoto(i,'prima'),path=>{D.prima=path;t[5]=D;markDirty();editPort(i)},'prodotto');
+ $('pj_bb').onclick=()=>pickImage(pdNomeFoto(i,'dopo'),path=>{D.dopo=path;t[5]=D;markDirty();editPort(i)},'prodotto');
  /* Anche qui: aggiungere una foto al progetto apre un'altra finestra e
     distrugge questo modulo. I campi vanno riletti prima. */
  function etCattura(){
@@ -4775,6 +4905,9 @@ function editPort(i){const t=S.C.PORT[i];
   const pdi=$('pj_pdi').value.trim(),pde=$('pj_pde').value.trim();if(pdi)d.didascalia={it:pdi,en:pde||pdi};
   const pr=arr($('pj_prod').value).map(Number).filter(Boolean);if(pr.length)d.prodotti=pr;
   const so=$('pj_soc').value.trim();if(so)d.social=so;
+  /* campi che questo modulo non mostra (es. ordinePD della pagina Prima → Dopo): si conservano */
+  const GESTITI=['cliente','data','durata','settore','macchina','materiali','tecnologie','tag','racconto','video','evidenza','foto','prima','dopo','tecnica','inHome','didascalia','prodotti','social'];
+  for(const k in D)if(!GESTITI.includes(k)&&D[k]!==undefined&&!(k in d))d[k]=D[k];
   const hasProj=Object.keys(d).length>0;
   /* normalizza la lunghezza della tupla: link in posizione 4, dettagli in posizione 5 */
   if(lk){while(t.length<4)t.push('');t[4]=lk}
@@ -6548,6 +6681,15 @@ $('pubGo').onclick=async()=>{
     return fail('prep','Pubblicazione annullata: sul repository ci sono dati più recenti ('+drift.join(', ')+'). Ricarica l\'Admin prima di ripubblicare.');
    }
   }
+  /* HOME: index.html letto dallo STESSO commit su cui si pubblica, cambiata solo
+     nella sezione «Prima → Dopo». Se nel frattempo qualcuno la modifica, il
+     nuovo tentativo qui sotto si ferma invece di sovrascriverla. */
+  if(ch.includes('content')||ch.includes('config')){try{
+   const r=await fetch(API()+'/contents/index.html?ref='+head,{headers:ghH({Accept:'application/vnd.github.raw+json'})});
+   if(!r.ok)throw new Error('GitHub '+r.status+' su index.html');
+   const home=await r.text(),nuova=await conPrimaDopo(home);
+   if(/<\/html>\s*$/i.test(nuova)&&nuova!==home)files['index.html']={text:nuova};
+  }catch(e){console.warn('[INGLY] home non aggiornata:',e)}}
   // Historic binary media is a draft: do not overwrite somebody else's
   // intervening photo upload at the same path without a fresh restore.
   const restoredMedia=MEDIA.filter(m=>m.restoredFrom);
@@ -6599,7 +6741,7 @@ $('pubGo').onclick=async()=>{
   const NOMI={config:'impostazioni',products:'prodotti',categories:'categorie',content:'contenuti',texts:'testi',social:'social',macchine:'macchine xTool',materiali:'materiali',tecnologie:'tecnologie',corsi:'corsi',collezioni:'collezioni',digitale:'file digitali'};
   const auto='Aggiornamento '+[...ch.map(f=>NOMI[f]||f),...(MEDIA.length?[MEDIA.length+' immagini']:[]),...(dels.length?[dels.length+' eliminazioni']:[])].join(', ');
   const msg=($('pubMsg').value.trim()||auto)+' [admin 2.0]';
-  const nostri=new Set([...paths.filter(p=>p.startsWith('data/')&&p!=='data/version.json'),...dels]);
+  const nostri=new Set([...paths.filter(p=>(p.startsWith('data/')&&p!=='data/version.json')||p==='index.html'),...dels]);
   let base=head,baseTree=headC.tree.sha,commit=null;
   for(let tentativo=1;tentativo<=4;tentativo++){
    step('tree','run');

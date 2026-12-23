@@ -89,8 +89,12 @@ export function esempiPD(PORT, { esiste } = {}) {
       tecnica: TECNICHE[D.tecnica] ? D.tecnica : 'laser',
       didascalia: D.didascalia && typeof D.didascalia === 'object' && String(D.didascalia.it || '').trim() ? D.didascalia : null,
       foto: (Array.isArray(D.foto) ? D.foto : []).filter(ok).length,
+      ordine: D.ordinePD !== '' && D.ordinePD != null && Number.isFinite(+D.ordinePD) ? +D.ordinePD : Infinity,
     };
-  }).filter(Boolean);
+  }).filter(Boolean)
+    /* ordine scelto nel pannello (pagina Prima → Dopo), poi la posizione nel Portfolio */
+    .sort((a, b) => (a.ordine - b.ordine) || (a.indice - b.indice))
+    .map(({ ordine, ...e }) => e);
 }
 
 /* posizione di partenza della linea: un terzo, così il «dopo» (la parte incisa) si vede bene */
@@ -164,6 +168,16 @@ export function sezioniPrimaDopoInPagina(html, PORT, { mv = {}, testi, esiste, w
     if (!re.test(out)) continue;
     const corpo = htmlPrimaDopo(PORT, { L: 'it', mv, testi, esiste, wa, id });
     out = out.replace(re, () => '<section class="prima-dopo" id="' + id + '" aria-labelledby="' + id + 'Titolo" data-firma="' + firmaPrimaDopo(PORT, testi) + '"' + (corpo ? '' : ' hidden') + '>' + corpo + '</section><!--/' + id + '-->');
+  }
+  return out;
+}
+
+/** Per il pannello: rimette in `html` le sezioni com'erano in `da` (pagine che non le mostrano). */
+export function copiaSezioniPrimaDopo(da, html) {
+  let out = String(html);
+  for (const id of ['primaDopo', 'primaDopoPers']) {
+    const re = SEZ_RE(id), m = String(da).match(re);
+    if (m && re.test(out)) out = out.replace(re, () => m[0]);
   }
   return out;
 }

@@ -43,7 +43,8 @@ const translations = {
     working: 'Preparo la foto…', done: 'Fatto. Sposta e ingrandisci la foto come preferisci.',
     q: { ottima: 'Qualità di stampa ottima', buona: 'Qualità di stampa buona', bassa: 'Foto piccola: la stampa può venire sgranata' },
     qShort: { ottima: 'ottima', buona: 'buona', bassa: 'bassa' },
-    from: p => `Da € ${p}`, saved: 'Ti porto al preventivo con anteprima e file di stampa allegati…',
+    from: p => `Da ${p} €`, priceNote: 'Prezzo indicativo: quello esatto dipende da modello, cover e lavorazione. Contattaci e te lo confermiamo prima di stampare.', contact: 'Contattaci per il prezzo',
+    waPrezzo: m => `Ciao INGLY! Vorrei il prezzo di una cover personalizzata con stampa UV per ${m}.`, saved: 'Ti porto al preventivo con anteprima e file di stampa allegati…',
     noSpace: "Il browser non ha spazio per passare le immagini al preventivo: scarica l'anteprima e allegala tu nel modulo.",
     waOpen: "Si apre WhatsApp: allega l'anteprima appena scaricata e inviaci il messaggio.",
     waShared: 'Anteprima pronta da inviare: scegli WhatsApp.', off: 'La prova cover al momento non è disponibile. Scrivici su WhatsApp o chiedi un preventivo.',
@@ -73,7 +74,8 @@ const translations = {
     working: 'Preparing the photo…', done: 'Done. Move and zoom the photo as you like.',
     q: { ottima: 'Excellent print quality', buona: 'Good print quality', bassa: 'Small photo: the print may look grainy' },
     qShort: { ottima: 'excellent', buona: 'good', bassa: 'low' },
-    from: p => `From € ${p}`, saved: 'Taking you to the quote with preview and print file attached…',
+    from: p => `From €${p}`, priceNote: 'Indicative price: the exact one depends on model, case and finish. Contact us and we will confirm it before printing.', contact: 'Contact us for the price',
+    waPrezzo: m => `Hi INGLY! I would like the price of a custom UV-printed case for ${m}.`, saved: 'Taking you to the quote with preview and print file attached…',
     noSpace: 'Your browser has no room to pass the images to the quote: download the preview and attach it yourself.',
     waOpen: 'WhatsApp is opening: attach the preview you just downloaded and send us the message.',
     waShared: 'Preview ready to send: choose WhatsApp.', off: 'The case preview is not available right now. Message us on WhatsApp or ask for a quote.',
@@ -125,7 +127,11 @@ function info() {
   const m = modello(); if (!m) return;
   $('modelName').textContent = m.nome + ' · ' + COVER[st.cover][lingua] + ' · ' + FINITURE[st.finitura][lingua];
   $('tela').setAttribute('aria-label', tx('aria')(m.nome, COVER[st.cover][lingua].toLowerCase()));
-  const p = $('price'); p.hidden = !IMP.prezzo; if (IMP.prezzo) p.textContent = tx('from')(String(IMP.prezzo).replace('.', ','));
+  $('prezzoBox').hidden = !IMP.prezzo;
+  if (IMP.prezzo) {
+    $('price').textContent = tx('from')(lingua === 'it' ? String(IMP.prezzo).replace('.', ',') : String(IMP.prezzo));
+    $('contatta').href = WA.replace(/\?.*$/, '') + '?text=' + encodeURIComponent(tx('waPrezzo')(m.nome));
+  }
   const q = $('qual'); const v = valutazione();
   q.hidden = !v; if (v) { q.dataset.q = v.q; q.textContent = `${tx('q')[v.q]} · ${v.d} dpi`; }
 }

@@ -4772,7 +4772,7 @@ async function renderCover(){
   Le modifiche sono in <b>bozza</b> e vanno online con <b>Pubblica tutto</b>.</p>
   <div class="pcadm-set">
    <label class="pcadm-chk"><input type="checkbox" id="pcAttiva"${imp.attivo?' checked':''}> Pagina attiva</label>
-   <label>Prezzo «da €» (vuoto = non mostrato) <input type="number" id="pcPrezzo" min="1" max="999" step="0.5" value="${imp.prezzo==null?'':imp.prezzo}" placeholder="es. 25"></label>
+   <label title="Sulla pagina compare «Da … €» con la nota «prezzo indicativo» e il tasto «Contattaci per il prezzo» (WhatsApp)">Prezzo «da €» (vuoto = non mostrato; sempre con «Contattaci per il prezzo») <input type="number" id="pcPrezzo" min="1" max="999" step="0.5" value="${imp.prezzo==null?'':imp.prezzo}" placeholder="es. 25"></label>
    <a class="btn" href="prova-cover.html" target="_blank" rel="noopener">↗ Apri la pagina online</a>
   </div></div>
  <div class="card"><h3>🖼 Foto d'esempio <span class="chip">${es.length} sul sito</span></h3>

@@ -98,6 +98,8 @@ t('pannello: salva in config → provaCover e segna la bozza', /S\.CONFIG\.prova
 t('pannello: chiede conferma prima di eliminare', /Eliminare «'\+\(ms\[i\]\.nome/.test(adm));
 t('pannello: foto d\'esempio modificabili e protette nella Media Library', /data-pc-esup/.test(adm) && /function pcEsempi/.test(adm) && /S\.CONFIG\.provaCover\.esempi\)\?S\.CONFIG\.provaCover\.esempi:\[\{foto:'img\/cover-esempio-1\.webp'\}/.test(adm));
 t('pagina: primo esempio caricato all\'apertura', /if \(ESEMPI\.length\) caricaEsempio\(0\)/.test(ui) && /id="esempi"/.test(page));
+t('prezzo «da 35 €» nella configurazione', JSON.parse(readFileSync('data/config.json', 'utf8')).provaCover.prezzo === 35 && impostazioni(JSON.parse(readFileSync('data/config.json', 'utf8'))).prezzo === 35);
+t('prezzo mai da solo: nota «indicativo» e tasto «Contattaci per il prezzo»', /id="prezzoBox" hidden/.test(page) && /data-i18n="priceNote"/.test(page) && /id="contatta"/.test(page) && /Contattaci per il prezzo/.test(ui) && /waPrezzo/.test(ui));
 t('file esistenti', existsSync('assets/js/prova-cover-motore.js') && existsSync('assets/js/prova-cover.js'));
 
 console.log(`prova-cover: ${ok} ok, ${ko} falliti`);

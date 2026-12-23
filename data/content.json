@@ -755,8 +755,9 @@
      "img/proj-1-1.webp",
      "img/proj-1-2.webp"
     ],
-    "dopo": "img/proj-1-dopo.webp",
-    "social": "https://www.instagram.com/p/DWbGDTLgi14/?img_index=1"
+    "dopo": "img/proj-1-dopo-my0hdwcc.webp",
+    "social": "https://www.instagram.com/p/DWbGDTLgi14/?img_index=1",
+    "prima": "img/proj-1-prima-my0hdka9.webp"
    }
   ],
   [
@@ -899,7 +900,7 @@
    "img/port-25.webp",
    "",
    {
-    "prima": "img/proj-16-prima.webp",
+    "prima": "img/proj-16-prima-my0hjw7g.webp",
     "dopo": "img/proj-16-dopo.webp",
     "foto": [
      "img/proj-16-2.webp"
@@ -4406,6 +4407,22 @@
   ],
   "img/sponsor-3.webp": [
    400
+  ],
+  "img/proj-1-prima-my0hdka9.webp": [
+   400,
+   800
+  ],
+  "img/proj-1-dopo-my0hdwcc.webp": [
+   400,
+   800
+  ],
+  "img/proj-16-prima-my0hhsf7.webp": [
+   400,
+   800
+  ],
+  "img/proj-16-prima-my0hjw7g.webp": [
+   400,
+   800
   ]
  },
  "FOCAL": {

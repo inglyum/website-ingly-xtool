@@ -41,6 +41,10 @@ export function compatta(o){
 }
 
 /* L'AZIENDA — l'entità centrale a cui tutto il resto fa riferimento. */
+/* Un elenco scritto nell'Admin arriva come testo separato da virgole; dal JSON come lista. */
+export const elenco = v => (Array.isArray(v) ? v : String(v || '').split(','))
+  .map(pulisci).filter(Boolean);
+
 export function organizzazione(cfg = {}, opt = {}){
   const { base = '', social = [] } = opt;
   const s = cfg.seo || cfg;
@@ -64,6 +68,11 @@ export function organizzazione(cfg = {}, opt = {}){
     /* orari veri (config.seo.orari, dal profilo host xTool): su appuntamento */
     openingHoursSpecification: orariSchema(s.orari),
     sameAs: [...social, s.googleBusiness, ...(Array.isArray(s.profili) ? s.profili : [])].filter(u => u && /^https?:\/\//.test(u)),
+    /* di cosa si occupa: aiuta Google e i motori AI a collegare l'azienda alle
+       ricerche giuste (config.seo.competenze, modificabile dall'Admin) */
+    knowsAbout: elenco(s.competenze).length ? elenco(s.competenze) : undefined,
+    /* dove lavora: dal vivo a Palermo, con spedizioni e assistenza online oltre */
+    areaServed: elenco(s.zone).length ? elenco(s.zone).map(name => ({ '@type': 'Place', name })) : undefined,
   });
 }
 

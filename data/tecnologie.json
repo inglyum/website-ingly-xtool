@@ -103,12 +103,14 @@
         { "t": { "it": "Stampa e cura", "en": "Print and cure" }, "d": { "it": "L'oggetto esce asciutto e maneggiabile: non c'è tempo di asciugatura da aspettare.", "en": "The object comes out dry and handleable: there is no drying time to wait for." } }
       ],
       "applicazioni": {
-        "it": ["Insegne e pannelli a colori", "Gadget aziendali personalizzati", "Portamenù con logo a colori", "Stampa su oggetti già finiti"],
-        "en": ["Colour signs and panels", "Custom corporate gifts", "Menu holders with full-colour logo", "Printing onto finished objects"]
+        "it": ["Cover per telefono personalizzate con foto", "Insegne e pannelli a colori", "Gadget aziendali personalizzati", "Portamenù con logo a colori", "Stampa su oggetti già finiti"],
+        "en": ["Custom phone cases with your photo", "Colour signs and panels", "Custom corporate gifts", "Menu holders with full-colour logo", "Printing onto finished objects"]
       },
       "faq": [
-        { "d": { "it": "Si può stampare su un oggetto che ho già?", "en": "Can you print on an object I already have?" }, "r": { "it": "Se sta nel piano di stampa e la superficie è compatibile, sì. Si fa sempre una prova su un pezzo di scorta prima di toccare il tuo.", "en": "If it fits the print bed and the surface is compatible, yes. We always test on a spare piece before touching yours." } }
-      ]
+        { "d": { "it": "Si può stampare su un oggetto che ho già?", "en": "Can you print on an object I already have?" }, "r": { "it": "Se sta nel piano di stampa e la superficie è compatibile, sì. Si fa sempre una prova su un pezzo di scorta prima di toccare il tuo.", "en": "If it fits the print bed and the surface is compatible, yes. We always test on a spare piece before touching yours." } },
+        { "d": { "it": "Stampate cover per telefono con una foto?", "en": "Do you print phone cases with a photo?" }, "r": { "it": "Sì: stampiamo in UV cover per gli ultimi iPhone e Samsung Galaxy, anche trasparenti, con il bianco sotto la foto per avere colori coprenti. Con lo strumento «Prova la tua cover» vedi l'anteprima sul tuo modello, poi chiedi il preventivo.", "en": "Yes: we UV-print cases for the latest iPhone and Samsung Galaxy models, clear ones too, with white under the photo for solid colours. With the «Try your phone case» tool you preview it on your model, then ask for a quote." } }
+      ],
+      "prova": "prova-cover.html"
     },
     {
       "id": "dtf",

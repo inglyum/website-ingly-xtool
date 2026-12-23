@@ -17,6 +17,7 @@
 
    Funzioni pure: nessun DOM, nessun filesystem, nessuna variabile globale.
    Verificate in tests/test-lab.mjs. */
+import { testoProva } from './pagine-seo.js';
 
 /* ---------- lingua ---------- */
 
@@ -335,6 +336,8 @@ export function corpoTecnologia(D, t, opt = {}) {
       mats.map(m => '<li><a href="' + esc(viaMateriale(m, base)) + '">' + esc(lingua(m.n, L)) + '</a></li>').join('') + '</ul>');
   }
   r.push(elencoHtml(L === 'it' ? 'Cosa possiamo creare' : 'What we can make', listaLingua(t.applicazioni, L)));
+  /* strumento «guarda prima come viene» collegato alla tecnologia */
+  if (testoProva(t, L)) r.push('<p><a href="' + esc(base + '/' + t.prova) + '">' + esc(testoProva(t, L)) + '</a></p>');
 
   const prods = prodottiDiTecnologia(D, t, { max: 12 });
   if (prods.length) {

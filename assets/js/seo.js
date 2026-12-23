@@ -10,6 +10,7 @@ import * as VERT from './verticali.js';
 import * as PR from './prezzi.js';
 import * as CL from './collezioni.js';
 import { dominio, conBarra, normalizzaLink } from './indirizzo-vero.js';
+import * as PSEO from './pagine-seo.js';
 const { CONFIG } = window.INGLY;
 const S = CONFIG.seo || {};
 const base = () => S.dominio ? dominio(S) : location.origin.replace(/\/+$/,'');
@@ -158,7 +159,9 @@ export function updateSeo(page, L, T, product){
       azienda, claim:S.claim||S.titolo||'' });
     /* la home tiene il titolo scritto a mano, se c'è: è il più curato del sito */
     if(page==='home' && S.titolo) title=S.titolo;
-    desc = S.descrizione||'';
+    if(PSEO.titoloPagina(page,L)) title = PSEO.titoloPagina(page,L)+' — '+azienda;
+    /* ogni pagina la sua descrizione (pagine-seo.js, la stessa delle pagine statiche) */
+    desc = PSEO.descrizionePagina(page,L) || S.descrizione||'';
     /* la demo ha una descrizione sua: è la pagina che deve uscire per «demo xTool Palermo» */
     if(page==='demo') desc = L==='en'
       ? 'Try xTool machines for free in Palermo with INGLY DESIGN, official xTool Squad host: M2 10, 20 and 40 W, C1 Color Cutter, X1, P3, F2, O1 UV and WonderPress. Book via the xTool Support Demo Room; online demos across Italy.'

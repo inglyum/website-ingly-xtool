@@ -17,6 +17,7 @@ import * as PR from './prezzi.js';
 import * as LAB from './lab.js';
 import { applicaCatalogo, statoCatalogo, asideAvvisoVetrina } from './catalogo-stato.js';
 import * as CL from './collezioni.js';
+import * as PSEO from './pagine-seo.js';
 import { dominio, normalizzaLink } from './indirizzo-vero.js';
 
 const copia = x => JSON.parse(JSON.stringify(x == null ? null : x));
@@ -58,7 +59,16 @@ export function generaSito(dati, guscio){
     shop:'Catalogo', digital:'Prodotti digitali', business:'B2B · Aziende',
     portfolio:'Portfolio', about:'Chi siamo', faq:'Domande frequenti', quote:'Richiedi un preventivo',
     forniture:'Forniture per il laser', 'stampa-3d':'Stampa 3D su misura',
+    personalizza: PSEO.titoloPagina('personalizza', 'it'),
   };
+  /* Strumenti per vedere il risultato prima di ordinare: link veri, nella
+     pagina statica, così Google li collega a «personalizza» */
+  const STRUMENTI = [
+    ['prova-cover.html', 'Cover personalizzate con la tua foto (stampa UV per iPhone e Samsung)'],
+    ['prova-incisione.html', 'La tua foto incisa al laser: prova su legno, pelle, acciaio, vetro'],
+    ['litofania.html', 'Litofania 3D dalla tua foto'],
+    ['generatori.html', 'Generator Studio: file SVG per il laser'],
+  ];
 
   /* il prezzo come lo vede il visitatore: cifra o «Prezzo su richiesta» */
   const prezzoVisibile = n => PR.testoPrezzo(n, cfg, { L, eur: P.prezzo });
@@ -67,7 +77,7 @@ export function generaSito(dati, guscio){
     const canonico = P.indirizzo('product', { base, id: p.id });
     const titolo = (p.n && p.n[L]) + ' — ' + azienda;
     const desc = P.soloTesto((p.desc && p.desc[L]) || S.descrizione || '').slice(0, 300);
-    const ctx = { L, azienda, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: prezzoVisibile, prezziNascosti: !PR.mostraPrezzi(cfg) };
+    const ctx = { L, azienda, base, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: prezzoVisibile, prezziNascosti: !PR.mostraPrezzi(cfg) };
     /* Le domande sono la parte che i motori AI citano più volentieri: vanno
        nell'HTML statico, non solo nei dati strutturati. */
     const faqs = FAQ.perProdotto(p, contenuti.FAQS || [], ctx);
@@ -94,13 +104,20 @@ export function generaSito(dati, guscio){
   function paginaSito(pg){
     const canonico = P.indirizzo(pg, { base });
     const titolo = pg === 'home' ? (S.titolo || azienda) : (TITOLI[pg] || pg) + ' — ' + azienda;
-    const desc = S.descrizione || '';
-    const contenuto = P.corpoPagina(pg, {
+    const desc = (pg !== 'home' && PSEO.descrizionePagina(pg, L)) || S.descrizione || '';
+    let contenuto = P.corpoPagina(pg, {
       L, base, titolo: pg === 'home' ? azienda : (TITOLI[pg] || pg), descrizione: desc,
       prodotti: pg === 'shop' ? prodotti.filter(x => !x.hidden) : [],
       categorie: pg === 'shop' ? categorie : [],
       prezzo: prezzoVisibile,
     });
+    if (pg === 'personalizza') {
+      const pers = prodotti.filter(x => !x.hidden && (x.personalizzabile || x.creator));
+      contenuto += '\n<h2>Guarda prima come viene</h2><ul>' + STRUMENTI.map(([h, n]) =>
+        `<li><a href="${base}/${h}">${esc(n)}</a></li>`).join('') + '</ul>';
+      if (pers.length) contenuto += '\n<h2>Oggetti da personalizzare</h2><ul>' + pers.map(p =>
+        `<li><a href="${esc(P.indirizzo('product', { base, id: p.id }))}">${esc((p.n && p.n[L]) || '')}</a></li>`).join('') + '</ul>';
+    }
     /* il catalogo statico porta anche le raccolte: è da qui che un crawler
        scopre le pagine per occasione e per oggetto */
     const raccolte = pg === 'shop' ? CL.pubblicate(DCOLL).filter(c => c.gruppo === 'occasione' || c.gruppo === 'oggetto') : [];

@@ -71,7 +71,19 @@ const page = readFileSync('prova-cover.html', 'utf8'), ui = readFileSync('assets
 t('pagina: modulo e motore collegati', /<script type="module" src="assets\/js\/prova-cover\.js"><\/script>/.test(page) && /from '\.\/prova-cover-motore\.js'/.test(ui));
 t('pagina: tutti i controlli presenti', ['photo', 'marche', 'modelli', 'covers', 'finiture', 'base', 'zoom', 'rot', 'txt', 'tela', 'toQuote', 'wa', 'download', 'guides', 'langSwitch', 'modeSwitch'].every(id => page.includes(`id="${id}"`)));
 t('pagina: ogni id usato nel codice esiste', [...ui.matchAll(/\$\('([A-Za-z0-9]+)'\)/g)].every(m => page.includes(`id="${m[1]}"`)));
-t('pagina: titolo e testi IT/EN', /Try your custom phone case/.test(ui) && /Prova la tua cover personalizzata/.test(page) && /lang="it"/.test(page));
+t('pagina: titolo e testi IT/EN', /Custom photo phone cases for iPhone and Samsung/.test(ui) && /<title>Cover personalizzate con foto per iPhone e Samsung/.test(page) && /lang="it"/.test(page));
+/* SEO */
+const ld = JSON.parse((page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+const tipi = (ld['@graph'] || []).map(x => x['@type']);
+t('SEO: titolo con parole chiave (cover personalizzate, iPhone, Samsung, stampa UV) e H1', /<title>[^<]*Cover personalizzate[^<]*iPhone[^<]*Samsung[^<]*UV/.test(page) && /<h1[^>]*>Cover personalizzate/.test(page));
+t('SEO: descrizione 120–220 caratteri', (() => { const d = (page.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 220; })());
+t('SEO: canonical, robots e Open Graph con immagine esistente', /<link rel="canonical" href="https:\/\/inglydesign\.it\/prova-cover\.html">/.test(page) && /og:image" content="https:\/\/inglydesign\.it\/assets\/images\/og-prova-cover\.jpg"/.test(page) && existsSync('assets/images/og-prova-cover.jpg') && /twitter:card/.test(page));
+t('SEO: dati strutturati WebPage, Breadcrumb, Service, WebApplication, FAQPage', ['WebPage', 'BreadcrumbList', 'Service', 'WebApplication', 'FAQPage'].every(x => tipi.includes(x)));
+t('SEO: FAQ nei dati = FAQ visibili nella pagina', (() => { const f = (ld['@graph'] || []).find(x => x['@type'] === 'FAQPage'); return f && f.mainEntity.length >= 6 && f.mainEntity.every(q => page.includes('>' + q.name.replace(/&/g, '&amp;').replace(/'/g, "'") + '<')); })());
+t('SEO: nessun prezzo fisso scritto nella pagina statica (arriva dal pannello)', !/\d\s?€|€\s?\d/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')));
+t('SEO: prezzo nei dati strutturati solo se impostato nel pannello', /function datiPrezzo\(\)/.test(ui) && /if \(!IMP\.prezzo/.test(ui));
+t('SEO: testo con link interni (UV, incisione, portachiavi, 3D, personalizzabili)', ['tecnologie/uv/', 'prova-incisione.html', 'collezioni/portachiavi/', 'stampa-3d/', 'collezioni/personalizzabili/'].every(u => page.includes('href="' + u + '"')));
+t('SEO: ogni testo nuovo ha la traduzione inglese', [...page.matchAll(/data-i18n(?:-html)?="([^"]+)"/g)].every(m => (ui.match(new RegExp('\\b' + m[1] + ':', 'g')) || []).length >= 2));
 t('pagina: ogni testo ha la traduzione', (() => { const it = [...page.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]); return it.every(k => new RegExp(`\\b${k}:`).test(ui)); })());
 t('foto solo sul dispositivo: nessun invio automatico', !/fetch\([^)]*(upload|api)/i.test(ui) && /data\/config\.json/.test(ui));
 t('preventivo: stesso passaggio di «Prova incisione»', /CHIAVE = 'ingly_prova_incisione'/.test(ui) && /quote\/\?da=prova-cover/.test(ui));

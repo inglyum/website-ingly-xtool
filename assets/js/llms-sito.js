@@ -67,6 +67,7 @@ Incisione e taglio laser su legno, plexiglass, metallo, pelle, vetro e tessuto; 
 - [Catalogo completo](${dom}/shop)
 ${coll.map(c => `- [${it(c.n)}](${dom}/collezioni/${c.slug})`).join('\n')}
 - [Personalizza il tuo pezzo](${dom}/personalizza)
+- [Cover personalizzate con la tua foto, stampa UV per iPhone e Samsung](${dom}/prova-cover.html): scegli il modello, carica la foto, vedi l'anteprima e chiedi il preventivo
 - [Stampa 3D su misura](${dom}/stampa-3d)
 - [Lavorazioni per aziende](${dom}/business): [ristoranti](${dom}/business/ristoranti), [hotel](${dom}/business/hotel), [uffici e studi](${dom}/business/uffici-studi), [eventi aziendali](${dom}/business/eventi-aziendali)
 - [Materiali che lavoriamo](${dom}/materiali) e [tecnologie](${dom}/tecnologie)

@@ -4,6 +4,8 @@
 import { $, T, eur, imgTag, imgV, srcsetFor, focalOf, fotoDisponibili, icon, toast, L, esiste as esisteFoto, variantsOf } from './utils.js';
 import {openFocusLayer,closeFocusLayer} from './accessibility.js';
 
+import { testoProva } from './pagine-seo.js';
+
 /* I titoli del portfolio li scrive una persona nell'Admin: entrano in un
    attributo alt e in una didascalia, quindi passano da qui. */
 const esc = t => String(t == null ? '' : t)
@@ -968,6 +970,10 @@ export function renderPP(){
   } else {
     $('ppEmbed').innerHTML='';
   }
+  /* «prova prima»: link allo strumento collegato al prodotto (pannello → campo Prova).
+     Solo strumenti del sito, mai un indirizzo libero. */
+  const provaTxt=testoProva(cur,L);
+  if(provaTxt) $('ppEmbed').insertAdjacentHTML('beforeend',`<a class="q-prova-link pp-prova" href="${cur.prova}">${esc(provaTxt)}</a>`);
 
   price();
   renderConfigurator();

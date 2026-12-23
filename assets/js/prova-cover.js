@@ -19,7 +19,38 @@ const FONT = [
 
 const translations = {
   it: {
-    kicker: 'PROVA LA TUA COVER', back: '← Tutti i generatori', title: 'La tua foto.<br><span>Sulla tua cover.</span>',
+    eyebrow: "Cover personalizzate · stampa UV · iPhone e Samsung",
+    infoTitle: "Cover personalizzate stampate in UV, dal nostro laboratorio di Palermo",
+    infoIntro: "La cover diventa tua: una foto, un disegno, il logo della tua attività o un nome. La stampiamo in UV direttamente sulla cover, con colori pieni e anche il bianco, e la spediamo in tutta Italia. Con lo strumento qui sopra vedi subito il risultato sul tuo modello di telefono.",
+    howTitle: "Come funziona",
+    how1: "Scegli marca e modello del telefono.",
+    how2: "Carica la tua foto, sistemala e aggiungi un nome o una data.",
+    how3: "Chiedi il preventivo o scrivici su WhatsApp: ti mandiamo la bozza da approvare, poi stampiamo e spediamo.",
+    phonesTitle: "Telefoni disponibili",
+    phonesMore: "Altri modelli su richiesta: scrivici quale telefono hai.",
+    uvTitle: "Perché la stampa UV",
+    uvText: "L'inchiostro si indurisce sotto la luce UV nell'istante in cui tocca la cover: niente sbavature, dettagli fini e colori brillanti. Si stampa anche il bianco, che sulla cover trasparente fa da base e rende la foto coprente.",
+    uvMore: "Scopri di più sulla <a href=\"tecnologie/uv/\">stampa UV diretta</a>.",
+    moreTitle: "Altre idee personalizzate",
+    moreText: "Preferisci l'incisione? Guarda <a href=\"prova-incisione.html\">la tua foto incisa al laser</a>. E poi <a href=\"collezioni/portachiavi/\">portachiavi personalizzati</a>, <a href=\"stampa-3d/\">stampa 3D su misura</a>, <a href=\"collezioni/aziende/\">gadget aziendali</a> con il tuo logo e <a href=\"collezioni/personalizzabili/\">tutti gli oggetti da personalizzare</a>.",
+    faqTitle: "Domande frequenti sulle cover personalizzate",
+    fq0: "Come faccio a creare una cover personalizzata con la mia foto?",
+    fa0: "Scegli marca e modello del telefono, carica la foto e sistemala nell'anteprima: puoi spostarla, ingrandirla, ruotarla e aggiungere un nome o una data. Poi chiedi il preventivo (anteprima e file di stampa arrivano già allegati) oppure scrivici su WhatsApp. Prima di stampare ti mandiamo la bozza da approvare.",
+    fq1: "Per quali telefoni fate le cover?",
+    fa1: "Per gli ultimi modelli iPhone e Samsung Galaxy elencati in questa pagina. Se il tuo telefono non c'è, scrivicelo nel preventivo: facciamo cover anche per altri modelli.",
+    fq2: "Quanto costa una cover stampata in UV?",
+    fa2: "Il prezzo indicativo è nel riquadro di questa pagina. Quello esatto dipende da modello, tipo di cover e lavorazione: contattaci e te lo confermiamo prima di stampare.",
+    fq3: "Che cos'è la stampa UV e perché è adatta alle cover?",
+    fa3: "Gli inchiostri UV si induriscono sotto la luce ultravioletta nell'istante in cui toccano la cover: i colori restano pieni e brillanti, i dettagli fini, e si stampa anche il bianco. Sulla cover trasparente il bianco fa da base sotto la foto e rende i colori coprenti.",
+    fq4: "Quanto tempo ci vuole?",
+    fa4: "In genere la produzione richiede circa 7 giorni lavorativi dall'approvazione della bozza, più i tempi di spedizione. Se hai una scadenza, dillo nella richiesta.",
+    fq5: "Spedite in tutta Italia? Posso ritirare a Palermo?",
+    fa5: "Sì, spediamo in tutta Italia. A Palermo puoi anche ritirare in laboratorio, su appuntamento.",
+    fq6: "Che foto serve per una buona stampa?",
+    fa6: "Una foto nitida, meglio verticale: la cover è alta circa il doppio di quanto è larga. L'anteprima ti dice la qualità di stampa (ottima, buona o bassa). Usa solo foto tue o che hai il diritto di usare.",
+    fq7: "La mia foto viene caricata su internet?",
+    fa7: "No: l'anteprima si crea sul tuo dispositivo. La foto ci arriva solo se scegli tu di mandarcela con il preventivo o su WhatsApp.",
+    kicker: 'PROVA LA TUA COVER', back: '← Tutti i generatori', title: 'Cover personalizzate<br><span>con la tua foto.</span>',
     intro: "Scegli il telefono, carica una foto e guarda subito come viene la tua cover stampata in UV: colori pieni e brillanti, anche il bianco. L'anteprima si crea sul tuo dispositivo: la foto non viene inviata a nessuno finché non scegli tu di mandarcela.",
     settings: 'La tua cover', brand: '1. Marca', model: '2. Modello',
     modelNote: 'Non trovi il tuo telefono? Scrivicelo nel preventivo: facciamo cover anche per altri modelli.',
@@ -51,7 +82,38 @@ const translations = {
     aria: (n, c) => `Anteprima della cover ${c} per ${n}`, cover: 'cover', alt: 'Il tuo telefono',
   },
   en: {
-    kicker: 'TRY YOUR PHONE CASE', back: '← All generators', title: 'Your photo.<br><span>On your case.</span>',
+    eyebrow: "Custom phone cases · UV printing · iPhone and Samsung",
+    infoTitle: "Custom UV-printed phone cases from our Palermo workshop",
+    infoIntro: "Make the case yours: a photo, a drawing, your business logo or a name. We UV-print it straight onto the case, with full colour and white too, and ship across Italy. With the tool above you see the result on your phone model right away.",
+    howTitle: "How it works",
+    how1: "Pick your phone brand and model.",
+    how2: "Upload your photo, adjust it and add a name or a date.",
+    how3: "Ask for a quote or message us on WhatsApp: we send you a proof to approve, then we print and ship.",
+    phonesTitle: "Available phones",
+    phonesMore: "Other models on request: tell us which phone you have.",
+    uvTitle: "Why UV printing",
+    uvText: "The ink cures under UV light the instant it touches the case: no smudges, fine detail and bright colours. White can be printed too: on a clear case it goes underneath and makes the photo solid.",
+    uvMore: "Learn more about <a href=\"tecnologie/uv/\">direct UV printing</a>.",
+    moreTitle: "More custom ideas",
+    moreText: "Prefer engraving? See <a href=\"prova-incisione.html\">your photo laser-engraved</a>. Plus <a href=\"collezioni/portachiavi/\">custom keychains</a>, <a href=\"stampa-3d/\">custom 3D printing</a>, <a href=\"collezioni/aziende/\">corporate gifts</a> with your logo and <a href=\"collezioni/personalizzabili/\">everything you can personalise</a>.",
+    faqTitle: "FAQ about custom phone cases",
+    fq0: "How do I create a custom phone case with my photo?",
+    fa0: "Pick your phone brand and model, upload the photo and adjust it in the preview: move, zoom, rotate and add a name or a date. Then ask for a quote (preview and print file are attached) or message us on WhatsApp. Before printing we send you a proof to approve.",
+    fq1: "Which phones do you make cases for?",
+    fa1: "The latest iPhone and Samsung Galaxy models listed on this page. If your phone is not listed, tell us in the quote: we make cases for other models too.",
+    fq2: "How much does a UV-printed case cost?",
+    fa2: "The indicative price is shown in the box on this page. The exact one depends on model, case type and finish: contact us and we will confirm it before printing.",
+    fq3: "What is UV printing and why does it suit phone cases?",
+    fa3: "UV inks cure under ultraviolet light the instant they touch the case: colours stay full and bright, details stay sharp, and white can be printed too. On a clear case white goes under the photo as a base and makes the colours solid.",
+    fq4: "How long does it take?",
+    fa4: "Production usually takes about 7 working days from proof approval, plus shipping. If you have a deadline, tell us in the request.",
+    fq5: "Do you ship across Italy? Can I collect in Palermo?",
+    fa5: "Yes, we ship across Italy. In Palermo you can also collect at the workshop, by appointment.",
+    fq6: "What kind of photo works best?",
+    fa6: "A sharp photo, ideally portrait: the case is about twice as tall as it is wide. The preview shows the print quality (excellent, good or low). Only use photos that are yours or that you have the right to use.",
+    fq7: "Is my photo uploaded to the internet?",
+    fa7: "No: the preview is made on your device. We only receive the photo if you choose to send it with the quote or on WhatsApp.",
+    kicker: 'TRY YOUR PHONE CASE', back: '← All generators', title: 'Custom phone cases<br><span>with your photo.</span>',
     intro: 'Pick your phone, upload a photo and see right away how your UV-printed case looks: full, bright colours, white included. The preview is made on your device: the photo is not sent anywhere until you choose to send it to us.',
     settings: 'Your case', brand: '1. Brand', model: '2. Model',
     modelNote: 'Phone not listed? Tell us in the quote: we make cases for other models too.',
@@ -95,11 +157,13 @@ function stato(msg, errore = false) { const el = $('status'); el.textContent = m
 /* ---------- testi e scelte ---------- */
 function testi() {
   document.documentElement.lang = lingua;
-  document.title = lingua === 'en' ? 'Try your custom phone case — INGLY DESIGN' : 'Prova la tua cover personalizzata — INGLY DESIGN';
+  document.title = lingua === 'en' ? 'Custom photo phone cases for iPhone and Samsung, UV printed — INGLY DESIGN' : 'Cover personalizzate con foto per iPhone e Samsung, stampa UV — INGLY DESIGN';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const v = tx(el.dataset.i18n); if (typeof v !== 'string') return;
     if (el.dataset.i18n === 'title') el.innerHTML = v; else el.textContent = v; /* titolo: markup statico nostro */
   });
+  /* testi con link: markup statico nostro (nessun dato dell'utente) */
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = tx(el.dataset.i18nHtml); if (typeof v === 'string') el.innerHTML = v; });
   document.querySelectorAll('[data-ph]').forEach(el => { const v = tx(el.dataset.ph); if (typeof v === 'string') el.placeholder = v; });
   $('langSwitch').textContent = lingua === 'it' ? 'EN' : 'IT';
   $('langSwitch').setAttribute('aria-label', lingua === 'it' ? 'Switch to English' : 'Passa in italiano');
@@ -122,6 +186,23 @@ function scelte() {
   $('base').closest('.field').hidden = st.cover !== 'trasparente';
   $('esempiBox').hidden = !ESEMPI.length;
   $('esempi').innerHTML = ESEMPI.map((e, i) => `<button type="button" data-es="${i}" aria-pressed="${i === st.esempio}">${escH(e.nome[lingua])}</button>`).join('');
+}
+/* l'elenco dei telefoni nel testo segue quello del pannello */
+function elencoModelli() {
+  const el = $('elencoModelli'); if (!el || !MODELLI.length) return;
+  el.innerHTML = Object.keys(MARCHE).filter(k => MODELLI.some(m => m.marca === k))
+    .map(k => `<li><b>${MARCHE[k]}</b>: ${MODELLI.filter(m => m.marca === k).map(m => escH(m.nome)).join(', ')}</li>`).join('');
+}
+/* il prezzo «da» va nei dati per Google solo se il titolare l'ha messo nel pannello */
+function datiPrezzo() {
+  if (!IMP.prezzo || document.getElementById('ldPrezzo')) return;
+  const url = 'https://inglydesign.it/prova-cover.html';
+  const ld = { '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#servizio', name: 'Cover personalizzate con stampa UV',
+    offers: { '@type': 'Offer', url, priceCurrency: 'EUR', price: String(IMP.prezzo), availability: 'https://schema.org/InStock',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: String(IMP.prezzo), priceCurrency: 'EUR' },
+      seller: { '@id': 'https://inglydesign.it/#organizzazione' } } };
+  const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'ldPrezzo'; sc.textContent = JSON.stringify(ld);
+  document.head.appendChild(sc);
 }
 function info() {
   const m = modello(); if (!m) return;
@@ -431,6 +512,7 @@ async function avvia() {
   try { lingua = localStorage.getItem('ingly_lang') === 'en' ? 'en' : 'it'; } catch (_) {}
   try { const r = await fetch('data/config.json', { cache: 'no-cache' }); if (r.ok) CFG = await r.json(); } catch (_) {}
   MODELLI = modelliAttivi(CFG); IMP = impostazioni(CFG); ESEMPI = esempiAttivi(CFG);
+  elencoModelli(); datiPrezzo();
   if (CFG && typeof CFG.whatsapp === 'string' && /^https:\/\/wa\.me\/\d+/.test(CFG.whatsapp)) WA = CFG.whatsapp;
   const q = new URLSearchParams(location.search), voluto = q.get('modello');
   const scelto = MODELLI.find(m => m.id === voluto);

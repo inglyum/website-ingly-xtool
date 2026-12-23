@@ -89,8 +89,12 @@ export function esempiPD(PORT, { esiste } = {}) {
       tecnica: TECNICHE[D.tecnica] ? D.tecnica : 'laser',
       didascalia: D.didascalia && typeof D.didascalia === 'object' && String(D.didascalia.it || '').trim() ? D.didascalia : null,
       foto: (Array.isArray(D.foto) ? D.foto : []).filter(ok).length,
+      ordine: D.ordinePD !== '' && D.ordinePD != null && Number.isFinite(+D.ordinePD) ? +D.ordinePD : Infinity,
     };
-  }).filter(Boolean);
+  }).filter(Boolean)
+    /* ordine scelto nel pannello (pagina Prima → Dopo), poi la posizione nel Portfolio */
+    .sort((a, b) => (a.ordine - b.ordine) || (a.indice - b.indice))
+    .map(({ ordine, ...e }) => e);
 }
 
 /* posizione di partenza della linea: un terzo, così il «dopo» (la parte incisa) si vede bene */

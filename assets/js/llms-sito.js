@@ -77,6 +77,7 @@ ${coll.map(c => `- [${it(c.n)}](${dom}/collezioni/${c.slug})`).join('\n')}
 - [Generator Studio: generatori SVG per il laser e strumenti professionali](${dom}/generatori.html)
 - [Litofania 3D dalla tua foto](${dom}/litofania.html)
 - [Print & Cut](${dom}/print-cut.html) e [prova di incisione](${dom}/prova-incisione.html)
+- [Prova la tua cover: anteprima della cover stampata UV per iPhone e Samsung](${dom}/prova-cover.html)
 
 ## Domande frequenti
 - Fate demo delle macchine xTool? Sì, gratuite, a Palermo o online: si prenotano dal profilo host xTool o su WhatsApp.

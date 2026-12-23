@@ -44,7 +44,7 @@ const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
 {
   const { rendiResponsive, larghezzaWebp } = await import('../assets/js/img-responsive.js');
   const MV = J('content').MV || {};
-  for (const f of ['index.html', 'generatori.html', 'litofania.html', 'prova-incisione.html', 'print-cut.html'].filter(existsSync)) {
+  for (const f of ['index.html', 'generatori.html', 'litofania.html', 'prova-incisione.html', 'prova-cover.html', 'print-cut.html'].filter(existsSync)) {
     const h = readFileSync(f, 'utf8'); const r = rendiResponsive(h, MV, x => existsSync(x), x => existsSync(x) ? larghezzaWebp(readFileSync(x)) : 0);
     if (r.html !== h) { writeFileSync(f, r.html); console.log('  ' + f + ': ' + r.cambiate + ' foto responsive'); }
   }

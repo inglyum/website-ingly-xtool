@@ -41,7 +41,8 @@ const out = sezioniPrimaDopoInPagina(pagina, PF, {});
 t((out.match(/class="pd__confronto"/g) || []).length === 2 && out.includes('data-firma="' + firmaPrimaDopo(PF) + '"') && !/ hidden>/.test(out), 'la build scrive le due sezioni (home e Personalizza) con la firma');
 t(sezioniPrimaDopoInPagina(out, PF, {}) === out, 'riscrivere due volte non cambia niente');
 const idx = readFileSync('index.html', 'utf8');
-t(/<section class="prima-dopo" id="primaDopo"[^>]*data-firma=/.test(idx) && idx.includes('img/proj-16-dopo.webp'), 'index.html: sezione già scritta (leggibile da Google), con la scatola incisa');
+const primo = esempiPD(C.PORT || [])[0];
+t(/<section class="prima-dopo" id="primaDopo"[^>]*data-firma=/.test(idx) && !!primo && idx.includes(primo.dopo.replace(/\.webp$/, '')), 'index.html: sezione già scritta (leggibile da Google), con le foto del primo lavoro');
 t(existsSync('personalizza/index.html') && readFileSync('personalizza/index.html', 'utf8').includes('id="primaDopoPers"'), 'pagina statica /personalizza/ con la sezione');
 
 console.log('\n=== Dati ===');

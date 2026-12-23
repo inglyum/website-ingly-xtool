@@ -176,6 +176,8 @@ import('../assets/js/seo-engine.js').then(async ENG => {
     check('«personalizza» collega gli strumenti di anteprima', /prova-cover\.html/.test(ph) && /prova-incisione\.html/.test(ph));
   }
   const PS = await import('../assets/js/pagine-seo.js');
+  check('titoli veri (non slogan) per le pagine principali, IT ed EN', SEZIONI.every(p => PS.titoloPagina(p, 'it') && PS.titoloPagina(p, 'en')) && SEZIONI.every(p => meta(p + '/index.html').t.startsWith(PS.titoloPagina(p, 'it').replace(/&/g, '&amp;'))));
+  check('nessun titolo di pagina è più lungo di 70 caratteri', ['it', 'en'].every(L => Object.values(PS.TITOLI_PAGINE[L]).every(t => t.length <= 70)));
   check('pagine-seo: ogni descrizione IT ha la sua versione EN', Object.keys(PS.DESCRIZIONI_PAGINE.it).every(k => PS.DESCRIZIONI_PAGINE.en[k]));
   check('pagine-seo: link «prova» solo verso strumenti del sito', PS.testoProva({ prova: 'https://evil.example' }) === '' && PS.testoProva({ prova: 'prova-cover.html' }).length > 10 && PS.testoProva({ prova: 'constructor' }) === '');
   const SEO_RT = readFileSync('assets/js/seo.js', 'utf8');

@@ -1,7 +1,7 @@
 /* 2026-12-22 — sezione «Prima → Dopo» (home e Personalizza) e confronto nella scheda progetto.
    Gli esempi sono i lavori del Portfolio con foto «prima» e «dopo». */
 import { readFileSync, existsSync } from 'node:fs';
-import { esempiPD, htmlPrimaDopo, htmlConfronto, testiPD, sezioniPrimaDopoInPagina, firmaPrimaDopo, POS0 } from '../assets/js/prima-dopo.js';
+import { esempiPD, htmlPrimaDopo, htmlConfronto, testiPD, sezioniPrimaDopoInPagina, firmaPrimaDopo, POS0, copiaSezioniPrimaDopo } from '../assets/js/prima-dopo.js';
 let ok = 0, ko = 0; const t = (c, m) => { c ? ok++ : ko++; console.log((c ? '  ✔ ' : '  ✘ ') + m); };
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
 const C = J('data/content.json');
@@ -81,7 +81,7 @@ t(/const pdNomeFoto=\(i,campo\)=>'img\/proj-'\+\(i\+1\)\+'-'\+campo\+'-'\+Date\.
 t(/data-pd-t=/.test(ad) && /S\.C\.PRIMADOPO=o;else delete S\.C\.PRIMADOPO/.test(ad), 'pannello: testi della sezione (vuoto = testo di serie) e interruttore on/off');
 t(/if\(D\.prima\)set\.add\(D\.prima\);if\(D\.dopo\)set\.add\(D\.dopo\)/.test(ad), 'Media Library: le foto prima/dopo e del progetto risultano «in uso» (non proposte da eliminare)');
 t(/for\(const k in D\)if\(!GESTITI\.includes\(k\)/.test(ad), 'scheda Portfolio: salvando conserva ordinePD e gli altri campi che non mostra');
-t(/async function conPrimaDopo\(html\)/.test(ad) && /\.then\(conPrimaDopo\)/.test(ad), 'pubblicazione: pagine statiche (Personalizza…) con la sezione aggiornata');
+t(/async function conPrimaDopo\(html\)/.test(ad) && /const guscio=await conPrimaDopo\(vecchio\)/.test(ad), 'pubblicazione: pagine statiche (Personalizza…) con la sezione aggiornata');
 t(/contents\/index\.html\?ref='\+head/.test(ad) && /files\['index\.html'\]=\{text:nuova\}/.test(ad) && /p==='index\.html'\),\.\.\.dels\]/.test(ad), 'pubblicazione: home riscritta dallo stesso commit, e si ferma se qualcuno la cambia nel frattempo');
 {
   const P2 = JSON.parse(JSON.stringify(PF));
@@ -91,5 +91,10 @@ t(/contents\/index\.html\?ref='\+head/.test(ad) && /files\['index\.html'\]=\{tex
   t(JSON.stringify(esempiPD(PF).map(e => e.indice)) === JSON.stringify(es.map(e => e.indice)), 'senza ordinePD resta l\'ordine del Portfolio');
 }
 
+{
+  const vecchia = sezioniPrimaDopoInPagina(pagina, PF, {}), nuova = sezioniPrimaDopoInPagina(pagina, PF.slice(0, 1), {});
+  t(vecchia !== nuova && copiaSezioniPrimaDopo(vecchia, nuova) === vecchia, 'pubblicazione: le pagine che non mostrano la sezione restano identiche (niente riscritture inutili)');
+  t(/r\.pagine\[p\]=copiaSezioniPrimaDopo\(vecchio,r\.pagine\[p\]\)/.test(ad) && /p!=='personalizza\/index\.html'/.test(ad), 'pannello: riscrive la sezione solo in home e Personalizza');
+}
 console.log(`\n=========== PRIMA E DOPO: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

@@ -4,7 +4,7 @@
    stampa al modulo preventivo con lo stesso meccanismo di «Prova la tua foto incisa»
    (assets/js/forms.js → allegaProvaIncisione). «Invia su WhatsApp» condivide l'anteprima
    (dove il telefono lo permette) o apre la chat con il messaggio già scritto. */
-import { MARCHE, modelliAttivi, impostazioni, geometria, rettangolo, scalaCopertura, dpi, qualita,
+import { MARCHE, modelliAttivi, esempiAttivi, impostazioni, geometria, rettangolo, scalaCopertura, dpi, qualita,
   FINITURE, COVER, descrizione } from './prova-cover-motore.js';
 
 const $ = id => document.getElementById(id);
@@ -23,6 +23,7 @@ const translations = {
     intro: "Scegli il telefono, carica una foto e guarda subito come viene la tua cover stampata in UV: colori pieni e brillanti, anche il bianco. L'anteprima si crea sul tuo dispositivo: la foto non viene inviata a nessuno finché non scegli tu di mandarcela.",
     settings: 'La tua cover', brand: '1. Marca', model: '2. Modello',
     modelNote: 'Non trovi il tuo telefono? Scrivicelo nel preventivo: facciamo cover anche per altri modelli.',
+    examples: 'Oppure prova un esempio:', exampleOn: 'Questo è un esempio: carica la tua foto per vedere la tua cover.',
     file: '3. La tua foto', fileNote: 'JPG, PNG, WebP o HEIC · massimo 30 MB · puoi anche trascinarla o incollarla qui.',
     fit: 'Riempi la cover', center: 'Centra', rot90: 'Ruota 90°', zoom: 'Ingrandimento', rot: 'Rotazione',
     case: '4. Cover', base: 'Base bianca sotto la stampa',
@@ -53,6 +54,7 @@ const translations = {
     intro: 'Pick your phone, upload a photo and see right away how your UV-printed case looks: full, bright colours, white included. The preview is made on your device: the photo is not sent anywhere until you choose to send it to us.',
     settings: 'Your case', brand: '1. Brand', model: '2. Model',
     modelNote: 'Phone not listed? Tell us in the quote: we make cases for other models too.',
+    examples: 'Or try an example:', exampleOn: 'This is an example: upload your photo to see your own case.',
     file: '3. Your photo', fileNote: 'JPG, PNG, WebP or HEIC · up to 30 MB · you can also drag or paste it here.',
     fit: 'Fill the case', center: 'Centre', rot90: 'Rotate 90°', zoom: 'Zoom', rot: 'Rotation',
     case: '4. Case', base: 'White underbase', baseNote: 'On a clear case white makes colours solid. Without it the photo stays slightly see-through.',
@@ -79,10 +81,10 @@ const translations = {
   },
 };
 
-let lingua = 'it', CFG = {}, MODELLI = [], IMP = { attivo: true, prezzo: null }, WA = WA_RISERVA;
+let lingua = 'it', CFG = {}, MODELLI = [], ESEMPI = [], IMP = { attivo: true, prezzo: null }, WA = WA_RISERVA;
 const st = { marca: 'apple', id: '', cover: 'trasparente', finitura: 'lucida', base: true, bg: null,
   testo: '', font: 'josefin', txtCol: '#ffffff', txtSize: 10, txtPos: 82, guide: false,
-  foto: null, fw: 0, fh: 0, nw: 0, nh: 0, nome: 'foto', cx: 0, cy: 0, zoom: 1, rot: 0 };
+  foto: null, esempio: -1, fw: 0, fh: 0, nw: 0, nh: 0, nome: 'foto', cx: 0, cy: 0, zoom: 1, rot: 0 };
 let ciclo = 0;
 const tx = k => translations[lingua][k];
 const modello = () => MODELLI.find(m => m.id === st.id) || MODELLI[0];
@@ -116,6 +118,8 @@ function scelte() {
   $('finiture').innerHTML = Object.entries(FINITURE).map(([k, f]) => radio('finitura', k, f[lingua], k === st.finitura)).join('');
   $('font').innerHTML = FONT.map(([k, , n]) => `<option value="${k}"${k === st.font ? ' selected' : ''}>${typeof n === 'string' ? n : n[lingua]}</option>`).join('');
   $('base').closest('.field').hidden = st.cover !== 'trasparente';
+  $('esempiBox').hidden = !ESEMPI.length;
+  $('esempi').innerHTML = ESEMPI.map((e, i) => `<button type="button" data-es="${i}" aria-pressed="${i === st.esempio}">${escH(e.nome[lingua])}</button>`).join('');
 }
 function info() {
   const m = modello(); if (!m) return;
@@ -132,7 +136,7 @@ function valutazione() {
 }
 
 /* ---------- foto ---------- */
-async function caricaFoto(file) {
+async function caricaFoto(file, esempio = -1) {
   if (!file) return;
   if (file.size > MAX_FILE) return stato(tx('tooBig'), true);
   if (file.type && !/^image\//.test(file.type)) return stato(tx('badFile'), true);
@@ -155,13 +159,15 @@ async function caricaFoto(file) {
   c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   if (src.close) src.close();
   Object.assign(st, { foto: c, fw: c.width, fh: c.height, nw, nh, cx: 0, cy: 0, zoom: 1, rot: 0 });
+  st.esempio = esempio;
   st.nome = (file.name || 'foto').replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').slice(0, 40) || 'foto';
   for (const id of ['fit', 'center', 'rot90', 'zoom', 'rot', 'toQuote', 'wa', 'download']) $(id).disabled = false;
   $('zoom').value = 100; $('rot').value = 0; uscite();
   $('empty').hidden = true;
-  stato(tx('done')); info(); pianifica();
+  stato(tx(esempio >= 0 ? 'exampleOn' : 'done')); info(); pianifica(); scelte();
+  if (esempio < 0) $('photo').dataset.tua = '1';
   /* sul telefono l'anteprima è sotto le opzioni: la porto in vista */
-  if (matchMedia('(max-width: 880px)').matches) $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (esempio < 0 && matchMedia('(max-width: 880px)').matches) $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 /* mm per pixel della copia di lavoro, con ingrandimento */
 function scalaFoto(g) {
@@ -418,7 +424,7 @@ function marcaDelDispositivo() {
 async function avvia() {
   try { lingua = localStorage.getItem('ingly_lang') === 'en' ? 'en' : 'it'; } catch (_) {}
   try { const r = await fetch('data/config.json', { cache: 'no-cache' }); if (r.ok) CFG = await r.json(); } catch (_) {}
-  MODELLI = modelliAttivi(CFG); IMP = impostazioni(CFG);
+  MODELLI = modelliAttivi(CFG); IMP = impostazioni(CFG); ESEMPI = esempiAttivi(CFG);
   if (CFG && typeof CFG.whatsapp === 'string' && /^https:\/\/wa\.me\/\d+/.test(CFG.whatsapp)) WA = CFG.whatsapp;
   const q = new URLSearchParams(location.search), voluto = q.get('modello');
   const scelto = MODELLI.find(m => m.id === voluto);
@@ -431,6 +437,7 @@ async function avvia() {
     r.dataset.mode = v; try { localStorage.setItem('ingly_mode', v); } catch (_) {}
   });
   $('photo').addEventListener('change', e => caricaFoto(e.target.files && e.target.files[0]));
+  $('esempi').addEventListener('click', e => { const b = e.target.closest('[data-es]'); if (b) caricaEsempio(+b.dataset.es); });
   $('marche').addEventListener('change', e => { st.marca = e.target.value; st.id = ''; scelte(); pianifica(); });
   $('modelli').addEventListener('change', e => { st.id = e.target.value; limita(); pianifica(); });
   $('covers').addEventListener('change', e => { st.cover = e.target.value; $('base').closest('.field').hidden = st.cover !== 'trasparente'; pianifica(); });
@@ -455,5 +462,17 @@ async function avvia() {
   interazione();
   window.addEventListener('resize', pianifica);
   if (document.fonts && document.fonts.load) document.fonts.load('600 20px "Josefin Sans"').then(pianifica, () => {});
+  /* all'apertura la cover non è vuota: primo esempio già caricato */
+  if (ESEMPI.length) caricaEsempio(0);
+}
+/* foto d'esempio del titolare (img/…): stessa strada di una foto caricata */
+async function caricaEsempio(i) {
+  const e = ESEMPI[i]; if (!e) return;
+  try {
+    const r = await fetch(e.foto); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const blob = await r.blob();
+    if ($('photo').dataset.tua && i === 0 && st.esempio < 0) return; /* il cliente ha già caricato la sua foto */
+    await caricaFoto(new File([blob], 'esempio-' + (i + 1) + '.' + (e.foto.split('.').pop() || 'webp'), { type: blob.type || 'image/webp' }), i);
+  } catch (err) { console.warn('[INGLY] esempio non caricato', err); }
 }
 avvia();

@@ -1,7 +1,7 @@
 /* Test di «Prova la tua cover» (prova-cover.html): modelli, geometria, dati del pannello,
    qualità di stampa, collegamenti nel sito e nel pannello. */
 import { readFileSync, existsSync } from 'node:fs';
-import { MARCHE, CAMERE, MODELLI_BASE, normalizzaModello, modelliAttivi, impostazioni, geometria, modulo,
+import { MARCHE, CAMERE, MODELLI_BASE, ESEMPI_BASE, esempiAttivi, normalizzaModello, modelliAttivi, impostazioni, geometria, modulo,
   scalaCopertura, dpi, qualita, descrizione, COVER, FINITURE } from '../assets/js/prova-cover-motore.js';
 
 let ok = 0, ko = 0;
@@ -40,6 +40,17 @@ t('config assente o rotta → elenco di base', modelliAttivi(null).length === 10
 t('impostazioni: attiva di serie, nessun prezzo inventato', impostazioni({}).attivo === true && impostazioni({}).prezzo === null);
 t('impostazioni: spenta e prezzo dal pannello', impostazioni({ provaCover: { attivo: false, prezzo: 25 } }).attivo === false && impostazioni({ provaCover: { prezzo: 25 } }).prezzo === 25);
 t('prezzo non valido ignorato', impostazioni({ provaCover: { prezzo: -3 } }).prezzo === null && impostazioni({ provaCover: { prezzo: 'gratis' } }).prezzo === null);
+
+/* foto d'esempio */
+t('esempi di base: logo INGLY e foto ricordo, file presenti', esempiAttivi({}).length === 2 && ESEMPI_BASE.every(e => existsSync(e.foto)));
+const misureWebp = b => { const k = b.toString('ascii', 12, 16);
+  if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (k === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; } return [0, 0]; };
+t('esempi verticali (circa 1:2)', ESEMPI_BASE.every(e => { const [w, h] = misureWebp(readFileSync(e.foto)); return w > 0 && h / w > 1.6 && h / w < 2.3; }));
+t('esempi dal pannello: solo foto in img/, massimo 4', esempiAttivi({ provaCover: { esempi: [{ foto: '../x.webp' }, { foto: 'https://x.it/a.jpg' }, { foto: 'img/a.jpg', nome: 'A' }, { foto: 'img/b.png' }, { foto: 'img/c.webp' }, { foto: 'img/d.webp' }, { foto: 'img/e.webp' }] } }).map(e => e.foto).join() === 'img/a.jpg,img/b.png,img/c.webp,img/d.webp');
+t('esempi tolti tutti dal pannello → nessun esempio', esempiAttivi({ provaCover: { esempi: [] } }).length === 0);
+t('nome esempio senza traduzione → usa l\'italiano', esempiAttivi({ provaCover: { esempi: [{ foto: 'img/a.jpg', nome: { it: 'Ciao' } }] } })[0].nome.en === 'Ciao');
 
 /* qualità di stampa */
 const area = geometria(base[0]).stampa;
@@ -83,8 +94,10 @@ t('foto responsive nel build', /'prova-cover\.html'/.test(readFileSync('scripts/
 const adm = readFileSync('admin.html', 'utf8');
 t('pannello: voce «Prova cover» e vista', adm.includes("['cover','📱','Prova cover']") && adm.includes('cover:renderCover') && adm.includes('id="v-cover"'));
 t('pannello: usa lo stesso motore della pagina', /import\('\.\/assets\/js\/prova-cover-motore\.js'\)/.test(adm));
-t('pannello: salva in config → provaCover e segna la bozza', /S\.CONFIG\.provaCover/.test(adm) && /function renderCover[\s\S]{0,6000}markDirty/.test(adm));
+t('pannello: salva in config → provaCover e segna la bozza', /S\.CONFIG\.provaCover/.test(adm) && /function renderCover[\s\S]{0,15000}markDirty/.test(adm));
 t('pannello: chiede conferma prima di eliminare', /Eliminare «'\+\(ms\[i\]\.nome/.test(adm));
+t('pannello: foto d\'esempio modificabili e protette nella Media Library', /data-pc-esup/.test(adm) && /function pcEsempi/.test(adm) && /S\.CONFIG\.provaCover\.esempi\)\?S\.CONFIG\.provaCover\.esempi:\[\{foto:'img\/cover-esempio-1\.webp'\}/.test(adm));
+t('pagina: primo esempio caricato all\'apertura', /if \(ESEMPI\.length\) caricaEsempio\(0\)/.test(ui) && /id="esempi"/.test(page));
 t('file esistenti', existsSync('assets/js/prova-cover-motore.js') && existsSync('assets/js/prova-cover.js'));
 
 console.log(`prova-cover: ${ok} ok, ${ko} falliti`);

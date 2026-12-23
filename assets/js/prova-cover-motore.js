@@ -46,6 +46,26 @@ export const MODELLI_BASE = [
   { id: 'galaxy-a57', marca: 'samsung', nome: 'Galaxy A57', l: 76.8, a: 161.5, r: 10, cam: 'isola-3' },
 ];
 
+/* foto d'esempio già caricate all'apertura (le sceglie il titolare: pannello → Prova cover) */
+export const ESEMPI_BASE = [
+  { foto: 'img/cover-esempio-1.webp', nome: { it: 'Logo INGLY', en: 'INGLY logo' } },
+  { foto: 'img/cover-esempio-2.webp', nome: { it: 'Foto ricordo', en: 'Holiday photo' } },
+];
+const FOTO_OK = /^img\/[\w.-]+\.(webp|jpe?g|png)$/i;
+
+/** Gli esempi da mostrare: quelli del pannello (config.provaCover.esempi) se validi, altrimenti la base. */
+export function esempiAttivi(cfg) {
+  const pc = cfg && typeof cfg === 'object' && cfg.provaCover && typeof cfg.provaCover === 'object' ? cfg.provaCover : {};
+  if (Array.isArray(pc.esempi) && !pc.esempi.length) return [];          /* il titolare li ha tolti tutti */
+  const lista = Array.isArray(pc.esempi) ? pc.esempi : ESEMPI_BASE;
+  const out = lista.filter(e => e && FOTO_OK.test(String(e.foto || '')) && !String(e.foto).includes('..')).slice(0, 4).map((e, i) => {
+    const n = e.nome && typeof e.nome === 'object' ? e.nome : { it: String(e.nome || ''), en: String(e.nome || '') };
+    const it = String(n.it || '').trim().slice(0, 30) || `Esempio ${i + 1}`;
+    return { foto: e.foto, nome: { it, en: String(n.en || '').trim().slice(0, 30) || it } };
+  });
+  return out.length || Array.isArray(pc.esempi) ? out : ESEMPI_BASE;
+}
+
 export const PARETE = 1.3;        /* spessore del bordo della cover (mm) */
 export const MARGINE_FORO = 1.2;  /* aria attorno al modulo fotocamera */
 export const MARGINE_STAMPA = 2;  /* la stampa si ferma prima del bordo */

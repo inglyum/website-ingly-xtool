@@ -430,6 +430,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .pcadm-tab td:nth-child(7) select{min-width:190px}
 .pcadm-tab tr.pcadm-err td{background:rgba(230,80,80,.08)}
 .pcadm-sag{display:block;width:30px;height:60px}
+.pcadm-es{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.pcadm-esf{margin:0;width:190px;display:flex;flex-direction:column;gap:8px}
+.pcadm-esf img{width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid var(--line,#333);background:#0002}
+.pcadm-esf figcaption{display:flex;flex-direction:column;gap:6px}
+.pcadm-esf .pcadm-bt{margin:0}
+.pcadm-esnuovo{justify-content:center;align-items:stretch;min-height:300px;border:1px dashed var(--line,#444);border-radius:14px;padding:12px}
 .pcadm-bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 td.pcadm-bt{margin:0;flex-wrap:nowrap}
 </style>
@@ -4251,6 +4257,8 @@ function referencedPaths(){const set=new Set();(S.P||[]).forEach(p=>{set.add(p.i
   if(D){if(D.prima)set.add(D.prima);if(D.dopo)set.add(D.dopo);(Array.isArray(D.foto)?D.foto:[]).forEach(p=>set.add(p))}});
  (S.CATS||[]).forEach(c=>{if(c.img)set.add(c.img)});
  const am=S.CONFIG&&S.CONFIG.aboutMedia;if(am&&am.tipo==='immagine'&&am.src)set.add(am.src);
+ /* foto d'esempio della prova cover (di base o scelte nel pannello) */
+ const pce=S.CONFIG&&S.CONFIG.provaCover&&Array.isArray(S.CONFIG.provaCover.esempi)?S.CONFIG.provaCover.esempi:[{foto:'img/cover-esempio-1.webp'},{foto:'img/cover-esempio-2.webp'}];pce.forEach(e=>{if(e&&e.foto)set.add(e.foto)});
  (((S.C&&S.C.THEMES)||{}).temi||[]).forEach(t=>Object.values(t.art||{}).forEach(p=>set.add(p)));
  ((S.C&&S.C.REVIEWS)||[]).forEach(r=>(r.ph||[]).forEach(p=>set.add(p)));
  (((S.C&&S.C.SPONSORS)||{}).lista||[]).forEach(s=>{if(s.logo)set.add(s.logo)});
@@ -4744,7 +4752,7 @@ async function renderCover(){
  if(!PCM){try{PCM=await import('./assets/js/prova-cover-motore.js')}catch(e){box.innerHTML='<div class="card"><h3>📱 Prova cover</h3><p class="hint">Non disponibile: ricarica la pagina.</p></div>';return}}
  const pc=S.CONFIG.provaCover||{},propri=Array.isArray(pc.modelli)&&pc.modelli.length;
  const lista=propri?pc.modelli:PCM.MODELLI_BASE.map(m=>Object.assign({},m));
- const attivi=PCM.modelliAttivi(S.CONFIG),imp=PCM.impostazioni(S.CONFIG);
+ const attivi=PCM.modelliAttivi(S.CONFIG),imp=PCM.impostazioni(S.CONFIG),es=PCM.esempiAttivi(S.CONFIG);
  const opz=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${esc(typeof x==='string'?x:x.it)}</option>`).join('');
  const riga=(m,i)=>{const ok=PCM.normalizzaModello(m);
   return `<tr data-pc-i="${i}"${ok?'':' class="pcadm-err"'}>
@@ -4767,6 +4775,12 @@ async function renderCover(){
    <label>Prezzo «da €» (vuoto = non mostrato) <input type="number" id="pcPrezzo" min="1" max="999" step="0.5" value="${imp.prezzo==null?'':imp.prezzo}" placeholder="es. 25"></label>
    <a class="btn" href="prova-cover.html" target="_blank" rel="noopener">↗ Apri la pagina online</a>
   </div></div>
+ <div class="card"><h3>🖼 Foto d'esempio <span class="chip">${es.length} sul sito</span></h3>
+  <p class="hint">Le foto già caricate quando il cliente apre la pagina (la prima si vede subito): così capisce al volo come viene una cover. Meglio verticali (circa il doppio in altezza della larghezza). Massimo 4.</p>
+  <div class="pcadm-es">${es.map((e,i)=>`<figure class="pcadm-esf" data-pc-es="${i}"><img src="${esc(imgPreviewSrc(e.foto))}" alt="" onerror="this.style.opacity=.2">
+   <figcaption><input type="text" data-pc-esn="${i}" value="${esc(e.nome.it)}" maxlength="30" aria-label="Nome dell'esempio">
+   <span class="pcadm-bt"><button type="button" class="btn sm pri" data-pc-esup="${i}">📷 Cambia</button><button type="button" class="btn sm" data-pc-eslib="${i}">🗂</button><button type="button" class="btn sm" data-pc-esmv="${i}" aria-label="Metti per primo"${i?'':' disabled'}>⇤</button><button type="button" class="btn sm" data-pc-esdel="${i}" aria-label="Togli">🗑</button></span></figcaption></figure>`).join('')}
+  ${es.length<4?`<div class="pcadm-esf pcadm-esnuovo"><button type="button" class="btn pri" data-pc-esup="${es.length}">＋ Aggiungi foto</button><button type="button" class="btn" data-pc-eslib="${es.length}">🗂 Dalla libreria</button></div>`:''}</div></div>
  <div class="card"><h3>Telefoni ${propri?'<span class="chip">personalizzati</span>':'<span class="chip">elenco di base</span>'}</h3>
   <div class="pcadm-wrap"><table class="pcadm-tab"><thead><tr><th>Sul sito</th><th>Marca</th><th>Modello</th><th>Larg. mm</th><th>Alt. mm</th><th>Angoli mm</th><th>Fotocamere</th><th>Sagoma</th><th></th></tr></thead>
   <tbody>${lista.map(riga).join('')}</tbody></table></div>
@@ -4782,6 +4796,7 @@ function pcSagoma(c,m){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.heig
 function pcModelli(){const pc=(S.CONFIG.provaCover=S.CONFIG.provaCover||{});
  if(!Array.isArray(pc.modelli)||!pc.modelli.length)pc.modelli=PCM.MODELLI_BASE.map(m=>{const o=Object.assign({},m);delete o.nota;return o});return pc.modelli}
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#coverAdmin'))return;
+ if(t.dataset.pcEsn!=null){const es=pcEsempi(),x=es[+t.dataset.pcEsn];if(x){x.nome={it:t.value.slice(0,30),en:t.value.slice(0,30)};markDirty()}return}
  if(t.id==='pcPrezzo'){const pc=(S.CONFIG.provaCover=S.CONFIG.provaCover||{}),v=parseFloat(String(t.value).replace(',','.'));if(v>0&&v<1000)pc.prezzo=v;else delete pc.prezzo;markDirty();return}
  const f=t.dataset.pcF,tr=t.closest('[data-pc-i]');if(!f||!tr||t.type==='checkbox'||t.tagName==='SELECT')return;
  const m=pcModelli()[+tr.dataset.pcI];if(!m)return;
@@ -4792,7 +4807,15 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  if(t.id==='pcAttiva'){(S.CONFIG.provaCover=S.CONFIG.provaCover||{}).attivo=t.checked;markDirty();renderCover();return}
  const f=t.dataset.pcF,tr=t.closest('[data-pc-i]');if(!f||!tr||!(t.type==='checkbox'||t.tagName==='SELECT'))return;
  const m=pcModelli()[+tr.dataset.pcI];if(!m)return;m[f]=t.type==='checkbox'?t.checked:t.value;markDirty();renderCover()});
+/* foto d'esempio: la prima modifica copia gli esempi di base nella configurazione */
+function pcEsempi(){const pc=(S.CONFIG.provaCover=S.CONFIG.provaCover||{});if(!Array.isArray(pc.esempi))pc.esempi=PCM.esempiAttivi(S.CONFIG).map(e=>({foto:e.foto,nome:Object.assign({},e.nome)}));return pc.esempi}
+function pcMettiEsempio(i,path){const es=pcEsempi();if(es[i])es[i].foto=path;else es.push({foto:path,nome:{it:'Esempio '+(es.length+1),en:'Example '+(es.length+1)}});markDirty();renderCover()}
 document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('#coverAdmin button');if(!t)return;
+ if(t.dataset.pcEsup!=null){const i=+t.dataset.pcEsup;pickImage('img/cover-esempio-'+(i+1)+'-'+Date.now().toString(36),path=>pcMettiEsempio(i,path),'libero');return}
+ if(t.dataset.pcEslib!=null){const i=+t.dataset.pcEslib;pickFromLibrary(sel=>{if(sel&&sel.length)pcMettiEsempio(i,sel[0])});return}
+ if(t.dataset.pcEsmv!=null){const es=pcEsempi(),i=+t.dataset.pcEsmv;if(i>0&&es[i]){es.unshift(es.splice(i,1)[0]);markDirty();renderCover()}return}
+ if(t.dataset.pcEsdel!=null){const es=pcEsempi(),i=+t.dataset.pcEsdel;if(!es[i])return;
+  if(!await chiedi('Togliere questa foto d\'esempio dalla prova cover? Il file resta nella Media Library.',{si:'Togli'}))return;es.splice(i,1);markDirty();renderCover();return}
  if(t.id==='pcNuovo'){const ms=pcModelli();let n=ms.length+1;while(ms.some(m=>m.id==='telefono-'+n))n++;
   ms.push({id:'telefono-'+n,marca:'samsung',nome:'Nuovo telefono '+n,l:75,a:160,r:10,cam:'isola-3',attivo:false});markDirty();renderCover();return}
  if(t.id==='pcBase'){if(!await chiedi('Tornare ai 10 telefoni di base? I modelli che hai aggiunto o cambiato qui vengono tolti.',{si:'Torna alla base'}))return;

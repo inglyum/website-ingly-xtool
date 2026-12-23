@@ -79,6 +79,11 @@ footer{border-top:1px solid var(--border);padding:22px 0 32px;color:var(--muted)
 .qual{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700}
 .qual[data-q=ottima]{color:var(--green)}.qual[data-q=buona]{color:var(--blue)}.qual[data-q=bassa]{color:#ff8a8a;border-color:#d74b6a}
 .qual[hidden]{display:none}
+.esempi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:var(--muted)}
+.esempi[hidden]{display:none}
+.esempi .seg button{border:1px solid var(--border);border-radius:999px;padding:6px 12px;min-height:38px;background:var(--panel2);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.esempi .seg button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px;background:var(--panel)}
+.esempi .seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .price{font-size:1.05rem;font-weight:700}
 .tips{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem}
 @media(max-width:880px){.anteprima{position:static}.stage{min-height:0}.stage canvas{max-height:62vh}}
@@ -110,6 +115,7 @@ footer{border-top:1px solid var(--border);padding:22px 0 32px;color:var(--muted)
    <div class="field drop" id="drop"><label for="photo" data-i18n="file">3. La tua foto</label>
     <input type="file" id="photo" accept="image/*">
     <small data-i18n="fileNote">JPG, PNG, WebP o HEIC · massimo 30 MB · puoi anche trascinarla o incollarla qui.</small>
+    <div class="esempi" id="esempiBox" hidden><span data-i18n="examples">Oppure prova un esempio:</span> <span class="seg" id="esempi"></span></div>
     <div class="row2">
      <button type="button" class="btn sm" id="fit" disabled data-i18n="fit">Riempi la cover</button>
      <button type="button" class="btn sm" id="center" disabled data-i18n="center">Centra</button>

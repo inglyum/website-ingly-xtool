@@ -172,6 +172,16 @@ export function sezioniPrimaDopoInPagina(html, PORT, { mv = {}, testi, esiste, w
   return out;
 }
 
+/** Per il pannello: rimette in `html` le sezioni com'erano in `da` (pagine che non le mostrano). */
+export function copiaSezioniPrimaDopo(da, html) {
+  let out = String(html);
+  for (const id of ['primaDopo', 'primaDopoPers']) {
+    const re = SEZ_RE(id), m = String(da).match(re);
+    if (m && re.test(out)) out = out.replace(re, () => m[0]);
+  }
+  return out;
+}
+
 /* ---------- nel browser: «Laser Reveal» (2026-12-23) ----------
    Richiesta del titolare: «rendilo ultima generazione, con effetti».
    - Nella sezione la linea segue lo SCORRIMENTO: scendendo nella pagina il laser

@@ -2404,11 +2404,17 @@ async function generaPagineStatiche(){
   /* Stesso generatore del build (assets/js/prerender-sito.js): l'Admin e
      `node scripts/prerender.mjs` producono pagine identiche. */
   const {generaSito}=await import('./assets/js/prerender-sito.js');
-  const guscio=await fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{
-    if(!r.ok)throw new Error('index.html non leggibile');return r.text()}).then(conPrimaDopo);
+  const vecchio=await fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{
+    if(!r.ok)throw new Error('index.html non leggibile');return r.text()});
+  const guscio=await conPrimaDopo(vecchio);
   const r=generaSito({cfg:S.CONFIG,prodotti:S.P||[],categorie:S.CATS||[],contenuti:S.C||{},testi:S.D||{},
     materiali:S.MAT||{},tecnologie:S.TEC||{},macchine:S.MAC||{},immaginiMacchine:S.IMGMAC||{},corsi:S.COR||{},collezioni:S.COLL||{collezioni:[]}},guscio);
   if(r.problemi.length)throw new Error(r.problemi.slice(0,3).join('; '));
+  /* «Prima → Dopo» si vede solo in home (scritta a parte) e in Personalizza: nelle
+     altre pagine la copia nascosta resta com'era, così una foto cambiata non
+     riscrive tutte le pagine del sito (il sito la aggiorna comunque all'apertura). */
+  if(guscio!==vecchio){const {copiaSezioniPrimaDopo}=await import('./assets/js/prima-dopo.js');
+   for(const p in r.pagine)if(p!=='personalizza/index.html')r.pagine[p]=copiaSezioniPrimaDopo(vecchio,r.pagine[p])}
   const out={};for(const p in r.pagine)out[p]={text:r.pagine[p]};
   return out;
 }

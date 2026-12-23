@@ -4723,6 +4723,15 @@ function editPort(i){const t=S.C.PORT[i];
    <button class="btn sm" id="pj_bb" style="width:100%;margin-top:4px">${(D.dopo)?'✎ '+esc(D.dopo.split('/').pop()):'📷 Carica «dopo»'}</button></div>
  </div>
  <div class="row c2">
+  <div><label>Tecnica del prima e dopo</label><select id="pj_pdt">${[['laser','Incisione laser'],['uv','Stampa UV'],['laser-uv','Laser + stampa UV']].map(o=>`<option value="${o[0]}"${(D.tecnica||'laser')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+  <div><label>Sezione «Prima → Dopo» del sito</label><select id="pj_pdh"><option value="1">Mostra in home e in Personalizza</option><option value="0"${D.inHome===false?' selected':''}>Solo nel Portfolio</option></select></div>
+ </div>
+ <div class="row c2">
+  <div><label>Didascalia del confronto (IT)</label><input type="text" id="pj_pdi" value="${esc((D.didascalia&&D.didascalia.it)||'')}" placeholder="Scatola in legno: titolo inciso sul coperchio…"></div>
+  <div><label>Caption (EN)</label><input type="text" id="pj_pde" value="${esc((D.didascalia&&D.didascalia.en)||'')}"></div>
+ </div>
+ <div class="hint">${(D.prima&&D.dopo)?(D.inHome===false?'⚪ Ha le due foto ma resta solo nel Portfolio.':'🟢 Con le due foto questo lavoro compare nella sezione «Prima → Dopo» della home e di Personalizza.'):'Carica la foto PRIMA e la foto DOPO: il lavoro comparirà da solo nella sezione «Prima → Dopo» della home.'} Consiglio: foto quadrate, oggetto al centro, inquadrato allo stesso modo nelle due foto.</div>
+ <div class="row c2">
   <div><label>Prodotti collegati (ID, virgola)</label><input type="text" id="pj_prod" value="${esc((D.prodotti||[]).join(', '))}" placeholder="1, 5, 12"></div>
   <div><label>Link social del progetto</label><input type="url" id="pj_soc" value="${esc(D.social||'')}"></div>
  </div>
@@ -4760,6 +4769,10 @@ function editPort(i){const t=S.C.PORT[i];
   if($('pj_hl').value)d.evidenza=true;
   if(D.foto&&D.foto.length)d.foto=D.foto;
   if(D.prima)d.prima=D.prima; if(D.dopo)d.dopo=D.dopo;
+  /* «Prima → Dopo»: tecnica, presenza nella sezione, didascalia */
+  const pdt=$('pj_pdt').value;if(pdt&&(pdt!=='laser'||D.prima||D.dopo))d.tecnica=pdt;
+  if($('pj_pdh').value==='0')d.inHome=false;
+  const pdi=$('pj_pdi').value.trim(),pde=$('pj_pde').value.trim();if(pdi)d.didascalia={it:pdi,en:pde||pdi};
   const pr=arr($('pj_prod').value).map(Number).filter(Boolean);if(pr.length)d.prodotti=pr;
   const so=$('pj_soc').value.trim();if(so)d.social=so;
   const hasProj=Object.keys(d).length>0;

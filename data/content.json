@@ -888,6 +888,37 @@
    },
    "#f4f0ff,#d9ccf5",
    "img/port-24.webp"
+  ],
+  [
+   "🪵",
+   {
+    "it": "Scatola portagioie in legno incisa al laser «Incanto di Luna»",
+    "en": "Laser-engraved wooden jewellery box «Incanto di Luna»"
+   },
+   "#e8d5b0,#c9a876",
+   "img/port-25.webp",
+   "",
+   {
+    "prima": "img/proj-16-prima.webp",
+    "dopo": "img/proj-16-dopo.webp",
+    "foto": [
+     "img/proj-16-2.webp"
+    ],
+    "tecnica": "laser",
+    "settore": "Regali personalizzati",
+    "materiali": [
+     "Legno",
+     "Velluto"
+    ],
+    "didascalia": {
+     "it": "Scatola portagioie in legno: titolo e fregio sul coperchio, decoro sul fronte, una frase incisa nel velluto.",
+     "en": "Wooden jewellery box: title and ornament on the lid, a pattern on the front, a line engraved into the velvet."
+    },
+    "racconto": {
+     "it": "Una scatola in legno con angoli in ottone, liscia, come se ne trovano tante. L'abbiamo trasformata con l'incisione laser: sul coperchio il titolo «Incanto di Luna» con luna, stelle e fiore di loto, sul fronte un fregio di foglie, e dentro al coperchio, nel velluto rosso, la frase «Sotto la stessa Luna, nulla è davvero lontano.»",
+     "en": "A plain wooden box with brass corners, like many others. We transformed it with laser engraving: the title «Incanto di Luna» with moon, stars and a lotus flower on the lid, a leaf pattern on the front, and inside the lid, in the red velvet, the line «Sotto la stessa Luna, nulla è davvero lontano.»"
+    }
+   }
   ]
  ],
  "FONTS": [
@@ -4313,6 +4344,10 @@
    400,
    800
   ],
+  "img/port-25.webp": [
+   400,
+   800
+  ],
   "img/port-3.webp": [
    400,
    800
@@ -4346,6 +4381,18 @@
    800
   ],
   "img/proj-1-2.webp": [
+   400,
+   800
+  ],
+  "img/proj-16-2.webp": [
+   400,
+   800
+  ],
+  "img/proj-16-dopo.webp": [
+   400,
+   800
+  ],
+  "img/proj-16-prima.webp": [
    400,
    800
   ],

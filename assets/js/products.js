@@ -18,6 +18,7 @@ import * as CM from './commerce.js';
 import {canAddUnits,reconcileStock,trackedStock,reservedUnits} from './stock-guards.js';
 import * as CL from './collezioni.js';
 import { statoCatalogo, htmlAvvisoVetrina } from './catalogo-stato.js';
+import { htmlConfronto, initPrimaDopo } from './prima-dopo.js';
 import { applicaAtmosfera } from './atmosfere.js';
 import { applicaMosaico } from './hero-mosaico.js';
 import { applicaRecensioneGoogle } from './social.js';
@@ -1668,9 +1669,8 @@ export function openProject(idx){
     +((D.tag||[]).length?`<div class="proj-tags">${D.tag.map(x=>`<span class="proj-tag">${x}</span>`).join('')}</div>`:'')
     +(facts.length?`<div class="proj-facts">${facts.map(f=>`<div class="proj-fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`:'')
     +(story?`<p class="proj-story">${story}</p>`:'')
-    +(D.prima&&D.dopo?`<div class="proj-ba">
-        <figure><figcaption>Prima</figcaption><img src="${imgV(D.prima)}" alt="Prima"></figure>
-        <figure><figcaption>Dopo</figcaption><img src="${imgV(D.dopo)}" alt="Dopo"></figure></div>`:'')
+    /* prima e dopo: lo stesso confronto trascinabile della sezione «Prima → Dopo» */
+    +(D.prima&&D.dopo?`<div class="proj-ba proj-ba--pd">${htmlConfronto({titolo:t[1],prima:D.prima,dopo:D.dopo,tecnica:D.tecnica||'laser'},{L,mv:(window.INGLY&&window.INGLY.MV)||{},eager:true,sizes:'(max-width: 820px) 92vw, 640px'})}</div>`:'')
     +((D.foto||[]).length?`<div class="proj-gallery">${D.foto.map(f=>
         `<img src="${imgV(f)}" alt="" loading="lazy" data-action="proj-photo" data-arg="${f}">`).join('')}</div>`:'')
     +(D.video?`<div class="proj-video"><video src="${D.video}" controls preload="none" playsinline></video></div>`:'')
@@ -1679,6 +1679,7 @@ export function openProject(idx){
         `<a class="btn" href="/product?id=${pr.id}" data-action="close-proj">${pr.n[L]}</a>`).join('')}</div>`:'')
     +((D.social||t[4])?`<div class="proj-linked"><a class="btn btn-primary" href="${D.social||t[4]}" target="_blank" rel="noopener">Guarda su Instagram ↗</a></div>`:'');
   box.hidden=false; document.body.style.overflow='hidden';
+  initPrimaDopo();
   return true;
 }
 export function closeProject(){

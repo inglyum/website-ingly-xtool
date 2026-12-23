@@ -32,6 +32,14 @@ const J = f => JSON.parse(readFileSync('data/'+f+'.json','utf8'));
   const C0 = J('content'), h = readFileSync('index.html', 'utf8');
   if (C0.MONDI) { const out = sezioneMondiInPagina(h, C0.MONDI, C0.MV || {}); if (out !== h) { writeFileSync('index.html', out); console.log('  index.html: «Materiali, idee e infinite possibilità» dai dati'); } }
 }
+/* «Prima → Dopo»: i lavori del Portfolio con foto prima e dopo, scritti nella home e in
+   Personalizza (nel browser li ridisegna assets/js/prima-dopo.js se il pannello li cambia) */
+{
+  const { sezioniPrimaDopoInPagina } = await import('../assets/js/prima-dopo.js');
+  const C0 = J('content'), cfg0 = J('config'), h = readFileSync('index.html', 'utf8');
+  const out = sezioniPrimaDopoInPagina(h, C0.PORT || [], { mv: C0.MV || {}, testi: C0.PRIMADOPO, esiste: p => existsSync(p), wa: cfg0.whatsapp });
+  if (out !== h) { writeFileSync('index.html', out); console.log('  index.html: «Prima → Dopo» dai lavori del Portfolio'); }
+}
 /* foto responsive nelle pagine statiche: srcset dalle varianti che esistono (regola 2) */
 {
   const { rendiResponsive, larghezzaWebp } = await import('../assets/js/img-responsive.js');

@@ -31,6 +31,7 @@ import * as LINGUA from './lingua-statica.js';
 import * as BIZUI from './business-ui.js';
 import * as GRUPPI from './corsi-gruppo.js';
 import * as HOMESEZ from './home-sezioni.js';
+import * as PD from './prima-dopo.js';
 
 /* ---- config → DOM ---- */
 function initHeroVideo(){
@@ -840,7 +841,7 @@ function renderAll(){
     ['catalogo digitale',()=>DIGUI.renderTutto(L)],['ticker',renderTicker],['tecnologie home',renderTech],
     ['passaggi',renderSteps],['recensioni',renderReviews],['Business',renderBiz],['settori',renderVertStrip],
     ['pagina settore',()=>renderVerticale(currentVerticale())],['Lab',renderLab],['navigazione IA',renderNavIA],
-    ['contatori',renderContatori],['FAQ',renderFaq],['forniture',()=>FORNUI.renderForniture(L)],['stampa 3D',()=>S3DUI.renderStampa3D(L,p=>prod.card(p))],['materiali home',renderMat],['Home: materiali e idee',()=>HOMESEZ.applicaMondi(window.INGLY.MONDI,L)],['Home: foto xTool',()=>HOMESEZ.applicaXtool(CONFIG,L)],['portfolio',renderPort],
+    ['contatori',renderContatori],['FAQ',renderFaq],['forniture',()=>FORNUI.renderForniture(L)],['stampa 3D',()=>S3DUI.renderStampa3D(L,p=>prod.card(p))],['materiali home',renderMat],['Home: materiali e idee',()=>HOMESEZ.applicaMondi(window.INGLY.MONDI,L)],['Home: foto xTool',()=>HOMESEZ.applicaXtool(CONFIG,L)],['Prima → Dopo',()=>PD.applicaPrimaDopo(window.INGLY.PORT,L,{testi:window.INGLY.PRIMADOPO,wa:CONFIG.whatsapp})],['portfolio',renderPort],
     ['social hub',renderSocialHub],['urgenza',renderUrg],['carrello',()=>prod.renderCart()],['animazioni',observeAll]
   ];
   jobs.forEach(([label,task])=>safeRun('render/'+label,task));
@@ -852,6 +853,9 @@ const actions={
      preventivo già nella forma aziendale, senza una seconda pagina da mantenere */
   'go':el=>go(el.dataset.arg, el.dataset.search||null),
   'go-shop':el=>goShop(el.dataset.arg),
+  /* «Prima → Dopo»: cambia esempio; apre la scheda del lavoro con tutte le foto */
+  'pd-esempio':el=>PD.mostraEsempio(el,window.INGLY.PORT,{L,mv:window.INGLY.MV||{},testi:window.INGLY.PRIMADOPO}),
+  'pd-progetto':el=>prod.openProject(+el.dataset.arg),
   'forn-cat':el=>FORNUI.filtra(el.dataset.arg),
   'demo-slide':(el,e)=>{e.preventDefault();LABUI.scorriDemo(el)},
   'open-product':el=>prod.openProduct(+el.dataset.id),

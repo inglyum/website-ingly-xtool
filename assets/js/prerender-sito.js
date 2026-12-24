@@ -56,10 +56,10 @@ export function generaSito(dati, guscio){
   ];
 
   const TITOLI = {
-    shop:'Catalogo', digital:'Prodotti digitali', business:'B2B · Aziende',
-    portfolio:'Portfolio', about:'Chi siamo', faq:'Domande frequenti', quote:'Richiedi un preventivo',
     forniture:'Forniture per il laser', 'stampa-3d':'Stampa 3D su misura',
-    personalizza: PSEO.titoloPagina('personalizza', 'it'),
+    /* catalogo, business, portfolio, chi siamo, FAQ, preventivo, digitale e
+       personalizza: stessi titoli del sito aperto nel browser (pagine-seo.js) */
+    ...PSEO.TITOLI_PAGINE.it,
   };
   /* Strumenti per vedere il risultato prima di ordinare: link veri, nella
      pagina statica, così Google li collega a «personalizza» */

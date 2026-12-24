@@ -8,9 +8,30 @@
    seo.js (il sito aperto nel browser): così le due versioni non divergono.
    La home resta su config.seo (titolo e descrizione modificabili dall'Admin). */
 
+/* Titoli per Google e per la scheda del browser. Prima nel browser comparivano
+   gli slogan delle pagine («Il catalogo.», «La tua identità. La nostra
+   precisione.»): belli in pagina, inutili come titolo di un risultato. */
 export const TITOLI_PAGINE = {
-  it: { personalizza: 'Personalizza il tuo regalo: incisione laser, stampa UV e cover con foto' },
-  en: { personalizza: 'Personalise your gift: laser engraving, UV printing and photo phone cases' },
+  it: {
+    shop: 'Catalogo: regali personalizzati incisi al laser e stampati in UV',
+    digital: 'File digitali per laser e stampa 3D',
+    business: 'Per le aziende: gadget, targhe e insegne con il tuo logo',
+    portfolio: 'Portfolio: lavori di incisione laser, stampa UV e 3D',
+    about: 'Chi siamo: laboratorio laser a Palermo e xTool Squad Pro Hub',
+    faq: 'Domande frequenti su incisione laser, stampa UV e 3D',
+    quote: 'Preventivo gratuito per incisione laser, stampa UV e 3D',
+    personalizza: 'Personalizza il tuo regalo: laser, stampa UV e cover con foto',
+  },
+  en: {
+    shop: 'Catalogue: laser-engraved and UV-printed custom gifts',
+    digital: 'Digital files for laser and 3D printing',
+    business: 'For businesses: gifts, signs and displays with your logo',
+    portfolio: 'Portfolio: laser engraving, UV and 3D printing work',
+    about: 'About us: laser workshop in Palermo and xTool Squad Pro Hub',
+    faq: 'FAQ about laser engraving, UV and 3D printing',
+    quote: 'Free quote for laser engraving, UV and 3D printing',
+    personalizza: 'Personalise your gift: laser, UV printing and photo phone cases',
+  },
 };
 
 export const DESCRIZIONI_PAGINE = {

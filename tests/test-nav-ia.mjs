@@ -142,7 +142,7 @@ for (const r of ['/shop', '/digital', '/business', '/portfolio', '/about', '/faq
 
 console.log('\n=== IL MENU NON PROMETTE PAGINE CHE NON ESISTONO ===');
 const rotte = new Set(['', 'personalizza', 'shop', 'digital', 'business', 'portfolio', 'about', 'faq', 'quote',
-  'materiali', 'tecnologie', 'macchine', 'academy', 'demo', 'product', 'generatori.html', 'forniture', 'stampa-3d',
+  'materiali', 'tecnologie', 'macchine', 'academy', 'demo', 'product', 'generatori.html', 'prova-cover.html', 'forniture', 'stampa-3d',
   /* pagine statiche generate dalla build */ 'xtool', 'assistenza-xtool-palermo']);
 const idsMat = new Set(D.MATERIALI.materiali.map(m => m.id));
 const idsTec = new Set(D.TECNOLOGIE.tecnologie.map(t => t.id));
@@ -162,6 +162,19 @@ for (const h of IA.destinazioni(D)) {
   }
 }
 check('nessun link del menu porta a una pagina inesistente', rotti.length === 0, rotti.join(' '));
+/* ogni pagina statica promessa dal menu esiste davvero sul disco */
+check('le pagine strumento del menu esistono', ['generatori.html', 'prova-cover.html'].every(f => existsSync(f)));
+
+console.log('\n=== LA COVER NEL MENU SHOP ===');
+const panShop = IA.pannello('shop', D, { L: 'it', base: '' });
+check('riquadro in evidenza: la cover con la tua foto', /prova-cover\.html$/.test(panShop.evidenza.cta.href) && /cover/i.test(panShop.evidenza.titolo));
+check('colonna «Oppure»: prima voce la cover (compare anche nel menu del telefono)', /prova-cover\.html$/.test(panShop.colonne[2].voci[0].href));
+check('il preventivo su misura resta raggiungibile dal menu Shop', panShop.colonne[2].voci.some(v => /quote$/.test(v.href)));
+const htmlShop = IA.pannelloHtml({ id: 'shop', n: { it: 'Shop' } }, D, { L: 'it' });
+check('il riquadro mostra la foto delle cover', htmlShop.includes('img/cover-vetrina-menu.webp') && existsSync('img/cover-vetrina-menu.webp'));
+const htmlScelta = IA.pannelloHtml({ id: 'shop', n: { it: 'Shop' } }, Object.assign({}, D, { CONFIG: Object.assign({}, D.CONFIG, { menuImmagini: { shop: 'img/port-22.webp' } }) }), { L: 'it' });
+check('se il titolare sceglie un\'immagine per il menu Shop, vince la sua', htmlScelta.includes('img/port-22.webp') && !htmlScelta.includes('cover-vetrina-menu'));
+check('in inglese', /phone case/i.test(IA.pannello('shop', D, { L: 'en', base: '' }).evidenza.cta.n));
 
 console.log('\n=== MARKUP ===');
 const barra = IA.barraHtml(D, { base: '' });

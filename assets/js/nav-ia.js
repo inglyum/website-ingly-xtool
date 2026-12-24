@@ -177,16 +177,20 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
           })),
           { n: t('Tutto il catalogo', 'Full catalogue'), href: via(base, 'shop') }),
         col(t('Oppure', 'Or'), [
+          { n: t('Cover con la tua foto · novità', 'Phone cases with your photo · new'), href: via(base, 'prova-cover.html') },
           { n: t('Personalizzati su misura', 'Made to measure'), href: via(base, 'quote') },
           { n: t('File digitali', 'Digital files'), href: via(base, 'digital') },
           { n: t('Generator Studio INGLY', 'INGLY Generator Studio'), href: via(base, 'generatori.html') }
         ])
       ],
+      /* In evidenza la novità: la cover con la tua foto, da provare subito
+         (prova-cover.html). Il preventivo su misura resta nella colonna «Oppure». */
       evidenza: {
-        occhiello: t('Non trovi quello che cerchi?', 'Not finding it?'),
-        titolo: t('Si parte dal tuo disegno.', 'We start from your drawing.'),
-        testo: t('Un pezzo solo è un ordine valido.', 'A single piece is a valid order.'),
-        cta: { n: t('Richiedi un preventivo', 'Request a quote'), href: via(base, 'quote') }
+        occhiello: t('Novità · stampa UV', 'New · UV printing'),
+        titolo: t('La tua foto, sulla tua cover.', 'Your photo, on your case.'),
+        testo: t('Scegli iPhone o Samsung, carica la foto e guardala subito. Provarla è gratis.', 'Pick iPhone or Samsung, upload the photo and see it right away. Trying it is free.'),
+        cta: { n: t('Prova la tua cover', 'Try your phone case'), href: via(base, 'prova-cover.html') },
+        img: 'img/cover-vetrina-menu.webp'
       }
     };
   }
@@ -415,7 +419,10 @@ export function pannelloHtml(f, D, { L = 'it', base = '' } = {}) {
       ${c.tutto ? `<a class="ia-tutto" href="${esc(c.tutto.href)}">${esc(c.tutto.n)} <i class="arr">→</i></a>` : ''}
     </div>`).join('');
 
-  const evImg = immagineMenu(f.id, D);
+  /* un riquadro può portare la sua immagine (la cover nello Shop), salvo che il
+     titolare abbia scelto un'immagine per quel menu nel pannello */
+  const scelta = D && D.CONFIG && D.CONFIG.menuImmagini && D.CONFIG.menuImmagini[f.id];
+  const evImg = (!scelta && p.evidenza && percorsoValido(p.evidenza.img)) ? p.evidenza.img : immagineMenu(f.id, D);
   const ev = p.evidenza ? `
     <aside class="ia-evidenza${evImg ? ' ia-evidenza--img' : ''}">
       ${evImg ? `<img class="ia-ev-img" src="${esc(via(base, piccola(evImg, D)))}" alt="" width="400" height="300" loading="lazy" decoding="async">` : ''}

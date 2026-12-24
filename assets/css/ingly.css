@@ -8245,6 +8245,121 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
   .pd__confronto:not([data-pd-toccato]) .pd__maniglia::after{animation:none;opacity:0}
 }
 
+/* ==== cover-vetrina.css ==== */
+/* VETRINA «CREA LA TUA COVER» (2026-12-24) — assets/js/cover-vetrina.js
+   Subito dopo l'apertura della home e in Personalizza: porta allo strumento
+   prova-cover.html. Regola 1: nessuna animazione sull'<img>, fluttua il
+   contenitore. Regola 12: nessuna classe .reveal, la sezione è sempre visibile. */
+:root[data-mode] .cover-vetrina{
+  position:relative;overflow:hidden;
+  padding:clamp(48px,6vw,96px) 0;
+  border-bottom:1px solid var(--rs-line);
+  background:
+    radial-gradient(60% 70% at 78% 45%,rgba(88,185,255,.22),transparent 70%),
+    radial-gradient(50% 60% at 10% 100%,var(--rs-gold-soft),transparent 70%),
+    var(--rs-bg);
+}
+.cover-vetrina .wrap.cv{
+  max-width:1240px!important;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;gap:clamp(24px,4.5vw,72px);
+}
+.cv__occhiello{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-weight:700;font-size:var(--fs-xs);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--rs-gold);
+}
+.cv__nuovo{
+  padding:4px 10px;border-radius:999px;color:#0b1221;letter-spacing:.08em;
+  background:linear-gradient(90deg,#45e0a8,#58b9ff);
+}
+:root[data-mode] .cover-vetrina h2{
+  font-size:clamp(2.2rem,4.8vw,3.9rem)!important;line-height:1.02!important;
+  letter-spacing:-.025em!important;color:var(--rs-ink)!important;margin:14px 0 16px!important;
+}
+:root[data-mode] .cover-vetrina h2 em{
+  display:block;font-style:normal;
+  background:linear-gradient(90deg,#45e0a8,#58b9ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+.cv__lead{font-size:var(--fs-lg);line-height:var(--lh-base);color:var(--rs-muted);max-width:52ch;margin:0 0 20px}
+.cv__passi{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.cv__passi li{
+  display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;
+  border:1px solid var(--rs-line);border-radius:999px;background:var(--rs-bg-2);
+  color:var(--rs-ink);font-weight:600;font-size:var(--fs-sm);
+}
+.cv__passi b{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--rs-gold);color:var(--rs-bg);font-size:13px;
+}
+.cv__azioni{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 0 14px}
+.cover-vetrina .cv__cta{font-size:1.05rem;padding-inline:26px}
+.cv__prezzo{
+  font-weight:700;font-size:1.05rem;color:var(--rs-ink);
+  padding:8px 14px;border-radius:999px;border:1px dashed var(--rs-gold);
+}
+.cv__prezzo[hidden]{display:none}
+.cv__fiducia{margin:0;color:var(--rs-muted);font-size:var(--fs-sm)}
+
+.cv__figura{position:relative;display:block;aspect-ratio:5/4;cursor:pointer}
+.cv__alone{
+  position:absolute;inset:12% 10%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(88,185,255,.35),transparent);
+  filter:blur(18px);
+}
+.cv__fluttua{position:relative;display:block;width:100%;height:100%;animation:cvFluttua 6s ease-in-out infinite}
+.cv__img{display:block;width:100%;height:100%;object-fit:contain}
+.cv__figura:hover .cv__fluttua,.cv__figura:focus-visible .cv__fluttua{animation-play-state:paused;transform:translateY(-6px) scale(1.015);transition:transform var(--dur,.3s) ease}
+.cv__bollo{
+  position:absolute;right:6%;bottom:8%;
+  padding:10px 16px;border-radius:999px;font-weight:700;font-size:var(--fs-sm);
+  color:#0b1221;background:linear-gradient(90deg,#45e0a8,#58b9ff);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);animation:cvPulsa 2.4s ease-in-out infinite;
+}
+@keyframes cvFluttua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes cvPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.cv__fluttua,.cv__bollo{animation:none}}
+
+/* In home le sezioni sono messe in fila con `order` (restyle-2026.css, che
+   le porta tutte a 20 e dà uno sfondo pieno): la vetrina va subito dopo
+   l'apertura e tiene il suo sfondo. Specificità più alta del restyle, che
+   nel bundle viene dopo. */
+:root[data-mode][data-mode] #page-home > section.cover-vetrina{
+  order:1;
+  background:
+    radial-gradient(60% 70% at 78% 45%,rgba(88,185,255,.22),transparent 70%),
+    radial-gradient(50% 60% at 10% 100%,var(--rs-gold-soft),transparent 70%),
+    var(--rs-bg)!important;
+  border-bottom:1px solid var(--rs-line)!important;
+}
+
+/* Personalizza: stessa vetrina, un po' più raccolta */
+#page-personalizza .cover-vetrina{padding:clamp(36px,5vw,72px) 0}
+
+/* Shop: la tessera della cover occupa tutta la riga sotto le altre due */
+.ingly-commerce-spot--cover{grid-column:1 / -1;text-decoration:none;color:inherit}
+.ingly-commerce-spot--cover .ingly-commerce-spot__number{color:#45e0a8}
+/* su schermo largo è una fascia bassa (foto a sinistra, testo a destra), non
+   un riquadro alto mezza pagina; sotto i 1020px segue le regole delle altre
+   tessere (ingly-responsive-theme.css usa lo stesso punto di rottura) */
+@media (min-width:1021px){
+  .ingly-commerce-spot--cover{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+  .ingly-commerce-spot--cover .ingly-commerce-spot__image,
+  .ingly-commerce-spot--cover .ingly-commerce-spot__image img{height:270px;min-height:270px}
+}
+
+@media (max-width:980px){
+  .cover-vetrina .wrap.cv{grid-template-columns:minmax(0,1fr)}
+  .cv__figura{max-width:560px;margin:0 auto;width:100%;order:-1}
+}
+@media (max-width:480px){
+  .cv__passi{flex-direction:column;align-items:flex-start}
+  .cv__azioni{flex-direction:column;align-items:stretch}
+  .cover-vetrina .cv__cta{justify-content:center}
+  .cv__prezzo{text-align:center}
+}
+
 /* ==== brand-system-2026.css ==== */
 /* INGLY DESIGN / ONE SOURCE OF VISUAL TRUTH — October 2026
    Last loaded storefront stylesheet. Preserves catalog, checkout and forms.

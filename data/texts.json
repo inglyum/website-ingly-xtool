@@ -274,7 +274,20 @@
     "occAdesso": "Adesso",
     "mxPresto": "Accessori in arrivo · chiedici",
     "mxPrestoWa": "Ciao INGLY! Cerco accessori per la mia xTool",
-    "ftCover": "Cover personalizzate"
+    "ftCover": "Cover personalizzate",
+    "cvNuovo": "Novità",
+    "cvOcchiello": "Stampa UV · iPhone e Samsung",
+    "cvTitolo": "La tua foto.<em>Sulla tua cover.</em>",
+    "cvLead": "Scegli il tuo telefono, carica una foto e guarda subito come viene la cover. Provarla è gratis e non serve registrarsi: se ti piace, la stampiamo noi e te la spediamo.",
+    "cvPasso1": "Scegli il telefono",
+    "cvPasso2": "Carica la tua foto",
+    "cvPasso3": "Approvi la bozza, la stampiamo",
+    "cvCta": "Prova la tua cover",
+    "cvFiducia": "Anteprima gratuita · Bozza da approvare · Spedizione in tutta Italia",
+    "cvBollo": "Provala ora",
+    "cvSpotNum": "03 / NOVITÀ",
+    "cvSpotTitolo": "Cover con la tua foto",
+    "cvSpotDesc": "Scegli iPhone o Samsung, carica la foto e guarda subito come viene stampata in UV."
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -551,7 +564,20 @@
     "occAdesso": "Now",
     "mxPresto": "Accessories coming · ask us",
     "mxPrestoWa": "Hi INGLY! I am looking for accessories for my xTool",
-    "ftCover": "Custom phone cases"
+    "ftCover": "Custom phone cases",
+    "cvNuovo": "New",
+    "cvOcchiello": "UV printing · iPhone and Samsung",
+    "cvTitolo": "Your photo.<em>On your case.</em>",
+    "cvLead": "Pick your phone, upload a photo and see your case right away. Trying it is free and needs no sign-up: if you like it, we print it and ship it to you.",
+    "cvPasso1": "Pick your phone",
+    "cvPasso2": "Upload your photo",
+    "cvPasso3": "Approve the proof, we print it",
+    "cvCta": "Try your phone case",
+    "cvFiducia": "Free preview · Proof to approve · Shipping across Italy",
+    "cvBollo": "Try it now",
+    "cvSpotNum": "03 / NEW",
+    "cvSpotTitolo": "Cases with your photo",
+    "cvSpotDesc": "Pick iPhone or Samsung, upload the photo and see right away how it prints in UV."
   },
   "wOpen": {
     "it": "Apri Wishlist",

@@ -32,6 +32,7 @@ import * as BIZUI from './business-ui.js';
 import * as GRUPPI from './corsi-gruppo.js';
 import * as HOMESEZ from './home-sezioni.js';
 import * as PD from './prima-dopo.js';
+import * as CV from './cover-vetrina.js';
 
 /* ---- config → DOM ---- */
 function initHeroVideo(){
@@ -842,7 +843,7 @@ function renderAll(){
     ['passaggi',renderSteps],['recensioni',renderReviews],['Business',renderBiz],['settori',renderVertStrip],
     ['pagina settore',()=>renderVerticale(currentVerticale())],['Lab',renderLab],['navigazione IA',renderNavIA],
     ['contatori',renderContatori],['FAQ',renderFaq],['forniture',()=>FORNUI.renderForniture(L)],['stampa 3D',()=>S3DUI.renderStampa3D(L,p=>prod.card(p))],['materiali home',renderMat],['Home: materiali e idee',()=>HOMESEZ.applicaMondi(window.INGLY.MONDI,L)],['Home: foto xTool',()=>HOMESEZ.applicaXtool(CONFIG,L)],['Prima → Dopo',()=>PD.applicaPrimaDopo(window.INGLY.PORT,L,{testi:window.INGLY.PRIMADOPO,wa:CONFIG.whatsapp})],['portfolio',renderPort],
-    ['social hub',renderSocialHub],['urgenza',renderUrg],['carrello',()=>prod.renderCart()],['animazioni',observeAll]
+    ['Vetrina cover',()=>CV.applicaVetrina(CONFIG,L)],['social hub',renderSocialHub],['urgenza',renderUrg],['carrello',()=>prod.renderCart()],['animazioni',observeAll]
   ];
   jobs.forEach(([label,task])=>safeRun('render/'+label,task));
 }

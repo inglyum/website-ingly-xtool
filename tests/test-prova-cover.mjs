@@ -114,5 +114,31 @@ t('prezzo «da 35 €» nella configurazione', JSON.parse(readFileSync('data/con
 t('prezzo mai da solo: nota «indicativo» e tasto «Contattaci per il prezzo»', /id="prezzoBox" hidden/.test(page) && /data-i18n="priceNote"/.test(page) && /id="contatta"/.test(page) && /Contattaci per il prezzo/.test(ui) && /waPrezzo/.test(ui));
 t('file esistenti', existsSync('assets/js/prova-cover-motore.js') && existsSync('assets/js/prova-cover.js'));
 
+/* ---------- vetrina «Crea la tua cover» (home, Personalizza, Shop) ---------- */
+const CV = await import('../assets/js/cover-vetrina.js');
+t('vetrina: prezzo dal pannello', CV.testoPrezzo({ provaCover: { prezzo: 35 } }, 'it') === 'Da 35 €' && CV.testoPrezzo({ provaCover: { prezzo: 35 } }, 'en') === 'From €35');
+t('vetrina: niente prezzo nel pannello = niente prezzo', CV.testoPrezzo({}, 'it') === '' && CV.testoPrezzo({ provaCover: { prezzo: 0 } }) === '' && CV.testoPrezzo({ provaCover: { prezzo: 'x' } }) === '');
+t('vetrina: decimali scritti all\'italiana', CV.testoPrezzo({ provaCover: { prezzo: 34.9 } }, 'it') === 'Da 34,90 €');
+const idx = readFileSync('index.html', 'utf8');
+const vetrine = [...idx.matchAll(/<section class="cover-vetrina"[\s\S]*?<\/section>/g)].map(m => m[0]);
+t('vetrina in home e in Personalizza', vetrine.length === 2);
+const posHome = idx.indexOf('id="coverVetrina"'), posHero = idx.indexOf('id="rs3d"'), posMondi = idx.indexOf('id="maisonWorlds"');
+t('in home subito dopo l\'apertura (prima di «Materiali, idee…»)', posHero > 0 && posHome > posHero && posHome < posMondi);
+t('in Personalizza dentro la sua pagina', idx.indexOf('id="coverVetrinaPers"') > idx.indexOf('id="page-personalizza"') && idx.indexOf('id="coverVetrinaPers"') < idx.indexOf('id="page-digital"'));
+t('vetrina: porta allo strumento', vetrine.every(v => (v.match(/href="prova-cover\.html"/g) || []).length >= 2));
+t('vetrina: nessuna classe .reveal (regola 12)', vetrine.every(v => !/class="[^"]*\breveal\b/.test(v)));
+t('vetrina: immagini e variante dichiarata esistono (regola 2)', ['img/cover-vetrina.webp', 'img/cover-vetrina-640.webp', 'img/cover-vetrina-menu.webp'].every(existsSync));
+const cssV = readFileSync('assets/css/cover-vetrina.css', 'utf8');
+t('vetrina: nessuna animazione sull\'immagine (regola 1)', !/\.cv__img[^{]*\{[^}]*animation/.test(cssV) && /\.cv__fluttua\{[^}]*animation/.test(cssV) && /prefers-reduced-motion/.test(cssV));
+t('vetrina: in home subito dopo l\'apertura anche con il riordino del restyle (order:1)', /#page-home > section\.cover-vetrina\{\s*order:1/.test(cssV) && /#page-home \.hero\.signature-hero\{order:1\}/.test(readFileSync('assets/css/restyle-2026.css', 'utf8')));
+t('vetrina: foglio nel bundle', readFileSync('scripts/css-bundle.mjs', 'utf8').includes("'cover-vetrina.css'"));
+const TX = JSON.parse(readFileSync('data/texts.json', 'utf8'));
+const chiaviV = [...new Set([...idx.matchAll(/data-i18n="(cv[A-Za-z0-9]+)"/g)].map(m => m[1]))];
+t('vetrina: ogni testo in italiano e inglese', chiaviV.length >= 12 && chiaviV.every(k => TX.it[k] && TX.en[k]));
+const TZ = await import('../assets/js/admin/testi-zone.js');
+t('vetrina: testi modificabili dal pannello nella loro zona', chiaviV.every(k => TZ.zonaDi(k) === 'cover'));
+t('vetrina: Shop con la tessera della cover', /class="ingly-commerce-spot ingly-commerce-spot--cover" href="prova-cover\.html"/.test(idx));
+t('vetrina: il prezzo si aggiorna dal sito (main.js)', /CV\.applicaVetrina\(CONFIG,L\)/.test(readFileSync('assets/js/main.js', 'utf8')));
+
 console.log(`prova-cover: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

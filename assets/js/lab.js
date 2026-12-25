@@ -130,7 +130,7 @@ export function guidaDi(x) {
 export function htmlGuida(x, L = 'it', href = '') {
   const g = guidaDi(x); if (!g) return '';
   const txt = lingua(g.testo, L);
-  return '<aside class="lab-guida"><span class="lab-guida__occhiello">' + esc(L === 'it' ? 'Guida gratuita · PDF e file da scaricare' : 'Free guide · PDF and files to download') + '</span>' +
+  return '<aside class="lab-guida"><span class="lab-guida__occhiello">' + esc(L === 'it' ? 'Guida gratuita · da sfogliare + file di prova' : 'Free guide · read online + test files') + '</span>' +
     '<b>' + esc(lingua(g.titolo, L)) + '</b>' + (txt ? '<p>' + esc(txt) + '</p>' : '') +
     '<a href="' + esc(href || g.href) + '">' + esc(L === 'it' ? 'Leggi la guida e scarica i file' : 'Read the guide and download the files') + ' →</a></aside>';
 }

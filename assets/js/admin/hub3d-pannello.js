@@ -152,7 +152,7 @@ function vistaSito(c){
   const T = nelSito(), on = T.filter(p => p._v.online).length, nT = T.filter(terzi).length;
   const cats = [...new Set(T.map(p => p.cat))].map(id => s.CATS.find(x => x.id === id) || { id, n: { it: id } });
   c.innerHTML = `<div class="card"><h3>🛒 Prodotti 3D nel sito</h3>
-    <p class="hint"><b>${T.length}</b> prodotti stampati in 3D nel catalogo del sito: <b>${on}</b> online, ${T.length - on} non visibili. ${T.length - nT} progetti INGLY, ${nT} design MakerWorld venduti come pezzo stampato (licenza commerciale, con il credito all'autore; i file restano dell'autore). Sono gli stessi della pagina pubblica <a href="${esc(liveSito() + 'stampa-3d/')}" target="_blank" rel="noopener">Stampa 3D ↗</a>.</p>
+    <p class="hint"><b>${T.length}</b> prodotti stampati in 3D nel catalogo del sito: <b>${on}</b> online, ${T.length - on} non visibili. ${T.length - nT} progetti INGLY, ${nT} design MakerWorld (bloccati e nascosti finché non scrivi l'autorizzazione dell'autore nella scheda). <b>🗑 Elimina</b> toglie un prodotto (dal sito con «Pubblica»); <b>＋ Nuovo prodotto 3D</b> ne crea uno in qualsiasi categoria. Sono gli stessi della pagina pubblica <a href="${esc(liveSito() + 'stampa-3d/')}" target="_blank" rel="noopener">Stampa 3D ↗</a>.</p>
     <div class="h3-filtri"><input type="search" id="h3wq" placeholder="Cerca nome, #, autore" value="${esc(FSITO.q)}" aria-label="Cerca nei prodotti del sito">
     <select id="h3wg" aria-label="Provenienza"><option value="">Tutte le provenienze</option><option value="ingly"${FSITO.gruppo === 'ingly' ? ' selected' : ''}>Progetti INGLY</option><option value="terzi"${FSITO.gruppo === 'terzi' ? ' selected' : ''}>Design MakerWorld</option></select>
     <select id="h3wc" aria-label="Categoria del sito"><option value="">Tutte le categorie</option>${cats.map(x => `<option value="${esc(x.id)}"${FSITO.cat === x.id ? ' selected' : ''}>${esc((x.n && x.n.it) || x.id)}</option>`).join('')}</select>
@@ -170,8 +170,9 @@ function vistaSito(c){
         <div><span class="h3-lic h3-${p._v.online ? 'ok' : 'dub'}">${p._v.online ? '● Online' : '○ ' + esc(p._v.motivo || 'Non visibile')}</span>${p.imgIndicativa ? ' <span class="h3-chip">Foto indicativa (render)</span>' : ''}</div>
         <p class="h3-num">${prezzoSito(p)}</p>
         <small class="hint">${b ? 'Design: ' + esc(b.autore || '—') + ' (MakerWorld) · solo pezzo stampato' : 'Progetto originale INGLY'}</small>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn sm pri" data-h3w="${p.id}">✎ Modifica</button>${p._v.online ? `<a class="btn sm" href="${esc(liveSito() + 'product/' + p.id + '/')}" target="_blank" rel="noopener">↗ Sul sito</a>` : ''}</div></article>`; }).join('') || (T.length ? '<p class="hint">Nessun prodotto con questi filtri.</p>' : `<div class="h3-vuoto"><b>Nessun prodotto 3D nel sito, per ora.</b><p class="hint">Inseriscili uno a uno con <b>＋ Nuovo prodotto 3D</b>: nasce <b>nascosto</b> nella categoria che scegli, carichi foto, prezzo e descrizione, lo rendi visibile e va online solo con <b>Pubblica</b>. Le categorie «Stampa 3D su misura» e «Accessori per xTool» restano pronte.</p></div>`);
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn sm pri" data-h3w="${p.id}">✎ Modifica</button><button type="button" class="btn sm err" data-h3del="${p.id}" aria-label="Elimina ${esc(p.n && p.n.it)}">🗑 Elimina</button>${p._v.online ? `<a class="btn sm" href="${esc(liveSito() + 'product/' + p.id + '/')}" target="_blank" rel="noopener">↗ Sul sito</a>` : ''}</div></article>`; }).join('') || (T.length ? '<p class="hint">Nessun prodotto con questi filtri.</p>' : `<div class="h3-vuoto"><b>Nessun prodotto 3D nel sito, per ora.</b><p class="hint">Inseriscili uno a uno con <b>＋ Nuovo prodotto 3D</b>: nasce <b>nascosto</b> nella categoria che scegli, carichi foto, prezzo e descrizione, lo rendi visibile e va online solo con <b>Pubblica</b>. Le categorie «Stampa 3D su misura» e «Accessori per xTool» restano pronte.</p></div>`);
     $('h3wlista').querySelectorAll('[data-h3w]').forEach(x => x.onclick = () => { if (typeof g.editProd === 'function') g.editProd(+x.dataset.h3w); else avviso('Editor prodotto non disponibile'); });
+    $('h3wlista').querySelectorAll('[data-h3del]').forEach(x => x.onclick = e => { e.stopPropagation(); eliminaDalSito(s, +x.dataset.h3del); });
   };
   $('h3wnuovo').onclick = () => nuovoProdotto3D(s);
   const leg = (id, k, v = el => el.value) => { $(id).oninput = $(id).onchange = () => { FSITO[k] = v($(id)); disegna(); }; };
@@ -179,27 +180,87 @@ function vistaSito(c){
   disegna();
 }
 
-/* Nuovo prodotto 3D nel catalogo del sito: nasce NASCOSTO, materiale PLA,
-   nella categoria scelta; si completa nell'editor prodotto del pannello. */
+/* Elimina un prodotto dal catalogo del sito (bozza: sparisce dal sito solo con «Pubblica»).
+   Toglie anche i riferimenti: prodotti in evidenza, correlati, «sostituito da». */
+export function eliminaProdotto(D, id){
+  const P = (D && D.P) || [], i = P.findIndex(p => p && +p.id === +id);
+  if (i < 0) return false;
+  P.splice(i, 1);
+  const C = D.CONFIG || {};
+  if (Array.isArray(C.heroFeatured)) C.heroFeatured = C.heroFeatured.filter(x => +x !== +id);
+  P.forEach(p => { if (Array.isArray(p.rel)) { p.rel = p.rel.filter(x => +x !== +id); if (!p.rel.length) delete p.rel; } if (+p.sostituitoDa === +id) delete p.sostituitoDa; });
+  return true;
+}
+function eliminaDalSito(s, id){
+  const p = s.P.find(x => +x.id === +id); if (!p) return;
+  if (!confirm('Eliminare «' + ((p.n && p.n.it) || '#' + id) + '» (#' + id + ')?\nSparisce dal sito quando premi «Pubblica». Le foto restano nella Media Library.')) return;
+  eliminaProdotto(s, id);
+  try { g.markDirty(); } catch (_) {}
+  try { if (typeof g.renderProd === 'function') g.renderProd(); } catch (_) {}
+  avviso('Prodotto #' + id + ' eliminato (in bozza: premi «Pubblica»)');
+  render();
+}
+/* la scheda prodotto del pannello è stata chiusa / un prodotto eliminato: ridisegna «Nel sito» */
+let _ridisegno = 0;
+function aggiornaVista(){ if (!box || !box.isConnected || VISTA !== 'nelsito') return; clearTimeout(_ridisegno); _ridisegno = setTimeout(() => { if (!$('ovl') || !$('ovl').classList.contains('on')) render(); }, 60); }
+try { g.addEventListener('ingly:catalogo', aggiornaVista); g.addEventListener('ingly:modal-chiuso', aggiornaVista); } catch (_) {}
+
+/* Materiali veri dei prodotti (content.json → MAT_ART): gli stessi dello Shop. */
+function materialiSito(s){ const M = s.C && s.C.MAT_ART; const k = M ? Object.keys(M).filter(x => x !== 'File') : []; return k.length ? k : ['PLA', 'PETG']; }
+function nomeMat(s, k){ const N = s.C && s.C.MATN; return (N && N[k] && N[k].it) || k; }
+
+/* Nuovo prodotto nel catalogo del sito: nasce NASCOSTO nella categoria e
+   sottocategoria scelte (qualsiasi, con «＋ Nuova sottocategoria»), con
+   materiale, macchine xTool e tag; si completa nell'editor prodotto. */
 function nuovoProdotto3D(s){
-  const cats = ['stampa-3d', 'accessori-xtool'].map(id => s.CATS.find(c => c.id === id)).filter(Boolean);
-  if (!cats.length) { avviso('Categorie 3D non trovate'); return; }
-  g.modal(`<h3>＋ Nuovo prodotto 3D</h3><p class="hint">Nasce <b>nascosto</b>: lo completi (foto, prezzo, descrizione) e lo rendi visibile quando è pronto. Va online solo con «Pubblica».</p>
+  const pref = ['accessori-xtool', 'stampa-3d'];
+  const cats = [...pref.map(id => s.CATS.find(c => c.id === id)).filter(Boolean), ...s.CATS.filter(c => !pref.includes(c.id) && !c.go)];
+  if (!cats.length) { avviso('Nessuna categoria trovata'); return; }
+  const MX = g.MX_MOD, TAG = g.TAGP, mats = materialiSito(s);
+  let tags = [];
+  g.modal(`<h3>＋ Nuovo prodotto</h3><p class="hint">Nasce <b>nascosto</b>: lo completi (foto, prezzo, descrizione) e lo rendi visibile quando è pronto. Va online solo con «Pubblica».</p>
     <div class="h3-campi"><label class="h3-f h3-larga"><span>Nome (italiano) *</span><input id="h3nn" maxlength="140" placeholder="Es. Dima per 12 portachiavi – xTool F1"></label>
     <label class="h3-f"><span>Categoria</span><select id="h3nc">${cats.map(c => `<option value="${esc(c.id)}">${esc(c.n.it)}</option>`).join('')}</select></label>
-    <label class="h3-f"><span>Sottocategoria</span><select id="h3ns"></select></label>
-    <label class="h3-f"><span>Materiale</span><select id="h3nm">${['PLA', 'PETG', 'PLA/PETG'].map(m => `<option>${m}</option>`).join('')}</select></label></div>
+    <label class="h3-f"><span>Sottocategoria</span><select id="h3ns"></select><button type="button" class="btn sm" id="h3nsnuova" style="margin-top:6px">＋ Nuova sottocategoria</button></label>
+    <label class="h3-f"><span>Materiale</span><select id="h3nm">${mats.map(m => `<option value="${esc(m)}"${m === 'PETG' ? ' selected' : ''}>${esc(nomeMat(s, m))}</option>`).join('')}</select></label>
+    <div class="h3-f h3-larga" id="h3nmxBox"></div>
+    <div class="h3-f h3-larga"><span>🏷 Compare anche in… <small class="hint">(tag: altre categorie o sottocategorie dello Shop)</small></span><div id="h3ntag"></div></div></div>
     <p class="hint" id="h3nerr" style="color:var(--err)"></p>
     <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn pri" id="h3nok">Crea e apri la scheda</button><button type="button" class="btn" id="h3nno">Annulla</button></div>`);
-  const subs = () => { const c = cats.find(x => x.id === $('h3nc').value) || cats[0]; $('h3ns').innerHTML = (c.sub || []).map((x, i) => `<option value="${i + 1}">${i + 1} · ${esc(x.it)}</option>`).join(''); };
-  $('h3nc').onchange = subs; subs();
+  const catSel = () => cats.find(x => x.id === $('h3nc').value) || cats[0];
+  const subs = (scelta) => { const c = catSel(); $('h3ns').innerHTML = (c.sub || []).map((x, i) => `<option value="${i + 1}"${scelta === i + 1 ? ' selected' : ''}>${i + 1} · ${esc(x.it)}</option>`).join(''); };
+  const mxLetti = () => [...document.querySelectorAll('#h3nmxBox [data-h3nmx]:checked')].map(x => x.dataset.h3nmx);
+  const macchine = () => { const c = catSel(), box = $('h3nmxBox');
+    if (!Array.isArray(c.macchine) || !c.macchine.length) { box.innerHTML = ''; return; }
+    box.innerHTML = `<span>🧩 Per quale macchina xTool? <small class="hint">(la sottocategoria si sceglie da sola)</small></span><div class="h3-compat">${c.macchine.map(m => `<label><input type="checkbox" data-h3nmx="${esc(m.id)}"> ${esc(m.id === 'universale' ? '🌐 Universale' : 'xTool ' + (m.n || m.id))}</label>`).join('')}</div>`;
+    box.querySelectorAll('[data-h3nmx]').forEach(x => x.onchange = () => { if (MX && MX.subPerMacchine) { subs(MX.subPerMacchine(mxLetti(), catSel(), +$('h3ns').value)); disegnaTag(); } }); };
+  const disegnaTag = () => { const c = catSel(), sub = +$('h3ns').value || 1;
+    const ok = TAG ? TAG.tagValidi({ cat: c.id, sub, tags }, s.CATS) : tags; tags = ok;
+    const opz = TAG ? TAG.opzioniTag(s.CATS) : [];
+    const nome = t => (opz.find(o => o.tag === t) || {}).nome || t;
+    $('h3ntag').innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">${tags.map(t => `<span class="h3-chip">${esc(nome(t))} <button type="button" class="btn sm" data-h3ntd="${esc(t)}" aria-label="Togli ${esc(nome(t))}">✕</button></span>`).join('') || '<small class="hint">Nessun tag: compare solo nella sua categoria.</small>'}</div>
+      <select id="h3ntadd"><option value="">＋ Aggiungi a un'altra categoria o sottocategoria…</option>${opz.filter(o => !tags.includes(o.tag) && o.tag !== c.id + '/' + sub && o.tag !== c.id).map(o => `<option value="${esc(o.tag)}">${esc(o.nome)}</option>`).join('')}</select>`;
+    $('h3ntadd').onchange = () => { const v = $('h3ntadd').value; if (v) { tags = tags.concat(v); disegnaTag(); } };
+    $('h3ntag').querySelectorAll('[data-h3ntd]').forEach(b => b.onclick = () => { tags = tags.filter(t => t !== b.dataset.h3ntd); disegnaTag(); }); };
+  $('h3nc').onchange = () => { subs(1); macchine(); disegnaTag(); };
+  $('h3ns').onchange = disegnaTag;
+  $('h3nsnuova').onclick = () => { const c = catSel(); const it = (prompt('Nome della nuova sottocategoria in «' + c.n.it + '» (italiano):', '') || '').trim(); if (!it) return;
+    const en = (prompt('Nome in inglese (vuoto = uguale):', it) || '').trim() || it;
+    try { const n = g.CATEGORIE_DATI.aggiungiSottocategoria(s.CATS, c.id, { it, en }); subs(n); disegnaTag(); try { g.markDirty(); } catch (_) {} avviso('Sottocategoria «' + it + '» creata (in bozza)'); } catch (e) { $('h3nerr').textContent = e.message; } };
+  subs(1); macchine(); disegnaTag();
   $('h3nno').onclick = () => g.closeModal();
   $('h3nok').onclick = () => {
     const nome = $('h3nn').value.trim();
     if (nome.length < 3) { $('h3nerr').textContent = 'Scrivi il nome del prodotto (almeno 3 caratteri).'; $('h3nn').focus(); return; }
+    const doppio = s.P.find(p => p && p.n && String(p.n.it).trim().toLowerCase() === nome.toLowerCase());
+    if (doppio && !confirm('Esiste già «' + doppio.n.it + '» (#' + doppio.id + '). Crearne un altro uguale?')) return;
     const id = typeof g.nuovoIdProdotto === 'function' ? g.nuovoIdProdotto() : Math.max(+(s.CONFIG && s.CONFIG.ultimoIdProdotto) || 0, ...s.P.map(p => +p.id || 0)) + 1;
     if (s.CONFIG) s.CONFIG.ultimoIdProdotto = Math.max(+s.CONFIG.ultimoIdProdotto || 0, id);
-    s.P.push({ id, cat: $('h3nc').value, sub: +$('h3ns').value || 1, n: { it: nome, en: nome }, mat: $('h3nm').value, price: null, icon: '🧩', rev: 0, prod: 3, hidden: true, creato: oggi() });
+    const c = catSel(), mx = mxLetti();
+    const p = { id, cat: c.id, sub: +$('h3ns').value || 1, n: { it: nome, en: nome }, mat: $('h3nm').value, price: null, icon: '🧩', rev: 0, prod: 3, hidden: true, creato: oggi() };
+    if (mx.length) p.mx = mx;
+    if (tags.length) p.tags = tags.slice();
+    s.P.push(p);
     try { g.markDirty(); } catch (_) {}
     g.closeModal(); avviso('Prodotto #' + id + ' creato (nascosto, in bozza)');
     if (typeof g.editProd === 'function') g.editProd(id); else render();
@@ -250,7 +311,7 @@ function editor(sku){
    ${area('h3note', 'Note', p.note)}
    <label class="h3-f"><span><input type="checkbox" id="h3appr" ${p.approvato ? 'checked' : ''} ${H.blocchi(Object.assign({}, p, { approvato: true })).length ? 'disabled' : ''}> Approvo la scheda (possibile solo senza altri blocchi)</span></label>
    <div id="h3err" class="h3-err" hidden></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" id="h3salva">✔ Salva bozza</button>${orig ? sitoBottone(orig) : ''}${orig ? '<button type="button" class="btn" id="h3dup">⧉ Duplica</button><button type="button" class="btn err" id="h3arch">Archivia (non cancella)</button>' : ''}<button type="button" class="btn" id="h3chiudi">Chiudi</button></div>`);
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri" id="h3salva">✔ Salva bozza</button>${orig ? sitoBottone(orig) : ''}${orig ? '<button type="button" class="btn" id="h3dup">⧉ Duplica</button><button type="button" class="btn err" id="h3arch">Archivia (non cancella)</button><button type="button" class="btn err" id="h3elim">🗑 Elimina definitivamente</button>' : ''}<button type="button" class="btn" id="h3chiudi">Chiudi</button></div>`);
   let fotoP = p.fotoProprie.slice();
   const disegnaFoto = () => { $('h3fotolista').innerHTML = fotoP.map((s, i) => `<figure><img src="${esc(s)}" alt="Foto ${i + 1}"><button type="button" class="btn sm err" data-h3fx="${i}" aria-label="Togli foto ${i + 1}">✕</button></figure>`).join(''); $('h3fotolista').querySelectorAll('[data-h3fx]').forEach(b => b.onclick = () => { fotoP.splice(+b.dataset.h3fx, 1); disegnaFoto(); aggiorna(); }); };
   const n = id => { const v = $(id).value; return v === '' ? null : Number(v); };
@@ -307,6 +368,7 @@ function editor(sku){
   };
   if ($('h3dup')) $('h3dup').onclick = async () => { const q = H.normalizza(Object.assign(leggiForm(), { sku: p.sku + '-COPIA', idFonte: '', approvato: false, stato: 'ricerca' })); q.fonte.url = null; STATO.catalogo.push(q); await salva('Duplicata ' + p.sku); g.closeModal(); editor(q.sku); };
   if ($('h3arch')) $('h3arch').onclick = async () => { if (!confirm('Archiviare «' + p.titolo.it + '»? Resta nei backup e si può ripristinare.')) return; orig.archiviato = true; orig.stato = 'ricerca'; await salva('Archiviata ' + p.sku); g.closeModal(); render(); };
+  if ($('h3elim')) $('h3elim').onclick = async () => { if (!confirm('Eliminare DEFINITIVAMENTE «' + p.titolo.it + '» (' + p.sku + ') dal catalogo privato?\nNon resta neanche negli archiviati. Il sito non cambia.')) return; STATO.catalogo = STATO.catalogo.filter(x => x !== orig); await salva('Eliminata ' + p.sku); g.closeModal(); avviso('Scheda eliminata'); render(); };
   $('h3chiudi').onclick = () => g.closeModal();
   if ($('h3sito')) $('h3sito').onclick = () => mettiNelSito(leggiForm());
   disegnaFoto(); aggiorna();

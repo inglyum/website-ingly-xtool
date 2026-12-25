@@ -1889,6 +1889,7 @@ function chiedi(testo,{si='Continua',no='Annulla',titolo='Conferma'}={}){
  })}
 function closeModal(){
  $('ovl').classList.remove('on');
+ setTimeout(()=>{try{window.dispatchEvent(new Event('ingly:modal-chiuso'))}catch(_){}},0);
  /* la scheda non è più aperta: il salvataggio automatico non deve più avere
     un prodotto a cui scrivere, altrimenti resterebbe agganciato all'ultimo */
  if(typeof _gatherAttivo!=='undefined') _gatherAttivo=null;
@@ -3346,7 +3347,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <hr class="hr">
 
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
-  <div class="row c3"><div><label>Categoria</label><select id="ep_cat">${catOptions(p.cat)}</select></div><div><label>Sottocategoria</label><select id="ep_sub">${subOptions(p.cat,p.sub)}</select></div><div><label>Icona</label><input type="text" id="ep_icon" class="emoji-in" value="${esc(p.icon||'')}"></div></div>
+  <div class="row c3"><div><label>Categoria</label><select id="ep_cat">${catOptions(p.cat)}</select></div><div><label>Sottocategoria</label><select id="ep_sub">${subOptions(p.cat,p.sub)}</select><button type="button" class="btn sm" id="ep_subNuova" style="margin-top:6px" title="Crea una nuova sottocategoria in questa categoria">＋ Nuova sottocategoria</button></div><div><label>Icona</label><input type="text" id="ep_icon" class="emoji-in" value="${esc(p.icon||'')}"></div></div>
   <div id="ep_mxBox">${mxScelta(p.cat,p.mx)}</div>
   <div id="ep_tagsBox" data-tags="${esc(JSON.stringify(Array.isArray(p.tags)?p.tags:[]))}">${tagsBox(p.cat,+p.sub,Array.isArray(p.tags)?p.tags:[])}</div>
   <div class="row c3"><div><label>Prezzo €</label><input type="number" id="ep_price" value="${p.price}" step="0.5"></div><div><label>Materiale</label><select id="ep_mat">${Object.keys(S.C.MAT_ART||{}).filter(k=>k!=='File').map(m=>`<option${m===p.mat?' selected':''}>${esc(m)}</option>`).join('')}${(S.C.MAT_ART&&S.C.MAT_ART[p.mat])?'':`<option selected>${esc(p.mat||'')}</option>`}</select><button type="button" class="btn sm" id="ep_matNuovo" style="margin-top:6px" title="Crea un materiale nuovo (es. PETG): compare subito qui e in tutti i prodotti">＋ Nuovo materiale</button></div><div><label>Giorni produzione</label><input type="number" id="ep_prod" value="${p.prod||3}"></div></div>
@@ -3467,6 +3468,10 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <div id="ep_saveErr" style="display:none;margin:10px 0;padding:10px 12px;border-radius:8px;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.35);color:#ffb4b4;font-size:13px;line-height:1.6"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
    <button class="btn pri" id="ep_save">✔ Salva</button><span class="hint" id="ep_autosave" style="align-self:center"></span><button class="btn" id="ep_dup">⧉ Duplica</button><button class="btn err" id="ep_del">🗑 Elimina</button><button class="btn" onclick="closeModal()">Annulla</button></div>`);
+ $('ep_subNuova').onclick=()=>{const cid=$('ep_cat').value,c=(S.CATS||[]).find(x=>x.id===cid);if(!c)return;
+  const it=(prompt('Nome della nuova sottocategoria in «'+c.n.it+'» (italiano):','')||'').trim();if(!it)return;
+  const en=(prompt('Nome in inglese (lascia vuoto per usare lo stesso):',it)||'').trim()||it;
+  try{const n=window.CATEGORIE_DATI.aggiungiSottocategoria(S.CATS,cid,{it,en});$('ep_sub').innerHTML=subOptions(cid,n);$('ep_sub').value=String(n);$('ep_sub').dispatchEvent(new Event('change'));markDirty();toast('Sottocategoria «'+it+'» creata in '+c.n.it+' (in bozza)')}catch(e){toast(e.message)}};
  $('ep_cat').onchange=()=>{$('ep_sub').innerHTML=subOptions($('ep_cat').value,1);$('ep_mxBox').innerHTML=mxScelta($('ep_cat').value,p.mx);mxNota()};
  /* «Per quale macchina?»: Universale esclude le singole macchine e viceversa;
     la sottocategoria si mette da sola (regola 3: mai 0) */
@@ -3747,7 +3752,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   const prezzo=parseFloat($('ep_price').value);
   const cat=$('ep_cat').value;
   if(!nome) err.push('Il nome in italiano è obbligatorio.');
-  if(!(prezzo>0)) err.push('Il prezzo deve essere maggiore di zero.');
+  if(!(prezzo>0)&&!$('ep_hidden').checked) err.push('Il prezzo deve essere maggiore di zero (oppure lascia il prodotto nascosto finché non è pronto).');
   if(!cat||!(S.CATS||[]).some(c=>c.id===cat)) err.push('Scegli una categoria valida.');
   document.querySelectorAll('#ep_var [data-varrow]').forEach((r,k)=>{const n=r.querySelector('[data-vit]').value.trim(),pr=parseFloat(r.querySelector('[data-vprice]').value);
    if(!n||!(pr>0))err.push('Variante '+(k+1)+': servono nome e prezzo (oppure toglila con ✕).')});
@@ -3768,7 +3773,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
  $('ep_del').onclick=()=>{const used=(S.CONFIG.heroFeatured||[]).includes(p.id);
   if(!confirm('Eliminare «'+p.n.it+'»?'+(used?'\nATTENZIONE: è tra i prodotti in evidenza della Hero — verrà rimosso anche da lì.':'')))return;
   S.P=S.P.filter(x=>x.id!==id);if(used)S.CONFIG.heroFeatured=S.CONFIG.heroFeatured.filter(x=>x!==id);
-  markDirty();closeModal();renderProd();toast('Prodotto eliminato (in bozza)')}}
+  markDirty();closeModal();renderProd();try{window.dispatchEvent(new CustomEvent('ingly:catalogo',{detail:{eliminato:id}}))}catch(_){}toast('Prodotto eliminato (in bozza)')}}
 
 /* ================== CATEGORIE ================== */
 /* 2026-12-13: categorie e materiali in vista (assets/js/admin/categorie-pannello.js); sotto, la lista semplice come riserva */
@@ -3807,9 +3812,10 @@ function editCat(i){const c=S.CATS[i];
  const ecrm=$('ec_rmimg');if(ecrm)ecrm.onclick=()=>{MEDIA=MEDIA.filter(m=>m.path!==c.img);delete c.img;markDirty();editCat(i)};
  $('ec_addsub').onclick=()=>{c.sub.push({it:'Nuova',en:'New'});markDirty();editCat(i)};
  document.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sx;
-  const users=(S.P||[]).filter(p=>p.cat===c.id&&p.sub===k+1).length;
-  if(users&&!confirm(users+' prodotti usano questa sottocategoria: verranno spostati sulla prima. Continuare?'))return;
-  c.sub.splice(k,1);(S.P||[]).forEach(p=>{if(p.cat===c.id){if(p.sub===k+1)p.sub=1;else if(p.sub>k+1)p.sub--}});markDirty();editCat(i)});
+  if(c.sub.length<=1){toast('Serve almeno una sottocategoria');return}
+  const u=window.CATEGORIE_DATI.usoSottocategoria(S.P||[],c.id,k+1),dest=k===0?2:1;
+  if((u.principali||u.tag)&&!confirm((u.principali?u.principali+' prodotti usano questa sottocategoria: passano a «'+c.sub[dest-1].it+'».\n':'')+(u.tag?u.tag+' prodotti la usano come tag: il tag viene tolto.\n':'')+'Continuare?'))return;
+  window.CATEGORIE_DATI.eliminaSottocategoria(S,c.id,k+1,{sposta:dest});markDirty();editCat(i)});
  /* Rilegge i campi nella scheda. Serve al salvataggio, ma anche quando la
     scheda viene sostituita dal ritaglio di un'immagine: senza, il nome appena
     scritto tornava indietro appena si caricava la foto. */
@@ -5335,7 +5341,7 @@ function validaBozza(){
    mx.filter(id=>!ids.has(id)).forEach(id=>warn.push('Prodotto #'+p.id+': la macchina «'+id+'» non è più in «Quale xTool hai?»: non comparirà sotto quella macchina.'))}
   if(bzBloccata(p)&&!p.hidden)err.push('Prodotto #'+p.id+': è una bozza di un progetto di terzi con diritti da verificare e non può essere visibile.');
   if(p.bozzaDiritti&&/makerworld|bblmw|bambulab/i.test(String(p.img||'')+JSON.stringify(p.gallery||[])))err.push('Prodotto #'+p.id+': usa immagini prese da MakerWorld, non ammesse.');
-  if(!bzBloccata(p)&&!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
+  if(!bzBloccata(p)&&!p.hidden&&!(p.price>0))err.push('Prodotto #'+p.id+' «'+((p.n&&p.n.it)||'')+'»: è visibile ma non ha il prezzo. Metti il prezzo oppure nascondilo.');
   if(p.sostituitoDa!=null){const n=prods.find(x=>x.id===+p.sostituitoDa);
    if(!n)warn.push('Prodotto #'+p.id+': «sostituito da» #'+p.sostituitoDa+' che non esiste.');
    else if(n.hidden)warn.push('Prodotto #'+p.id+': «sostituito da» #'+n.id+' che è nascosto: il vecchio link porterà allo Shop.');

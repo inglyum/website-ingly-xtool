@@ -60,6 +60,58 @@ export function eliminaCategoria(D, id, { sposta } = {}) {
   return { spostati };
 }
 
+/* ---------- SOTTOCATEGORIE (richiesta del titolare, 25/12/2026) ----------
+   Si aggiungono e si tolgono anche da dove si crea il prodotto. Togliendone
+   una si rinumera TUTTO ciò che la cita per numero: p.sub (regola 3: mai 0),
+   i tag «categoria/n» e, negli Accessori per xTool, le macchine (cat.macchine[].sub). */
+
+/** Aggiunge una sottocategoria in fondo. Ritorna il suo numero (1..n). */
+export function aggiungiSottocategoria(CATS = [], catId, { it = '', en = '' } = {}) {
+  const c = CATS.find(x => x && x.id === catId);
+  if (!c) throw new Error('Categoria non trovata');
+  const nIt = String(it).trim(), nEn = String(en).trim() || nIt;
+  if (nIt.length < 2) throw new Error('Scrivi il nome della sottocategoria');
+  if (!Array.isArray(c.sub)) c.sub = [];
+  if (c.sub.some(s => s && String(s.it).trim().toLowerCase() === nIt.toLowerCase())) throw new Error('Esiste già una sottocategoria con questo nome');
+  c.sub.push({ it: nIt, en: nEn });
+  return c.sub.length;
+}
+
+/** Quanti prodotti usano la sottocategoria n (come principale o con un tag). */
+export function usoSottocategoria(P = [], catId, n) {
+  let principali = 0, tag = 0;
+  P.forEach(p => { if (!p) return; if (p.cat === catId && +p.sub === n) principali++; if (Array.isArray(p.tags) && p.tags.includes(catId + '/' + n)) tag++; });
+  return { principali, tag };
+}
+
+/** Toglie la sottocategoria n (1..len). I prodotti passano a { sposta } (default 1). */
+export function eliminaSottocategoria(D, catId, n, { sposta = 1 } = {}) {
+  const c = (D.CATS || []).find(x => x && x.id === catId);
+  if (!c || !Array.isArray(c.sub)) throw new Error('Categoria non trovata');
+  const len = c.sub.length;
+  if (!(n >= 1 && n <= len)) throw new Error('Sottocategoria non trovata');
+  if (len <= 1) throw new Error('Serve almeno una sottocategoria');
+  if (sposta === n || !(sposta >= 1 && sposta <= len)) sposta = n === 1 ? 2 : 1;
+  const nuovo = k => (k === n ? (sposta > n ? sposta - 1 : sposta) : (k > n ? k - 1 : k));
+  let spostati = 0;
+  (D.P || []).forEach(p => {
+    if (!p) return;
+    if (p.cat === catId) { const k = +p.sub || 1; if (k === n) spostati++; p.sub = Math.max(1, nuovo(k)); }
+    if (Array.isArray(p.tags)) {
+      const out = [];
+      p.tags.forEach(t => { const [cid, num] = String(t).split('/');
+        if (cid !== catId || num === undefined) { out.push(t); return; }
+        if (+num === n) return; /* il tag di una sottocategoria tolta sparisce */
+        out.push(cid + '/' + nuovo(+num)); });
+      const uniq = [...new Set(out)].filter(t => t !== p.cat && t !== p.cat + '/' + p.sub);
+      if (uniq.length) p.tags = uniq; else delete p.tags;
+    }
+  });
+  if (Array.isArray(c.macchine)) c.macchine.forEach(m => { if (m && Array.isArray(m.sub)) m.sub = [...new Set(m.sub.filter(k => +k !== n).map(k => (+k > n ? +k - 1 : +k)))]; });
+  c.sub.splice(n - 1, 1);
+  return { spostati };
+}
+
 /** Mostra / nasconde una categoria nello Shop (CONFIG.catalogo.categorieNascoste). */
 export function visibileNelloShop(CONFIG = {}, id) {
   const n = (CONFIG.catalogo && CONFIG.catalogo.categorieNascoste) || [];

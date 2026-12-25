@@ -31,7 +31,8 @@ if (P && Array.isArray(P)) {
       errors.push(`Prodotto #${p.id}: bozza approvata senza nota di autorizzazione`);
     if (bz && /makerworld|bblmw|bambulab/i.test(String(p.img || '') + JSON.stringify(p.gallery || [])))
       errors.push(`Prodotto #${p.id}: immagini prese da MakerWorld non ammesse`);
-    if (!(p.price > 0) && !(bloccata && p.hidden)) errors.push(`Prodotto #${p.id}: prezzo non valido (${p.price})`);
+    /* un prodotto NASCOSTO è una bozza: può stare senza prezzo finché non lo rendi visibile */
+    if (!(p.price > 0) && !p.hidden && !bloccata) errors.push(`Prodotto #${p.id}: visibile ma senza prezzo (${p.price}): metti il prezzo o nascondilo`);
     if (CATS && !CATS.some(c => c.id === p.cat)) errors.push(`Prodotto #${p.id}: categoria "${p.cat}" inesistente`);
     if (CATS) {
       const c = CATS.find(c => c.id === p.cat);

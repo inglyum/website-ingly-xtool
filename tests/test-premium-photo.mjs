@@ -34,7 +34,7 @@ assert.ok(!organization.paymentAccepted,'no unsupported checkout methods');
 
 assert.equal((html.match(/class="journey-card"/g)||[]).length,7,'seven editorial categories');
 assert.ok(!logo.includes('<rect width="500" height="500" fill="#fff"/>'),'transparent logo preserved');
-assert.match(html,/FOTO UFFICIALE xTOOL P3/,'feature image');
+assert.match(html,/xTOOL O1 OMNI · STAMPA UV A COLORI/,'feature image O1 Omni');assert.match(html,/xTOOL X1 · CINQUE LASER IN UNA/,'feature image X1');
 assert.match(css,/\.xtool-lab-feature \.xtool-lab-copy h2/,'contrast override');
 assert.match(css,/#f8f6ef!important/,'dark promo light text');
 assert.match(css,/:root\[data-mode="light"\] body/,'clear day mode');

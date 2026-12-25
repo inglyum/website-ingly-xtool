@@ -12118,3 +12118,13 @@ main .page *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importa
 @media (hover:hover){:root[data-mode][data-mode] .mx-card:hover .mx-art--foto img{transform:scale(1.04)}}
 @media (prefers-reduced-motion:no-preference){:root[data-mode][data-mode] .mx-art--foto img{transition:transform var(--dur,.3s) ease}}
 :root[data-mode][data-mode] .mx-card--presto .mx-piede{color:var(--rs-muted)}
+
+/* Machine Lab: xTool O1 Omni + X1 affiancate (sostituiscono la sola P3, dic 2026) */
+:root[data-mode][data-mode] .page .xtool-lab-art.xtool-lab-duo{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,12px);padding:clamp(8px,1.2vw,12px)!important;align-content:center}
+:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo{display:flex;flex-direction:column;min-width:0;background:#fff;overflow:hidden;text-decoration:none;isolation:isolate}
+:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;min-height:0!important;max-height:none!important;object-fit:contain!important;padding:clamp(8px,1.2vw,16px)!important;box-sizing:border-box!important;transform:none!important}
+:root[data-mode][data-mode] .page .xtool-lab-duo:hover img{transform:none!important}
+:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo:hover img,:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo:focus-visible img{transform:scale(1.04)!important}
+:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo>span{position:static!important;display:block;max-width:none!important;margin:auto 0 0!important;padding:9px 6px!important;border:0;background:rgba(10,29,28,.94)!important;color:#f6dfb1!important;font-size:10px!important;letter-spacing:.12em!important;line-height:1.35!important;text-align:center!important;text-transform:uppercase}
+@media(max-width:640px){:root[data-mode][data-mode] .page .xtool-lab-art.xtool-lab-duo{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){:root[data-mode][data-mode] .page .xtool-lab-duo .xtool-duo img{transform:none!important}}

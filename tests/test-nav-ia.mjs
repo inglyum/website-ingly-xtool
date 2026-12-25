@@ -256,15 +256,17 @@ check('il router annuncia il cambio di pagina', /ingly:pagina/.test(navjs));
 console.log('\n=== ACCESSORI PER XTOOL NEL MENU MONDO XTOOL ===');
 {
   const P = leggi('data/products.json');
-  const colAcc = d => IA.pannello('mondo', d).colonne.find(c => /Accessori per le tue xTool/.test(c.titolo));
+  const colAcc = d => IA.pannello('mondo', d).colonne.find(c => /Accessori 3D per le tue xTool/.test(c.titolo));
   const nascosti = P.map(p => p.cat === IA.CAT_ACCESSORI_XTOOL ? Object.assign({}, p, { hidden: true }) : p);
   check('categoria «Accessori per xTool» presente nei dati', D.CATS.some(c => c.id === IA.CAT_ACCESSORI_XTOOL));
-  check('senza accessori visibili il menu non mostra la colonna (niente categoria vuota)', !colAcc(Object.assign({}, D, { P: nascosti })));
-  const uno = nascosti.concat([{ id: 9133, cat: IA.CAT_ACCESSORI_XTOOL, sub: 2, mat: 'PLA', n: { it: 'Accessorio di prova', en: 'Test accessory' }, hidden: false }]);
+  /* 2026-12-25: la colonna c'è anche senza prodotti e porta a «Quale xTool hai?» (macchine «in arrivo») */
+  const v0 = colAcc(Object.assign({}, D, { P: nascosti }));
+  check('senza accessori visibili il menu porta a «Quale xTool hai?» (in arrivo)', !!v0 && v0.voci.length === 1 && /shop\?cat=accessori-xtool$/.test(v0.voci[0].href) && v0.voci[0].nota === 'in arrivo');
+  check('sezione spenta dal pannello: niente colonna', !colAcc(Object.assign({}, D, { P: nascosti, CONFIG: Object.assign({}, D.CONFIG, { accessoriXtool: { stato: 'spento' } }) })));
+  const uno = nascosti.concat([{ id: 9133, cat: IA.CAT_ACCESSORI_XTOOL, sub: 2, mat: 'PLA', n: { it: 'Accessorio di prova', en: 'Test accessory' }, hidden: false, mx: ['f1'] }]);
   const c = colAcc(Object.assign({}, D, { P: uno }));
-  check('con un accessorio visibile compare la colonna', !!c);
-  check('una voce solo per le macchine con prodotti, con il filtro sottocategoria da 1', !!c && c.voci.length === 1 && /shop\?cat=accessori-xtool&sub=2$/.test(c.voci[0].href) && c.voci[0].nota === '1');
-  check('«Tutti gli accessori» apre la categoria', !!c && /shop\?cat=accessori-xtool$/.test(c.tutto.href));
+  check('con un accessorio visibile compare la voce della sua macchina', !!c && c.voci.length === 1 && c.voci[0].n === 'xTool F1' && /shop\?cat=accessori-xtool&mx=f1$/.test(c.voci[0].href) && c.voci[0].nota === '1');
+  check('«Tutte le macchine» apre «Quale xTool hai?»', !!c && /shop\?cat=accessori-xtool$/.test(c.tutto.href));
 }
 
 console.log(`\n=========== NAV IA: ${pass} passati, ${fail} falliti ===========\n`);

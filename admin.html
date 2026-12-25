@@ -56,6 +56,7 @@ textarea{resize:vertical;min-height:64px}
 .btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--soft)}
+.ep-mx{margin:2px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.ep-mx-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ep-mx-l .chip{cursor:pointer;font-size:12.5px;padding:5px 11px}.ep-mx-l input{width:auto;margin:0}.ep-mx-u{border-style:dashed}
 .chip.ok{color:var(--ok);border-color:rgba(62,207,142,.4)}.chip.warn{color:var(--warn);border-color:rgba(255,138,60,.4)}.chip.err{color:var(--err);border-color:rgba(255,93,93,.4)}.chip.laser{color:var(--laser);border-color:rgba(245,217,78,.4)}
 /* tables */
 table{width:100%;border-collapse:collapse;font-size:13.3px}
@@ -1707,7 +1708,8 @@ td.pcadm-bt{margin:0;flex-wrap:nowrap}
       <!-- 2026-12-17 — macchine di «Quale xTool hai?» (categories.json → accessori-xtool.macchine) -->
       <hr style="margin:20px 0;border:0;border-top:1px solid var(--line)">
       <h3 style="margin-bottom:6px">🖼️ Macchine in «Quale xTool hai?»</h3>
-      <p class="hint" style="margin-bottom:12px">Foto (meglio PNG con sfondo trasparente: resta trasparente), nome, nota e sottocategorie di ogni macchina. Una macchina senza prodotti compare con «Accessori in arrivo» e porta a WhatsApp. Le modifiche e le foto vanno online con <b>Pubblica</b>.</p>
+      <p class="hint" style="margin-bottom:12px">Foto (meglio PNG con sfondo trasparente: resta trasparente), nome e nota di ogni macchina. Una macchina senza prodotti compare con «Accessori in arrivo» e porta a WhatsApp. Le modifiche e le foto vanno online con <b>Pubblica</b>.</p>
+      <p class="hint" style="margin-bottom:12px">🧩 <b>Come metti un prodotto sotto una macchina:</b> apri il prodotto (Prodotti → scheda), categoria «Accessori per xTool», e in <b>«Per quale macchina?»</b> spunta le macchine oppure <b>🌐 Universale</b>. Il prodotto compare da solo nella scheda di ogni macchina scelta; un universale compare in tutte e nella scheda «Universali». Le sottocategorie qui sotto servono solo ai prodotti vecchi senza macchine spuntate.</p>
       <div id="xtMacList"></div>
       <button class="btn" type="button" id="xtMacAdd" style="margin-top:10px">➕ Aggiungi macchina</button>
       <input type="file" id="xtMacFile" accept="image/png,image/webp,image/jpeg,image/*" hidden>
@@ -3335,6 +3337,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
 
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
   <div class="row c3"><div><label>Categoria</label><select id="ep_cat">${catOptions(p.cat)}</select></div><div><label>Sottocategoria</label><select id="ep_sub">${subOptions(p.cat,p.sub)}</select></div><div><label>Icona</label><input type="text" id="ep_icon" class="emoji-in" value="${esc(p.icon||'')}"></div></div>
+  <div id="ep_mxBox">${mxScelta(p.cat,p.mx)}</div>
   <div class="row c3"><div><label>Prezzo €</label><input type="number" id="ep_price" value="${p.price}" step="0.5"></div><div><label>Materiale</label><select id="ep_mat">${Object.keys(S.C.MAT_ART||{}).filter(k=>k!=='File').map(m=>`<option${m===p.mat?' selected':''}>${esc(m)}</option>`).join('')}${(S.C.MAT_ART&&S.C.MAT_ART[p.mat])?'':`<option selected>${esc(p.mat||'')}</option>`}</select></div><div><label>Giorni produzione</label><input type="number" id="ep_prod" value="${p.prod||3}"></div></div>
   <div class="row c3"><div><label>Etichetta (es. Best)</label><input type="text" id="ep_tag" value="${esc(p.tag||'')}"></div><div><label>Collezioni (virgola)</label><input type="text" id="ep_coll" value="${esc((p.coll||[]).join(','))}"></div><div><label>Recensioni (n°) — non mostrato</label><input type="number" id="ep_rev" value="${p.rev||0}" readonly title="Il sito non mostra più questo numero: le stelle arrivano solo da recensioni verificate collegate al prodotto (FAQ &amp; Recensioni)."></div></div>
   <div id="ep_tagAiWrap" style="margin:-2px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -3453,7 +3456,26 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <div id="ep_saveErr" style="display:none;margin:10px 0;padding:10px 12px;border-radius:8px;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.35);color:#ffb4b4;font-size:13px;line-height:1.6"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
    <button class="btn pri" id="ep_save">✔ Salva</button><span class="hint" id="ep_autosave" style="align-self:center"></span><button class="btn" id="ep_dup">⧉ Duplica</button><button class="btn err" id="ep_del">🗑 Elimina</button><button class="btn" onclick="closeModal()">Annulla</button></div>`);
- $('ep_cat').onchange=()=>{$('ep_sub').innerHTML=subOptions($('ep_cat').value,1)};
+ $('ep_cat').onchange=()=>{$('ep_sub').innerHTML=subOptions($('ep_cat').value,1);$('ep_mxBox').innerHTML=mxScelta($('ep_cat').value,p.mx);mxNota()};
+ /* «Per quale macchina?»: Universale esclude le singole macchine e viceversa;
+    la sottocategoria si mette da sola (regola 3: mai 0) */
+ function mxNota(){
+  const b=$('ep_mxBox'),n=$('ep_mxNota');if(!b||!n)return;
+  const mx=[...b.querySelectorAll('input[data-epmx]:checked')].map(x=>x.dataset.epmx);
+  const c=mxCat(),M=(c&&c.macchine)||[],nm=id=>{const m=M.find(x=>x.id===id);return m?'xTool '+mxNome(m):id};
+  n.innerHTML=!mx.length?'Nessuna macchina scelta: il prodotto segue la sottocategoria (vecchio metodo). Spunta almeno una macchina.'
+   :mx.includes('universale')?'🌐 Compare nella scheda <b>Universali</b> e in <b>tutte</b> le macchine.'
+   :'Compare nella scheda di: <b>'+mx.map(id=>esc(nm(id))).join(', ')+'</b>.';
+ }
+ $('ep_mxBox').onchange=e=>{
+  const x=e.target;if(!x||!x.dataset||!x.dataset.epmx)return;
+  const b=$('ep_mxBox');
+  if(x.checked)b.querySelectorAll('input[data-epmx]').forEach(y=>{if(y!==x&&((x.dataset.epmx==='universale')!==(y.dataset.epmx==='universale')))y.checked=false});
+  const mx=[...b.querySelectorAll('input[data-epmx]:checked')].map(y=>y.dataset.epmx);
+  if(window.MX_MOD&&mx.length){const sub=window.MX_MOD.subPerMacchine(mx,mxCat(),+$('ep_sub').value);if($('ep_sub').querySelector('option[value="'+sub+'"]'))$('ep_sub').value=String(sub)}
+  mxNota();markDirty();
+ };
+ mxNota();
  /* Legge i campi testo correnti nella scheda SENZA chiudere il modal */
  function gatherFields(){
   /* Il modulo può non esserci più: un'altra finestra (ritaglio foto, libreria)
@@ -3467,6 +3489,8 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   fresh.n={it:$('ep_nit').value.trim()||fresh.n.it, en:$('ep_nen').value.trim()||fresh.n.en};
   fresh.cat=$('ep_cat').value||fresh.cat;
   fresh.sub=+$('ep_sub').value||1;
+  {const b=$('ep_mxBox'),mx=b?[...b.querySelectorAll('input[data-epmx]:checked')].map(x=>x.dataset.epmx):[];
+   if(fresh.cat==='accessori-xtool'&&mx.length)fresh.mx=mx;else delete fresh.mx}
   fresh.icon=$('ep_icon').value||fresh.icon;
   fresh.price=+$('ep_price').value||fresh.price;
   fresh.mat=$('ep_mat').value||fresh.mat;
@@ -5227,6 +5251,19 @@ function renderAbout(){const am=S.CONFIG.aboutMedia=S.CONFIG.aboutMedia||{tipo:'
 /* ================== VALIDAZIONE PRIMA DELLA PUBBLICAZIONE ==================
    Stessi controlli di scripts/validate-data.mjs, eseguiti PRIMA di creare il commit:
    meglio bloccare qui che pubblicare dati che fanno crollare il sito. */
+/* «Per quale macchina?» (2026-12-25): solo per «Accessori per xTool». Le
+   macchine vengono da categories.json → accessori-xtool.macchine (le stesse
+   schede di «Quale xTool hai?»), più «Universale» = tutte le macchine. */
+function mxCat(){return (S.CATS||[]).find(c=>c&&c.id==='accessori-xtool')}
+function mxNome(m){return m&&m.n&&typeof m.n==='object'?(m.n.it||m.id):String((m&&(m.n||m.id))||'')}
+function mxScelta(catId,mx){
+ const c=mxCat();if(catId!=='accessori-xtool'||!c)return '';
+ const sel=new Set(Array.isArray(mx)?mx:[]),M=(c.macchine||[]).filter(m=>m&&m.id&&m.id!=='universale');
+ return `<div class="ep-mx"><label style="margin:0">🧩 Per quale macchina? <span class="hint">— il prodotto compare da solo nella scheda di quella macchina («Quale xTool hai?» nello Shop)</span></label>
+  <div class="ep-mx-l">${M.map(m=>`<label class="chip"><input type="checkbox" data-epmx="${esc(m.id)}"${sel.has(m.id)?' checked':''}> xTool ${esc(mxNome(m))}</label>`).join('')}
+   <label class="chip ep-mx-u"><input type="checkbox" data-epmx="universale"${sel.has('universale')?' checked':''}> 🌐 Universale — tutte le macchine</label></div>
+  <p class="hint" id="ep_mxNota" style="margin:6px 0 0"></p></div>`;
+}
 function validaBozza(){
  const err=[],warn=[];
  /* P0: never commit media deletions that are still referenced in the draft.
@@ -5250,6 +5287,9 @@ function validaBozza(){
   const c=cats.find(x=>x.id===p.cat);
   if(!c)err.push('Prodotto #'+p.id+': categoria «'+p.cat+'» inesistente.');
   else if(!(p.sub>=1)||p.sub>c.sub.length)err.push('Prodotto #'+p.id+': sottocategoria fuori scala.');
+  if(p.cat==='accessori-xtool'&&c){const ids=new Set([...(c.macchine||[]).map(m=>m.id),'universale']),mx=Array.isArray(p.mx)?p.mx:[];
+   if(!mx.length&&!p.hidden)warn.push('Prodotto #'+p.id+': non dice per quale macchina xTool è (apri la scheda e spunta le macchine o «Universale»).');
+   mx.filter(id=>!ids.has(id)).forEach(id=>warn.push('Prodotto #'+p.id+': la macchina «'+id+'» non è più in «Quale xTool hai?»: non comparirà sotto quella macchina.'))}
   if(bzBloccata(p)&&!p.hidden)err.push('Prodotto #'+p.id+': è una bozza di un progetto di terzi con diritti da verificare e non può essere visibile.');
   if(p.bozzaDiritti&&/makerworld|bblmw|bambulab/i.test(String(p.img||'')+JSON.stringify(p.gallery||[])))err.push('Prodotto #'+p.id+': usa immagini prese da MakerWorld, non ammesse.');
   if(!bzBloccata(p)&&!(p.price>=0))warn.push('Prodotto #'+p.id+': prezzo mancante o non valido.');
@@ -7308,13 +7348,13 @@ function renderSet(){
    const M=lista(),c=cat();
    if(!M){box.innerHTML='<p class="hint">Categoria «accessori-xtool» non trovata.</p>';return}
    const subs=(c.sub||[]).map((x,i)=>({i:i+1,n:loc(x,'it')}));
-   const conta=m=>(S.P||[]).filter(p=>p.cat==='accessori-xtool'&&!p.hidden&&(m.sub||[]).includes(+p.sub)).length;
+   const MX=window.MX_MOD,conta=m=>(S.P||[]).filter(p=>p.cat==='accessori-xtool'&&!p.hidden&&(MX?MX.perMacchina(p,m,c):(m.sub||[]).includes(+p.sub))).length;
    box.innerHTML=M.map((m,i)=>`<div class="xtm" data-i="${i}" style="display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px">
      <div><div style="width:96px;height:80px;border-radius:8px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/14px 14px;display:flex;align-items:center;justify-content:center;overflow:hidden">${m.img?`<img src="${esc(fotoSrc(m.img))}" alt="" style="max-width:100%;max-height:100%;object-fit:contain">`:'<span class="hint">nessuna foto</span>'}</div>
       <button class="btn" type="button" data-xt="foto" style="margin-top:6px;width:96px;padding:6px 4px;font-size:12px">📷 ${m.img?'Cambia':'Carica'}</button>
       ${m.img?'<button class="btn" type="button" data-xt="nofoto" style="margin-top:4px;width:96px;padding:6px 4px;font-size:12px">✕ Togli foto</button>':''}</div>
      <div>
-      <div class="row c2"><div><label>Nome</label><input type="text" data-xf="n" value="${esc(m.n||'')}"></div>
+      <div class="row c2"><div><label>Nome</label><input type="text" data-xf="n" value="${esc(mxNome(m))}"></div>
        <div><label>Prodotti visibili</label><p class="hint" style="margin:8px 0 0">${conta(m)||'0 → «Accessori in arrivo»'}</p></div></div>
       <div class="row c2" style="margin-top:6px"><div><label>Nota (IT)</label><input type="text" data-xf="nota.it" value="${esc(loc(m.nota,'it'))}"></div>
        <div><label>Nota (EN)</label><input type="text" data-xf="nota.en" value="${esc(loc(m.nota,'en'))}"></div></div>
@@ -7327,7 +7367,7 @@ function renderSet(){
   box.oninput=e=>{
    const r=e.target.closest('.xtm'),f=e.target.dataset.xf;if(!r||!f)return;
    const m=lista()[+r.dataset.i];
-   if(f==='n')m.n=e.target.value;
+   if(f==='n'){if(m.n&&typeof m.n==='object')m.n.it=e.target.value;else m.n=e.target.value}
    else{const k=f.split('.')[1];if(!m.nota||typeof m.nota!=='object')m.nota={it:String(m.nota||''),en:''};m.nota[k]=e.target.value}
    markDirty();
   };
@@ -7827,6 +7867,8 @@ $('seoAiGen').onclick=async()=>{
   if(typeof renderPhotoWorklist === 'function') renderPhotoWorklist();
   import * as VE from './assets/js/verticali.js';
   window.VERTICALI_MOD = VE;   /* conteggio prodotti delle pagine di settore */
+  import * as MXM from './assets/js/macchine-xtool.js';
+  window.MX_MOD = MXM;         /* «Quale xTool hai?»: stesse regole del sito (per quale macchina) */
   import * as SF from './assets/js/sfondi.js';
   window.SFONDI_MOD = SF;      /* catalogo degli sfondi, uno per tema */
   import * as PZ from './assets/js/prezzi.js';

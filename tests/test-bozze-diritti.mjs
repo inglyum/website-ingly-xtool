@@ -10,7 +10,12 @@ let ok = 0, ko = 0; const t = (n, c, x) => { c ? ok++ : ko++; console.log((c ? '
    MECCANISMO di blocco: lo verifichiamo su bozze FINTE (id 99xx). */
 const BASE_FINTA = { cat: 'accessori-xtool', sub: 1, mat: 'PLA', n: { it: 'Bozza di prova', en: 'Test draft' }, desc: { it: 'x', en: 'x' }, img: 'img/1.webp', bozzaDiritti: { ref: 'REF-TEST-1', autore: 'Autore di prova', licenza: 'Standard Digital File License', url: 'https://example.com/', stato: 'approvata', approvazione: 'Licenza commerciale di prova' } };
 const B = [{ ...BASE_FINTA, id: 9990, hidden: false }];
-t('nessuna bozza di progetti di terzi nel catalogo reale', !P.some(p => p.bozzaDiritti));
+/* 2026-12-25: il titolare ha chiesto di rimettere i progetti MakerWorld nel pannello.
+   Ammessi SOLO come bozze bloccate: nascoste, senza prezzo, senza foto. */
+const BZ = P.filter(p => p.bozzaDiritti);
+t('bozze di terzi: tutte bloccate e nascoste', BZ.every(p => bloccataDiritti(p) && p.hidden === true));
+t('bozze di terzi: senza foto nel sito (niente img/galleria)', BZ.every(p => !p.img && !(p.gallery || []).length));
+t('bozze di terzi: autore, licenza e pagina originale indicati', BZ.every(p => p.bozzaDiritti.autore && p.bozzaDiritti.licenza && /^https:\/\/makerworld\.com\//.test(p.bozzaDiritti.url)));
 t('nessun doppione con il catalogo esistente', new Set(P.map(p => p.id)).size === P.length);
 /* il blocco è nei dati, non in un'etichetta */
 const finta = { id: 999, hidden: false, cat: 'accessori-xtool', sub: 1, bozzaDiritti: { stato: 'da-verificare' } };

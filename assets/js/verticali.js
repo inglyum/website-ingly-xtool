@@ -16,6 +16,7 @@
 
    Funzioni pure: nessun DOM, nessun filesystem. Verificabili in
    tests/test-verticali.mjs. */
+import { inCategoria } from './tag-prodotti.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -61,7 +62,7 @@ export function prodottiDi(v = {}, prodotti = [], opt = {}){
     if(p && !visti.has(p.id)){ visti.add(p.id); presi.push(p) }
   }
   for(const cat of (v.categorie || [])){
-    for(const p of visibili.filter(x => x.cat === cat)){
+    for(const p of visibili.filter(x => inCategoria(x, cat))){
       if(!visti.has(p.id)){ visti.add(p.id); presi.push(p) }
     }
   }

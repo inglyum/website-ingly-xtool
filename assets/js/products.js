@@ -23,6 +23,7 @@ import { statoCatalogo, htmlAvvisoVetrina } from './catalogo-stato.js';
 import { htmlConfronto, initPrimaDopo } from './prima-dopo.js';
 import { applicaAtmosfera } from './atmosfere.js';
 import { applicaMosaico } from './hero-mosaico.js';
+import { inCategoria, inUnaCategoria, inSottocategoria } from './tag-prodotti.js';
 import { applicaRecensioneGoogle } from './social.js';
 const { MAT_ART, MATN, CATS, P, DIG, CONFIG } = window.INGLY;
 
@@ -48,8 +49,16 @@ function macchinaScelta(){
   const m=F.mx===UNIVERSALE?{id:UNIVERSALE}:(c.macchine||[]).find(x=>x&&x.id===F.mx);
   return m?{c,m}:null;
 }
-const passaMacchina=x=>{const s=macchinaScelta();return !s||(x.cat===CAT_MX&&perMacchina(x,s.m,s.c))};
+const passaMacchina=x=>{const s=macchinaScelta();return !s||(inCategoria(x,CAT_MX,CATS)&&perMacchina(x,s.m,s.c))};
 const VIS = () => P.filter(x=>!x.hidden);   /* prodotti visibili sul sito */
+/* Tag (tag-prodotti.js): un prodotto compare anche nelle categorie e
+   sottocategorie dei suoi tag. La sottocategoria scelta vale per la categoria
+   selezionata (una sola); senza categoria scelta conta la principale. */
+function inSubScelta(x,subSet){
+  if(!subSet||!subSet.size) return true;
+  const c=F.cat.size===1?[...F.cat][0]:x.cat;
+  return [...subSet].some(n=>inSottocategoria(x,c,n,CATS));
+}
 let cart=[], cur=P[0], sel={qty:1}, collCur='best-seller', SORT='rel', RV=[];
 /* wish è in wishlist.js come source-of-truth; qui leggiamo localStorage per il render */
 const lsWish=()=>{try{return new Set(JSON.parse(localStorage.getItem('ingly_wish')||'[]'))}catch(e){return new Set()}}
@@ -65,7 +74,7 @@ export function isLightBg(bg){
 }
 
 /* ---- categorie (bento home) ---- */
-function catCount(id){return VIS().filter(x=>x.cat===id).length}
+function catCount(id){return VIS().filter(x=>inCategoria(x,id,CATS)).length}
 /* ===== THEME ENGINE =====
    Sceglie il tema attivo: se la programmazione automatica è accesa vince il tema
    stagionale in finestra con priorità più alta, altrimenti quello selezionato a mano. */
@@ -358,9 +367,9 @@ function matchesFacets(x, overrides){
   if(q && !hay.includes(q)) return false;
   if(x.price>max) return false;
   const catSet=overrides.cat||F.cat, matSet=overrides.mat||F.mat, subSet=overrides.sub||F.sub;
-  if(catSet.size && !catSet.has(x.cat)) return false;
+  if(catSet.size && !inUnaCategoria(x, catSet, CATS)) return false;
   if(matSet.size && !matSet.has(x.mat)) return false;
-  if(subSet.size && !subSet.has(x.sub)) return false;
+  if(subSet.size && !inSubScelta(x, subSet)) return false;
   if(!passaMacchina(x)) return false;
   return true;
 }
@@ -479,7 +488,7 @@ function filterProducts(){
        restano validi ricerca, categorie, materiali e fascia di prezzo, e
        si torna al catalogo pieno senza cambiare pagina. */
     const inColl=!F.coll||collSet().has(x.id);
-    return inColl&&(!q||hay.includes(q))&&(F.cat.size===0||F.cat.has(x.cat))&&(F.mat.size===0||F.mat.has(x.mat))&&(F.sub.size===0||F.sub.has(x.sub))&&passaMacchina(x)&&x.price<=max});
+    return inColl&&(!q||hay.includes(q))&&(F.cat.size===0||inUnaCategoria(x, F.cat, CATS))&&(F.mat.size===0||F.mat.has(x.mat))&&(F.sub.size===0||inSubScelta(x, F.sub))&&passaMacchina(x)&&x.price<=max});
 }
 /* ---- COSA STAI CERCANDO: l'ingresso visivo al catalogo ----
    Lo shop apriva direttamente su 63 prodotti in griglia. Chi arriva senza

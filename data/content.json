@@ -32,6 +32,10 @@
    "bg": "linear-gradient(140deg,#eefaf1,#bfe8cd)",
    "sw": "#bfe8cd"
   },
+  "PETG": {
+   "bg": "linear-gradient(140deg,#eaf4fb,#a9cde6)",
+   "sw": "#a9cde6"
+  },
   "Ardesia": {
    "bg": "linear-gradient(140deg,#6b7178,#30353b)",
    "sw": "#454b52"
@@ -71,8 +75,12 @@
    "en": "MDF"
   },
   "PLA": {
-   "it": "PLA/PETG",
-   "en": "PLA/PETG"
+   "it": "PLA",
+   "en": "PLA"
+  },
+  "PETG": {
+   "it": "PETG",
+   "en": "PETG"
   },
   "File": {
    "it": "File digitale",

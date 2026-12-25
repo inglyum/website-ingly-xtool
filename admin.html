@@ -2012,6 +2012,15 @@ function unisci3(base,mio,loro,via,conf){
   for(const k of chiavi){const v=unisci3(base[k],mio[k],loro[k],via?via+'.'+k:k,conf);if(v!==undefined)out[k]=v}
   return out}
  conf.push(via||'(intero file)');return mio}
+/* Il programma del sito (JS, script, pannello) è cambiato dopo l'apertura del pannello? */
+let LOAD_HEAD='';
+async function segnaVersioneCaricata(){try{LOAD_HEAD=(await gh(`/git/ref/heads/${SET.branch}`)).object.sha}catch(_){LOAD_HEAD=''}}
+async function codiceCambiato(head){
+ if(!LOAD_HEAD||!head||head===LOAD_HEAD)return [];
+ try{const cmp=await gh(`/compare/${LOAD_HEAD}...${head}`);
+  return (cmp.files||[]).map(x=>x.filename).filter(f=>/^(assets\/js\/|admin\.html$|scripts\/)/.test(f));
+ }catch(_){return []}
+}
 async function unisciRemoto(files,ref){
  const uniti=[],conflitti=[];
  for(const f of files){
@@ -2397,6 +2406,7 @@ async function loadAll(){
  normalize();
  FILES.forEach(f=>SNAP[f]=MISSING.includes(f)?'"__MANCANTE__"':jstr(S[KEY[f]]));
  restoreDraft();   /* dopo SNAP: le modifiche riprese restano "da pubblicare" */
+ if(winner&&/GitHub/.test(winner.label||''))segnaVersioneCaricata();   /* la versione del sito su cui lavora il pannello */
  DATA_OK=FILES.length-MISSING.length>0&&!MISSING.includes('products')&&!MISSING.includes('categories');
  LOADED_FROM=winner?winner.label:'errore';BOOTED=true;refreshSync();
  if(MISSING.length)toast('Attenzione: file dati non trovati: '+MISSING.join(', ')+' — vedi Impostazioni per la diagnosi');
@@ -3338,7 +3348,8 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   <div class="row c2"><div><label>Nome (IT)</label><input type="text" id="ep_nit" value="${esc(p.n.it)}"></div><div><label>Nome (EN)</label><input type="text" id="ep_nen" value="${esc(p.n.en)}"></div></div>
   <div class="row c3"><div><label>Categoria</label><select id="ep_cat">${catOptions(p.cat)}</select></div><div><label>Sottocategoria</label><select id="ep_sub">${subOptions(p.cat,p.sub)}</select></div><div><label>Icona</label><input type="text" id="ep_icon" class="emoji-in" value="${esc(p.icon||'')}"></div></div>
   <div id="ep_mxBox">${mxScelta(p.cat,p.mx)}</div>
-  <div class="row c3"><div><label>Prezzo €</label><input type="number" id="ep_price" value="${p.price}" step="0.5"></div><div><label>Materiale</label><select id="ep_mat">${Object.keys(S.C.MAT_ART||{}).filter(k=>k!=='File').map(m=>`<option${m===p.mat?' selected':''}>${esc(m)}</option>`).join('')}${(S.C.MAT_ART&&S.C.MAT_ART[p.mat])?'':`<option selected>${esc(p.mat||'')}</option>`}</select></div><div><label>Giorni produzione</label><input type="number" id="ep_prod" value="${p.prod||3}"></div></div>
+  <div id="ep_tagsBox" data-tags="${esc(JSON.stringify(Array.isArray(p.tags)?p.tags:[]))}">${tagsBox(p.cat,+p.sub,Array.isArray(p.tags)?p.tags:[])}</div>
+  <div class="row c3"><div><label>Prezzo €</label><input type="number" id="ep_price" value="${p.price}" step="0.5"></div><div><label>Materiale</label><select id="ep_mat">${Object.keys(S.C.MAT_ART||{}).filter(k=>k!=='File').map(m=>`<option${m===p.mat?' selected':''}>${esc(m)}</option>`).join('')}${(S.C.MAT_ART&&S.C.MAT_ART[p.mat])?'':`<option selected>${esc(p.mat||'')}</option>`}</select><button type="button" class="btn sm" id="ep_matNuovo" style="margin-top:6px" title="Crea un materiale nuovo (es. PETG): compare subito qui e in tutti i prodotti">＋ Nuovo materiale</button></div><div><label>Giorni produzione</label><input type="number" id="ep_prod" value="${p.prod||3}"></div></div>
   <div class="row c3"><div><label>Etichetta (es. Best)</label><input type="text" id="ep_tag" value="${esc(p.tag||'')}"></div><div><label>Collezioni (virgola)</label><input type="text" id="ep_coll" value="${esc((p.coll||[]).join(','))}"></div><div><label>Recensioni (n°) — non mostrato</label><input type="number" id="ep_rev" value="${p.rev||0}" readonly title="Il sito non mostra più questo numero: le stelle arrivano solo da recensioni verificate collegate al prodotto (FAQ &amp; Recensioni)."></div></div>
   <div id="ep_tagAiWrap" style="margin:-2px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <button class="btn sm" id="ep_tagAi">✨ Suggerisci tag AI</button>
@@ -3476,6 +3487,25 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   mxNota();markDirty();
  };
  mxNota();
+ /* 🏷 Tag: il prodotto compare anche in altre categorie/sottocategorie */
+ function tagsLeggi(){const b=$('ep_tagsBox');try{return JSON.parse(b.dataset.tags||'[]')}catch(_){return []}}
+ function tagsScrivi(t){const b=$('ep_tagsBox');if(!b)return;b.dataset.tags=JSON.stringify(t);b.innerHTML=tagsBox($('ep_cat').value,+$('ep_sub').value,t)}
+ $('ep_tagsBox').onclick=e=>{const x=e.target.closest('[data-tagdel]');if(!x)return;tagsScrivi(tagsLeggi().filter(t=>t!==x.dataset.tagdel));markDirty()};
+ $('ep_tagsBox').onchange=e=>{const x=e.target;if(!x||x.id!=='ep_tagAdd'||!x.value)return;const t=tagsLeggi();if(!t.includes(x.value))t.push(x.value);tagsScrivi(t);markDirty()};
+ $('ep_sub').addEventListener('change',()=>tagsScrivi(tagsLeggi()));
+ $('ep_cat').addEventListener('change',()=>tagsScrivi(tagsLeggi()));
+ /* ＋ Nuovo materiale direttamente dalla scheda prodotto (stessa logica di Categorie → Materiali) */
+ $('ep_matNuovo').onclick=()=>{
+  const CD=window.CATEGORIE_DATI;if(!CD){toast('Un attimo: il pannello sta ancora caricando');return}
+  const nome=(prompt('Nome del nuovo materiale (es. PETG, Sughero, Acciaio inox):')||'').trim();if(!nome)return;
+  const en=(prompt('Nome in inglese (facoltativo):',nome)||'').trim();
+  try{
+   const k=CD.nuovoMateriale(S.C,{it:nome,en:en||nome});
+   if(window.MATERIALI_DATI&&S.MAT){S.MAT.materiali=S.MAT.materiali||[];if(!S.MAT.materiali.some(m=>m&&m.cat===k)){try{const m=window.MATERIALI_DATI.nuovoMateriale(S.MAT.materiali,{it:k,en:en||nome});m.cat=k;S.MAT.materiali.push(m)}catch(_){}}}
+   const sel=$('ep_mat');if(sel&&![...sel.options].some(o=>o.value===k)){const o=document.createElement('option');o.textContent=k;sel.appendChild(o)}
+   if(sel)sel.value=k;markDirty();toast('✔ Materiale «'+k+'» creato (in bozza): ora è scelto per questo prodotto e lo trovi in tutti gli altri');
+  }catch(err){toast('⚠ '+(err&&err.message||err))}
+ };
  /* Legge i campi testo correnti nella scheda SENZA chiudere il modal */
  function gatherFields(){
   /* Il modulo può non esserci più: un'altra finestra (ritaglio foto, libreria)
@@ -3491,6 +3521,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   fresh.sub=+$('ep_sub').value||1;
   {const b=$('ep_mxBox'),mx=b?[...b.querySelectorAll('input[data-epmx]:checked')].map(x=>x.dataset.epmx):[];
    if(fresh.cat==='accessori-xtool'&&mx.length)fresh.mx=mx;else delete fresh.mx}
+  {const t=tagsLeggi();const ok=window.TAGP?window.TAGP.tagValidi({cat:fresh.cat,sub:fresh.sub,tags:t},S.CATS):t;if(ok.length)fresh.tags=ok;else delete fresh.tags}
   fresh.icon=$('ep_icon').value||fresh.icon;
   fresh.price=+$('ep_price').value||fresh.price;
   fresh.mat=$('ep_mat').value||fresh.mat;
@@ -5264,6 +5295,18 @@ function mxScelta(catId,mx){
    <label class="chip ep-mx-u"><input type="checkbox" data-epmx="universale"${sel.has('universale')?' checked':''}> 🌐 Universale — tutte le macchine</label></div>
   <p class="hint" id="ep_mxNota" style="margin:6px 0 0"></p></div>`;
 }
+/* 🏷 TAG — altre categorie in cui il prodotto compare (assets/js/tag-prodotti.js).
+   La categoria principale resta quella sopra; qui si aggiungono le altre. */
+function tagsBox(catId,sub,tags){
+ const opz=window.TAGP?window.TAGP.opzioniTag(S.CATS):(S.CATS||[]).filter(c=>c&&c.id&&!c.go).flatMap(c=>[{tag:c.id,nome:(c.n&&c.n.it)||c.id,gruppo:(c.n&&c.n.it)||c.id}].concat((c.sub||[]).map((x,i)=>({tag:c.id+'/'+(i+1),nome:((c.n&&c.n.it)||c.id)+' › '+((x&&x.it)||''),gruppo:(c.n&&c.n.it)||c.id}))));
+ const nome=t=>{const o=opz.find(x=>x.tag===t);return o?o.nome:t+' ⚠ non esiste più'};
+ const princ=[catId,catId+'/'+sub];
+ const libere=opz.filter(o=>!tags.includes(o.tag)&&!princ.includes(o.tag));
+ const gruppi=[...new Set(libere.map(o=>o.gruppo))];
+ return `<div class="ep-tags"><label style="margin:0">🏷 Compare anche in… <span class="hint">— tag: il prodotto si vede anche in queste categorie e sottocategorie dello Shop. La categoria principale resta quella sopra.</span></label>
+  <div class="ep-tags-l" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${tags.length?tags.map(t=>`<span class="chip on">${esc(nome(t))} <button type="button" data-tagdel="${esc(t)}" aria-label="Togli il tag ${esc(nome(t))}" style="background:none;border:0;color:inherit;cursor:pointer;font-weight:700;padding:0 0 0 4px">✕</button></span>`).join(''):'<span class="hint">Nessun tag: compare solo nella categoria principale.</span>'}</div>
+  <select id="ep_tagAdd" aria-label="Aggiungi una categoria"><option value="">＋ Aggiungi a un'altra categoria o sottocategoria…</option>${gruppi.map(g=>`<optgroup label="${esc(g)}">${libere.filter(o=>o.gruppo===g).map(o=>`<option value="${esc(o.tag)}">${esc(o.nome)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+}
 function validaBozza(){
  const err=[],warn=[];
  /* P0: never commit media deletions that are still referenced in the draft.
@@ -6747,13 +6790,27 @@ $('pubGo').onclick=async()=>{
   {const pre=changedFiles();
    if(pre.length){
     const refU=await gh(`/git/ref/heads/${SET.branch}`);
-    const unione=await unisciRemoto(pre,refU.object.sha);
+    /* 2026-12-25 — PANNELLO SEMPRE ALLINEATO AL SITO (richiesta del titolare).
+       Prima si univano solo i file che avevi modificato tu: se intanto era
+       cambiato ALTRO (macchine, tecnologie, il codice del sito), il pannello
+       rigenerava le pagine statiche con i dati vecchi che aveva in memoria e
+       disfaceva il lavoro pubblicato nel frattempo (successo il 25/12 con il
+       prodotto 117). Ora:
+       1) se dopo l'apertura del pannello è cambiato il PROGRAMMA del sito,
+          ci si ferma: la bozza resta salvata, basta ricaricare e ripubblicare;
+       2) TUTTI i file di dati si allineano all'ultima versione del sito (i tuoi
+          campi restano tuoi), così pagine, sitemap e llms.txt nascono dai dati
+          di adesso. */
+    const codice=await codiceCambiato(refU.object.sha);
+    if(codice.length){try{saveDraft()}catch(_){}
+     return fail('prep','Il sito è stato aggiornato dopo che hai aperto il pannello ('+codice.length+' file del programma, es. '+codice.slice(0,3).join(', ')+'). Le tue modifiche sono salvate in bozza: ricarica il pannello (F5) e premi di nuovo «Pubblica». Così le pagine si rigenerano con la versione nuova e non si perde nulla.');}
+    const unione=await unisciRemoto(FILES,refU.object.sha);
     if(unione.conflitti.length&&!await chiedi('Questi campi sono stati cambiati sia da te sia su GitHub:\n\n'+
       unione.conflitti.slice(0,12).map(c=>'· '+c).join('\n')+(unione.conflitti.length>12?'\n· …':'')+
       '\n\nContinua = tieni la TUA versione per questi campi (il resto è già unito)\nAnnulla = fermati e ricarica l\'Admin',{titolo:'Modifiche da due parti',si:'Tieni la mia versione'})){
      return fail('prep','Pubblicazione annullata: ricarica l\'Admin per ripartire dai dati aggiornati.');
     }
-    if(unione.uniti.length)step('prep','run','unite novità da GitHub: '+unione.uniti.join(', '));
+    if(unione.uniti.length)step('prep','run','allineato al sito: '+unione.uniti.join(', '));
    }}
   /* l'elenco delle foto (data/immagini.json) segue le foto che si pubblicano o si
      eliminano adesso: senza, il sito non chiede la foto nuova e mostra «manca» */
@@ -6921,6 +6978,7 @@ $('pubGo').onclick=async()=>{
   dels.forEach(p=>{const n=p.replace(/^img\//,'');REPO_IMG=(REPO_IMG||[]).filter(x=>x!==n);delete REPO_META[n]});
   DELETES=[];SEL=new Set();
   FILES.forEach(f=>SNAP[f]=jstr(S[KEY[f]]));
+  LOAD_HEAD=commit.sha;   /* da ora il pannello è allineato a questo commit */
   clearDraft();   /* pubblicato: la bozza locale non serve più */
   MEDIA.forEach(m=>{REPO_IMG=REPO_IMG||[];const n=m.path.replace(/^img\//,'');if(!REPO_IMG.includes(n))REPO_IMG.push(n)});
   MEDIA=[];$('pubMsg').value='';renderPub();
@@ -7868,6 +7926,8 @@ $('seoAiGen').onclick=async()=>{
   import * as VE from './assets/js/verticali.js';
   window.VERTICALI_MOD = VE;   /* conteggio prodotti delle pagine di settore */
   import * as MXM from './assets/js/macchine-xtool.js';
+  import * as TAGM from './assets/js/tag-prodotti.js';
+  window.TAGP = TAGM;          /* 🏷 tag: un prodotto in più categorie (stesse regole del sito) */
   window.MX_MOD = MXM;         /* «Quale xTool hai?»: stesse regole del sito (per quale macchina) */
   import * as SF from './assets/js/sfondi.js';
   window.SFONDI_MOD = SF;      /* catalogo degli sfondi, uno per tema */

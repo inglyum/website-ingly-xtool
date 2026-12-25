@@ -37,6 +37,17 @@ if (P && Array.isArray(P)) {
       const c = CATS.find(c => c.id === p.cat);
       if (c && c.sub && c.sub.length && (p.sub < 1 || p.sub > c.sub.length))
         errors.push(`Prodotto #${p.id}: sottocategoria ${p.sub} fuori indice per "${p.cat}" (valori validi: 1–${c.sub.length})`);
+      /* 🏷 tag (tag-prodotti.js): 'categoria' o 'categoria/n' che esistono */
+      if (p.tags !== undefined) {
+        if (!Array.isArray(p.tags)) errors.push(`Prodotto #${p.id}: "tags" deve essere un elenco`);
+        else p.tags.forEach(t => {
+          const m = /^([a-z0-9][a-z0-9-]{0,60})(?:\/(\d{1,3}))?$/.exec(String(t));
+          const k = m && CATS.find(x => x.id === m[1]);
+          if (!m) warn.push(`Prodotto #${p.id}: tag «${t}» non valido (il sito lo ignora)`);
+          else if (!k) warn.push(`Prodotto #${p.id}: tag «${t}»: categoria inesistente (il sito lo ignora)`);
+          else if (m[2] && (+m[2] < 1 || +m[2] > (k.sub || []).length)) warn.push(`Prodotto #${p.id}: tag «${t}»: sottocategoria inesistente (il sito lo ignora)`);
+        });
+      }
       /* «Per quale macchina?» (accessori per xTool): elenco di id di «Quale xTool hai?» o «universale» */
       if (p.mx !== undefined) {
         const noti = new Set([...((c && c.macchine) || []).map(m => m && m.id), 'universale']);

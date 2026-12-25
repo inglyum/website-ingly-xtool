@@ -39,6 +39,7 @@ export const PAGINE_FISSE = [
   { file: 'litofania.html', pagina: 'tool', id: 'litofania' },
   { file: 'assistenza-xtool-palermo/index.html', pagina: 'assistenza', id: 'assistenza-xtool' },
   { file: 'xtool/index.html', pagina: 'assistenza', id: 'mondo-xtool' },
+  { file: 'xtool-o1-omni/index.html', pagina: 'assistenza', id: 'guida-o1-omni' },
 ];
 
 export const base = seo => dominio(seo);

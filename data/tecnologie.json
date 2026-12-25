@@ -110,7 +110,8 @@
         { "d": { "it": "Si può stampare su un oggetto che ho già?", "en": "Can you print on an object I already have?" }, "r": { "it": "Se sta nel piano di stampa e la superficie è compatibile, sì. Si fa sempre una prova su un pezzo di scorta prima di toccare il tuo.", "en": "If it fits the print bed and the surface is compatible, yes. We always test on a spare piece before touching yours." } },
         { "d": { "it": "Stampate cover per telefono con una foto?", "en": "Do you print phone cases with a photo?" }, "r": { "it": "Sì: stampiamo in UV cover per gli ultimi iPhone e Samsung Galaxy, anche trasparenti, con il bianco sotto la foto per avere colori coprenti. Con lo strumento «Prova la tua cover» vedi l'anteprima sul tuo modello, poi chiedi il preventivo.", "en": "Yes: we UV-print cases for the latest iPhone and Samsung Galaxy models, clear ones too, with white under the photo for solid colours. With the «Try your phone case» tool you preview it on your model, then ask for a quote." } }
       ],
-      "prova": "prova-cover.html"
+      "prova": "prova-cover.html",
+      "guida": { "href": "xtool-o1-omni/", "titolo": { "it": "Guida alla stampante UV xTool O1 Omni: Single UV, Dual-Head UV o Fabric?", "en": "Guide to the xTool O1 Omni UV printer: Single UV, Dual-Head UV or Fabric?" }, "testo": { "it": "Le tre versioni a confronto, le quattro tecnologie (UV, UV DTF, DTG, DTF) e un kit gratuito di file di prova UV.", "en": "The three editions compared, the four technologies (UV, UV DTF, DTG, DTF) and a free kit of UV test files." } }
     },
     {
       "id": "dtf",

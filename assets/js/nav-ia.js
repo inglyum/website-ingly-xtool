@@ -313,7 +313,8 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
         col(t('Il tuo Pro Hub a Palermo', 'Your Pro Hub in Palermo'), [
           { n: t('Profilo host e recensioni', 'Host profile and reviews'), href: via(base, 'xtool/#host') },
           { n: t('Prenota una demo gratuita', 'Book a free demo'), href: via(base, 'demo') },
-          { n: t('Corsi su ogni macchina', 'Courses on every machine'), href: via(base, 'academy') }
+          { n: t('Corsi su ogni macchina', 'Courses on every machine'), href: via(base, 'academy') },
+          { n: t('Guida xTool O1 Omni · gratis', 'xTool O1 Omni guide · free'), href: via(base, 'xtool-o1-omni/') }
         ], { n: t('Tutto il Mondo xTool', 'The whole xTool world'), href: via(base, 'xtool/') }),
         col(t('Assistenza xTool', 'xTool support'), [
           { n: t('In tutta Italia e in Europa', 'Across Italy and Europe'), href: via(base, 'assistenza-xtool-palermo/') },
@@ -324,11 +325,13 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
            porta mai a una categoria vuota. Una voce per macchina con prodotti. */
         ...accessoriXtool(D, L, base, t)
       ],
+      /* In primo piano la xTool O1 Omni (2026-12-25): guida alle 3 versioni con PDF e file di prova UV gratis */
       evidenza: {
-        occhiello: t('xTool Squad · Pro Hub', 'xTool Squad · Pro Hub'),
-        titolo: t('Il mondo xTool, da vicino.', 'The xTool world, up close.'),
-        testo: t('Demo, corsi e assistenza da chi usa le xTool ogni giorno. Recensioni vere sul profilo ufficiale.', 'Demos, courses and support from people who use xTool every day. Real reviews on the official profile.'),
-        cta: { n: t('Scopri il Mondo xTool', 'Explore the xTool world'), href: via(base, 'xtool/') }
+        occhiello: t('In primo piano · guida gratuita', 'Featured · free guide'),
+        titolo: t('xTool O1 Omni: quale delle 3 versioni?', 'xTool O1 Omni: which of the 3 editions?'),
+        testo: t('Single UV, Dual-Head UV o UV + DT Fabric a confronto. Guida PDF e file di prova UV da scaricare gratis.', 'Single UV, Dual-Head UV or UV + DT Fabric compared. Free PDF guide and UV test files.'),
+        img: 'img/xtool-o1-uv.webp',
+        cta: { n: t('Leggi la guida O1 Omni', 'Read the O1 Omni guide'), href: via(base, 'xtool-o1-omni/') }
       }
     };
   }

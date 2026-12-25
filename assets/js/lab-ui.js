@@ -219,6 +219,7 @@ export function renderTecnologia(id, L, cardProdotto) {
     ${LAB.listaLingua(t.applicazioni, L).length
       ? `<h3 class="vert-tit">${t2('Cosa possiamo creare', 'What we can make', L)}</h3>${chips(LAB.listaLingua(t.applicazioni, L))}` : ''}
     ${testoProva(t, L) ? `<a class="q-prova-link" href="${t.prova}">${esc(testoProva(t, L))}</a>` : ''}
+    ${LAB.htmlGuida(t, L)}
 
     ${macs.length ? `<h3 class="vert-tit">${t2('Con quali macchine', 'On which machines', L)}</h3>
       ${chips(macs.map(x => LAB.lingua(x.n, L)))}` : ''}
@@ -916,6 +917,7 @@ export function renderMacchina(id, L, cardProdotto) {
     <p class="sub">${esc(LAB.lingua(m.ruolo, L))}</p>
     ${fotoMac(m, L, true)}
     ${bloccoNovita(m, L, true)}
+    ${LAB.htmlGuida(m, L)}
     ${chips([
       m.inOfficina ? t2('In officina da noi', 'In our workshop', L) : t2('Assistenza e riparazione', 'Service and repair', L),
       m.assistenza ? t2('Host ufficiale xTool Squad', 'Official xTool Squad host', L) : ''

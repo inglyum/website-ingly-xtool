@@ -143,7 +143,7 @@ for (const r of ['/shop', '/digital', '/business', '/portfolio', '/about', '/faq
 console.log('\n=== IL MENU NON PROMETTE PAGINE CHE NON ESISTONO ===');
 const rotte = new Set(['', 'personalizza', 'shop', 'digital', 'business', 'portfolio', 'about', 'faq', 'quote',
   'materiali', 'tecnologie', 'macchine', 'academy', 'demo', 'product', 'generatori.html', 'prova-cover.html', 'forniture', 'stampa-3d',
-  /* pagine statiche generate dalla build */ 'xtool', 'assistenza-xtool-palermo']);
+  /* pagine statiche generate dalla build */ 'xtool', 'assistenza-xtool-palermo', 'xtool-o1-omni']);
 const idsMat = new Set(D.MATERIALI.materiali.map(m => m.id));
 const idsTec = new Set(D.TECNOLOGIE.tecnologie.map(t => t.id));
 const idsMac = new Set(D.MACCHINE.catalogo.map(m => m.id));

@@ -88,6 +88,7 @@ const FAQ = [
   ['Seguite anche Catania, Messina e la Calabria?', 'Sì. Il laboratorio è a Palermo e seguiamo clienti a Catania, Messina, in tutta la Sicilia e in Calabria: demo e corsi anche online, assistenza con ritiro o spedizione della macchina.'],
   ['Vendete le macchine xTool?', 'No: le macchine si acquistano sullo shop ufficiale xTool. Noi ti aiutiamo a scegliere il modello giusto, con una demo, un test sui tuoi materiali o un consiglio, e poi ti seguiamo con corsi e assistenza.'],
   ['Cos’è xTool Squad?', 'È il programma ufficiale di xTool con cui gli host locali offrono demo, test sui materiali, formazione, installazione e assistenza. INGLY DESIGN è host xTool Squad, livello Pro Hub, a Palermo.'],
+  ['Che differenza c’è tra le versioni della xTool O1 Omni?', 'La O1 Omni (stampante UV A3+, 720 × 1440 dpi) esiste in tre versioni: Single UV con una testina UV per oggetti rigidi, Dual-Head UV con due testine UV, inchiostri fluorescenti e bianco flessibile, e UV + DT Fabric che stampa anche magliette in DTG e DTF. Le versioni UV non si aggiornano a Fabric. Trovi il confronto completo, la guida PDF e i file di prova UV gratuiti nella nostra guida xTool O1 Omni.'],
   ['Quale xTool scegliere per iniziare?', 'Dipende da cosa vuoi realizzare e su quali materiali. Il modo più semplice per deciderlo è una demo gratuita: porti un’idea o un pezzo e lo provi sulle macchine che abbiamo in laboratorio.'],
   ['Cos’è xTool Studio e lo insegnate?', 'È il software di xTool con cui si preparano e si avviano i lavori. Lo usiamo ogni giorno e lo spieghiamo in tutti i corsi, dal primo file al pezzo finito.'],
   ['Dove leggo le recensioni?', 'In questa pagina e sul nostro profilo di host nel sito di assistenza ufficiale xTool, dove le lascia chi ha prenotato una demo o un servizio.'],
@@ -156,6 +157,8 @@ export function genera() {
  html,body{color:var(--rs-ink)}
  .mx-testa{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--rs-line)}
  .mx-testa img{height:34px;width:auto}
+ .mx-testa .wm-scuro,:root[data-mode="dark"] .mx-testa .wm-chiaro{display:none}
+ :root[data-mode="dark"] .mx-testa .wm-scuro{display:inline}
  .mx-wrap{max-width:1120px;margin:0 auto;padding:28px 16px 80px;line-height:1.65;font-size:16.5px}
  .mx-wrap h1{margin:8px 0 14px;font-size:clamp(2.1rem,1.4rem + 3vw,3.6rem)!important;line-height:1.08}
  .mx-wrap h2{font-size:clamp(1.4rem,1rem + 1.3vw,2rem)!important;margin:56px 0 14px}
@@ -192,6 +195,12 @@ export function genera() {
  .mx-recensioni blockquote{margin:0;color:var(--rs-ink);line-height:1.6}
  .mx-recensioni figcaption{margin-top:10px;font-size:14px;color:var(--rs-muted)}
  :root[data-mode="dark"] .mx-recensioni figure{border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,var(--au-edge,linear-gradient(#ffffff22,#ffffff22)) border-box}
+ .mx-primo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center;margin:34px 0 0;padding:20px;border-radius:22px;border:1px solid var(--rs-line);border-top:5px solid var(--rs-gold)}
+ .mx-primo img{width:100%;height:auto;background:#fff;border-radius:14px;padding:8px}
+ .mx-primo h2{margin:4px 0 8px!important}
+ .mx-primo p{margin:0;color:var(--rs-muted)}
+ .mx-primo .mx-primo-occhiello{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rs-gold)}
+ @media(max-width:820px){.mx-primo{grid-template-columns:1fr}.mx-primo img{max-width:360px}}
  .mx-piede{margin-top:56px;padding-top:20px;border-top:1px solid var(--rs-line);font-size:14px;color:var(--rs-muted)}
  :root[data-mode="dark"] :is(.mx-griglia>li,.mx-box,.mx-mac,.mx-passi li){border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,var(--au-edge,linear-gradient(#ffffff22,#ffffff22)) border-box;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
  @media(max-width:640px){.mx-mac{grid-template-columns:96px minmax(0,1fr)}.mx-mac img{width:96px;height:72px}}
@@ -199,7 +208,7 @@ export function genera() {
 </head>
 <body>
 <header class="mx-testa">
- <a href="./" aria-label="INGLY DESIGN — torna alla Home"><img src="assets/images/ingly-wordmark-light.svg" alt="INGLY DESIGN" width="1597" height="602"></a>
+ <a href="./" aria-label="INGLY DESIGN — torna alla Home"><img class="wm-chiaro" src="assets/images/ingly-wordmark-dark.svg" alt="INGLY DESIGN" width="1597" height="602"><img class="wm-scuro" src="assets/images/ingly-wordmark-light.svg" alt="INGLY DESIGN" width="1597" height="602"></a>
  <a class="btn btn-ghost" href="./#lab">Torna al sito</a>
 </header>
 <main class="mx-wrap page active">
@@ -212,6 +221,20 @@ export function genera() {
   <a class="btn btn-ghost" href="${esc(waDemo)}" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
   <a class="btn btn-ghost" href="academy">Vedi i corsi</a>
  </div>
+
+ <section class="mx-primo" aria-labelledby="mxPrimoTit">
+  <img src="img/xtool-o1-uv.webp" alt="Stampante UV xTool O1 Omni" width="832" height="644" loading="lazy" decoding="async">
+  <div>
+   <p class="mx-primo-occhiello">In primo piano · guida gratuita</p>
+   <h2 id="mxPrimoTit">xTool O1 Omni: Single UV, Dual-Head UV o UV + DT Fabric?</h2>
+   <p>La stampante UV A3+ di xTool in tre versioni: cosa cambia, le quattro tecnologie (UV, UV DTF, DTG, DTF) e quale scegliere. Con la guida PDF e 7 file di prova per stampante UV da scaricare gratis.</p>
+   <div class="mx-cta" style="margin:14px 0 0">
+    <a class="btn btn-primary" href="xtool-o1-omni/">Leggi la guida O1 Omni</a>
+    <a class="btn btn-ghost" href="download/guida-xtool-o1-omni-ingly-design.pdf" download>Scarica il PDF</a>
+    <a class="btn btn-ghost" href="download/ingly-uv-test-kit-stampante-uv.zip" download>File di prova UV</a>
+   </div>
+  </div>
+ </section>
 
  <h2>Il tuo host xTool a Palermo</h2>
  <article class="ihost" id="host" aria-labelledby="ihostNome">

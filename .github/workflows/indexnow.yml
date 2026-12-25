@@ -1,0 +1,32 @@
+name: Avvisa i motori di ricerca (IndexNow)
+# A ogni pubblicazione sul ramo main segnala a Bing, Yandex e agli altri motori
+# IndexNow le pagine cambiate. Non fa commit e non tocca il sito: invia solo
+# gli indirizzi pubblici. Se l'invio non riesce, il sito resta pubblicato.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Aspetta che GitHub Pages pubblichi
+        run: sleep 90
+      - name: Segnala le pagine cambiate
+        continue-on-error: true
+        # pubblicazione: solo le pagine cambiate; avvio a mano: tutta la sitemap
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/indexnow.mjs --tutte
+          else
+            node scripts/indexnow.mjs --da-git HEAD~1..HEAD
+          fi

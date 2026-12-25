@@ -4998,10 +4998,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 39.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima a V regolabile per oggetti tondi xTool F1/F2",
@@ -5014,6 +5012,11 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/157.webp",
+  "gallery": [
+   "img/157-g1.webp",
+   "img/157-g2.webp"
   ]
  },
  {
@@ -5024,10 +5027,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 19.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima sottobicchiere ardesia tondo 102 mm per xTool F1/F2",
@@ -5040,6 +5041,30 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/158-g1.webp",
+  "gallery": [
+   "img/158.webp",
+   "img/158-g2.webp",
+   "img/158-g3.webp"
+  ],
+  "seoTitolo": "Dima sottobicchiere ardesia tondo 102 mm xTool F1/F2",
+  "seoDescrizione": "Acquista la dima in PLA per sottobicchieri tondi da 102 mm per xTool F1/F2 di INGLY DESIGN a Cesena. Produzione artigianale in 7 giorni. Ordina ora!",
+  "keywords": [
+   "dima xTool F1",
+   "dima xTool F2",
+   "accessori xTool",
+   "dima sottobicchiere ardesia",
+   "centratura incisione laser",
+   "INGLY DESIGN Cesena",
+   "dima tonda 102 mm"
+  ],
+  "caratteristiche": [
+   "Realizzato in PLA resistente",
+   "Sede circolare per sottobicchiere da 102 mm",
+   "Ideale come riferimento di centratura per incisione",
+   "Prodotto artigianale firmato INGLY DESIGN",
+   "Tempi di produzione di 7 giorni"
   ]
  },
  {
@@ -5201,10 +5226,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 19.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima portachiavi apribottiglie in legno per xTool F1/F2",
@@ -5217,6 +5240,28 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "seoTitolo": "Dima portachiavi apribottiglie PLA per xTool F1/F2",
+  "seoDescrizione": "Ottimizza le tue incisioni con la dima in PLA per portachiavi apribottiglie in legno xTool F1/F2 di INGLY DESIGN. Produzione artigianale in 7 giorni.",
+  "keywords": [
+   "dima portachiavi xTool",
+   "accessori xTool F1",
+   "accessori xTool F2",
+   "dima incisione laser",
+   "dima in PLA xTool",
+   "INGLY DESIGN Cesena",
+   "portachiavi apribottiglie legno"
+  ],
+  "caratteristiche": [
+   "Dima dedicata per portachiavi apribottiglie in legno",
+   "Modello compatibile con xTool F1 e F2",
+   "Sedi sagomate per predisporre i riferimenti di incisione",
+   "Realizzata in materiale PLA",
+   "Produzione artigianale in 7 giorni"
+  ],
+  "img": "img/163-g4.webp",
+  "gallery": [
+   "img/163-g3.webp"
   ]
  },
  {

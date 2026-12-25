@@ -5935,14 +5935,12 @@
   "id": 173,
   "cat": "accessori-xtool",
   "sub": 5,
-  "mat": "PLA",
+  "mat": "PETG",
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
   "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "price": 24.99,
   "creato": "2026-12-25",
   "sku": "REF-MW-3661055",
   "n": {
@@ -6065,5 +6063,32 @@
   "mx": [
    "m2"
   ]
+ },
+ {
+  "id": 182,
+  "cat": "accessori-xtool",
+  "sub": 5,
+  "n": {
+   "it": "Squadra a croce scorrevole per xTool X1",
+   "en": "Squadra a croce scorrevole per xTool X1"
+  },
+  "mat": "PETG",
+  "price": 24.99,
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 3,
+  "hidden": false,
+  "creato": "2026-12-25",
+  "img": "img/182.webp",
+  "gallery": [
+   "img/182-g1.webp"
+  ],
+  "mx": [
+   "x1"
+  ],
+  "desc": {
+   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",
+   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine."
+  }
  }
 ]

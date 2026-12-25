@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=d26a9cfe59">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=6eb60eaa41">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -1265,9 +1265,15 @@ setTimeout(function(){
         </div>
         <p class="xtool-lab-note">Porta un progetto, una domanda o anche solo la curiosità. La prima cosa è capire cosa vuoi creare.</p>
       </div>
-      <div class="xtool-lab-art">
-        <img src="https://cdn.shopify.com/s/files/1/0467/7985/9095/files/mk-guanwang_us_pc_p3_1219-5482_e4bbd1a7-6988-4465-b4de-e7be5b75330f.webp?v=1778491125" alt="Foto ufficiale della macchina xTool P3 — fonte xTool" width="740" height="530" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/images/xtool-lab-default.svg'">
-        <span>FOTO UFFICIALE xTOOL P3 · MODELLO DEL LAB</span>
+      <div class="xtool-lab-art xtool-lab-duo">
+        <a class="xtool-duo" href="xtool-o1-omni/">
+          <img src="img/vetrina-o1-omni.webp" alt="xTool O1 Omni, foto originale della macchina (xTool)" width="673" height="462" loading="lazy" decoding="async">
+          <span>xTOOL O1 OMNI · STAMPA UV A COLORI</span>
+        </a>
+        <a class="xtool-duo" href="macchine/x1">
+          <img src="img/vetrina-x1.webp" alt="xTool X1, foto originale della macchina (xTool)" width="875" height="558" loading="lazy" decoding="async">
+          <span>xTOOL X1 · CINQUE LASER IN UNA</span>
+        </a>
       </div>
     </section>
     <section class="ingly-service-centre" aria-labelledby="inglyServiceTitle">

@@ -9,6 +9,7 @@ execFileSync(process.execPath, ['scripts/legal-pages.mjs'], { stdio: 'inherit' }
 /* e la pagina «Centro assistenza xTool a Palermo» */
 execFileSync(process.execPath, ['scripts/assistenza-xtool.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/mondo-xtool.mjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/guida-o1-omni.mjs'], { stdio: 'inherit' });
 /* llms.txt: la scheda per i motori di ricerca AI, dai dati */
 execFileSync(process.execPath, ['scripts/llms-txt.mjs'], { stdio: 'inherit' });
 import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, readFileSync, writeFileSync } from 'fs';

@@ -120,6 +120,20 @@ export function conteggi(D) {
 export const viaMateriali = (base = '') => String(base || '').replace(/\/+$/, '') + '/materiali';
 export const viaMateriale = (m, base = '') => viaMateriali(base) + '/' + (m && m.id ? m.id : '');
 export const viaTecnologie = (base = '') => String(base || '').replace(/\/+$/, '') + '/tecnologie';
+/* Guida gratuita collegata a una macchina o a una tecnologia (2026-12-25, guida
+   xTool O1 Omni): { href: 'xtool-o1-omni/', titolo: {it,en}, testo: {it,en} }.
+   Solo pagine interne del sito: un indirizzo diverso non viene mostrato. */
+export function guidaDi(x) {
+  const g = x && x.guida;
+  return g && /^[a-z0-9-]+\/$/.test(String(g.href || '')) && lingua(g.titolo, 'it') ? g : null;
+}
+export function htmlGuida(x, L = 'it', href = '') {
+  const g = guidaDi(x); if (!g) return '';
+  const txt = lingua(g.testo, L);
+  return '<aside class="lab-guida"><span class="lab-guida__occhiello">' + esc(L === 'it' ? 'Guida gratuita · PDF e file da scaricare' : 'Free guide · PDF and files to download') + '</span>' +
+    '<b>' + esc(lingua(g.titolo, L)) + '</b>' + (txt ? '<p>' + esc(txt) + '</p>' : '') +
+    '<a href="' + esc(href || g.href) + '">' + esc(L === 'it' ? 'Leggi la guida e scarica i file' : 'Read the guide and download the files') + ' →</a></aside>';
+}
 export const viaTecnologia = (t, base = '') => viaTecnologie(base) + '/' + (t && t.id ? t.id : '');
 export const viaMacchine = (base = '') => String(base || '').replace(/\/+$/, '') + '/macchine';
 
@@ -338,6 +352,7 @@ export function corpoTecnologia(D, t, opt = {}) {
   r.push(elencoHtml(L === 'it' ? 'Cosa possiamo creare' : 'What we can make', listaLingua(t.applicazioni, L)));
   /* strumento «guarda prima come viene» collegato alla tecnologia */
   if (testoProva(t, L)) r.push('<p><a href="' + esc(base + '/' + t.prova) + '">' + esc(testoProva(t, L)) + '</a></p>');
+  if (guidaDi(t)) r.push(htmlGuida(t, L, base + '/' + t.guida.href));
 
   const prods = prodottiDiTecnologia(D, t, { max: 12 });
   if (prods.length) {
@@ -605,6 +620,7 @@ export function corpoMacchina(D, m, opt = {}) {
   if (!m) return '';
   const r = ['<h1>' + esc(lingua(m.n, L)) + '</h1>'];
   const ruolo = senzaTag(lingua(m.ruolo, L)); if (ruolo) r.push('<p>' + esc(ruolo) + '</p>');
+  if (guidaDi(m)) r.push(htmlGuida(m, L, base + '/' + m.guida.href));
   r.push('<p>' + esc(m.inOfficina
     ? (L === 'it' ? 'Questa macchina è in officina da noi e lavora tutti i giorni.' : 'This machine is in our workshop and runs every day.')
     : (L === 'it' ? 'Su questo modello diamo assistenza come host ufficiale xTool Squad: installazione, formazione, manutenzione e riparazione.' : 'We support this model as an official xTool Squad host: commissioning, training, maintenance and repair.')) + '</p>');

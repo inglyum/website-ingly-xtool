@@ -662,7 +662,7 @@
         "verificatoIl": "2026-11-01"
       },
       "demo": {
-        "ordine": 3,
+        "ordine": 4,
         "tag": {
           "it": "Laser all-in-one · CO₂ 55 W di serie",
           "en": "All-in-one laser · 55 W CO₂ as standard"
@@ -837,7 +837,7 @@
           "it": "Plotter da taglio · scansiona, stampa e taglia",
           "en": "Cutting plotter · scans, prints and cuts"
         },
-        "ordine": 2,
+        "ordine": 3,
         "altreFoto": [
           {
             "src": "img/xtool-c1-uso.webp",
@@ -1094,7 +1094,7 @@
           "it": "Laser diodo 10, 20 e 40 W · IR 3 W · stampa CMYK",
           "en": "10, 20 and 40 W diode laser · 3 W IR · CMYK printing"
         },
-        "ordine": 1,
+        "ordine": 2,
         "varianti": [
           "m2-10w",
           "m2-20w",
@@ -1208,7 +1208,7 @@
           "it": "Laser IR 5 W + diodo 15 W · portatile",
           "en": "5 W IR + 15 W diode laser · portable"
         },
-        "ordine": 5
+        "ordine": 6
       },
       "galleria": [
         {
@@ -1384,7 +1384,7 @@
           "it": "Laser CO₂ 80 W · grande formato",
           "en": "80 W CO₂ laser · large format"
         },
-        "ordine": 4
+        "ordine": 5
       },
       "galleria": [
         {
@@ -1464,7 +1464,7 @@
           "it": "Stampa UV a colori · doppia testa",
           "en": "Colour UV printing · dual head"
         },
-        "ordine": 6
+        "ordine": 1
       },
       "galleria": [
         {
@@ -1474,7 +1474,18 @@
             "en": "xTool O1 Omni Dual UV, original machine photo (xTool)"
           }
         }
-      ]
+      ],
+      "guida": {
+        "href": "xtool-o1-omni/",
+        "titolo": {
+          "it": "xTool O1 Omni: le 3 versioni a confronto (Single UV, Dual-Head UV, UV + DT Fabric)",
+          "en": "xTool O1 Omni: the 3 editions compared (Single UV, Dual-Head UV, UV + DT Fabric)"
+        },
+        "testo": {
+          "it": "Differenze, specifiche, UV DTF, DTG e DTF e quale scegliere. Con la guida PDF e 7 file di prova per stampante UV, gratis.",
+          "en": "Differences, specs, UV DTF, DTG and DTF, and which to choose. With the PDF guide and 7 free UV printer test files."
+        }
+      }
     },
     {
       "id": "wonderpress",

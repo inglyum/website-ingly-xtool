@@ -10,7 +10,8 @@ const D = { MACCHINE: leggi('data/macchine.json'), IMMAGINI_MACCHINE: leggi('dat
 
 console.log('\n=== MACCHINE DA PROVARE ===');
 const prova = LAB.macchineDaProvare(D), ids = prova.map(m => m.id);
-t('M2, C1 e X1 tra le macchine provabili, in testa', ids[0] === 'm2' && ids[1] === 'c1' && ids[2] === 'x1', ids.join());
+/* 2026-12-25: la O1 Omni in primo piano (guida alle 3 versioni), poi M2, C1 e X1 */
+t('O1 Omni in primo piano, poi M2, C1 e X1 tra le macchine provabili', ids[0] === 'o1-uv' && ids[1] === 'm2' && ids[2] === 'c1' && ids[3] === 'x1', ids.join());
 t('restano P3, F2, O1 UV e WonderPress', ['p3', 'f2', 'o1-uv', 'wonderpress'].every(id => ids.includes(id)));
 const m2 = prova.find(m => m.id === 'm2');
 t('M2 in tre versioni: 10 W, 20 W e 40 W (40 W dal 2026-11-20)', m2.demo.varianti.map(id => m2.variantiLaser.find(v => v.id === id).potenza).join() === '10 W,20 W,40 W');

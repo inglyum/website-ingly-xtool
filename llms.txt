@@ -30,6 +30,12 @@ Servizi xTool: demo gratuita prima dell'acquisto, consigli sulla scelta del mode
 - [Prenota una demo gratuita](https://inglydesign.it/demo/)
 - [Tutte le macchine xTool e confronti](https://inglydesign.it/macchine/)
 
+## Guida xTool O1 Omni (Omni O1): le 3 versioni a confronto
+La xTool O1 Omni è una stampante UV desktop (non un laser) con piano A3+ da 330 × 420 mm e risoluzione 720 × 1440 dpi, venduta in tre versioni. Single UV: 1 testina UV, oggetti e superfici rigide. Dual-Head UV: 2 testine UV, più produttività, inchiostri fluorescenti rosso/giallo e bianco flessibile per pelle e tela, niente abbigliamento. UV + DT Fabric: testina UV + testina tessile, l'unica con tutte e quattro le tecnologie (UV, UV DTF, DTG, DTF). Le versioni UV non si possono aggiornare a Fabric in seguito. Tutte: rilievo 3D fino a 7 mm dichiarati, vernice lucida e opaca, Smart Cycle 2.0, Vacation Mode fino a 2 settimane, xTool Studio. La O1 Omni è in laboratorio da INGLY DESIGN a Palermo: demo gratuite dal vivo o online.
+- [Guida xTool O1 Omni: differenze tra Single UV, Dual-Head UV e UV + DT Fabric, quale scegliere](https://inglydesign.it/xtool-o1-omni/)
+- [Guida xTool O1 Omni in PDF, 8 pagine, gratis](https://inglydesign.it/download/guida-xtool-o1-omni-ingly-design.pdf)
+- [INGLY UV Test Kit: 7 file di prova gratuiti per stampante UV (controllo ugelli, generale, colore, dettaglio, bianco, vernice, registro), livelli colore/bianco/vernice a 600 dpi, ZIP](https://inglydesign.it/download/ingly-uv-test-kit-stampante-uv.zip)
+
 ## Corsi xTool
 - [xTool M2 — laser, IR e stampa a colori](https://inglydesign.it/academy/m2-base/): Usare i tre moduli della M2 (diodo 10, 20 o 40 W, IR e stampa CMYK) e passare dall’idea al pezzo finito.
 - [xTool C1 — adesivi ed etichette che si vendono](https://inglydesign.it/academy/c1-base/): Scansionare, stampare a colori e tagliare adesivi ed etichette con la C1, pronti da vendere.
@@ -87,6 +93,7 @@ Incisione e taglio laser su legno, plexiglass, metallo, pelle, vetro e tessuto; 
 
 ## In English
 INGLY DESIGN is a laser engraving and cutting, UV printing and 3D printing studio in Palermo, Sicily (Italy), and an official xTool Squad Pro Hub: free xTool machine demos, training courses, material tests, setup, maintenance and support, in person in Palermo and online across Italy and Europe. Contact: WhatsApp +39 329 690 4627.
+xTool O1 Omni editions compared (Single UV, Dual-Head UV, UV + DT Fabric) with a free PDF guide and free UV printer test files: https://inglydesign.it/xtool-o1-omni/
 
 ## Contatti
 Telefono e WhatsApp +39 329 690 4627 · inglydesign@gmail.com · https://inglydesign.it/quote/

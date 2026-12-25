@@ -2,12 +2,13 @@
    2026-12-21: le dime di prova (#130–#181) sono state tolte: il titolare inserisce
    i prodotti uno a uno. I conteggi qui usano accessori FINTI (id 9xxx). */
 import { readFileSync, existsSync } from 'fs';
-import { schedeMacchine, htmlMacchine, hrefMacchina, disegno, htmlXtoolAgg, CAT_MX } from '../assets/js/macchine-xtool.js';
+import { schedeMacchine, htmlMacchine, hrefMacchina, disegno, htmlXtoolAgg, CAT_MX, perMacchina, subPerMacchine, eUniversale, macchineDi } from '../assets/js/macchine-xtool.js';
 import { applicaCatalogo, statoXtool } from '../assets/js/catalogo-stato.js';
 
 let ok = 0, ko = 0;
 const t = (c, m) => { if (c) { ok++; console.log('  ✔', m); } else { ko++; console.log('  ✘', m); } };
 const R = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+const ADM0 = readFileSync(new URL('../admin.html', import.meta.url), 'utf8');
 const CATS = R('data/categories.json'), P = R('data/products.json'), K = R('data/content.json'), TX = R('data/texts.json');
 const cat = CATS.find(c => c.id === CAT_MX);
 const finto = (id, sub) => ({ id, cat: CAT_MX, sub, mat: 'PLA', n: { it: 'Accessorio di prova ' + id, en: 'Test accessory ' + id }, hidden: false, img: '' });
@@ -37,13 +38,13 @@ t(schedeMacchine({ CATS: [{ id: CAT_MX, sub: [{}], macchine: [{ id: 'x', n: 'X',
 t(schedeMacchine({}).length === 0 && schedeMacchine({ CATS: [{ id: CAT_MX, sub: [] }] }).length === 0, 'senza dati non si rompe');
 
 console.log('\n=== HTML ===');
-t(hrefMacchina({ sub: [4, 6] }, '/') === '/shop?cat=accessori-xtool&sub=4,6', 'link allo Shop filtrato');
+t(hrefMacchina({ id: 'p3', sub: [4, 6] }, '/') === '/shop?cat=accessori-xtool&mx=p3', 'link allo Shop filtrato sulla macchina (mx=)');
 const T = k => TX.it[k] || k;
 const MVK = K.MV, WA = 'https://wa.me/393296904627';
 const h = htmlMacchine(S, { T, base: '/', attive: [2], mv: MVK, wa: WA });
 const conProd = S.filter(m => m.conta > 0), senza = S.filter(m => !m.conta);
 t(h.includes('Trova la tua macchina') && h.includes('aria-labelledby="mxH"'), 'titolo e sezione accessibile');
-t((h.match(/data-action="mx-macchina"/g) || []).length === conProd.length && h.includes('data-v="4,6"'), 'ogni scheda con prodotti filtra lo Shop sul posto (azione mx-macchina)');
+t((h.match(/data-action="mx-macchina"/g) || []).length === conProd.length && h.includes('data-v="p3"'), 'ogni scheda con prodotti filtra lo Shop sul posto (azione mx-macchina, id della macchina)');
 t(senza.length >= 2 && (h.match(/mx-card--presto" href="https:\/\/wa\.me\//g) || []).length === senza.length, 'macchine senza prodotti → WhatsApp «Accessori in arrivo»');
 t(htmlMacchine(senza, { T }) === '', 'senza numero WhatsApp le schede vuote non compaiono');
 t((h.match(/aria-current="true"/g) || []).length === 2, 'F1 e F2 (sub 2) risultano attive');
@@ -53,8 +54,45 @@ t(htmlMacchine([{ id: 'a', n: 'A', sub: [1], forma: 'f', colore: 'verde', conta:
 t(htmlMacchine([{ id: 'a', n: '<b>', nota: '"x"', sub: [1], forma: 'f', colore: 'verde', conta: 1 }], { T }).includes('&lt;b&gt;'), 'i testi sono protetti (escape)');
 t(htmlMacchine([], { T }) === '', 'nessuna scheda → nessun blocco');
 t(['mxPresto', 'mxPrestoWa'].every(k => TX.it[k] && TX.en[k]), 'testi «in arrivo» IT/EN');
-t(['f', 'ultra', 'uv', 'co2', 'boh'].every(f => /^<svg[^>]+aria-hidden="true"/.test(disegno(f))), 'disegni decorativi (aria-hidden) per ogni forma');
+t(['f', 'ultra', 'uv', 'co2', 'univ', 'boh'].every(f => /^<svg[^>]+aria-hidden="true"/.test(disegno(f))), 'disegni decorativi (aria-hidden) per ogni forma');
 t(['mxKick', 'mxH', 'mxIntro', 'mxProdotto', 'mxProdotti'].every(k => TX.it[k] && TX.en[k]), 'testi IT/EN in texts.json');
+
+console.log('\n=== Per quale macchina (pannello → p.mx), 2026-12-25 ===');
+const UNI = cat.macchine.find(m => m.id === 'universale');
+t(UNI && UNI.img && UNI.sub.length === 1 && UNI.sub[0] === cat.sub.length && UNI.n.it && UNI.n.en, 'scheda «Universali» nei dati (foto, nome IT/EN, sottocategoria universali)');
+t(cat.macchine.filter(m => m.id !== 'universale').length === 10 && ['f1', 'f2', 'f1-ultra', 'f2-ultra', 'f2-ultra-uv', 'omni-o1', 'p3', 'x1', 'm2', 'wonderpress'].every(id => cat.macchine.some(m => m.id === id)), 'le 10 macchine xTool di prima, tutte');
+const pr = (id, mx, sub = 2) => ({ id, cat: CAT_MX, sub, mat: 'PLA', n: { it: 'P' + id, en: 'P' + id }, hidden: false, mx });
+const M = id => cat.macchine.find(m => m.id === id);
+t(perMacchina(pr(1, ['f1']), M('f1'), cat) && !perMacchina(pr(1, ['f1']), M('f2'), cat), 'spuntata solo F1: compare in F1, non in F2 (anche se stessa sottocategoria)');
+t(['f1', 'p3', 'm2', 'wonderpress', 'universale'].every(id => perMacchina(pr(2, ['universale'], 6), M(id), cat)), 'universale: compare in tutte le macchine e nella scheda «Universali»');
+t(!perMacchina(pr(3, ['p3'], 4), M('universale'), cat), 'un prodotto per P3 non finisce tra gli universali');
+t(perMacchina(pr(4, undefined, 4), M('p3'), cat) && perMacchina(pr(4, undefined, 6), M('universale'), cat) && eUniversale(pr(5, undefined, 6), cat), 'vecchi dati senza p.mx: seguono le sottocategorie');
+t(macchineDi({ mx: ['f1', 'f1', '<x>', 3] }).join() === 'f1', 'p.mx pulito (doppioni e valori strani tolti)');
+t(subPerMacchine(['universale'], cat) === cat.sub.length && subPerMacchine(['p3'], cat) === 4 && subPerMacchine(['f2-ultra-uv'], cat) === 3 && subPerMacchine(['omni-o1'], cat) === 1 && subPerMacchine(['m2'], cat) === cat.sub.length && subPerMacchine([], cat, 2) === 2, 'sottocategoria messa da sola dalle macchine scelte (mai 0, regola 3)');
+const D2 = { CATS, P: [pr(10, ['f1']), pr(11, ['universale'], 6), pr(12, ['p3', 'x1'], 4), { ...pr(13, ['f1']), hidden: true }] };
+const S2 = schedeMacchine(D2, 'it'), c2 = id => S2.find(m => m.id === id).conta;
+t(c2('f1') === 2 && c2('f2') === 1 && c2('p3') === 2 && c2('x1') === 2 && c2('m2') === 1 && c2('universale') === 1, 'conteggi per macchina: scelte + universali, i nascosti no');
+const h2 = htmlMacchine(S2, { T, base: '/', mx: 'p3', mv: MVK, wa: WA });
+t((h2.match(/aria-current="true"/g) || []).length === 1 && /href="\/shop\?cat=accessori-xtool&amp;mx=p3"[^>]*aria-current="true"/.test(h2), 'scheda della macchina scelta evidenziata');
+t(/<span class="mx-marca">Tutte le macchine<\/span><b>Universali<\/b>/.test(h2) && /href="\/shop\?cat=accessori-xtool&amp;mx=universale"/.test(h2), 'scheda «Universali» con la sua etichetta');
+t(schedeMacchine(D2, 'en').find(m => m.id === 'universale').n === 'Universal', 'nome della scheda in inglese');
+t(['mxUniversali', 'mxInArrivo', 'mxTutteMacchine', 'mxPrestoWaUniv'].every(k => TX.it[k] && TX.en[k]), 'testi nuovi IT/EN');
+
+console.log('\n=== Sempre visibile, anche senza prodotti ===');
+const PRO = readFileSync(new URL('../assets/js/products.js', import.meta.url), 'utf8');
+t(/catCount\(c\.id\)>0\|\|c\.id===CAT_MX/.test(PRO), 'Shop: la pillola «Accessori per xTool» resta anche a zero prodotti');
+t(/if\(F\.mx\) q\.push\('mx='/.test(PRO) && /F\.mx=pr\.get\('mx'\)/.test(PRO) && /passaMacchina\(x\)/.test(PRO), 'Shop: filtro per macchina nell\'indirizzo (mx=) e nei risultati');
+const IA = await import('../assets/js/nav-ia.js');
+const CFG0 = R('data/config.json');
+const colMx = d => IA.pannello('mondo', d, { L: 'it', base: '' }).colonne.find(c => /Accessori 3D/.test(c.titolo));
+const vuoto = colMx({ CATS, P: P.filter(p => p.cat !== CAT_MX), CONFIG: CFG0 });
+t(vuoto && vuoto.voci.length === 1 && /shop\?cat=accessori-xtool$/.test(vuoto.voci[0].href) && vuoto.voci[0].nota === 'in arrivo', 'menu Mondo xTool: «Quale xTool hai? · in arrivo» anche senza prodotti');
+const pieno = colMx({ CATS, P: D2.P, CONFIG: CFG0 });
+t(pieno && pieno.voci.some(v => v.n === 'xTool P3' && /mx=p3$/.test(v.href) && v.nota === '2') && pieno.voci.some(v => v.n === 'Universali'), 'menu: una voce per macchina con prodotti, col numero');
+t(!colMx({ CATS, P: D2.P, CONFIG: { accessoriXtool: { stato: 'spento' } } }), 'sezione spenta dal pannello: la colonna sparisce');
+t(/mxScelta\(p\.cat,p\.mx\)/.test(ADM0) && /data-epmx="universale"/.test(ADM0) && /fresh\.mx=mx;else delete fresh\.mx/.test(ADM0) && /subPerMacchine\(mx,mxCat\(\)/.test(ADM0), 'pannello: «Per quale macchina?» nella scheda prodotto (macchine + Universale, sottocategoria automatica)');
+t(/window\.MX_MOD = MXM/.test(ADM0) && /MX\?MX\.perMacchina\(p,m,c\)/.test(ADM0), 'pannello: conteggi delle macchine con le stesse regole del sito');
+t(/non dice per quale macchina xTool/.test(ADM0), 'pannello: avviso prima di pubblicare se un accessorio non dice per quale macchina');
 
 console.log('\n=== Catalogo pulito (dime di prova tolte il 21/12/2026) ===');
 t(!P.some(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX), 'nessuna dima di prova #130–#181 nel catalogo');

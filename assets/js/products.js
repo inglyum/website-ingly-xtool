@@ -36,10 +36,19 @@ const suRichiesta = () => PR.etichetta(CONFIG, L);
 /* materiale sempre risolvibile: MAT_ART[mat] mancante faceva crollare l'intero sito */
 const matArt = m => MAT_ART[m] || MAT_ART[Object.keys(MAT_ART)[0]] || { bg:'#3a2f26,#6b543e' };
 import { go, BASE } from './navigation.js';
-import { CAT_MX, schedeMacchine, htmlMacchine, htmlXtoolAgg } from './macchine-xtool.js';
+import { CAT_MX, UNIVERSALE, schedeMacchine, htmlMacchine, htmlXtoolAgg, perMacchina } from './macchine-xtool.js';
 
 /* ---- stato ---- */
-export const F={cat:new Set(),mat:new Set(),sub:new Set(),coll:''};
+export const F={cat:new Set(),mat:new Set(),sub:new Set(),coll:'',mx:''};
+/* «Quale xTool hai?»: la macchina scelta (F.mx) e il filtro che la applica.
+   Una macchina che non esiste più (o la categoria spenta) non filtra nulla. */
+function macchinaScelta(){
+  if(!F.mx) return null;
+  const c=CATS.find(k=>k&&k.id===CAT_MX); if(!c) return null;
+  const m=F.mx===UNIVERSALE?{id:UNIVERSALE}:(c.macchine||[]).find(x=>x&&x.id===F.mx);
+  return m?{c,m}:null;
+}
+const passaMacchina=x=>{const s=macchinaScelta();return !s||(x.cat===CAT_MX&&perMacchina(x,s.m,s.c))};
 const VIS = () => P.filter(x=>!x.hidden);   /* prodotti visibili sul sito */
 let cart=[], cur=P[0], sel={qty:1}, collCur='best-seller', SORT='rel', RV=[];
 /* wish è in wishlist.js come source-of-truth; qui leggiamo localStorage per il render */
@@ -352,6 +361,7 @@ function matchesFacets(x, overrides){
   if(catSet.size && !catSet.has(x.cat)) return false;
   if(matSet.size && !matSet.has(x.mat)) return false;
   if(subSet.size && !subSet.has(x.sub)) return false;
+  if(!passaMacchina(x)) return false;
   return true;
 }
 function countFor(dim, value){
@@ -368,11 +378,13 @@ export function renderChips(){
     if(c.sub.length){sw.classList.add('show');$('fSub').innerHTML=c.sub.map((s,i)=>chip(F.sub.has(i+1),'tog-sub',i+1,s[L],countFor('sub',i+1))).join('')}
     else sw.classList.remove('show');
   } else {sw.classList.remove('show');F.sub.clear()}
+  /* la macchina vale solo dentro «Accessori per xTool» */
+  if(!(F.cat.size===1&&F.cat.has(CAT_MX))) F.mx='';
 }
-export function togCat(id){F.cat.has(id)?F.cat.delete(id):F.cat.add(id);F.sub.clear();renderChips();renderShop()}
+export function togCat(id){F.cat.has(id)?F.cat.delete(id):F.cat.add(id);F.sub.clear();F.mx='';renderChips();renderShop()}
 export function togMat(m){F.mat.has(m)?F.mat.delete(m):F.mat.add(m);renderChips();renderShop()}
-export function togSub(i){i=+i;F.sub.has(i)?F.sub.delete(i):F.sub.add(i);renderChips();renderShop()}
-export function resetFilters(){F.cat.clear();F.mat.clear();F.sub.clear();$('q').value='';$('pRange').value=120;$('pv').textContent='€120';renderChips();renderShop()}
+export function togSub(i){i=+i;F.sub.has(i)?F.sub.delete(i):F.sub.add(i);F.mx='';renderChips();renderShop()}
+export function resetFilters(){F.cat.clear();F.mat.clear();F.sub.clear();F.mx='';$('q').value='';$('pRange').value=120;$('pv').textContent='€120';renderChips();renderShop()}
 /* Gli id della collezione attiva, calcolati una volta per passata di
    filtro e non una per prodotto: il criterio rilegge tutto il catalogo. */
 let collCache={id:null,set:new Set()};
@@ -420,7 +432,7 @@ function renderCollBanner(){
    si condividono e Google li segue. */
 function renderOccasioni(){
   const box=$('shopOcc'); if(!box) return;
-  const filtro=F.coll||F.cat.size||F.mat.size||F.sub.size||(($('q')&&$('q').value)||'').trim();
+  const filtro=F.coll||F.cat.size||F.mat.size||F.sub.size||F.mx||(($('q')&&$('q').value)||'').trim();
   const D=window.INGLY;
   /* le occasioni del periodo per prime, con «Adesso» (vetrina automatica) */
   const vctx=vetrinaCtx();
@@ -451,7 +463,7 @@ function renderOccasioni(){
 export function openColl(rif){
   const c=CL.trova(rif,window.INGLY);
   F.coll=c?c.id:'';
-  F.cat.clear(); F.mat.clear(); F.sub.clear();
+  F.cat.clear(); F.mat.clear(); F.sub.clear(); F.mx='';
   go('shop'); renderShop(); renderChips();
 }
 export function clearColl(){ F.coll=''; renderShop(); renderChips(); }
@@ -467,7 +479,7 @@ function filterProducts(){
        restano validi ricerca, categorie, materiali e fascia di prezzo, e
        si torna al catalogo pieno senza cambiare pagina. */
     const inColl=!F.coll||collSet().has(x.id);
-    return inColl&&(!q||hay.includes(q))&&(F.cat.size===0||F.cat.has(x.cat))&&(F.mat.size===0||F.mat.has(x.mat))&&(F.sub.size===0||F.sub.has(x.sub))&&x.price<=max});
+    return inColl&&(!q||hay.includes(q))&&(F.cat.size===0||F.cat.has(x.cat))&&(F.mat.size===0||F.mat.has(x.mat))&&(F.sub.size===0||F.sub.has(x.sub))&&passaMacchina(x)&&x.price<=max});
 }
 /* ---- COSA STAI CERCANDO: l'ingresso visivo al catalogo ----
    Lo shop apriva direttamente su 63 prodotti in griglia. Chi arriva senza
@@ -488,7 +500,10 @@ export function renderShopIntro(){
      categoria resta tra le pillole (senza numero, con il pallino) così chi
      la cerca trova l'avviso con WhatsApp invece di non trovarla più. */
   const xtAgg=!!(window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento');
-  const vive=CATS.filter(c=>c&&c.id&&!c.go&&(catCount(c.id)>0||(xtAgg&&c.id===CAT_MX)));
+  /* 2026-12-25 — anche senza prodotti la pillola resta: porta a «Quale xTool hai?»
+     con le macchine «accessori in arrivo». Spenta dal pannello → applicaCatalogo
+     la toglie da CATS e qui non c'è. */
+  const vive=CATS.filter(c=>c&&c.id&&!c.go&&(catCount(c.id)>0||c.id===CAT_MX));
   const attiva=F.cat.size===1?[...F.cat][0]:'';
   const mini=c=>{const src=c.img&&esisteFoto(c.img)?c.img:'';
     if(!src) return `<span class="scp-ic" aria-hidden="true">${icon(c.icon,c.ic)}</span>`;
@@ -496,7 +511,7 @@ export function renderShopIntro(){
     return `<img class="scp-img" src="${imgV(v)}" alt="" width="40" height="40" loading="lazy" decoding="async">`};
   const tutte=VIS().length;
   cats.innerHTML=`<button type="button" class="scp${!F.cat.size?' on':''}" data-action="cat-sola" data-v="" aria-pressed="${!F.cat.size}"><span class="scp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg></span><span class="scp-n">${L==='it'?'Tutte':'All'}</span><span class="scp-c">${tutte}</span></button>`+
-    vive.map(c=>`<button type="button" class="scp${attiva===c.id?' on':''}" data-action="cat-sola" data-v="${esc(c.id)}" aria-pressed="${attiva===c.id}">${mini(c)}<span class="scp-n">${esc(c.n[L])}</span>${catCount(c.id)>0?`<span class="scp-c">${catCount(c.id)}</span>`:`<span class="mx-punto" title="${esc(T('mxAggStato'))}"></span><span class="sr-only">${esc(T('mxAggStato'))}</span>`}</button>`).join('');
+    vive.map(c=>`<button type="button" class="scp${attiva===c.id?' on':''}" data-action="cat-sola" data-v="${esc(c.id)}" aria-pressed="${attiva===c.id}">${mini(c)}<span class="scp-n">${esc(c.n[L])}</span>${catCount(c.id)>0?`<span class="scp-c">${catCount(c.id)}</span>`:`<span class="mx-punto" title="${esc(T(xtAgg?'mxAggStato':'mxInArrivo'))}"></span><span class="sr-only">${esc(T(xtAgg?'mxAggStato':'mxInArrivo'))}</span>`}</button>`).join('');
 
   /* Le collezioni: una riga piccola sopra i prodotti, non un secondo
      ingresso grande che ripete le categorie. */
@@ -519,15 +534,20 @@ export function renderAttivi(){
   if(q) out.push(p('q','','«'+q+'»'));
   F.cat.forEach(id=>{const c=CATS.find(x=>x.id===id); if(c) out.push(p('cat',id,c.n[L]))});
   F.sub.forEach(i=>{const c=CATS.find(x=>x.id===[...F.cat][0]); const s=c&&c.sub[i-1]; if(s) out.push(p('sub',i,s[L]))});
+  {const s=macchinaScelta(); if(s) out.push(p('mx',F.mx,s.m.id===UNIVERSALE?T('mxUniversali'):'xTool '+(s.m.n||s.m.id)))}
   F.mat.forEach(m=>out.push(p('mat',m,(MATN[m]&&MATN[m][L])||m)));
   if(max<pieno) out.push(p('max','',(L==='it'?'fino a ':'up to ')+'€'+max));
   if(F.coll){const c=CL.trova(F.coll,window.INGLY); if(c) out.push(p('coll','',CL.lingua(c.n,L)))}
   box.innerHTML=out.length?out.join('')+`<button type="button" class="sat-azzera" data-action="reset-filters">${L==='it'?'Azzera tutto':'Clear all'}</button>`:'';
 }
 /* una sola categoria alla volta, dalla riga in alto (senza cambiare pagina) */
-export function soloCat(id){F.cat.clear();F.sub.clear();if(id)F.cat.add(id);renderChips();renderShop()}
+export function soloCat(id){F.cat.clear();F.sub.clear();F.mx='';if(id)F.cat.add(id);renderChips();renderShop()}
 /* scheda «Trova la tua macchina»: categoria + sottocategorie di quella macchina */
-export function macchinaXtool(subs){F.cat.clear();F.sub.clear();F.mat.clear();F.cat.add(CAT_MX);String(subs||'').split(',').map(Number).filter(i=>i>0).forEach(i=>F.sub.add(i));renderChips();renderShop();const g=$('shopGrid');if(g&&g.scrollIntoView)g.scrollIntoView({block:'start',behavior:'smooth'})}
+/* scheda «Quale xTool hai?»: la macchina (id). I vecchi link con i numeri
+   delle sottocategorie («2» o «4,6») funzionano ancora. */
+export function macchinaXtool(v){v=String(v||'');F.cat.clear();F.sub.clear();F.mat.clear();F.mx='';F.cat.add(CAT_MX);
+  if(/^[\d,]+$/.test(v)) v.split(',').map(Number).filter(i=>i>0).forEach(i=>F.sub.add(i)); else F.mx=v;
+  renderChips();renderShop();const g=$('shopGrid');if(g&&g.scrollIntoView)g.scrollIntoView({block:'start',behavior:'smooth'})}
 export function togliFiltro(k,v){
   if(k==='q'&&$('q')) $('q').value='';
   else if(k==='cat') F.cat.delete(v);
@@ -535,7 +555,8 @@ export function togliFiltro(k,v){
   else if(k==='mat') F.mat.delete(v);
   else if(k==='max'&&$('pRange')){ $('pRange').value=$('pRange').max; if($('pv')) $('pv').textContent='€'+$('pRange').max; }
   else if(k==='coll') F.coll='';
-  if(k==='cat') F.sub.clear();
+  else if(k==='mx') F.mx='';
+  if(k==='cat'){ F.sub.clear(); F.mx=''; }
   renderChips(); renderShop();
 }
 
@@ -580,7 +601,7 @@ export function filtriAttivi(){
   const q=($('q')&&$('q').value||'').trim();
   const max=$('pRange')?+$('pRange').value:120;
   const maxPieno=$('pRange')?+$('pRange').max:120;
-  return F.cat.size+F.mat.size+F.sub.size+(F.coll?1:0)+(q?1:0)+(max<maxPieno?1:0);
+  return F.cat.size+F.mat.size+F.sub.size+(F.mx?1:0)+(F.coll?1:0)+(q?1:0)+(max<maxPieno?1:0);
 }
 
 /* Dove tornare quando il pannello si chiude. */
@@ -675,7 +696,7 @@ function renderMacchine(){
   /* sezione «in aggiornamento» dal pannello: avviso al posto delle schede */
   const agg=solo&&window.INGLY&&window.INGLY.CATALOGO&&window.INGLY.CATALOGO.xtool==='aggiornamento';
   const html=!solo?'':agg?htmlXtoolAgg(statoCatalogo(CONFIG,L).xtool,{T,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')})
-    :htmlMacchine(SCHEDE_MX=schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub],mv:(window.INGLY||{}).MV,src:imgV,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
+    :htmlMacchine(SCHEDE_MX=schedeMacchine(window.INGLY||{},L),{T,base:BASE,attive:[...F.sub],mx:F.mx,mv:(window.INGLY||{}).MV,src:imgV,wa:String(CONFIG.whatsapp||'https://wa.me/393296904627')});
   if(!html){ if(box) box.hidden=true; return false }
   /* categoria ancora vuota: le schede delle macchine dicono già «accessori in arrivo · chiedici»,
      sotto non serve il messaggio «nessun risultato» */
@@ -1581,6 +1602,7 @@ export function syncFiltersToURL(){
     if(F.cat.size) q.push('cat='+[...F.cat].join(','));
     if(F.mat.size) q.push('mat='+[...F.mat].join(','));
     if(F.sub.size) q.push('sub='+[...F.sub].join(','));
+    if(F.mx) q.push('mx='+encodeURIComponent(F.mx));
     /* nell'indirizzo va lo slug, non l'id: è quello che si legge e si
        incolla, e il motore accetta entrambi in lettura */
     if(F.coll) q.push('coll='+encodeURIComponent(CL.rifDi(CL.trova(F.coll,window.INGLY))||F.coll));
@@ -1604,7 +1626,7 @@ export function readFiltersFromURL(){
     if(!raw&&!mp) return false;
     const pr=new URLSearchParams(raw);
     URL_LOCK=true;
-    F.cat.clear(); F.mat.clear(); F.sub.clear(); F.coll='';
+    F.cat.clear(); F.mat.clear(); F.sub.clear(); F.coll=''; F.mx='';
     /* Una collezione che non esiste più non deve svuotare lo shop: il
        parametro viene ignorato e si vede il catalogo intero. */
     const cPar=pr.get('coll')?CL.trova(pr.get('coll'),window.INGLY):null;
@@ -1613,6 +1635,7 @@ export function readFiltersFromURL(){
     if(pr.get('cat')) pr.get('cat').split(',').filter(Boolean).forEach(v=>F.cat.add(v));
     if(pr.get('mat')) pr.get('mat').split(',').filter(Boolean).forEach(v=>F.mat.add(v));
     if(pr.get('sub')) pr.get('sub').split(',').filter(Boolean).forEach(v=>F.sub.add(+v));
+    if(/^[a-z0-9-]{1,40}$/.test(pr.get('mx')||'')) F.mx=pr.get('mx');
     if(pr.get('q')&&$('q')) $('q').value=pr.get('q');
     if(pr.get('max')&&$('pRange')){ $('pRange').value=pr.get('max');
       if($('pv')) $('pv').textContent='€'+pr.get('max'); }

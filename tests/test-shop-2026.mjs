@@ -33,7 +33,7 @@ check('c\'è il posto per i filtri attivi', !!shop.querySelector('#shopAttivi'))
 
 console.log('\n=== COMPORTAMENTO ===');
 check('pastiglia «Tutte» + una per categoria con prodotti', /data-action="cat-sola" data-v=""/.test(prod) && /catCount\(c\.id\)>0/.test(prod));
-check('una categoria alla volta dalla riga, senza cambiare pagina', /export function soloCat\(id\)\{F\.cat\.clear\(\);F\.sub\.clear\(\);if\(id\)F\.cat\.add\(id\);renderChips\(\);renderShop\(\)\}/.test(prod));
+check('una categoria alla volta dalla riga, senza cambiare pagina', /export function soloCat\(id\)\{F\.cat\.clear\(\);F\.sub\.clear\(\);F\.mx='';if\(id\)F\.cat\.add\(id\);renderChips\(\);renderShop\(\)\}/.test(prod));
 check('ogni filtro attivo si toglie con la sua ✕', /export function togliFiltro\(k,v\)/.test(prod) && /'rm-filtro':el=>prod\.togliFiltro/.test(main));
 check('le azioni sono collegate', /'cat-sola':el=>prod\.soloCat\(el\.dataset\.v\)/.test(main));
 check('miniature delle categorie solo da foto esistenti (regola 2: varianti vere)', /esisteFoto\(c\.img\)/.test(prod) && /variantsOf\(src\)\.includes\(400\)/.test(prod));

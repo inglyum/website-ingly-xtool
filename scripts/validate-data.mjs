@@ -37,6 +37,13 @@ if (P && Array.isArray(P)) {
       const c = CATS.find(c => c.id === p.cat);
       if (c && c.sub && c.sub.length && (p.sub < 1 || p.sub > c.sub.length))
         errors.push(`Prodotto #${p.id}: sottocategoria ${p.sub} fuori indice per "${p.cat}" (valori validi: 1–${c.sub.length})`);
+      /* «Per quale macchina?» (accessori per xTool): elenco di id di «Quale xTool hai?» o «universale» */
+      if (p.mx !== undefined) {
+        const noti = new Set([...((c && c.macchine) || []).map(m => m && m.id), 'universale']);
+        if (!Array.isArray(p.mx) || p.mx.some(x => typeof x !== 'string')) errors.push(`Prodotto #${p.id}: "mx" (macchine) deve essere un elenco di nomi`);
+        else if (p.cat !== 'accessori-xtool') warn.push(`Prodotto #${p.id}: ha le macchine xTool ma non è in «Accessori per xTool» (il sito le ignora)`);
+        else p.mx.filter(x => !noti.has(x)).forEach(x => warn.push(`Prodotto #${p.id}: macchina «${x}» non presente in «Quale xTool hai?»`));
+      }
     }
     /* varianti: nome e prezzo; il prezzo del prodotto è quello della più economica */
     if (p.opzioni !== undefined) {

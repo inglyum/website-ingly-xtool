@@ -408,6 +408,9 @@ export function categoriaSito(p, CATS = []){
     const i = SUB_XTOOL.findIndex(g => xt.some(id => g.includes(id)));
     return { cat: CAT_XTOOL, sub: Math.min(i < 0 ? SUB_XTOOL.length + 1 : i + 1, cat(CAT_XTOOL).sub.length || 1) };
   }
+  /* 2026-12-25: un universale va negli accessori per xTool, sottocategoria
+     «Universali e altre macchine»: nello Shop compare sotto ogni macchina */
+  if ((p.compatibilita || []).includes('universale') && cat(CAT_XTOOL)) return { cat: CAT_XTOOL, sub: cat(CAT_XTOOL).sub.length || 1 };
   const s3 = cat('stampa-3d');
   const i = s3 ? s3.sub.findIndex(s => s && s.it === 'Organizer e laboratorio') : -1;
   return s3 ? { cat: 'stampa-3d', sub: i < 0 ? 1 : i + 1 } : { cat: (CATS[0] || {}).id || 'casa', sub: 1 };
@@ -434,7 +437,7 @@ export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date
   const id = Math.max(+idMinimo || 0, ...(P || []).map(x => +x.id || 0)) + 1;
   const xt = cat === CAT_XTOOL;
   const macchine = (p.compatibilita || []).filter(x => x !== 'universale').map(nomeMacchina);
-  const desc = L => [String((p.descrizione && p.descrizione[L]) || '').trim(), xt ? NOTA_COMPAT[L] : '', SU_ORDINAZIONE[L]].filter(Boolean).join('\n\n');
+  const desc = L => [String((p.descrizione && p.descrizione[L]) || '').trim(), xt && macchine.length ? NOTA_COMPAT[L] : '', SU_ORDINAZIONE[L]].filter(Boolean).join('\n\n');
   const misure = [];
   if (macchine.length) misure.push(['Compatibilità', macchine.join(', ')]);
   if (p.componenti) misure.push(['Da aggiungere', p.componenti]);
@@ -447,6 +450,13 @@ export function perSito(p, { P = [], CATS = [], par = PARAMETRI, oggi = new Date
     n: { it: String(p.titolo.it).trim(), en: String((p.titolo.en || p.titolo.it)).trim() },
     desc: { it: desc('it'), en: desc('en') }, misure,
   };
+  /* per quale macchina (p.mx): le macchine della scheda che sono in «Quale xTool hai?» */
+  if (xt) {
+    const note = new Set((((CATS || []).find(c => c && c.id === CAT_XTOOL) || {}).macchine || []).map(m => m && m.id));
+    const mx = (p.compatibilita || []).includes('universale') && !(p.compatibilita || []).some(id => id !== 'universale')
+      ? ['universale'] : [...new Set((p.compatibilita || []).filter(id => id !== 'universale' && note.has(id)))];
+    if (mx.length) prodotto.mx = mx;
+  }
   if (seo.titolo) prodotto.seoTitolo = /INGLY DESIGN/.test(seo.titolo) ? seo.titolo : seo.titolo + ' | INGLY DESIGN';
   if (seo.descrizione) prodotto.seoDescrizione = seo.descrizione;
   if (Array.isArray(seo.keywords) && seo.keywords.length) prodotto.keywords = seo.keywords.slice(0, 13);

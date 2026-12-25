@@ -114,8 +114,14 @@ console.log('\n=== Dalla scheda allo Shop (prodotto nascosto) ===');
   const p3 = H.perSito(sch({ machine: 'P3' }), { P: PS, CATS });
   t(p3.ok && p3.prodotto.sub === 4, 'P3 → sottocategoria 4');
   const u = H.perSito(sch({ machine: 'universale' }), { P: PS, CATS });
-  const s3 = CATS.find(c => c.id === 'stampa-3d');
-  t(u.ok && u.prodotto.cat === 'stampa-3d' && s3.sub[u.prodotto.sub - 1].it === 'Organizer e laboratorio' && !u.prodotto.desc.it.includes(H.NOTA_COMPAT.it), 'un universale va in Stampa 3D › Organizer e laboratorio, senza nota xTool');
+  /* 2026-12-25: gli universali vanno sotto «Accessori per xTool» e compaiono in ogni macchina */
+  const cx = CATS.find(c => c.id === 'accessori-xtool');
+  t(u.ok && u.prodotto.cat === 'accessori-xtool' && u.prodotto.sub === cx.sub.length && /Universali/.test(cx.sub[u.prodotto.sub - 1].it) && JSON.stringify(u.prodotto.mx) === '["universale"]' && !u.prodotto.desc.it.includes(H.NOTA_COMPAT.it), 'un universale va in Accessori per xTool › Universali (mx universale), senza nota xTool');
+  t(JSON.stringify(ul.prodotto.mx) === '["f2-ultra"]' && JSON.stringify(p3.prodotto.mx) === '["p3"]' && JSON.stringify(o.prodotto.mx) === '["omni-o1"]', '«Metti nel sito» porta le macchine della scheda nel prodotto (p.mx)');
+  const fam = H.perSito(sch({ machine: 'F1/F2 Ultra' }), { P: PS, CATS });
+  t(fam.ok && JSON.stringify(fam.prodotto.mx) === '["f1-ultra","f2-ultra"]', 'più macchine: tutte in p.mx');
+  const ignota = H.perSito(sch({ machine: 'P2S' }), { P: PS, CATS });
+  t(ignota.ok && !ignota.prodotto.mx && ignota.prodotto.sub === 4, 'macchina non in «Quale xTool hai?» (P2S): niente p.mx, resta la sottocategoria P3');
   const v = H.perSito(sch({ rights: 'Vietata' }), { P: PS, CATS });
   t(!v.ok && /licenza/i.test(v.motivo), 'licenza che vieta la vendita: nessun prodotto');
   const d = H.perSito(sch(), { P: PS.concat([{ id: 999, hub3d: 'T-SITO' }]), CATS });

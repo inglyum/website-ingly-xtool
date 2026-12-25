@@ -248,7 +248,7 @@
     "occIdee": "idee",
     "mxKick": "Trova la tua macchina",
     "mxH": "Quale xTool hai?",
-    "mxIntro": "Scegli il tuo modello: vedi solo le dime e gli accessori compatibili con la tua macchina.",
+    "mxIntro": "Scegli il tuo modello: vedi le dime e gli accessori fatti per la tua macchina, più quelli universali che vanno su tutte.",
     "mxProdotto": "prodotto",
     "mxProdotti": "prodotti",
     "mxAggStato": "In aggiornamento",
@@ -287,7 +287,11 @@
     "cvBollo": "Provala ora",
     "cvSpotNum": "03 / NOVITÀ",
     "cvSpotTitolo": "Cover con la tua foto",
-    "cvSpotDesc": "Scegli iPhone o Samsung, carica la foto e guarda subito come viene stampata in UV."
+    "cvSpotDesc": "Scegli iPhone o Samsung, carica la foto e guarda subito come viene stampata in UV.",
+    "mxUniversali": "Universali",
+    "mxInArrivo": "In arrivo",
+    "mxTutteMacchine": "Tutte le macchine",
+    "mxPrestoWaUniv": "Ciao INGLY! Cerco accessori 3D universali per il laboratorio"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -538,7 +542,7 @@
     "occIdee": "ideas",
     "mxKick": "Find your machine",
     "mxH": "Which xTool do you own?",
-    "mxIntro": "Pick your model to see only the jigs and accessories that fit your machine.",
+    "mxIntro": "Pick your model to see the jigs and accessories made for your machine, plus the universal ones that fit them all.",
     "mxProdotto": "product",
     "mxProdotti": "products",
     "mxAggStato": "Being updated",
@@ -577,7 +581,11 @@
     "cvBollo": "Try it now",
     "cvSpotNum": "03 / NEW",
     "cvSpotTitolo": "Cases with your photo",
-    "cvSpotDesc": "Pick iPhone or Samsung, upload the photo and see right away how it prints in UV."
+    "cvSpotDesc": "Pick iPhone or Samsung, upload the photo and see right away how it prints in UV.",
+    "mxUniversali": "Universal",
+    "mxInArrivo": "Coming soon",
+    "mxTutteMacchine": "All machines",
+    "mxPrestoWaUniv": "Hi INGLY! I am looking for universal 3D accessories for my workshop"
   },
   "wOpen": {
     "it": "Apri Wishlist",

@@ -670,6 +670,23 @@
           "en": "Heat press"
         },
         "img": "img/mx-wonderpress.webp"
+      },
+      {
+        "id": "universale",
+        "n": {
+          "it": "Universali",
+          "en": "Universal"
+        },
+        "forma": "univ",
+        "colore": "bianco",
+        "sub": [
+          6
+        ],
+        "nota": {
+          "it": "Dime e supporti che vanno su ogni macchina",
+          "en": "Jigs and holders that fit any machine"
+        },
+        "img": "img/mx-universale.webp"
       }
     ]
   },

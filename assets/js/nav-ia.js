@@ -23,6 +23,7 @@
 
 import * as CL from './collezioni.js';
 import * as FORN from './forniture.js';
+import { schedeMacchine } from './macchine-xtool.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -132,17 +133,23 @@ const via = (base, p) => String(base || '').replace(/\/+$/, '') + '/' + String(p
 /** Una colonna del pannello: titolo, voci, e dove porta «vedi tutto». */
 const col = (titolo, voci, tutto) => ({ titolo, voci: voci.filter(v => v && v.n), tutto });
 
-/** Colonna «Accessori per le tue xTool»: [] se nello Shop non c'è nulla da mostrare. */
+/** Colonna «Accessori per le tue xTool» (menu Mondo xTool).
+ *  2026-12-25: c'è anche senza prodotti, con una voce «Quale xTool hai?» che
+ *  porta alle schede delle macchine («accessori in arrivo · chiedici»). Con i
+ *  prodotti: una voce per ogni macchina che ne ha, col numero. Sparisce solo
+ *  se il titolare spegne la sezione dal pannello. */
 export const CAT_ACCESSORI_XTOOL = 'accessori-xtool';
 function accessoriXtool(D, L, base, t) {
   const cat = (D.CATS || []).find(c => c && c.id === CAT_ACCESSORI_XTOOL);
-  if (!cat) return [];
-  const vivi = (D.P || []).filter(p => p && p.cat === CAT_ACCESSORI_XTOOL && !p.hidden);
-  if (!vivi.length) return [];
-  const voci = (cat.sub || []).map((s, i) => vivi.some(p => p.sub === i + 1)
-    ? { n: L10n(s, L), href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL + '&sub=' + (i + 1)), nota: String(vivi.filter(p => p.sub === i + 1).length) } : null);
-  return [col(t('Accessori per le tue xTool', 'Accessories for your xTool'), voci,
-    { n: t('Tutti gli accessori', 'All accessories'), href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL) })];
+  const stato = D.CONFIG && D.CONFIG.accessoriXtool && D.CONFIG.accessoriXtool.stato;
+  if (!cat || stato === 'spento') return [];
+  const tutti = { n: t('Quale xTool hai?', 'Which xTool do you have?'), href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL) };
+  const schede = schedeMacchine(D, L).filter(m => m.conta > 0);
+  const voci = schede.length
+    ? schede.map(m => ({ n: m.id === 'universale' ? m.n : 'xTool ' + m.n, href: via(base, 'shop?cat=' + CAT_ACCESSORI_XTOOL + '&mx=' + encodeURIComponent(m.id)), nota: String(m.conta) }))
+    : [{ n: t('Quale xTool hai?', 'Which xTool do you have?'), href: tutti.href, nota: t('in arrivo', 'coming soon') }];
+  return [col(t('Accessori 3D per le tue xTool', '3D accessories for your xTool'), voci,
+    schede.length ? { n: t('Tutte le macchine', 'All machines'), href: tutti.href } : undefined)];
 }
 
 /**

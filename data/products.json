@@ -50,7 +50,7 @@
    "it": "Lampada Luna 3D in PLA e Legno con Luce LED",
    "en": "3D Moon Wall Lamp in PLA and Wood with LED Light"
   },
-  "cat": "stampa-3d",
+  "cat": "casa",
   "sub": 4,
   "mat": "PLA",
   "price": 79.99,
@@ -3569,8 +3569,7 @@
    "gadget NFC aziendale",
    "NFC keyring",
    "biglietto da visita NFC"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 109,
@@ -3613,8 +3612,7 @@
    "NFC recensioni",
    "Google review stand",
    "tap recensioni"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 110,
@@ -3657,8 +3655,7 @@
    "gadget personalizzati logo",
    "gadget fiera",
    "corporate 3D printed gifts"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 111,
@@ -3696,8 +3693,7 @@
    "organizer scrivania logo",
    "regalo aziendale 3D",
    "desk organiser logo"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 112,
@@ -3736,8 +3732,7 @@
    "portachiavi personalizzato",
    "bomboniere 3D",
    "name keyring"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 113,
@@ -3776,8 +3771,7 @@
    "lampada foto 3D",
    "lithophane lamp",
    "regalo foto luce"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 114,
@@ -3816,8 +3810,7 @@
    "ricambio stampato 3D",
    "stampa 3D su misura Palermo",
    "custom 3D printing"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 115,
@@ -3856,8 +3849,7 @@
    "statuetta logo",
    "gadget mascotte",
    "company mascot figure"
-  ],
-  "rel": []
+  ]
  },
  {
   "id": 117,
@@ -4838,10 +4830,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 49.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Sistema modulare piatto grande per xTool O1 Omni",
@@ -4853,6 +4843,31 @@
   },
   "mx": [
    "omni-o1"
+  ],
+  "seoTitolo": "Sistema modulare piatto grande xTool O1 | INGLY DESIGN",
+  "seoDescrizione": "Sistema di posizionamento modulare in PLA per xTool O1 Omni con inserti intercambiabili. Produzione artigianale in 7 giorni. Scoprilo ora!",
+  "keywords": [
+   "xTool O1 Omni",
+   "accessori xTool",
+   "sistema modulare piatto",
+   "stampante UV",
+   "posizionamento laser",
+   "inserti intercambiabili",
+   "incisione laser Cesena",
+   "INGLY DESIGN"
+  ],
+  "caratteristiche": [
+   "Composto da elementi di telaio e inserti intercambiabili",
+   "Ideale per formati diversi di oggetti e lavorazioni ripetute",
+   "Include moduli dedicati per monete, biglietti, listelli e metri pieghevoli",
+   "Realizzato in PLA con stampa personalizzata",
+   "Tempi di produzione artigianale di 7 giorni"
+  ],
+  "img": "img/170-g1.webp",
+  "gallery": [
+   "img/170.webp",
+   "img/170-g2.webp",
+   "img/170-g3.webp"
   ]
  },
  {
@@ -4889,10 +4904,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 19.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima sottobicchiere sughero tondo Ø 90 mm per xTool F1/F2",
@@ -4905,6 +4918,30 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/155.webp",
+  "gallery": [
+   "img/155-g1.webp",
+   "img/155-g2.webp"
+  ],
+  "seoTitolo": "Dima sottobicchiere sughero Ø 90 mm xTool F1/F2 INGLY",
+  "seoDescrizione": "Acquista la dima in PLA per sottobicchieri in sughero Ø 90 mm per xTool F1/F2. Produzione artigianale in 7 giorni. Ottimizza le tue incisioni!",
+  "keywords": [
+   "dima xTool F1",
+   "dima xTool F2",
+   "accessori xTool",
+   "dima sottobicchieri sughero",
+   "dima PLA 90 mm",
+   "INGLY DESIGN",
+   "incisione laser xTool",
+   "dima tonda sughero"
+  ],
+  "caratteristiche": [
+   "Compatibile con xTool F1 e F2",
+   "Realizzata in materiale PLA",
+   "Progettata per sottobicchieri tondi Ø 90 mm",
+   "Ideale per lavorazioni ripetute e precise",
+   "Tempi di produzione artigianale di 7 giorni"
   ]
  },
  {
@@ -4915,10 +4952,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 19.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima portachiavi apribottiglie per xTool F1/F2",
@@ -4931,6 +4966,28 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/156-g1.webp",
+  "gallery": [
+   "img/156.webp"
+  ],
+  "seoTitolo": "Dima portachiavi apribottiglie xTool F1/F2 | INGLY",
+  "seoDescrizione": "Acquista la dima portachiavi apribottiglie in PLA per xTool F1/F2 di INGLY DESIGN a Cesena. Produzione in 7 giorni. Perfetta per incisioni.",
+  "keywords": [
+   "dima xTool F1",
+   "dima xTool F2",
+   "accessori xTool",
+   "portachiavi apribottiglie",
+   "incisione laser xTool",
+   "dima in PLA",
+   "INGLY DESIGN"
+  ],
+  "caratteristiche": [
+   "Compatibile con xTool F1 e F2",
+   "Realizzata in resistente materiale PLA",
+   "Alloggiamenti sagomati per portachiavi apribottiglie",
+   "Uniforma il posizionamento per piccoli articoli",
+   "Ideale per la personalizzazione laser"
   ]
  },
  {
@@ -5045,10 +5102,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 24.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima penne acciaio Ø 7,5 mm per xTool F1/F2",
@@ -5061,6 +5116,30 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/161.webp",
+  "gallery": [
+   "img/161-g1.webp",
+   "img/161-g2.webp",
+   "img/161-g3.webp"
+  ],
+  "seoTitolo": "Dima penne acciaio Ø 7,5 mm per xTool F1/F2 | INGLY",
+  "seoDescrizione": "Acquista la dima penne in PLA Ø 7,5 mm per xTool F1/F2. Supporto stabile con zona rialzata per messa a fuoco. Produzione artigianale in 7 giorni.",
+  "keywords": [
+   "dima penne acciaio xTool",
+   "accessori xTool F1",
+   "accessori xTool F2",
+   "dima xTool 7.5 mm",
+   "supporto penne laser",
+   "incisione laser penne",
+   "INGLY DESIGN"
+  ],
+  "caratteristiche": [
+   "Compatibile con xTool F1 e F2",
+   "Specifico per penne in acciaio Ø 7,5 mm",
+   "Realizzato in robusto materiale PLA",
+   "Zona rialzata centrale per facile messa a fuoco",
+   "Posizionamento stabile e sicuro"
   ]
  },
  {
@@ -5071,10 +5150,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 19.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Dima tappi da vino per xTool F1/F2",
@@ -5087,6 +5164,33 @@
   "mx": [
    "f1",
    "f2"
+  ],
+  "img": "img/162.webp",
+  "gallery": [
+   "img/162-g1.webp",
+   "img/162-g2.webp",
+   "img/162-g3.webp",
+   "img/162-g4.webp",
+   "img/162-g5.webp",
+   "img/162-g6.webp"
+  ],
+  "seoTitolo": "Dima tappi da vino per xTool F1/F2 | INGLY DESIGN",
+  "seoDescrizione": "Acquista la dima tappi da vino in PLA per xTool F1/F2 su INGLY DESIGN. Ideale per lavorazioni su testa o fianco. Produzione in 7 giorni.",
+  "keywords": [
+   "dima tappi da vino",
+   "accessori xTool F1",
+   "accessori xTool F2",
+   "dima per xTool",
+   "incisione laser tappi",
+   "INGLY DESIGN",
+   "dima in PLA"
+  ],
+  "caratteristiche": [
+   "Dima dedicata ai tappi a testa larga",
+   "Progettata per lavorazioni su testa o fianco",
+   "Realizzata in materiale PLA",
+   "Compatibile con xTool F1 e F2",
+   "Pronta in 7 giorni lavorativi"
   ]
  },
  {
@@ -5144,14 +5248,12 @@
   "id": 172,
   "cat": "accessori-xtool",
   "sub": 5,
-  "mat": "PLA",
+  "mat": "PETG",
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 49.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Supporto cambio modulo laser per xTool X1",
@@ -5163,6 +5265,29 @@
   },
   "mx": [
    "x1"
+  ],
+  "img": "img/172.webp",
+  "gallery": [
+   "img/172-g2.webp",
+   "img/172-g1.webp"
+  ],
+  "seoTitolo": "Supporto cambio modulo laser per xTool X1 | INGLY DESIGN",
+  "seoDescrizione": "Acquista il supporto cambio modulo laser per xTool X1 in PETG a 49,99 €. Prodotto artigianale a Cesena, pronto in 7 giorni. Ordina ora!",
+  "keywords": [
+   "supporto xTool X1",
+   "accessori xTool",
+   "modulo laser xTool",
+   "supporto cambio modulo",
+   "INGLY DESIGN",
+   "accessori stampa laser Cesena",
+   "supporto PETG xTool"
+  ],
+  "caratteristiche": [
+   "Progettato specificamente per la workstation ufficiale xTool X1",
+   "Realizzato in resistente materiale PETG",
+   "Struttura a morsetto con bracci regolabili",
+   "Concepito come ausilio per montaggio e smontaggio del modulo",
+   "Lavorazione artigianale pronta in 7 giorni"
   ]
  },
  {
@@ -5173,10 +5298,8 @@
   "icon": "🧩",
   "rev": 0,
   "prod": 7,
-  "hidden": true,
-  "personalizzabile": false,
-  "coll": [],
-  "price": null,
+  "hidden": false,
+  "price": 39.99,
   "creato": "2026-12-25",
   "n": {
    "it": "Organizer per xTool RA3 Lite – M2",
@@ -5188,7 +5311,34 @@
   },
   "mx": [
    "m2"
-  ]
+  ],
+  "img": "img/171.webp",
+  "gallery": [
+   "img/171-g1.webp",
+   "img/171-g2.webp",
+   "img/171-g3.webp",
+   "img/171-g4.webp"
+  ],
+  "seoTitolo": "Organizer per xTool RA3 Lite – M2 | INGLY DESIGN",
+  "seoDescrizione": "Ottimizza lo spazio della tua postazione con l'organizer artigianale in PLA per xTool RA3 Lite – M2. Tienilo in ordine, ordinalo oggi su INGLY DESIGN.",
+  "keywords": [
+   "xTool RA3 Lite M2",
+   "organizer xTool",
+   "accessori xTool",
+   "supporto rotary xTool",
+   "ordine postazione xTool",
+   "incisione laser Cesena",
+   "INGLY DESIGN"
+  ],
+  "caratteristiche": [
+   "Sistema di organizzazione da banco",
+   "Alloggiamenti dedicati ai componenti del rotary",
+   "Mantiene ordinati gli accessori non montati",
+   "Ottimizza lo spazio della postazione",
+   "Realizzato in PLA",
+   "Produzione artigianale in 7 giorni"
+  ],
+  "tag": "Laboratorio"
  },
  {
   "id": 182,
@@ -5211,47 +5361,6 @@
   ],
   "mx": [
    "x1"
-  ],
-  "desc": {
-   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",
-   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine."
-  }
- },
- {
-  "id": 183,
-  "cat": "stampa-3d",
-  "sub": 7,
-  "n": {
-   "it": "Squadra a croce scorrevole per xTool X1",
-   "en": "Squadra a croce scorrevole per xTool X1"
-  },
-  "mat": "PETG",
-  "price": null,
-  "icon": "🧩",
-  "rev": 0,
-  "prod": 3,
-  "hidden": true,
-  "creato": "2026-12-25"
- },
- {
-  "id": 184,
-  "cat": "stampa-3d",
-  "sub": 7,
-  "n": {
-   "it": "Squadra a croce scorrevole per xTool X1",
-   "en": "xTool X1 Sliding Cross Square"
-  },
-  "mat": "PETG",
-  "price": 49.99,
-  "icon": "🧩",
-  "rev": 0,
-  "prod": 5,
-  "hidden": true,
-  "creato": "2026-12-25",
-  "img": "img/184.webp",
-  "gallery": [
-   "img/184-g1.webp",
-   "img/184-g2.webp"
   ],
   "desc": {
    "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",

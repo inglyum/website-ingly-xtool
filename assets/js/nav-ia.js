@@ -325,11 +325,11 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
            porta mai a una categoria vuota. Una voce per macchina con prodotti. */
         ...accessoriXtool(D, L, base, t)
       ],
-      /* In primo piano la xTool O1 Omni (2026-12-25): guida alle 3 versioni con PDF e file di prova UV gratis */
+      /* In primo piano la xTool O1 Omni (2026-12-25): guida alle 3 versioni da sfogliare e file di prova UV gratis */
       evidenza: {
         occhiello: t('In primo piano · guida gratuita', 'Featured · free guide'),
         titolo: t('xTool O1 Omni: quale delle 3 versioni?', 'xTool O1 Omni: which of the 3 editions?'),
-        testo: t('Single UV, Dual-Head UV o UV + DT Fabric a confronto. Guida PDF e file di prova UV da scaricare gratis.', 'Single UV, Dual-Head UV or UV + DT Fabric compared. Free PDF guide and UV test files.'),
+        testo: t('Single UV, Dual-Head UV o UV + DT Fabric a confronto. Guida da sfogliare e file di prova UV da scaricare gratis.', 'Single UV, Dual-Head UV or UV + DT Fabric compared. Guide to read online and UV test files.'),
         img: 'img/xtool-o1-uv.webp',
         cta: { n: t('Leggi la guida O1 Omni', 'Read the O1 Omni guide'), href: via(base, 'xtool-o1-omni/') }
       }

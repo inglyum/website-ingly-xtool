@@ -227,10 +227,10 @@ export function genera() {
   <div>
    <p class="mx-primo-occhiello">In primo piano · guida gratuita</p>
    <h2 id="mxPrimoTit">xTool O1 Omni: Single UV, Dual-Head UV o UV + DT Fabric?</h2>
-   <p>La stampante UV A3+ di xTool in tre versioni: cosa cambia, le quattro tecnologie (UV, UV DTF, DTG, DTF) e quale scegliere. Con la guida PDF e 7 file di prova per stampante UV da scaricare gratis.</p>
+   <p>La stampante UV A3+ di xTool in tre versioni: cosa cambia, le quattro tecnologie (UV, UV DTF, DTG, DTF) e quale scegliere. Con la guida completa da sfogliare e 7 file di prova per stampante UV da scaricare gratis.</p>
    <div class="mx-cta" style="margin:14px 0 0">
     <a class="btn btn-primary" href="xtool-o1-omni/">Leggi la guida O1 Omni</a>
-    <a class="btn btn-ghost" href="download/guida-xtool-o1-omni-ingly-design.pdf" download>Scarica il PDF</a>
+    <a class="btn btn-ghost" href="xtool-o1-omni/#sfoglia">Sfoglia la guida</a>
     <a class="btn btn-ghost" href="download/ingly-uv-test-kit-stampante-uv.zip" download>File di prova UV</a>
    </div>
   </div>

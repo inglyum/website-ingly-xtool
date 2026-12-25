@@ -61,7 +61,7 @@ Servizi xTool: demo gratuita prima dell'acquisto, consigli sulla scelta del mode
 ## Guida xTool O1 Omni (Omni O1): le 3 versioni a confronto
 La xTool O1 Omni è una stampante UV desktop (non un laser) con piano A3+ da 330 × 420 mm e risoluzione 720 × 1440 dpi, venduta in tre versioni. Single UV: 1 testina UV, oggetti e superfici rigide. Dual-Head UV: 2 testine UV, più produttività, inchiostri fluorescenti rosso/giallo e bianco flessibile per pelle e tela, niente abbigliamento. UV + DT Fabric: testina UV + testina tessile, l'unica con tutte e quattro le tecnologie (UV, UV DTF, DTG, DTF). Le versioni UV non si possono aggiornare a Fabric in seguito. Tutte: rilievo 3D fino a 7 mm dichiarati, vernice lucida e opaca, Smart Cycle 2.0, Vacation Mode fino a 2 settimane, xTool Studio. La O1 Omni è in laboratorio da INGLY DESIGN a Palermo: demo gratuite dal vivo o online.
 - [Guida xTool O1 Omni: differenze tra Single UV, Dual-Head UV e UV + DT Fabric, quale scegliere](${dom}/xtool-o1-omni/)
-- [Guida xTool O1 Omni in PDF, 8 pagine, gratis](${dom}/download/guida-xtool-o1-omni-ingly-design.pdf)
+- [Guida INGLY DESIGN sulla xTool O1 Omni, 8 pagine, da sfogliare online](${dom}/xtool-o1-omni/)
 - [INGLY UV Test Kit: 7 file di prova gratuiti per stampante UV (controllo ugelli, generale, colore, dettaglio, bianco, vernice, registro), livelli colore/bianco/vernice a 600 dpi, ZIP](${dom}/download/ingly-uv-test-kit-stampante-uv.zip)
 
 ## Corsi xTool
@@ -95,7 +95,7 @@ ${coll.map(c => `- [${it(c.n)}](${dom}/collezioni/${c.slug})`).join('\n')}
 
 ## In English
 INGLY DESIGN is a laser engraving and cutting, UV printing and 3D printing studio in Palermo, Sicily (Italy), and an official xTool Squad Pro Hub: free xTool machine demos, training courses, material tests, setup, maintenance and support, in person in Palermo and online across Italy and Europe. Contact: WhatsApp ${tel}.
-xTool O1 Omni editions compared (Single UV, Dual-Head UV, UV + DT Fabric) with a free PDF guide and free UV printer test files: ${dom}/xtool-o1-omni/
+xTool O1 Omni editions compared (Single UV, Dual-Head UV, UV + DT Fabric) with the full guide readable online and free UV printer test files: ${dom}/xtool-o1-omni/
 
 ## Contatti
 Telefono e WhatsApp ${tel} · ${cfg.email || 'inglydesign@gmail.com'} · ${dom}/quote

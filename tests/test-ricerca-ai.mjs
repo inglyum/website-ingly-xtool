@@ -23,7 +23,7 @@ t(!/mrgiuseppe/i.test(L), 'nessuna email personale');
 const mappa = readFileSync('sitemap.xml', 'utf8');
 const link = [...L.matchAll(/\]\((https:\/\/inglydesign\.it[^)]*)\)/g)].map(m => m[1]);
 t(link.length > 30, 'llms.txt ha i link alle pagine principali');
-/* file scaricabili (guida PDF, kit di test): non sono pagine, basta che esistano */
+/* file scaricabili (kit di test): non sono pagine, basta che esistano */
 const fileVero = u => /^https:\/\/inglydesign\.it\/download\/[\w.-]+\.(pdf|zip)$/.test(u) && existsSync(u.replace('https://inglydesign.it/', ''));
 const fuori = link.filter(u => !fileVero(u)).filter(u => !mappa.includes('<loc>' + u.replace(/\/$/, '') + '</loc>') && !mappa.includes('<loc>' + u + '</loc>'));
 t(!fuori.length, 'ogni link di llms.txt è una pagina della sitemap: ' + fuori.join(', '));

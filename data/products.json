@@ -5932,71 +5932,6 @@
   ]
  },
  {
-  "id": 173,
-  "cat": "accessori-xtool",
-  "sub": 5,
-  "mat": "PETG",
-  "icon": "🧩",
-  "rev": 0,
-  "prod": 7,
-  "hidden": true,
-  "price": 24.99,
-  "creato": "2026-12-25",
-  "sku": "REF-MW-3661055",
-  "n": {
-   "it": "Squadra a croce scorrevole per xTool X1",
-   "en": "xTool X1 Sliding Cross Square"
-  },
-  "desc": {
-   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.\n\n## Riferimenti del progetto\n- Guida a croce mobile\n- Componenti da assemblare\n\n## Progetto di riferimento (bozza interna)\nDesign originale: Batmanfan67 — «xTool X1 Sliding Cross Square» su MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square?from=search#profileId-4201939 (licenza: MakerWorld Exclusive License).\nNon in vendita: diritti di vendita, immagini e prototipo da verificare prima di qualsiasi pubblicazione.",
-   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine.\n\n## Reference project (internal draft)\nOriginal design: Batmanfan67 — \"xTool X1 Sliding Cross Square\" on MakerWorld: https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square?from=search#profileId-4201939 (licence: MakerWorld Exclusive License).\nNot for sale: sales rights, images and prototype must be verified before any publication."
-  },
-  "bozzaDiritti": {
-   "stato": "da-verificare",
-   "ref": "REF-MW-3661055",
-   "slug": "squadra-croce-scorrevole-xtool-x1",
-   "macchine": [
-    "X1"
-   ],
-   "gruppo": "Dime di allineamento",
-   "autore": "Batmanfan67",
-   "titoloOriginale": "xTool X1 Sliding Cross Square",
-   "url": "https://makerworld.com/en/models/3661055-xtool-x1-sliding-cross-square?from=search#profileId-4201939",
-   "licenza": "MakerWorld Exclusive License",
-   "render": "xtool-3661055.jpg",
-   "alt": {
-    "it": "Render di riferimento: Squadra a croce scorrevole per xTool X1, presentazione INGLY DESIGN",
-    "en": "Reference render: xTool X1 Sliding Cross Square, INGLY DESIGN presentation"
-   },
-   "seo": {
-    "title_it": "Squadra a croce scorrevole per xTool X1 | INGLY DESIGN",
-    "title_en": "xTool X1 Sliding Cross Square | INGLY DESIGN",
-    "meta_description_it": "Guida scorrevole per allineare il materiale sul piano di lavoro. Progetto di riferimento per accessori 3D.",
-    "meta_description_en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. Reference 3D accessory concept.",
-    "keywords_it": [
-     "squadra scorrevole xTool X1",
-     "dima allineamento laser",
-     "guida posizionamento materiale",
-     "cross square X1",
-     "accessori xTool",
-     "dime stampa 3D"
-    ],
-    "keywords_en": [
-     "xTool X1 sliding cross square",
-     "laser alignment jig",
-     "workpiece squaring guide",
-     "X1 positioning fixture",
-     "xTool accessories",
-     "3D printed jig"
-    ]
-   },
-   "approvazione": ""
-  },
-  "mx": [
-   "x1"
-  ]
- },
- {
   "id": 171,
   "cat": "accessori-xtool",
   "sub": 6,
@@ -6085,6 +6020,47 @@
   ],
   "mx": [
    "x1"
+  ],
+  "desc": {
+   "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",
+   "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine."
+  }
+ },
+ {
+  "id": 183,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "n": {
+   "it": "Squadra a croce scorrevole per xTool X1",
+   "en": "Squadra a croce scorrevole per xTool X1"
+  },
+  "mat": "PETG",
+  "price": null,
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 3,
+  "hidden": true,
+  "creato": "2026-12-25"
+ },
+ {
+  "id": 184,
+  "cat": "stampa-3d",
+  "sub": 7,
+  "n": {
+   "it": "Squadra a croce scorrevole per xTool X1",
+   "en": "xTool X1 Sliding Cross Square"
+  },
+  "mat": "PETG",
+  "price": 49.99,
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 5,
+  "hidden": true,
+  "creato": "2026-12-25",
+  "img": "img/184.webp",
+  "gallery": [
+   "img/184-g1.webp",
+   "img/184-g2.webp"
   ],
   "desc": {
    "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",

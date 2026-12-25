@@ -21,6 +21,8 @@
    quella macchina (shop?cat=accessori-xtool&mx=f1). Prodotti senza p.mx
    (vecchi dati) seguono ancora le sottocategorie della macchina. */
 
+import { inCategoria, inSottocategoria } from './tag-prodotti.js';
+
 export const CAT_MX = 'accessori-xtool';
 export const UNIVERSALE = 'universale';
 const FORME = ['f', 'ultra', 'uv', 'co2', 'univ'];
@@ -39,7 +41,7 @@ export const subUniversale = cat => (cat && Array.isArray(cat.sub) && cat.sub.le
 /** Il prodotto è universale? (spuntato «Universale», o vecchio dato nella sottocategoria universali) */
 export function eUniversale(p, cat) {
   const mx = macchineDi(p);
-  return mx.length ? mx.includes(UNIVERSALE) : +p.sub === subUniversale(cat);
+  return mx.length ? mx.includes(UNIVERSALE) : inSottocategoria(p, CAT_MX, subUniversale(cat));
 }
 
 /**
@@ -53,7 +55,8 @@ export function perMacchina(p, m, cat) {
   if (m.id === UNIVERSALE) return eUniversale(p, cat);
   const mx = macchineDi(p);
   if (mx.length) return mx.includes(m.id) || mx.includes(UNIVERSALE);
-  return Array.isArray(m.sub) && m.sub.map(Number).includes(+p.sub);
+  /* vecchi dati senza p.mx: sottocategoria principale o tag «accessori-xtool/n» */
+  return Array.isArray(m.sub) && m.sub.map(Number).some(n => inSottocategoria(p, CAT_MX, n));
 }
 
 /**
@@ -75,7 +78,7 @@ export function schedeMacchine(D = {}, L = 'it') {
   const cat = (D.CATS || []).find(c => c && c.id === CAT_MX);
   if (!cat || !Array.isArray(cat.macchine)) return [];
   const nSub = Array.isArray(cat.sub) ? cat.sub.length : 0;
-  const vivi = (D.P || []).filter(p => p && !p.hidden && p.cat === CAT_MX);
+  const vivi = (D.P || []).filter(p => p && !p.hidden && inCategoria(p, CAT_MX, D.CATS));
   return cat.macchine
     .filter(m => m && m.id && Array.isArray(m.sub))
     .map(m => {

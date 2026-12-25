@@ -23,7 +23,7 @@ check('stesso campo cambiato da entrambi: conflitto segnalato, vince la tua', r.
 c = [];
 r = unisci3(base, { a: 1, lista: [1, 2] }, base, '', c);
 check('un campo che hai tolto resta tolto', !('hero' in r) && !c.length);
-check('l\'unione avviene prima di preparare i file', admin.indexOf('const unione=await unisciRemoto(pre') > 0 && admin.indexOf('const unione=await unisciRemoto(pre') < admin.indexOf("const ch=changedFiles();const files={};"));
+check('l\'unione avviene prima di preparare i file', admin.indexOf('const unione=await unisciRemoto(FILES') > 0 && admin.indexOf('const unione=await unisciRemoto(FILES') < admin.indexOf("const ch=changedFiles();const files={};"));
 check('il ramo avanzato non fa fallire: nuovo tentativo automatico', /for\(let tentativo=1;tentativo<=4;tentativo\+\+\)/.test(admin) && /\/compare\/\$\{base\}\.\.\.\$\{nuovo\}/.test(admin));
 check('…ma si ferma se l\'altro commit ha toccato i tuoi stessi dati', /if\(toccati\.length\)return fail\('ref'/.test(admin));
 check('nessun workflow che fa commit da solo su main (regola 5)', !existsSync('.github/workflows/sync-prerender.yml'));

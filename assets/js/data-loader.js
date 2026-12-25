@@ -15,6 +15,7 @@ const KEY={config:'CONFIG',texts:'D',social:'SOCIALS',products:'P',categories:'C
 
 import { applicaCatalogo, bloccataDiritti } from './catalogo-stato.js';
 import * as VAR from './varianti.js';
+import { sanaTags } from './tag-prodotti.js';
 export const dataStatus={mode:'',version:null,missing:[],warnings:[]};
 
 /* Auto-guarigione dei dati: il sito NON deve mai crollare per un valore imperfetto
@@ -40,6 +41,8 @@ function healData(e){
       if(bloccataDiritti(p)&&!p.hidden){heal.push('prodotto #'+p.id+': bozza con diritti da verificare -> nascosta');p.hidden=true}
       const c=(e.CATS||[]).find(x=>x.id===p.cat);
       if(c&&(!(p.sub>=1)||p.sub>c.sub.length)){heal.push('prodotto #'+p.id+': sottocategoria fuori scala -> 1');p.sub=1}
+      /* tag: solo categorie e sottocategorie che esistono (tag-prodotti.js) */
+      sanaTags(p,e.CATS).forEach(f=>heal.push('prodotto #'+p.id+': '+f));
       if(!p.n)p.n={it:'Prodotto '+p.id,en:'Product '+p.id};
       if(p.n.en===undefined)p.n.en=p.n.it;
       /* varianti: solo quelle valide; il prezzo è quello della più economica */

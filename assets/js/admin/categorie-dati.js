@@ -53,6 +53,8 @@ export function eliminaCategoria(D, id, { sposta } = {}) {
   if (n && sposta === id) throw new Error('Scegli un\'altra categoria');
   const spostati = n ? spostaProdotti(D, id, sposta) : 0;
   CATS.splice(i, 1);
+  /* 🏷 i tag che portavano a questa categoria non hanno più senso */
+  (D.P || []).forEach(p => { if (p && Array.isArray(p.tags)) { p.tags = p.tags.filter(t => String(t).split('/')[0] !== id); if (!p.tags.length) delete p.tags; } });
   const cat = D.CONFIG && D.CONFIG.catalogo;
   if (cat && Array.isArray(cat.categorieNascoste)) cat.categorieNascoste = cat.categorieNascoste.filter(x => String(x) !== id);
   return { spostati };

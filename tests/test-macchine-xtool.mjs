@@ -94,9 +94,9 @@ t(/mxScelta\(p\.cat,p\.mx\)/.test(ADM0) && /data-epmx="universale"/.test(ADM0) &
 t(/window\.MX_MOD = MXM/.test(ADM0) && /MX\?MX\.perMacchina\(p,m,c\)/.test(ADM0), 'pannello: conteggi delle macchine con le stesse regole del sito');
 t(/non dice per quale macchina xTool/.test(ADM0), 'pannello: avviso prima di pubblicare se un accessorio non dice per quale macchina');
 
-console.log('\n=== Catalogo pulito (dime di prova tolte il 21/12/2026) ===');
-t(!P.some(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX), 'nessuna dima di prova #130–#181 nel catalogo');
-t(!P.some(p => p.bozzaDiritti), 'nessuna bozza di progetti di terzi nel catalogo');
+console.log('\n=== Bozze MakerWorld (rimesse il 25/12/2026, solo bloccate) ===');
+t(P.filter(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX).every(p => p.bozzaDiritti && p.hidden), 'i progetti #130–#181 negli accessori sono solo bozze nascoste');
+t(P.filter(p => p.bozzaDiritti).every(p => Array.isArray(p.mx) && p.mx.length), 'ogni bozza dice per quale macchina xTool è');
 t(cat && cat.sub.length === 6, 'la categoria «Accessori per xTool» resta, con le sue 6 sottocategorie');
 
 console.log('\n=== Interruttore «Accessori per xTool» (pannello) ===');

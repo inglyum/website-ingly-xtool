@@ -1174,6 +1174,113 @@
    "altEN": "Material photo PLA and PETG uploaded to INGLY"
   },
   {
+   "id": "petg",
+   "cat": "PETG",
+   "n": {
+    "it": "PETG",
+    "en": "PETG"
+   },
+   "sommario": {
+    "it": "La plastica della stampa 3D per i pezzi che lavorano: dime, supporti, ricambi.",
+    "en": "The 3D-printing plastic for parts that work: jigs, brackets, spares."
+   },
+   "descrizione": {
+    "it": "Il PETG è la scelta quando il pezzo deve resistere: regge più calore del PLA, si flette invece di spezzarsi e sopporta meglio urti, umidità e detergenti. Per questo è adatto alle dime per le macchine xTool e ai supporti che vengono montati e smontati ogni giorno. Rispetto al PLA è un po' meno preciso sui dettagli fini e ha una superficie leggermente lucida.",
+    "en": "PETG is the choice when a part has to last: it takes more heat than PLA, flexes instead of snapping and copes better with knocks, humidity and cleaners. That makes it a good fit for xTool machine jigs and holders that are mounted every day. Compared with PLA it is a little less crisp on fine details and has a slightly glossy surface."
+   },
+   "grad": "#d6e9f5,#8fb9d6",
+   "tech": [
+    "stampa3d"
+   ],
+   "macchine": [],
+   "lavorazioni": {
+    "it": [
+     "Produzione additiva",
+     "Pezzi funzionali",
+     "Dime e supporti su misura"
+    ],
+    "en": [
+     "Additive manufacturing",
+     "Functional parts",
+     "Custom jigs and holders"
+    ]
+   },
+   "spessori": [
+    "strato 0,16 mm",
+    "strato 0,20 mm",
+    "strato 0,28 mm"
+   ],
+   "finiture": {
+    "it": [
+     "Grezzo di stampa",
+     "Lucido naturale"
+    ],
+    "en": [
+     "As printed",
+     "Natural gloss"
+    ]
+   },
+   "usi": {
+    "it": [
+     "Dime per stampa UV e incisione laser",
+     "Supporti e organizer da laboratorio",
+     "Ricambi e pezzi meccanici",
+     "Oggetti da esterno all'ombra"
+    ],
+    "en": [
+     "Jigs for UV printing and laser engraving",
+     "Workshop holders and organisers",
+     "Spares and mechanical parts",
+     "Outdoor objects in the shade"
+    ]
+   },
+   "consigli": {
+    "it": [
+     "Per una dima che si monta e smonta spesso il PETG dura di più del PLA.",
+     "Dicci su quale macchina la usi: le misure del piano cambiano da modello a modello."
+    ],
+    "en": [
+     "For a jig that is mounted often, PETG outlasts PLA.",
+     "Tell us which machine you use: bed sizes change from model to model."
+    ]
+   },
+   "limiti": {
+    "it": [
+     "Dettagli molto fini e spigoli vivi vengono meno netti che in PLA.",
+     "Sotto il sole diretto per mesi ingiallisce: per l'esterno pieno serve un altro materiale."
+    ],
+    "en": [
+     "Very fine details and sharp edges are less crisp than in PLA.",
+     "Months of direct sun yellow it: full outdoor use needs another material."
+    ]
+   },
+   "faq": [
+    {
+     "d": {
+      "it": "Meglio PLA o PETG?",
+      "en": "PLA or PETG?"
+     },
+     "r": {
+      "it": "PLA per oggetti da interno e prototipi, PETG per i pezzi che lavorano, scaldano o vengono maneggiati ogni giorno, come le dime delle macchine.",
+      "en": "PLA for indoor objects and prototypes, PETG for parts that work, warm up or are handled every day, like machine jigs."
+     }
+    }
+   ],
+   "vendita": {
+    "attivo": false,
+    "_nota": "attivo:false finché prezzi e giacenze non sono stati inseriti.",
+    "unita": "bobina",
+    "varianti": []
+   },
+   "img": "img/material-pla.webp",
+   "assetKind": "ingly-original",
+   "isDemo": false,
+   "replaceable": true,
+   "licenseStatus": "Dichiarazione del titolare, diritti da verificare",
+   "altIT": "Materiale per stampa 3D (PLA e PETG) del laboratorio INGLY DESIGN",
+   "altEN": "3D printing material (PLA and PETG) from the INGLY DESIGN workshop"
+  },
+  {
    "id": "tessuto",
    "cat": "Tessuto",
    "n": {

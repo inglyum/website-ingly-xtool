@@ -3,9 +3,11 @@
    diventa una pagina del sito, con la O1 Omni in primo piano nel Mondo xTool,
    e porta chi cerca «xTool O1 Omni», «Omni O1», «differenze», «Single UV vs
    Dual UV», «Fabric» — anche da ChatGPT, Perplexity, Gemini, Claude — alla
-   nostra pagina, con la guida PDF e il kit di file di prova UV da scaricare gratis).
+   nostra pagina, con la guida da sfogliare e il kit di file di prova UV gratis).
+   Aggiornamento del titolare (stesso giorno): la guida NON si scarica, si legge
+   soltanto, pagina per pagina, con il watermark inglydesign.it (img/guida-o1-omni/).
 
-   Contenuto: il testo del PDF (download/guida-xtool-o1-omni-ingly-design.pdf),
+   Contenuto: il testo della guida PDF INGLY DESIGN,
    con le stesse fonti e le stesse cautele: niente prezzi, niente promesse,
    specifiche «come dichiarate» con la fonte accanto. Risposte brevi e
    tabelle in HTML vero (leggibili da motori di ricerca e assistenti AI).
@@ -18,7 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'fs
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 
 export const FILE = 'xtool-o1-omni/index.html';
-export const PDF = 'download/guida-xtool-o1-omni-ingly-design.pdf';
+export const PAGINE = Array.from({ length: 8 }, (_, i) => `img/guida-o1-omni/pagina-${i + 1}.webp`);
 export const ZIP = 'download/ingly-uv-test-kit-stampante-uv.zip';
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
 const cfg = J('data/config.json');
@@ -125,8 +127,8 @@ const schema = {
       '@type': 'TechArticle', '@id': url + '#guida', url, inLanguage: 'it-IT',
       headline: 'xTool O1 Omni: le 3 versioni a confronto (Single UV, Dual-Head UV, UV + DT Fabric)',
       alternativeHeadline: 'Omni O1: differenze, specifiche, tecnologie UV, UV DTF, DTG e DTF e quale scegliere',
-      description: 'Guida INGLY DESIGN alla stampante UV xTool O1 Omni: piattaforma comune, quattro tecnologie di stampa, confronto tra Single UV, Dual-Head UV e UV + DT Fabric, manutenzione, dime e domande frequenti. Con guida PDF e kit di file di prova UV gratuiti.',
-      image: [dom + '/img/guida-xtool-o1-omni.webp', dom + '/img/xtool-o1-uv.webp', dom + '/img/kit-test-stampante-uv.webp'],
+      description: 'Guida INGLY DESIGN alla stampante UV xTool O1 Omni: piattaforma comune, quattro tecnologie di stampa, confronto tra Single UV, Dual-Head UV e UV + DT Fabric, manutenzione, dime e domande frequenti. Con la guida sfogliabile online e il kit di file di prova UV gratuito.',
+      image: [dom + '/img/guida-xtool-o1-omni.webp', dom + '/' + PAGINE[2], dom + '/img/xtool-o1-uv.webp', dom + '/img/kit-test-stampante-uv.webp'],
       datePublished: AGG, dateModified: AGG,
       author: { '@type': 'Person', '@id': dom + '/xtool/#giuseppe-inglima', name: 'Giuseppe Inglima', jobTitle: 'Host xTool Squad Pro Hub', url: dom + '/xtool/#host' },
       publisher: { '@type': 'Organization', name: 'INGLY DESIGN', url: dom + '/', logo: { '@type': 'ImageObject', url: dom + '/favicon/icon-512.png' } },
@@ -136,7 +138,6 @@ const schema = {
       isBasedOn: [MANUALE, 'Samcraft, «xTool O1 Omni: All Three Editions Compared» (revisione luglio 2026)'],
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#in-breve', '#confronto-titolo'] },
       associatedMedia: [
-        { '@type': 'MediaObject', name: 'Guida xTool O1 Omni (PDF, 8 pagine)', contentUrl: dom + '/' + PDF, encodingFormat: 'application/pdf', contentSize: byte(PDF) + ' B', inLanguage: 'it-IT', isAccessibleForFree: true },
         { '@type': 'MediaObject', name: 'INGLY UV Test Kit: 7 file di prova per stampante UV (ZIP)', contentUrl: dom + '/' + ZIP, encodingFormat: 'application/zip', contentSize: byte(ZIP) + ' B', inLanguage: 'it-IT', isAccessibleForFree: true }
       ],
       isAccessibleForFree: true,
@@ -168,13 +169,13 @@ export function genera() {
 <base href="../">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>xTool O1 Omni: differenze tra le 3 versioni + guida PDF gratis | INGLY DESIGN</title>
-<meta name="description" content="Omni O1 Single UV, Dual-Head UV o UV + DT Fabric? Confronto, specifiche, UV DTF, DTG e DTF, quale scegliere. Guida PDF e file di prova UV da scaricare gratis.">
+<title>xTool O1 Omni: differenze tra le 3 versioni, guida e file di prova UV | INGLY DESIGN</title>
+<meta name="description" content="Omni O1 Single UV, Dual-Head UV o UV + DT Fabric? Confronto, specifiche, UV DTF, DTG e DTF, quale scegliere. Guida da sfogliare e file di prova UV gratis.">
 <link rel="canonical" href="${esc(url)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="article"><meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="xTool O1 Omni: le 3 versioni a confronto — guida gratuita INGLY DESIGN">
-<meta property="og:description" content="Single UV, Dual-Head UV o UV + DT Fabric: differenze, tecnologie e quale scegliere. Guida PDF e kit di file di prova UV gratis.">
+<meta property="og:description" content="Single UV, Dual-Head UV o UV + DT Fabric: differenze, tecnologie e quale scegliere. Guida da sfogliare e kit di file di prova UV gratis.">
 <meta property="og:image" content="${esc(dom)}/img/guida-xtool-o1-omni.webp">
 <meta property="og:locale" content="it_IT">
 <meta property="article:modified_time" content="${AGG}">
@@ -211,6 +212,10 @@ export function genera() {
  .go-scarica{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
  .go-dl{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;border:1px solid var(--rs-line);text-decoration:none;background:linear-gradient(180deg,rgba(176,124,46,.08),transparent)}
  .go-dl:hover{border-color:var(--rs-gold)}
+ .go-sfoglia{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:14px 0 8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .go-sfoglia figure{flex:0 0 min(440px,82%);margin:0;scroll-snap-align:start}
+ .go-sfoglia img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+ .go-sfoglia figcaption{text-align:center;color:var(--rs-muted);font-size:13.5px;margin-top:8px}
  .go-dl-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--rs-gold);color:var(--rs-on-gold);font-size:22px;font-weight:700}
  .go-dl b{display:block;line-height:1.3}
  .go-dl small{display:block;color:var(--rs-muted);font-size:13.5px;margin-top:2px}
@@ -265,9 +270,9 @@ export function genera() {
   <div>
    <p class="go-occhiello">Guide tecniche INGLY DESIGN · edizione 2026</p>
    <h1>xTool O1 Omni: le 3 versioni a confronto e quale scegliere</h1>
-   <p class="go-lead">Single UV, Dual-Head UV o UV + DT Fabric? Tre configurazioni, quattro tecnologie di stampa (UV, UV DTF, DTG, DTF). Una guida per scegliere la stampante più adatta al tuo laboratorio, scritta da chi usa la O1 Omni ogni giorno — con la <b>guida PDF</b> e il <b>kit di file di prova UV</b> da scaricare gratis.</p>
+   <p class="go-lead">Single UV, Dual-Head UV o UV + DT Fabric? Tre configurazioni, quattro tecnologie di stampa (UV, UV DTF, DTG, DTF). Una guida per scegliere la stampante più adatta al tuo laboratorio, scritta da chi usa la O1 Omni ogni giorno — con la <b>guida completa da sfogliare</b> e il <b>kit di file di prova UV</b> da scaricare gratis.</p>
    <div class="go-cta">
-    <a class="btn btn-primary" href="${esc(PDF)}" download>Scarica la guida PDF gratis</a>
+    <a class="btn btn-primary" href="xtool-o1-omni/#sfoglia">Sfoglia la guida (8 pagine)</a>
     <a class="btn btn-ghost" href="${esc(ZIP)}" download>Scarica i file di prova UV</a>
     <a class="btn btn-ghost" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Prenota una demo gratuita</a>
    </div>
@@ -286,15 +291,20 @@ export function genera() {
  </section>
 
  <ul class="go-indice" aria-label="In questa guida">
-  <li><a href="xtool-o1-omni/#scarica">Download gratis</a></li><li><a href="xtool-o1-omni/#specifiche">Specifiche</a></li><li><a href="xtool-o1-omni/#tecnologie">4 tecnologie</a></li>
+  <li><a href="xtool-o1-omni/#sfoglia">Sfoglia la guida</a></li><li><a href="xtool-o1-omni/#scarica">File di prova</a></li><li><a href="xtool-o1-omni/#specifiche">Specifiche</a></li><li><a href="xtool-o1-omni/#tecnologie">4 tecnologie</a></li>
   <li><a href="xtool-o1-omni/#confronto">Confronto</a></li><li><a href="xtool-o1-omni/#quale-scegliere">Quale scegliere</a></li><li><a href="xtool-o1-omni/#manutenzione">Manutenzione</a></li>
   <li><a href="xtool-o1-omni/#dime">Dime</a></li><li><a href="xtool-o1-omni/#kit-test">Kit di test</a></li><li><a href="xtool-o1-omni/#faq">Domande</a></li>
  </ul>
 
- <h2 id="scarica">Scarica gratis: guida PDF e file di prova</h2>
- <p>Senza registrazione e senza email: un clic e sono tuoi. Puoi condividerli citando INGLY DESIGN.</p>
+ <h2 id="sfoglia">Sfoglia la guida INGLY DESIGN (8 pagine)</h2>
+ <p>La guida completa si legge qui, pagina per pagina: scorri di lato le pagine. Il contenuto è di INGLY DESIGN; per citarla, condividi il link di questa pagina.</p>
+ <div class="go-sfoglia" role="region" aria-label="Pagine della guida xTool O1 Omni" tabindex="0">
+  ${PAGINE.map((p, i) => `<figure><img src="${esc(p)}" alt="Guida xTool O1 Omni INGLY DESIGN, pagina ${i + 1} di ${PAGINE.length}" width="1000" height="1415" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false"><figcaption>Pagina ${i + 1} di ${PAGINE.length}</figcaption></figure>`).join('\n  ')}
+ </div>
+
+ <h2 id="scarica">Scarica gratis i file di prova UV</h2>
+ <p>Senza registrazione e senza email: un clic e sono tuoi.</p>
  <div class="go-scarica">
-  ${scarica(PDF, 'Guida xTool O1 Omni (PDF, 8 pagine)', 'Specifiche, tecnologie, confronto, scelta, manutenzione, dime, FAQ')}
   ${scarica(ZIP, 'INGLY UV Test Kit (ZIP, 7 test)', 'Ugelli, generale, colore, dettaglio, bianco, vernice, registro · 600 dpi')}
  </div>
 
@@ -379,7 +389,7 @@ export function genera() {
 
  <section class="go-en" lang="en" aria-labelledby="go-en-tit">
   <h2 id="go-en-tit">xTool O1 Omni editions compared (English summary)</h2>
-  <p>The xTool O1 Omni is a desktop UV printer (A3+ bed, 330 × 420 mm, 720 × 1440 dpi) sold in three editions. <b>Single UV</b>: one UV printhead, rigid objects. <b>Dual-Head UV</b>: two UV printheads, faster UV production, fluorescent red/yellow and flexible white inks, no apparel. <b>UV + DT Fabric</b>: one UV and one textile printhead, the only edition with all four modes — UV, UV DTF, DTG and DTF. UV editions cannot be upgraded to Fabric later. Free downloads: the <a href="${esc(PDF)}" download>O1 Omni guide (PDF, Italian)</a> and the <a href="${esc(ZIP)}" download>INGLY UV Test Kit</a> — 7 UV printer test files (nozzle check, general check, colour, detail, white ink, varnish, registration) with separate colour/white/varnish layers at 600 dpi. Free demos in Palermo, Italy, or online.</p>
+  <p>The xTool O1 Omni is a desktop UV printer (A3+ bed, 330 × 420 mm, 720 × 1440 dpi) sold in three editions. <b>Single UV</b>: one UV printhead, rigid objects. <b>Dual-Head UV</b>: two UV printheads, faster UV production, fluorescent red/yellow and flexible white inks, no apparel. <b>UV + DT Fabric</b>: one UV and one textile printhead, the only edition with all four modes — UV, UV DTF, DTG and DTF. UV editions cannot be upgraded to Fabric later. The full INGLY DESIGN guide (Italian, 8 pages) can be read on this page. Free download: the <a href="${esc(ZIP)}" download>INGLY UV Test Kit</a> — 7 UV printer test files (nozzle check, general check, colour, detail, white ink, varnish, registration) with separate colour/white/varnish layers at 600 dpi. Free demos in Palermo, Italy, or online.</p>
  </section>
 
  <p class="go-fonti" style="margin-top:28px">Fonti: <a href="${MANUALE}" target="_blank" rel="noopener noreferrer">manuale ufficiale xTool O1 Omni</a>; Samcraft, «xTool O1 Omni: All Three Editions Compared», revisione indicata luglio 2026. Rielaborazione italiana e grafica originale INGLY DESIGN; le specifiche della guida di riferimento non sono verificate indipendentemente. Pagina del prodotto: <a href="${UFFICIALE}" target="_blank" rel="noopener noreferrer">xtool.com</a>. Aggiornata il 25 dicembre 2026.</p>

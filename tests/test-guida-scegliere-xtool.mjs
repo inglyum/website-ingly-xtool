@@ -1,7 +1,7 @@
 /* Guida «Quale xTool scegliere» (2026-12-26): pagina perno per chi cerca xTool. */
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { FILE, MACCHINE, LAVORI, CONFRONTI, faq, area, fonte } from '../scripts/guida-scegliere-xtool.mjs';
+import { FILE, MACCHINE, LAVORI, CONFRONTI, QUIZ, consiglio, gruppi, faq, area, fonte } from '../scripts/guida-scegliere-xtool.mjs';
 import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 let ok = 0, ko = 0;
 const t = (n, c, x) => { if (c) ok++; else { ko++; console.log('  ✖ ' + n + (x ? ' → ' + x : '')); } };
@@ -16,7 +16,7 @@ t('tutte le macchine pubblicate nella tabella, con link alla scheda', MACCHINE.l
 t('nessuna macchina archiviata', !/xTool M1\b|xTool P2</.test(h));
 t('aree di lavoro dai dati ufficiali', area(MACCHINE.find(m => m.id === 'p3')) === '915 × 458 mm' && h.includes('915 × 458 mm') && h.includes('115 × 115 mm'));
 t('ogni lavoro indica macchine esistenti', LAVORI.every(l => l.ids.every(id => MACCHINE.some(m => m.id === id))));
-t('confronti tra macchine esistenti', CONFRONTI.every(c => c.every(id => MACCHINE.some(m => m.id === id))) && (h.match(/<h3>[^<]+ o [^<]+\?<\/h3>/g) || []).length === CONFRONTI.length);
+t('confronti tra macchine esistenti', CONFRONTI.every(c => c.slice(0, 2).every(id => MACCHINE.some(m => m.id === id)) && c[2] && c[3]) && (h.match(/class="gs-vs"/g) || []).length === CONFRONTI.length);
 t('FAQ nel testo e nei dati strutturati', faq().every(([q]) => h.includes(q.replace(/'/g, '&#39;').replace(/’/g, '’'))) && /"@type":"FAQPage"/.test(h));
 t('dati strutturati: Article, ItemList, BreadcrumbList', /"@type":"Article"/.test(h) && /"@type":"ItemList"/.test(h) && /"@type":"BreadcrumbList"/.test(h));
 t('fonti ufficiali xTool linkate', MACCHINE.filter(fonte).length >= 3 && MACCHINE.filter(fonte).every(m => h.includes(fonte(m))));
@@ -29,6 +29,12 @@ t('nel build', readFileSync('scripts/build.mjs', 'utf8').includes('scripts/guida
 t('collegata da Mondo xTool, Macchine e Assistenza', readFileSync('xtool/index.html', 'utf8').includes('quale-xtool-scegliere/') && readFileSync('macchine/index.html', 'utf8').includes('quale-xtool-scegliere/') && readFileSync('assistenza-xtool-palermo/index.html', 'utf8').includes('quale-xtool-scegliere/'));
 const DM = JSON.parse(readFileSync('data/macchine.json', 'utf8'));
 const uscita = DM.catalogo.filter(m => m.fuoriProduzione).map(m => m.id);
-t('P2S, S1 e F1 Ultra in uscita: mai consigliate (tabella, lavori, confronti, FAQ)', ['p2s', 's1', 'f1-ultra'].every(id => uscita.includes(id)) && MACCHINE.every(m => !uscita.includes(m.id)) && LAVORI.every(l => l.ids.every(id => !uscita.includes(id))) && CONFRONTI.every(c => c.every(id => !uscita.includes(id))) && !/P2S|xTool S1|F1 Ultra/.test(h));
+t('P2S, S1 e F1 Ultra in uscita: mai consigliate (tabella, lavori, confronti, FAQ)', ['p2s', 's1', 'f1-ultra'].every(id => uscita.includes(id)) && MACCHINE.every(m => !uscita.includes(m.id)) && LAVORI.every(l => l.ids.every(id => !uscita.includes(id))) && CONFRONTI.every(c => c.slice(0, 2).every(id => !uscita.includes(id))) && !/P2S|xTool S1|F1 Ultra/.test(h));
+t('quiz: ogni combinazione consiglia almeno una macchina in vendita', QUIZ.lavoro.every(([l]) => QUIZ.dove.every(([d]) => QUIZ.quanto.every(([q]) => { const c = consiglio(l, d, q); return c.length && c.every(id => MACCHINE.some(m => m.id === id)); }))) && h.includes('id="gs-form"') && MACCHINE.every(m => h.includes('id="gs-r-' + m.id + '"')));
+t('galleria: ogni macchina in vendita in una famiglia, una sola volta', gruppi().flatMap(([, l]) => l.map(m => m.id)).sort().join() === MACCHINE.map(m => m.id).sort().join());
+t('foto delle macchine nella pagina, con alt', (h.match(/<img class="gu-foto"[^>]+alt="[^"]+"/g) || []).length >= MACCHINE.length);
+t('srcset solo con varianti che esistono', [...h.matchAll(/srcset="([^"]+)"/g)].every(x => x[1].split(',').every(p => existsSync(p.trim().split(' ')[0]))));
+t('barra fissa sul telefono e indice attivo', h.includes('class="gu-barra"') && h.includes("querySelectorAll('.go-indice a')"));
+t('niente «CO2» senza pedice', !/CO2/.test(h.replace(/<script[\s\S]*?<\/script>/g, '')));
 console.log(`guida-scegliere-xtool: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

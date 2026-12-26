@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
+import { imgMacchina, CSS as CSS_UI, barra, SCRIPT_INDICE } from './guide-ui.mjs';
 
 export const DIR = 'manutenzione-xtool';
 export const FILE = DIR + '/index.html';
@@ -65,25 +66,25 @@ export const MACCHINE_GUIDA = [
     'Specchio combinatore (beam combiner): ispezione ogni 6 mesi, ogni 3 mesi se lavori più di 4 ore al giorno; dopo l’ispezione va ricalibrato il percorso ottico.',
     'Come: prima soffia via la polvere, poi spruzza il detergente (alcol isopropilico ad alta concentrazione) e passa un panno ottico in una sola direzione, senza lasciare aloni. Appoggia le lenti su un panno pulito, mai sul piano.',
     'Ossidazione leggera: di solito non toglie potenza, si pulisce e si riusa; ottiche molto ossidate o danneggiate vanno sostituite.',
-    'L’alcol isopropilico è infiammabile: lontano da calore e fiamme.' ], f: ['2849', '2903'] },
+    'L’alcol isopropilico è infiammabile: lontano da calore e fiamme.' ], quando: [['Ogni giorno', 'lenti e specchi'], ['Ogni 4 ore', 'se lavori ad alta potenza continua'], ['Ogni 6 mesi', 'specchio combinatore (3 mesi oltre 4 h al giorno)']], f: ['2849', '2903'] },
   { id: 'm2', t: 'xTool M2 (diodo 10/20/40 W, IR, CMYK)', punti: [
     'Lente di protezione e ugello: puliscili quando te lo chiede xTool Studio; l’autodiagnosi del dispositivo indica quali parti pulire.',
     'Intervalli dichiarati: lente di protezione del modulo blu dopo oltre 42 ore di lavoro cumulative; modulo di messa a fuoco, ventola di aspirazione e altre parti dopo circa 30 ore.',
     'Come: spegni e scollega, smonta il modulo e l’ugello, pulisci lente e ugello con alcol su panno senza pelucchi o cotton fioc, in una sola direzione.',
     'Modulo IR 3 W: per la lente xTool indica alcol isopropilico anidro.',
-    'Lente di protezione incrinata: va sostituita; se è danneggiata la lente interna, contatta l’assistenza xTool.' ], f: ['3342', '3324', '2881'] },
+    'Lente di protezione incrinata: va sostituita; se è danneggiata la lente interna, contatta l’assistenza xTool.' ], quando: [['Quando lo chiede xTool Studio', 'lente e ugello'], ['Oltre 42 ore', 'lente di protezione del modulo blu'], ['Circa 30 ore', 'messa a fuoco e ventole']], f: ['3342', '3324', '2881'] },
   { id: 'f2-ultra', t: 'xTool F2 Ultra (MOPA + diodo)', punti: [
     'Quando: se l’incisione diventa poco profonda o il materiale non si taglia come prima.',
     'Come: scollega la macchina, poi pulisci la lente con un panno senza pelucchi inumidito di alcol, delicatamente, senza graffiarla.',
-    'Non sciacquare e non immergere in acqua il modulo ventola.' ], f: ['2304', '1961'] },
+    'Non sciacquare e non immergere in acqua il modulo ventola.' ], quando: [['Incisione poco profonda', 'pulisci la lente'], ['Taglio peggiorato', 'pulisci la lente']], f: ['2304', '1961'] },
   { id: 'f2-ultra-uv', t: 'xTool F2 Ultra UV', punti: [
     'Pulizia con etanolo assoluto, a macchina scollegata.',
     'Specchi galvo: toccali solo se visibilmente sporchi, mai a mani nude.',
-    'Una volta al mese accendi la macchina per circa 30 minuti, per asciugare l’umidità interna.' ], f: ['2856', '2870'] },
+    'Una volta al mese accendi la macchina per circa 30 minuti, per asciugare l’umidità interna.' ], quando: [['Ogni mese', '30 minuti accesa contro l’umidità'], ['Se sporchi', 'specchi galvo, mai a mani nude']], f: ['2856', '2870'] },
   { id: 'x1', t: 'xTool X1', punti: [
-    'xTool pubblica una procedura di manutenzione ordinaria dedicata alla X1, diversa a seconda delle sorgenti installate: seguila passo passo.' ], f: ['3932'] },
+    'xTool pubblica una procedura di manutenzione ordinaria dedicata alla X1, diversa a seconda delle sorgenti installate: seguila passo passo.' ], quando: [['Procedura ufficiale', 'secondo le sorgenti installate']], f: ['3932'] },
   { id: 'metalfab', t: 'xTool MetalFab', punti: [
-    'Per la parte di taglio CNC xTool pubblica una guida di manutenzione ordinaria dedicata.' ], f: ['2146'] },
+    'Per la parte di taglio CNC xTool pubblica una guida di manutenzione ordinaria dedicata.' ], quando: [['Procedura ufficiale', 'parte di taglio CNC']], f: ['2146'] },
 ];
 
 /* Macchine in uscita di produzione (P2S, S1: indicazione del titolare 2026-12-26):
@@ -93,11 +94,11 @@ export const GIA_IN_USO = [
     'Specchi: pulizia ogni 2–4 ore di lavoro, con etanolo anidro o alcol isopropilico, cotton fioc senza pelucchi o carta per lenti; prima togli la polvere, poi passa in una sola direzione. Dopo il rimontaggio prova il percorso ottico.',
     'Raffreddamento ad acqua: mai accendere la macchina senza liquido. Se la stanza resta sopra 0 °C, xTool indica acqua purificata o distillata; temperatura ambiente consigliata 10–30 °C.',
     'Inverno: se l’acqua nel tubo gela, il tubo laser si rompe. Svuota o proteggi il circuito quando fa freddo.',
-    'Allarme «Temperatura dell’acqua troppo alta»: cause indicate da xTool sono miscela di antigelo sbagliata, ambiente troppo caldo, ventola del raffreddamento guasta o sensore di temperatura; tieni la stanza tra 10 e 30 °C e pulisci radiatore e ventole quando sono sporchi.' ], f: ['1696', '1479', '1789', 'laser-maintenance-in-winter'] },
+    'Allarme «Temperatura dell’acqua troppo alta»: cause indicate da xTool sono miscela di antigelo sbagliata, ambiente troppo caldo, ventola del raffreddamento guasta o sensore di temperatura; tieni la stanza tra 10 e 30 °C e pulisci radiatore e ventole quando sono sporchi.' ], quando: [['Ogni 2–4 ore', 'specchi'], ['Sempre', 'mai accesa senza liquido'], ['Inverno', 'l’acqua non deve gelare']], f: ['1696', '1479', '1789', 'laser-maintenance-in-winter'] },
   { id: 's1', t: 'xTool S1 (diodo, macchina chiusa)', punti: [
     'Lente: l’intervallo dipende dal modulo. Le FAQ xTool indicano circa 2 ore per il 10 W, 1 ora per il 20 W, 30 minuti per il 40 W. Lo Smart Air Assist aiuta, ma non toglie i controlli.',
     'Pulisci regolarmente trucioli e residui nell’area di lavoro: possono prendere fuoco.',
-    'La lente di protezione è un consumabile: si cambia solo se è danneggiata o ha bruciature e opacità che la pulizia non toglie.' ], f: ['1856', '1037', '1065'] },
+    'La lente di protezione è un consumabile: si cambia solo se è danneggiata o ha bruciature e opacità che la pulizia non toglie.' ], quando: [['30 min – 2 ore', 'lente, secondo il modulo'], ['Regolarmente', 'residui nell’area di lavoro']], f: ['1856', '1037', '1065'] },
 ];
 
 /* problemi comuni */
@@ -137,7 +138,11 @@ const schema = () => ({ '@context': 'https://schema.org', '@graph': [
 ] });
 
 const consigliata = id => { const m = macchina(id); return m && !m.fuoriProduzione; };
-const scheda = m => `<li id="${m.id}"><h3>${esc(m.t)}</h3><ul>${m.punti.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${viaM(m.id) && consigliata(m.id) ? `<p class="go-rif"><a href="${viaM(m.id)}">Scheda ${esc(m.t.split(' (')[0])}</a></p>` : ''}${rif(...m.f)}</li>`;
+const fonteLink = u => { const x = FONTI.find(([v]) => v.endsWith(u)); return `<a href="${esc(x[0])}" target="_blank" rel="noopener noreferrer">${esc(x[1])} ↗</a>`; };
+const fontiDi = l => `<p class="go-rif gm-fonti"><span>Fonte ufficiale xTool:</span> ${l.map(fonteLink).join(' · ')}</p>`;
+const MDATI = id => DM.catalogo.find(m => m.id === id) || { id };
+export const scheda = m => `<li id="${m.id}" class="gm-card" data-card="${m.id}"><div class="gm-testa">${imgMacchina(MDATI(m.id), m.t.split(' (')[0], 'gu-foto', '96px')}<div><h3>${esc(m.t)}</h3>${viaM(m.id) && consigliata(m.id) ? `<a class="gm-link" href="${viaM(m.id)}">Scheda della macchina →</a>` : ''}</div></div>${m.quando && m.quando.length ? `<ul class="gm-quando">${m.quando.map(([q, c]) => `<li><b>${esc(q)}</b><span>${esc(c)}</span></li>`).join('')}</ul>` : ''}<p class="gm-sotto">Da controllare <span>— spunta mentre lavori</span></p><ul class="gm-check">${m.punti.map((p, i) => `<li><label><input type="checkbox" name="${m.id}-${i}"><span>${esc(p)}</span></label></li>`).join('')}</ul>${fontiDi(m.f)}</li>`;
+const diagnosi = (p, i) => `<details class="gm-diag" id="${p.id}"${i === 0 ? ' open' : ''}><summary><span class="gm-n">${i + 1}</span>${esc(p.t)}</summary><ol class="gm-passi">${p.punti.map(x => `<li>${esc(x)}</li>`).join('')}<li class="gm-ultimo">Ancora niente? <a href="${esc(waTxt)}" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a> con una foto o un video del problema.</li></ol>${fontiDi(p.f)}</details>`;
 
 export function genera() {
   return `<!DOCTYPE html>
@@ -211,6 +216,48 @@ export function genera() {
  .go-griglia ul{margin:8px 0 0;padding-left:18px;color:var(--rs-muted);font-size:.96rem}
  .go-griglia ul li{margin:5px 0}
  .go-griglia>li{scroll-margin-top:16px}
+${CSS_UI}
+ .gm-scegli{margin:28px 0 0;padding:20px;border-radius:22px;border:1px solid var(--rs-line);background:linear-gradient(160deg,rgba(176,124,46,.10),rgba(176,124,46,.02))}
+ .gm-scegli h2{margin:0 0 4px!important}
+ .gm-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
+ .gm-chips button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:14px;border:1px solid var(--rs-line);background:var(--rs-bg);font-size:13.5px;font-weight:600;text-align:center;line-height:1.2}
+ .gm-chips button .gu-foto{padding:4px;border-radius:10px}
+ .gm-chips button[aria-pressed="true"]{border-color:var(--rs-gold);box-shadow:0 0 0 2px var(--rs-gold)}
+ .gm-chips button:focus-visible{outline:2px solid var(--rs-gold);outline-offset:2px}
+ .gm-tutte{margin-top:12px;font-size:14px}
+ .gm-tutte[hidden]{display:none}
+ .gm-card{padding:18px!important}
+ .gm-card[hidden]{display:none}
+ .gm-testa{display:flex;gap:14px;align-items:center}
+ .gm-testa .gu-foto{width:96px;flex:0 0 96px;padding:4px;border-radius:12px}
+ .gm-testa h3{margin:0!important}
+ .gm-link{font-size:14px;text-decoration:none;color:var(--rs-gold)!important;font-weight:600}
+ .go .gm-quando{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+ .go .gm-quando li{margin:0;display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:rgba(176,124,46,.10);font-size:13.5px;line-height:1.3;max-width:100%}
+ .gm-quando b{color:var(--rs-gold)}
+ .gm-quando span{color:var(--rs-muted)}
+ .gm-sotto{margin:16px 0 6px!important;font-weight:700;font-size:14px!important;color:var(--rs-ink)!important}
+ .gm-sotto span{font-weight:400;color:var(--rs-muted)}
+ .go .gm-check{list-style:none;padding:0;margin:0}
+ .go .gm-check li{margin:0;border-top:1px solid var(--rs-line)}
+ .gm-check label{display:flex;gap:10px;padding:9px 0;cursor:pointer;font-size:.95rem;color:var(--rs-muted)}
+ .gm-check input{flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:var(--rs-gold)}
+ .gm-check input:checked+span{text-decoration:line-through;opacity:.6}
+ .gm-fonti{border-top:1px solid var(--rs-line);padding-top:10px}
+ .gm-fonti span{font-weight:600}
+ .gm-fonti a{color:var(--rs-gold)!important}
+ .gm-diag{border:1px solid var(--rs-line);border-radius:18px;padding:4px 18px;margin-top:12px;background:var(--rs-bg)}
+ .gm-diag summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:12px 0;display:flex;gap:12px;align-items:center;list-style:none}
+ .gm-diag summary::-webkit-details-marker{display:none}
+ .gm-diag summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--rs-gold)}
+ .gm-diag[open] summary::after{content:"−"}
+ .gm-n{display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--rs-gold);color:var(--rs-on-gold);font-size:14px}
+ .go .gm-passi{counter-reset:p;list-style:none;padding:0;margin:0 0 6px}
+ .go .gm-passi li{counter-increment:p;position:relative;padding:8px 0 8px 38px;margin:0;color:var(--rs-muted);border-top:1px solid var(--rs-line)}
+ .go .gm-passi li::before{content:counter(p);position:absolute;left:4px;top:8px;width:22px;height:22px;border-radius:6px;border:1px solid var(--rs-gold);color:var(--rs-gold);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+ .go .gm-passi li.gm-ultimo{color:var(--rs-ink);font-weight:600}
+ .go .gm-passi li.gm-ultimo::before{content:"✓";background:var(--rs-gold);color:var(--rs-on-gold)}
+ @media(max-width:640px){.gm-chips{grid-template-columns:repeat(3,1fr)}.gm-testa .gu-foto{width:76px;flex-basis:76px}}
 </style>
 </head>
 <body>
@@ -233,13 +280,20 @@ export function genera() {
  </section>
 
  <ul class="go-indice" aria-label="In questa guida">
-  <li><a href="${DIR}/#macchine">Per macchina</a></li><li><a href="${DIR}/#problemi">Problemi comuni</a></li><li><a href="${DIR}/#faq">Domande frequenti</a></li><li><a href="${DIR}/#assistenza">Assistenza</a></li><li><a href="${DIR}/#fonti">Fonti</a></li>
+  <li><a href="${DIR}/#macchine">La tua macchina</a></li><li><a href="${DIR}/#problemi">Problemi comuni</a></li><li><a href="${DIR}/#faq">Domande frequenti</a></li><li><a href="${DIR}/#assistenza">Assistenza</a></li><li><a href="${DIR}/#fonti">Fonti</a></li>
  </ul>
+
+ <section class="gm-scegli" aria-labelledby="gm-scegli-t">
+  <h2 id="gm-scegli-t">Qual è la tua macchina?</h2>
+  <p class="go-piccolo" style="margin:0">Toccala: vedi solo la sua manutenzione. Senza scegliere, le trovi tutte qui sotto.</p>
+  <div class="gm-chips">${[...MACCHINE_GUIDA, { id: 'o1-uv', t: 'xTool O1 Omni' }, ...GIA_IN_USO].map(m => `<button type="button" data-m="${m.id}" aria-pressed="false">${imgMacchina(MDATI(m.id), m.t.split(' (')[0], 'gu-foto', '110px')}${esc(m.t.split(' (')[0].replace(/^xTool /, ''))}</button>`).join('')}</div>
+  <p class="gm-tutte" hidden><a href="${DIR}/#macchine" data-tutte>Mostra tutte le macchine</a></p>
+ </section>
 
  <h2 id="macchine">Manutenzione macchina per macchina</h2>
  <ul class="go-griglia">
   ${MACCHINE_GUIDA.map(scheda).join('\n  ')}
-  <li id="o1-omni"><h3>xTool O1 Omni (stampante UV)</h3><ul><li>Ha una manutenzione diversa da quella dei laser: testine, inchiostri, SmartCycle 2.0, pause e ferie.</li></ul><p class="go-rif"><a href="xtool-o1-omni/manutenzione/">Guida completa alla manutenzione della O1 Omni</a></p></li>
+  <li id="o1-omni" class="gm-card" data-card="o1-uv"><div class="gm-testa">${imgMacchina(MDATI('o1-uv'), 'xTool O1 Omni', 'gu-foto', '96px')}<div><h3>xTool O1 Omni (stampante UV)</h3></div></div><p style="margin-top:12px">Ha una manutenzione diversa da quella dei laser: testine, inchiostri, SmartCycle 2.0, pause e ferie. L’abbiamo raccolta in una guida interattiva dedicata.</p><p style="margin-top:12px"><a class="btn btn-primary" href="xtool-o1-omni/manutenzione/">Apri la guida manutenzione O1 Omni</a></p></li>
  </ul>
 
  <h3 id="gia-in-uso" style="margin-top:34px">Hai già una P2S o una S1?</h3>
@@ -249,9 +303,8 @@ export function genera() {
  </ul>
 
  <h2 id="problemi">Problemi comuni e cosa controllare</h2>
- <ul class="go-griglia">
-  ${PROBLEMI.map(scheda).join('\n  ')}
- </ul>
+ <p class="go-piccolo">Apri il problema e segui i controlli nell’ordine: dal più semplice al più tecnico.</p>
+ ${PROBLEMI.map(diagnosi).join('\n ')}
  <div class="go-nota"><b>Prima di smontare:</b><p>spegni e scollega la macchina, lavora con le mani pulite o i guanti e segui sempre il manuale xTool del tuo modello. Se un pezzo è rotto o dopo i controlli il problema resta, fermati e chiedi assistenza: continuare a lavorare può danneggiare il modulo.</p></div>
 
  <h2 id="faq">Domande frequenti</h2>
@@ -283,6 +336,9 @@ export function genera() {
 
  <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · Palermo, Sicilia · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="assistenza-xtool-palermo/">Assistenza xTool</a> · <a href="quale-xtool-scegliere/">Quale xTool scegliere</a> · <a href="xtool-o1-omni/manutenzione/">Manutenzione O1 Omni</a></p>
 </main>
+${barra(`<a class="btn btn-primary" href="${esc(waTxt)}" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>`, `<a class="btn btn-ghost" href="assistenza-xtool-palermo/">Assistenza</a>`)}
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.gm-chips button'));var c=[].slice.call(document.querySelectorAll('[data-card]'));var t=document.querySelector('.gm-tutte');var box=document.getElementById('gia-in-uso');function mostra(id){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m===id?'true':'false')});c.forEach(function(x){x.hidden=!!id&&x.dataset.card!==id});if(box){var v=!id||['p2s','s1'].indexOf(id)>=0;box.hidden=!v;var n=box.nextElementSibling;if(n)n.hidden=!v}if(t)t.hidden=!id;if(id){var k=document.querySelector('[data-card="'+id+'"]');if(k)k.scrollIntoView({behavior:'smooth',block:'start'})}}b.forEach(function(x){x.addEventListener('click',function(){mostra(x.getAttribute('aria-pressed')==='true'?'':x.dataset.m)})});var a=document.querySelector('[data-tutte]');if(a)a.addEventListener('click',function(e){e.preventDefault();mostra('')})})();</script>
+${SCRIPT_INDICE}
 </body>
 </html>
 `;

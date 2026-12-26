@@ -30,5 +30,11 @@ t('chi ha già una P2S o una S1 trova la manutenzione', GIA_IN_USO.map(m => m.id
 const R = f => existsSync(f) ? readFileSync(f, 'utf8') : '';
 t('P2S, S1, F1 Ultra archiviate: i vecchi indirizzi portano alla sostituta', DM.catalogo.filter(m => ['p2s', 's1', 'f1-ultra'].includes(m.id)).every(m => m.stato === 'archiviato') && /macchine\/xtool-x1\//.test(R('macchine/xtool-p2s/index.html')) && /macchine\/xtool-x1\//.test(R('macchine/xtool-s1/index.html')) && /macchine\/xtool-f2-ultra\//.test(R('macchine/xtool-f1-ultra/index.html')) && /noindex/.test(R('macchine/xtool-p2s/index.html')));
 t('schede archiviate fuori dalla sitemap', !/xtool-(p2s|s1|f1-ultra)\//.test(readFileSync('sitemap.xml', 'utf8')));
+t('scelta della macchina: un pulsante per ogni scheda', [...MACCHINE_GUIDA, ...GIA_IN_USO].every(m => h.includes('data-m="' + m.id + '"') && h.includes('data-card="' + m.id + '"')) && h.includes('data-m="o1-uv"'));
+t('frequenze in evidenza per ogni macchina', [...MACCHINE_GUIDA, ...GIA_IN_USO].every(m => Array.isArray(m.quando) && m.quando.length));
+t('lista da spuntare e fonti con il loro titolo', /<input type="checkbox"/.test(h) && /Fonte ufficiale xTool:<\/span> <a href="https:\/\/support\.xtool\.com/.test(h));
+t('problemi come diagnosi a passi, con uscita WhatsApp', PROBLEMI.every(p => h.includes('<details class="gm-diag" id="' + p.id + '"')) && (h.match(/class="gm-ultimo"/g) || []).length === PROBLEMI.length);
+t('foto delle macchine e barra fissa sul telefono', /<img class="gu-foto"/.test(h) && h.includes('class="gu-barra"'));
+t('srcset solo con varianti che esistono', [...h.matchAll(/srcset="([^"]+)"/g)].every(x => x[1].split(',').every(p => existsSync(p.trim().split(' ')[0]))));
 console.log(`guida-manutenzione-xtool: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

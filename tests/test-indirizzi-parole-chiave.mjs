@@ -2,7 +2,7 @@
    schede prodotto /product/<id>-<parole>/, vecchi /product/<id>/ come rimando,
    nessuna pagina della sitemap con un indirizzo senza parole. */
 import { readFileSync, readdirSync, existsSync } from 'fs';
-import { slugProdotto, segmentoProdotto, urlProdotto, percorsoProdotto, idDaSegmento } from '../assets/js/indirizzo-prodotto.js';
+import { slugProdotto, segmentoProdotto, urlProdotto, percorsoProdotto, idDaSegmento, segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 
 let ok = 0, ko = 0;
 const t = (n, c, extra) => { if (c) ok++; else { ko++; console.log('  ✖ ' + n + (extra ? ' → ' + extra : '')); } };
@@ -30,6 +30,19 @@ for (const u of prod) {
   t('scheda ' + seg + ': canonical = indirizzo della sitemap', vero.includes('<link rel="canonical" href="' + u + '"'));
 }
 t('nessuna cartella prodotto con un nome strano', dirs.every(d => /^\d+(-[a-z0-9-]+)?$/.test(d)));
+
+/* macchine: /macchine/xtool-<modello>/, vecchio /macchine/<id>/ come rimando */
+t('macchina: «xtool» davanti, slug dai dati', segmentoMacchina({ id: 'x1', n: { it: 'xTool X1' } }) === 'xtool-x1' && segmentoMacchina({ id: 'o1-uv', slug: 'xtool-o1-omni', n: { it: 'xTool O1 Omni Dual UV' } }) === 'xtool-o1-omni' && segmentoMacchina({ id: 'c1', n: { it: 'C1 Color Cutter' } }) === 'xtool-c1-color-cutter');
+const mac = loc.filter(u => /\/macchine\/[^/]+\/$/.test(u));
+t('ogni scheda macchina nella sitemap inizia con «xtool-»', mac.length >= 10 && mac.every(u => /\/macchine\/xtool-[a-z0-9-]+\/$/.test(u)), mac.find(u => !/\/macchine\/xtool-/.test(u)));
+const M = JSON.parse(readFileSync('data/macchine.json', 'utf8')).catalogo.filter(m => m.stato !== 'archiviato' && m.stato !== 'bozza');
+for (const m of M) {
+  const seg = segmentoMacchina(m);
+  if (seg === m.id) continue;
+  const v = 'macchine/' + m.id + '/index.html';
+  t('rimando dal vecchio /macchine/' + m.id + '/', existsSync(v) && /noindex/.test(readFileSync(v, 'utf8')) && readFileSync(v, 'utf8').includes('/macchine/' + seg + '/"'));
+}
+t('O1 Omni: /macchine/xtool-o1-omni/', existsSync('macchine/xtool-o1-omni/index.html') && readFileSync('macchine/xtool-o1-omni/index.html', 'utf8').includes('<link rel="canonical" href="https://inglydesign.it/macchine/xtool-o1-omni/"'));
 
 /* nessuno costruisce più l'indirizzo a mano */
 const src = ['assets/js/prerender-engine.js', 'assets/js/prerender-sito.js', 'assets/js/seo.js', 'assets/js/schema-engine.js', 'assets/js/lab.js', 'assets/js/stampa3d.js', 'assets/js/verticali.js', 'assets/js/ricerca.js', 'assets/js/navigation.js', 'assets/js/social.js', 'assets/js/products.js', 'assets/js/admin/mappa-immagini-dati.js'];

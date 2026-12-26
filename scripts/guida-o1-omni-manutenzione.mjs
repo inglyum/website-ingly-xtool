@@ -554,7 +554,7 @@ export function genera() {
   <p>SmartCycle 2.0 on the xTool O1 Omni circulates the white ink, heats the ink (about 30 °C UV and 25 °C DT, internal values stated by xTool) and protects the nozzles with moisturizing fluid, but it is not zero maintenance. Run a nozzle check before each session and a standard cleaning only when needed; keep the printer powered during breaks with Sleep or Vacation Mode, then Wake Up and test again; keep the room at 20–30 °C and 50–80% relative humidity, ventilated; use only xTool cartridges and fluids. Includes a maintenance calendar, defect diagnosis and links to the official xTool tutorials. Free demos in Palermo, Italy, or online.</p>
  </section>
 
- <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="xtool-o1-omni/">Guida xTool O1 Omni</a> · <a href="macchine/o1-uv">xTool O1 Omni</a> · <a href="tecnologie/uv">Stampa UV</a> · <a href="demo">Demo gratuita</a> · <a href="assistenza-xtool-palermo/">Assistenza</a></p>
+ <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="xtool-o1-omni/">Guida xTool O1 Omni</a> · <a href="macchine/xtool-o1-omni">xTool O1 Omni</a> · <a href="tecnologie/uv">Stampa UV</a> · <a href="demo">Demo gratuita</a> · <a href="assistenza-xtool-palermo/">Assistenza</a></p>
 </main>
 </body>
 </html>

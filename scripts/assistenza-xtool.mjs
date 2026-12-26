@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { orariSchema } from '../assets/js/schema-engine.js';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
+import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 
 export const FILE = 'assistenza-xtool-palermo/index.html';
 const cfg = JSON.parse(readFileSync('data/config.json', 'utf8'));
@@ -176,7 +177,7 @@ export function genera() {
  <h2>Demo xTool gratuita a Palermo</h2>
  <p>Prima di comprare, provala. Queste macchine sono accese nel nostro laboratorio e le puoi vedere lavorare con una demo gratuita, su appuntamento: prenoti dalla Demo Room di xTool Support oppure ci scrivi su WhatsApp.</p>
  <ul class="ax-lista">
-  ${inDemo.map(m => `<li><a href="macchine/${esc(m.id)}">${esc(nomeDemo(m))}</a></li>`).join('\n  ')}
+  ${inDemo.map(m => `<li><a href="macchine/${esc(segmentoMacchina(m))}">${esc(nomeDemo(m))}</a></li>`).join('\n  ')}
  </ul>
  <p><a class="btn btn-primary" href="demo">Vedi le macchine e prenota la demo <span class="arr">→</span></a></p>
 
@@ -190,7 +191,7 @@ export function genera() {
 
  <h2>Le macchine xTool che seguiamo</h2>
  <ul class="ax-lista">
-  ${modelli.map(m => `<li><a href="macchine/${esc(m.id)}">${esc(nome(m))}</a></li>`).join('\n  ')}
+  ${modelli.map(m => `<li><a href="macchine/${esc(segmentoMacchina(m))}">${esc(nome(m))}</a></li>`).join('\n  ')}
  </ul>
 
  <h2>Dove arriviamo</h2>

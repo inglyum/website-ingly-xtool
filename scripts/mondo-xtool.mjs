@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { orariSchema } from '../assets/js/schema-engine.js';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
+import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 
 export const FILE = 'xtool/index.html';
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
@@ -116,7 +117,7 @@ const schema = {
     { '@type': 'Person', '@id': url + '#giuseppe-inglima', name: 'Giuseppe Inglima', jobTitle: 'Host xTool Squad Pro Hub',
       image: dom + '/img/giuseppe-inglima-host.webp', worksFor: { '@id': url + '#xtool-lab' },
       knowsAbout: ['xTool', 'xTool Studio', 'incisione laser', 'taglio laser', 'stampa UV'], sameAs: [prenota] },
-    { '@type': 'ItemList', name: 'Macchine xTool nel laboratorio INGLY DESIGN', itemListElement: inLab.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: it(m.n), url: dom + '/macchine/' + m.id })) },
+    { '@type': 'ItemList', name: 'Macchine xTool nel laboratorio INGLY DESIGN', itemListElement: inLab.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: it(m.n), url: dom + '/macchine/' + segmentoMacchina(m) })) },
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: dom + '/' },
@@ -129,7 +130,7 @@ const carta = m => {
   return `<li class="mx-mac">
    <img src="${esc(foto(m))}" alt="${esc(it(m.n))} nel laboratorio INGLY DESIGN a Palermo" width="320" height="240" loading="lazy" decoding="async">
    <div><h3>${esc(it(m.n))}</h3><p>${esc(tag(m))}</p>
-   <p class="mx-link"><a href="macchine/${esc(m.id)}">Scheda</a> · <a href="demo">Demo gratuita</a>${c ? ` · <a href="academy/${esc(c.id)}">Corso</a>` : ''} · <a href="assistenza-xtool-palermo/">Assistenza</a></p></div>
+   <p class="mx-link"><a href="macchine/${esc(segmentoMacchina(m))}">Scheda</a> · <a href="demo">Demo gratuita</a>${c ? ` · <a href="academy/${esc(c.id)}">Corso</a>` : ''} · <a href="assistenza-xtool-palermo/">Assistenza</a></p></div>
   </li>`;
 };
 
@@ -297,7 +298,7 @@ export function genera() {
 
  <h2>Il resto della gamma xTool</h2>
  <p>Modelli in vendita oggi sul sito ufficiale xTool che non abbiamo in laboratorio: ti aiutiamo comunque a capire se fanno per te e li seguiamo in assistenza.</p>
- <ul class="mx-zone">${gamma.map(m => `<li><a href="macchine/${esc(m.id)}">${esc(it(m.n))}</a></li>`).join('')}</ul>
+ <ul class="mx-zone">${gamma.map(m => `<li><a href="macchine/${esc(segmentoMacchina(m))}">${esc(it(m.n))}</a></li>`).join('')}</ul>
 
  <h2 id="recensioni">Cosa dicono i clienti delle demo</h2>
  ${recensioni.length ? `<p class="mx-voto">${stelle(Math.round(media))} <b>${voto(media)} su 5</b> · ${totale} recensioni sul nostro profilo di host nel sito ufficiale xTool Support. Le riportiamo come le hanno scritte i clienti.</p>

@@ -313,7 +313,7 @@ function bloccoNovita(m, L, grande) {
     ${grande ? videoNovita(nv, L) : ''}
     <div class="ingly-novita__azioni">
       ${wa ? `<a class="btn btn-primary" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">${tCta(L)} <span class="arr">→</span></a>` : ''}
-      ${!grande ? `<a class="btn btn-ghost" href="${esc(via('/macchine/' + m.id))}" data-nav="macchine">${t2('La scheda', 'Details', L)}</a>` : ''}
+      ${!grande ? `<a class="btn btn-ghost" href="${esc(via(LAB.viaMacchina(m)))}" data-nav="macchine">${t2('La scheda', 'Details', L)}</a>` : ''}
       ${grande && ufficiale ? `<a class="btn btn-ghost" href="${esc(ufficiale)}" target="_blank" rel="noopener noreferrer">${t2('Pagina ufficiale xTool', 'Official xTool page', L)} ↗</a>` : ''}
     </div>
   </div>`;
@@ -406,7 +406,7 @@ export function renderMacchine(L) {
               alt="${esc(LAB.lingua(m2Photo.alt,L))}">
             <figcaption>${t2('Foto del produttore xTool · M2','xTool manufacturer photo · M2',L)}</figcaption>
           </figure>` : ''}
-          <a class="ingly-m2-duo__link" href="${esc(via('/macchine/m2'))}">${t2('Scheda M2 completa','Full M2 guide',L)} ↗</a>
+          <a class="ingly-m2-duo__link" href="${esc(via(LAB.viaMacchina(m2)))}">${t2('Scheda M2 completa','Full M2 guide',L)} ↗</a>
         </div>
         <div class="ingly-m2-duo__grid">
           ${m2.variantiLaser.map(v=>`
@@ -469,7 +469,7 @@ export function renderMacchine(L) {
             ${elencoMachine(t2('✕ Non utile per','✕ Not for',L),x.nonUtilePer)}
             ${x.paginaUfficiale ? '<small>'+t2('Scheda xTool ↗','xTool information ↗',L)+'</small>' : ''}
           </a>
-          <a class="ingly-machine-detail-link" href="${esc(via('/macchine/'+x.id))}">
+          <a class="ingly-machine-detail-link" href="${esc(via(LAB.viaMacchina(x)))}">
             ${t2('Apri scheda completa','View full specifications',L)} ↗
           </a>
           <label class="lab-p"><input type="checkbox" data-machine-compare="${esc(x.id)}"> ${t2('Confronta','Compare',L)}</label>
@@ -479,7 +479,7 @@ export function renderMacchine(L) {
           <table class="machine-compare-table">
             <caption>${t2('Confronto rapido','Quick comparison',L)}</caption>
             <thead><tr><th scope="col">${t2('Modello','Model',L)}</th><th scope="col">${t2('Tecnologia','Technology',L)}</th><th scope="col">${t2('Ideale per','Best for',L)}</th></tr></thead>
-            <tbody>${informative.filter(x => x.confronto).map(x => `<tr><th scope="row"><a href="${esc(via('/macchine/' + x.id))}">${esc(x.modello)}</a></th><td>${esc(LAB.lingua(x.confronto.tecnologia, L))}</td><td>${esc(LAB.lingua(x.confronto.idealePer, L))}</td></tr>`).join('')}</tbody>
+            <tbody>${informative.filter(x => x.confronto).map(x => `<tr><th scope="row"><a href="${esc(via(LAB.viaMacchina(x)))}">${esc(x.modello)}</a></th><td>${esc(LAB.lingua(x.confronto.tecnologia, L))}</td><td>${esc(LAB.lingua(x.confronto.idealePer, L))}</td></tr>`).join('')}</tbody>
           </table>
           <p class="lab-nulla">${t2('Dati dal sito ufficiale xTool. Potenze, aree di lavoro e configurazioni cambiano: prima di acquistare controlla la scheda xTool del modello.', 'Data from the official xTool site. Power, work areas and configurations change: check the model page on xTool before buying.', L)}</p>
         </div>` : ''}` : ''}
@@ -805,7 +805,7 @@ export function renderCorso(id, L) {
 
     ${mac || tec ? `<h3 class="vert-tit">${t2('Su cosa si lavora', 'What you work on', L)}</h3>
       <div class="vert-grid">
-        ${mac ? `<a class="vert-card lab-card" href="${via('/macchine/' + esc(mac.id))}"><b>${esc(LAB.lingua(mac.n, L))}</b>
+        ${mac ? `<a class="vert-card lab-card" href="${esc(via(LAB.viaMacchina(mac)))}"><b>${esc(LAB.lingua(mac.n, L))}</b>
           <span class="vert-sub">${esc(LAB.lingua(mac.ruolo, L))}</span>
           <span class="vert-go">${t2('La macchina', 'The machine', L)} <i class="arr">→</i></span></a>` : ''}
         ${tec ? `<a class="vert-card lab-card" href="${via('/tecnologie/' + esc(tec.id))}"><b>${esc(LAB.lingua(tec.n, L))}</b>
@@ -1024,7 +1024,7 @@ const versioniDemo = m => ((m.demo && m.demo.varianti) || [])
 
 function cartaDemo(m, dm, L) {
   const nome = LAB.lingua(m.n, L);
-  const scheda = via('/macchine/' + m.id);
+  const scheda = via(LAB.viaMacchina(m));
   const foto = LAB.fotoDemo(D(), m);
   const vers = versioniDemo(m);
   const prenota = String(((D().CONFIG || {}).demo || {}).bookingUrl || dm.url || '').trim();

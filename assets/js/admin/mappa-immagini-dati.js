@@ -38,7 +38,7 @@ export const ZONE = [
 ];
 
 import { ILLUSTRAZIONI_SERVIZI, ILLUSTRAZIONI_SETTORI, HERO_BASE } from '../business-ui.js';
-import { urlProdotto } from '../indirizzo-prodotto.js';
+import { urlProdotto, segmentoMacchina } from '../indirizzo-prodotto.js';
 
 const valido = p => typeof p === 'string' && /^(img|assets\/images)\/[\w\-./]+\.(webp|jpe?g|png|svg)$/i.test(p) && !p.includes('..');
 const remoto = p => typeof p === 'string' && /^https:\/\//i.test(p);
@@ -147,7 +147,7 @@ export function slotDelSito(D = {}) {
   /* --- Macchine --- */
   MAC.forEach(m => add('macchine', { chiave: 'x:' + m.id, tipo: 'dest', dest: 'x:' + m.id,
     titolo: m.modello || m.id, sotto: m.file ? 'Foto tua' : 'Foto ufficiale xTool',
-    path: m.file || (remoto(m.origine) ? m.origine : ''), pagina: 'macchine/' + m.id, ufficiale: !m.file }));
+    path: m.file || (remoto(m.origine) ? m.origine : ''), pagina: 'macchine/' + segmentoMacchina(m), ufficiale: !m.file }));
 
   /* --- Digitali e corsi --- */
   DIG.forEach(d => add('digitali', { chiave: 'd:' + d.id, tipo: 'dest', dest: 'd:' + d.id,

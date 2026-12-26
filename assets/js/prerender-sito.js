@@ -233,7 +233,7 @@ export function generaSito(dati, guscio){
             : sezione === 'tecnologie' ? LAB.tecnologia(DLAB, id)
             : sezione === 'macchine' ? LAB.modello(DLAB, id)
             : LAB.corso(DLAB, id);
-    const canonico = base + '/' + sezione + '/' + id;
+    const canonico = sezione === 'macchine' ? LAB.viaMacchina(e, base) : base + '/' + sezione + '/' + id;
     const nome = LAB.lingua(e && e.n, L);
     const meta = sezione === 'materiali' ? LAB.metaMateriale(e, { L, azienda })
       : sezione === 'tecnologie' ? LAB.metaTecnologia(e, { L, azienda })
@@ -296,6 +296,19 @@ export function generaSito(dati, guscio){
   for(const p of prodotti){
     if(!p || p.hidden || segmentoProdotto(p) === String(p.id)) continue;
     rimando(percorsoVecchioProdotto(p.id), p);
+  }
+  /* stesso rimando per le macchine: /macchine/o1-uv/ → /macchine/xtool-o1-omni/ */
+  for(const m of LAB.catalogo(DLAB)){
+    const file = 'macchine/' + m.id + '/index.html';
+    if(LAB.segmentoMacchina(m) === m.id || pagine[file]) continue;
+    const dove = LAB.viaMacchina(m).slice(1) + '/', canon = LAB.viaMacchina(m, base) + '/';
+    const nome = LAB.lingua(m.n, L) || m.id;
+    pagine[file] = '<!doctype html>\n<html lang="' + L + '"><head><meta charset="utf-8">' +
+      '<base href="../../"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(nome) + ' — ' + e(azienda) + '</title>' +
+      '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + e(canon) + '">' +
+      '<meta http-equiv="refresh" content="0; url=' + e(dove) + '">' +
+      '<script>location.replace(' + JSON.stringify(dove) + '+location.search+location.hash)</script></head>' +
+      '<body><h1>' + e(nome) + '</h1><p>Questa pagina ora si trova qui: <a href="' + e(dove) + '">' + e(nome) + '</a>.</p></body></html>\n';
   }
   for(const p of prodotti){
     if(!p || !p.hidden || p.sostituitoDa == null) continue;

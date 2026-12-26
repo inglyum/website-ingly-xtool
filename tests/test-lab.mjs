@@ -283,11 +283,11 @@ check('WhatsApp va bene come prenotazione',
 
 console.log('\n=== PAGINE GENERATE ===');
 const pag = LAB.elencoPagine(D);
-for (const f of ['materiali/index.html', 'macchine/index.html', 'demo/index.html', 'macchine/p3/index.html'])
+for (const f of ['materiali/index.html', 'macchine/index.html', 'demo/index.html', 'macchine/xtool-p3/index.html'])
   check('viene generata ' + f, pag.some(v => v.file === f));
 check('l\'Academy senza corsi genera comunque la sua pagina', pag.some(v => v.file === 'academy/index.html'));
 check('ogni modello del catalogo ha la sua pagina',
-  LAB.catalogo(D).every(m => pag.some(v => v.file === 'macchine/' + m.id + '/index.html')));
+  LAB.catalogo(D).every(m => pag.some(v => v.file === 'macchine/' + LAB.segmentoMacchina(m) + '/index.html')));
 
 console.log('\n=== CORPI STATICI ===');
 const cm = LAB.corpoMacchina(D, LAB.modello(D, 'p3'), { base: '' });

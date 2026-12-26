@@ -22,9 +22,14 @@ const MAX = 60;
 /** Parole chiave del nome, pronte per un indirizzo: «dima-sottobicchiere-ardesia-tondo-102-mm-xtool-f1-f2». */
 export function slugProdotto(p) {
   if (!p || typeof p !== 'object') return '';
-  const fonte = String(p.slug || (p.n && (p.n.it || p.n.en)) || '').split('|')[0];
+  return paroleChiave(p.slug || (p.n && (p.n.it || p.n.en)) || '');
+}
+
+/** Qualsiasi testo → «parole-chiave-per-indirizzo» (stesse regole delle schede prodotto). */
+export function paroleChiave(testo) {
+  const fonte = String(testo || '').split('|')[0];
   const parole = fonte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[×x](?=\s*\d)/g, ' x ').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, ' ')
+    .replace(/×/g, ' x ').replace(/(\d)x(?=\d)/g, '$1 x ').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, ' ')
     .trim().split(/\s+/).filter(w => w && !VUOTE.has(w));
   let s = '';
   for (const w of parole) {
@@ -54,3 +59,13 @@ export function idDaSegmento(seg) {
 
 /** Il vecchio file /product/<id>/index.html, che resta come pagina di rimando. */
 export const percorsoVecchioProdotto = id => 'product/' + id + '/index.html';
+
+/** Pagina di una macchina: «xTool F2 Ultra» → «xtool-f2-ultra» (o il campo `slug`), sempre con «xtool» davanti. */
+export function segmentoMacchina(m) {
+  if (!m || !m.id) return '';
+  const nome = m.n && typeof m.n === 'object' ? (m.n.it || m.n.en) : m.n;
+  let s = paroleChiave(m.slug || nome || m.id);
+  if (!s) return String(m.id);
+  if (!/^xtool(-|$)/.test(s)) s = 'xtool-' + s;
+  return s;
+}

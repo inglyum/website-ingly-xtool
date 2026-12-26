@@ -15,7 +15,7 @@ check('pagina di lancio: consiglio di INGLY, demo e pagina ufficiale xTool', /Ch
 check('C1: si dice che non è un laser', /non è un laser/.test(c1.specificheUfficiali.note.it));
 check('foto presenti', ['img/xtool-x1.webp', 'img/xtool-c1.webp', 'img/xtool-x1-prodotto.webp', 'img/xtool-c1-prodotto.webp'].every(existsSync));
 check('foto della galleria usata dal sito (foto originale del titolare, 2026-11-15)', LAB.fotoMacchina(D, 'x1').foto === 'img/xtool-x1-prodotto.webp' && LAB.fotoMacchina(D, 'c1').foto === 'img/xtool-c1-prodotto.webp');
-check('pagine statiche generate', existsSync('macchine/x1/index.html') && existsSync('macchine/c1/index.html'));
+check('pagine statiche generate', existsSync('macchine/xtool-x1/index.html') && existsSync('macchine/xtool-c1-color-cutter/index.html'));
 const ui = readFileSync('assets/js/lab-ui.js', 'utf8');
 check('sezione «Novità xTool» e riquadro prezzi', /function sezioneNovita\(d, L\)/.test(ui) && /\$\{bloccoNovita\(m, L, true\)\}/.test(ui));
 check('Admin: novità modificabile, senza campi prezzo', /key:'novita\.stato'/.test(readFileSync('admin.html', 'utf8')) && !/key:'novita\.configurazioni'|key:'vendita\.configurazioni'|id="pxGo"/.test(readFileSync('admin.html', 'utf8')));

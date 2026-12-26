@@ -379,7 +379,7 @@ export function genera() {
   <div class="go-cta" style="margin:0">
    <a class="btn btn-primary" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Prenota la demo sul sito ufficiale xTool</a>
    <a class="btn btn-ghost" href="${esc(waOmni)}" target="_blank" rel="noopener noreferrer">Chiedi un consiglio su WhatsApp</a>
-   <a class="btn btn-ghost" href="macchine/o1-uv">Scheda della O1 Omni</a>
+   <a class="btn btn-ghost" href="macchine/xtool-o1-omni">Scheda della O1 Omni</a>
   </div>
  </div>
 
@@ -395,7 +395,7 @@ export function genera() {
 
  <p class="go-fonti" style="margin-top:28px">Fonti: <a href="${MANUALE}" target="_blank" rel="noopener noreferrer">manuale ufficiale xTool O1 Omni</a>; Samcraft, «xTool O1 Omni: All Three Editions Compared», revisione indicata luglio 2026. Rielaborazione italiana e grafica originale INGLY DESIGN; le specifiche della guida di riferimento non sono verificate indipendentemente. Pagina del prodotto: <a href="${UFFICIALE}" target="_blank" rel="noopener noreferrer">xtool.com</a>. Aggiornata il 25 dicembre 2026.</p>
 
- <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · Palermo, Sicilia · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="macchine/o1-uv">xTool O1 Omni</a> · <a href="tecnologie/uv">Stampa UV</a> · <a href="prova-cover.html">Prova la tua cover UV</a> · <a href="demo">Demo gratuita</a> · <a href="assistenza-xtool-palermo/">Assistenza</a></p>
+ <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · Palermo, Sicilia · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="macchine/xtool-o1-omni">xTool O1 Omni</a> · <a href="tecnologie/uv">Stampa UV</a> · <a href="prova-cover.html">Prova la tua cover UV</a> · <a href="demo">Demo gratuita</a> · <a href="assistenza-xtool-palermo/">Assistenza</a></p>
 </main>
 </body>
 </html>

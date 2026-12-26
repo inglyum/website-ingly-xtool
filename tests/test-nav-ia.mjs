@@ -8,6 +8,7 @@ import * as IA from '../assets/js/nav-ia.js';
 import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const leggi = f => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
@@ -146,7 +147,7 @@ const rotte = new Set(['', 'personalizza', 'shop', 'digital', 'business', 'portf
   /* pagine statiche generate dalla build */ 'xtool', 'assistenza-xtool-palermo', 'xtool-o1-omni']);
 const idsMat = new Set(D.MATERIALI.materiali.map(m => m.id));
 const idsTec = new Set(D.TECNOLOGIE.tecnologie.map(t => t.id));
-const idsMac = new Set(D.MACCHINE.catalogo.map(m => m.id));
+const idsMac = new Set(D.MACCHINE.catalogo.flatMap(m => [m.id, segmentoMacchina(m)]));
 const idsVert = new Set(D.VERTICALI.map(v => v.id));
 const rotti = [];
 for (const h of IA.destinazioni(D)) {

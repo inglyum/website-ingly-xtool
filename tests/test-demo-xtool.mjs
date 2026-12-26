@@ -43,7 +43,7 @@ t('pagina statica: titolo con Palermo e Sicilia', /<title>Demo xTool gratuita a 
 t('pagina statica: M2 10 W / 20 W / 40 W e C1 con immagine', /xTool M2 10 W \/ 20 W \/ 40 W/.test(s) && /alt="xTool C1 Color Cutter: demo gratuita a Palermo"/.test(s));
 t('dati strutturati: servizio gratuito a Palermo e domande', /"@type":"Service"/.test(s) && /"price":0/.test(s) && /"name":"Palermo"/.test(s) && /"@type":"FAQPage"/.test(s));
 t('link alla Demo Room xTool', /support\.xtool\.com\/demo-room/.test(s));
-t('scheda M2 statica: «demo gratuita» nel titolo', /<title>xTool M2 — demo gratuita e assistenza a Palermo, Sicilia/.test(readFileSync('macchine/m2/index.html', 'utf8')));
+t('scheda M2 statica: «demo gratuita» nel titolo', /<title>xTool M2 — demo gratuita e assistenza a Palermo, Sicilia/.test(readFileSync('macchine/xtool-m2/index.html', 'utf8')));
 const ax = readFileSync('assistenza-xtool-palermo/index.html', 'utf8');
 t('pagina assistenza: elenco demo e link', /Demo xTool gratuita a Palermo<\/h2>/.test(ax) && /xTool M2 10W, 20W e 40W/.test(ax) && /href="demo"/.test(ax));
 t('nessuna promessa di vendita', !/Ordinala|Compra da noi|acquistala da noi/i.test(s));

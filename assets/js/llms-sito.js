@@ -4,6 +4,7 @@
    ogni «Pubblica» la riscrive insieme ai dati: così non resta mai indietro
    (2026-11-30). */
 import { dominio, conBarra, normalizzaLink } from './indirizzo-vero.js';
+import { segmentoMacchina } from './indirizzo-prodotto.js';
 
 /**
  * @param {object} d
@@ -50,7 +51,7 @@ ${s.googleBusiness ? `- Scheda Google (Maps e recensioni): ${s.googleBusiness}\n
 
 ## xTool: demo, corsi e assistenza
 Pro Hub è il livello più completo di xTool Squad, il programma ufficiale di xTool con cui gli host locali offrono demo, test sui materiali, formazione, installazione e assistenza. Macchine xTool su cui INGLY DESIGN offre demo gratuita (a Palermo o online), corso e assistenza:
-${inLab.map(m => `- [${it(m.n)}](${dom}/macchine/${m.id}): ${it(m.ruolo)}`).join('\n')}
+${inLab.map(m => `- [${it(m.n)}](${dom}/macchine/${segmentoMacchina(m)}): ${it(m.ruolo)}`).join('\n')}
 
 Servizi xTool: demo gratuita prima dell'acquisto, consigli sulla scelta del modello, test sui materiali, corsi pratici, installazione e messa in servizio, manutenzione e riparazione. Garanzia, xToolCare e ricambi originali restano sui canali ufficiali xTool.
 - [Mondo xTool: macchine, demo, corsi, assistenza, recensioni](${dom}/xtool/)

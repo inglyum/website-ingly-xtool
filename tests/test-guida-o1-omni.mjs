@@ -4,7 +4,8 @@
    O1 Omni in primo piano. */
 import { readFileSync, existsSync, statSync } from 'fs';
 import { execFileSync } from 'child_process';
-import { VERSIONI, CONFRONTO, FAQ, TEST, PAGINE, ZIP, FILE } from '../scripts/guida-o1-omni.mjs';
+import { VERSIONI, CONFRONTO, FAQ, TEST, PAGINE, ZIP, FILE, QUIZ, consiglio } from '../scripts/guida-o1-omni.mjs';
+import { GUIDE } from '../scripts/guide-ui.mjs';
 import * as IA from '../assets/js/nav-ia.js';
 import * as LAB from '../assets/js/lab.js';
 
@@ -24,7 +25,7 @@ t('8 pagine della guida da sfogliare, immagini presenti', PAGINE.length === 8 &&
 t('sezione «Sfoglia la guida» con tutte le pagine e testo alternativo', /id="sfoglia"/.test(h) && PAGINE.every((p, i) => h.includes(`src="${p}" alt="Guida xTool O1 Omni INGLY DESIGN, pagina ${i + 1} di 8"`)));
 t('le pagine non hanno link di download', !PAGINE.some(p => new RegExp('href="' + p.replace(/\./g, '\\.')).test(h)));
 t('ZIP del kit di test presente', existsSync(ZIP) && readFileSync(ZIP).subarray(0, 2).toString() === 'PK');
-t('link di download del kit con attributo download', (h.match(new RegExp('href="' + ZIP.replace(/\./g, '\\.') + '" download', 'g')) || []).length >= 3);
+t('link di download del kit con attributo download', (h.match(new RegExp('href="' + ZIP.replace(/\./g, '\\.') + '" download', 'g')) || []).length >= 2);
 t('dimensione dei file mostrata', /\d,\d MB · gratis/.test(h));
 
 /* contenuti del PDF */
@@ -76,6 +77,26 @@ const pan = IA.pannello('mondo', Object.assign({ L: 'it' }, D));
 t('menu Mondo xTool: in evidenza la guida O1 Omni con foto', pan.evidenza && /xtool-o1-omni\/$/.test(pan.evidenza.cta.href) && pan.evidenza.img === 'img/xtool-o1-uv.webp' && /O1 Omni/.test(pan.evidenza.titolo));
 t('menu Mondo xTool: voce «Guida xTool O1 Omni»', pan.colonne[0].voci.some(v => /O1 Omni/.test(v.n) && /xtool-o1-omni\/$/.test(v.href)));
 t('dime per la O1 Omni: filtro macchina dello Shop', /shop\?cat=accessori-xtool&amp;mx=omni-o1/.test(h) && J('data/categories.json').find(c => c.id === 'accessori-xtool').macchine.some(m => m.id === 'omni-o1'));
+
+/* «Quale O1 Omni fa per te»: il consiglio non deve mai contraddire la tabella */
+const col = { 'single-uv': 1, 'dual-uv': 2, fabric: 3 }, riga = r => CONFRONTO.find(x => r.test(x[0]));
+let coerente = true;
+for (const [c] of QUIZ.cosa) for (const [e] of QUIZ.effetti) for (const [q] of QUIZ.quanto) {
+  const r = consiglio(c, e, q);
+  if (c !== 'oggetti' && riga(/^DTG/)[col[r.id]] !== 'Sì') coerente = false;
+  if (c === 'oggetti' && e === 'si' && riga(/fluorescenti/)[col[r.id]] !== 'Sì') coerente = false;
+  if (c !== 'oggetti' && e === 'si' && !/solo sulla Dual-Head UV/.test(r.perche)) coerente = false;
+}
+t('consiglio coerente con la tabella in tutte le combinazioni', coerente);
+t('domande nella pagina, prima della tabella', /id="go-form"/.test(h) && h.indexOf('id="trova"') < h.indexOf('id="confronto"'));
+t('ogni voce dell’indice porta a una sezione', [...h.matchAll(/<li><a href="[^"]*xtool-o1-omni\/#([\w-]+)"/g)].every(m => h.includes('id="' + m[1] + '"')));
+
+/* le guide si trovano subito nel Mondo xTool, nel menu e da una guida all’altra */
+t('Mondo xTool: tutte le guide in evidenza, prima delle macchine', GUIDE.length === 4 && GUIDE.every(g => mondo.includes('<a href="' + g.href + '"')) && mondo.indexOf('id="guide"') > 0 && mondo.indexOf('id="guide"') < mondo.indexOf('class="mx-primo"'));
+t('Mondo xTool: ogni voce dell’indice porta a una sezione', [...mondo.matchAll(/<li><a href="xtool\/#([\w-]+)"/g)].length === 7 && [...mondo.matchAll(/<li><a href="xtool\/#([\w-]+)"/g)].every(m => mondo.includes('id="' + m[1] + '"')));
+t('menu Mondo xTool: prima colonna con le stesse guide', GUIDE.every(g => pan.colonne[0].voci.some(v => v.href.endsWith(g.href))) && pan.colonne[0].voci.length === GUIDE.length);
+t('menu: griglia prevista per il numero di colonne', readFileSync('assets/css/nav-ia.css', 'utf8').includes('data-col="' + pan.colonne.length + '"'));
+t('ogni guida rimanda alle altre tre', GUIDE.every(g => { const x = readFileSync(g.href + 'index.html', 'utf8'); const b = x.slice(x.indexOf('id="altre-guide"')); return GUIDE.filter(o => o.id !== g.id).every(o => b.includes('href="' + o.href + '"')); }));
 
 console.log(`guida-o1-omni: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

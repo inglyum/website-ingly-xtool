@@ -225,6 +225,12 @@ function montaCassetto(D, L) {
     b.setAttribute('aria-expanded', String(on));
     if (on && b.dataset.closeLabel) b.setAttribute('aria-label', b.dataset.closeLabel);
     if (!on && b.dataset.openLabel) b.setAttribute('aria-label', b.dataset.openLabel);
+    /* le ultime famiglie si aprivano sotto il bordo dello schermo: la voce aperta sale in cima */
+    if (on) {
+      const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const y = corpo.scrollTop + b.closest('.dr-item').getBoundingClientRect().top - corpo.getBoundingClientRect().top;
+      setTimeout(() => corpo.scrollTo({ top: y, behavior: fermo ? 'auto' : 'smooth' }), fermo ? 0 : 260);
+    }
   });
 }
 

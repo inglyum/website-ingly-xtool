@@ -47,6 +47,46 @@ export const CSS = `
  }
 `;
 
+/* domande con risposta immediata («Trova la tua…») */
+export const CSS_QUIZ = ` .gs-quiz{margin-top:30px;padding:22px;border-radius:22px;border:1px solid var(--rs-line);background:linear-gradient(160deg,rgba(176,124,46,.10),rgba(176,124,46,.02))}
+ .gs-quiz h2{margin:0 0 4px!important}
+ .gs-quiz fieldset{border:0;margin:16px 0 0;padding:0}
+ .gs-quiz legend{font-weight:700;margin-bottom:8px}
+ .gs-quiz legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rs-gold);color:var(--rs-on-gold);font-size:13px;margin-right:8px}
+ .gs-opz{display:flex;flex-wrap:wrap;gap:8px}
+ .gs-opz label{cursor:pointer}
+ .gs-opz input{position:absolute;opacity:0;pointer-events:none}
+ .gs-opz label span{display:inline-block;padding:8px 14px;border:1px solid var(--rs-line);border-radius:999px;font-size:15px;background:var(--rs-bg);transition:background var(--dur,.2s),border-color var(--dur,.2s)}
+ .gs-opz input:checked+span{background:var(--rs-gold);border-color:var(--rs-gold);color:var(--rs-on-gold)}
+ .gs-opz input:focus-visible+span{outline:2px solid var(--rs-gold);outline-offset:2px}
+ .gs-esito{margin-top:18px}
+ .gs-esito[hidden]{display:none}
+ .gs-esito>p{font-weight:700;margin:0 0 10px}
+`;
+
+/* Le guide xTool del sito, in un posto solo: Mondo xTool, menu (nav-ia.js) e
+   il riquadro «Altre guide» in fondo a ogni guida. */
+export const GUIDE = [
+  { id: 'scegliere', href: 'quale-xtool-scegliere/', n: 'Quale xTool scegliere', d: 'Tre domande e ti diciamo quale macchina fa per te. Con confronti e tabella.', cta: 'Trova la tua', img: 'x1' },
+  { id: 'o1', href: 'xtool-o1-omni/', n: 'xTool O1 Omni: quale versione', d: 'Single UV, Dual-Head UV o UV + DT Fabric a confronto. Guida da sfogliare e file di prova UV.', cta: 'Scegli la versione', img: 'o1-uv' },
+  { id: 'manutenzione', href: 'manutenzione-xtool/', n: 'Manutenzione xTool', d: 'Cosa pulire e quando, macchina per macchina, e come risolvere i problemi comuni.', cta: 'Scegli la macchina', img: 'p3' },
+  { id: 'o1-manutenzione', href: 'xtool-o1-omni/manutenzione/', n: 'Manutenzione O1 Omni', d: 'SmartCycle 2.0, testine, inchiostro bianco e pause lunghe della stampante UV.', cta: 'Leggi la guida', img: 'o1-uv' },
+];
+export const CSS_GUIDE = `
+ .gu-guide{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+ .gu-guide a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:12px 12px 16px;border:1px solid var(--rs-line);border-radius:18px;text-decoration:none;color:inherit;background:var(--rs-bg)}
+ .gu-guide a:hover,.gu-guide a:focus-visible{border-color:var(--rs-gold)}
+ .gu-guide b{font-size:1.08rem;line-height:1.25;margin-top:4px}
+ .gu-guide span.gu-d{color:var(--rs-muted);font-size:.95rem;line-height:1.5}
+ .gu-guide span.gu-vai{margin-top:auto;padding-top:4px;font-weight:700;font-size:.95rem;color:var(--rs-gold)}
+ @media(max-width:640px){.gu-guide{gap:10px}.gu-guide a{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:10px;align-items:center}.gu-guide .gu-foto{grid-row:1/4}.gu-guide b{margin:0}.gu-guide span.gu-d{font-size:.9rem}}
+`;
+export const carteGuide = (lista = GUIDE) => `<ul class="gu-guide">
+  ${lista.map(x => `<li><a href="${x.href}">${imgMacchina({ id: x.img }, x.n, 'gu-foto', '(max-width:640px) 92px, 260px').replace(/ alt="[^"]*"/, ' alt=""')}<b>${esc(x.n)}</b><span class="gu-d">${esc(x.d)}</span><span class="gu-vai">${esc(x.cta)} →</span></a></li>`).join('\n  ')}
+ </ul>`;
+export const altreGuide = id => `<h2 id="altre-guide">Altre guide xTool</h2>
+ ${carteGuide(GUIDE.filter(x => x.id !== id))}`;
+
 export const barra = (primo, secondo) => `<nav class="gu-barra" aria-label="Contatti rapidi">${primo}${secondo}</nav>`;
 
 /* evidenzia nell'indice la sezione che stai leggendo */

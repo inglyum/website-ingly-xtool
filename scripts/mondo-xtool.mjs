@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { orariSchema } from '../assets/js/schema-engine.js';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
+import { carteGuide, CSS as CSS_UI, CSS_GUIDE, SCRIPT_INDICE } from './guide-ui.mjs';
 
 export const FILE = 'xtool/index.html';
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
@@ -202,10 +203,15 @@ export function genera() {
  .mx-primo p{margin:0;color:var(--rs-muted)}
  .mx-primo .mx-primo-occhiello{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rs-gold)}
  @media(max-width:820px){.mx-primo{grid-template-columns:1fr}.mx-primo img{max-width:360px}}
+ .mx-wrap h2{scroll-margin-top:70px}
+ .mx-wrap p+:is(.mx-griglia,.mx-macchine){margin-top:14px}
+ .go-indice{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:26px 0 0}
+ .go-indice a{display:inline-block;padding:6px 12px;border:1px solid var(--rs-line);border-radius:999px;font-size:14px;text-decoration:none}
+ :root[data-mode][data-mode] .mx-wrap .mx-piede{display:block;overflow-wrap:anywhere}
  .mx-piede{margin-top:56px;padding-top:20px;border-top:1px solid var(--rs-line);font-size:14px;color:var(--rs-muted)}
  :root[data-mode="dark"] :is(.mx-griglia>li,.mx-box,.mx-mac,.mx-passi li){border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,var(--au-edge,linear-gradient(#ffffff22,#ffffff22)) border-box;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
  @media(max-width:640px){.mx-mac{grid-template-columns:96px minmax(0,1fr)}.mx-mac img{width:96px;height:72px}}
-</style>
+${CSS_UI.replace('body{padding-bottom:76px}', '')}${CSS_GUIDE}</style>
 </head>
 <body>
 <header class="mx-testa">
@@ -223,18 +229,22 @@ export function genera() {
   <a class="btn btn-ghost" href="academy">Vedi i corsi</a>
  </div>
 
+ <ul class="go-indice" aria-label="In questa pagina">
+  <li><a href="xtool/#guide">Guide gratuite</a></li><li><a href="xtool/#host">Il tuo host</a></li><li><a href="xtool/#macchine">Macchine</a></li><li><a href="xtool/#servizi">Servizi</a></li><li><a href="xtool/#corsi">Corsi</a></li><li><a href="xtool/#recensioni">Recensioni</a></li><li><a href="xtool/#domande">Domande</a></li>
+ </ul>
+
+ <h2 id="guide" style="margin-top:34px">Guide xTool gratuite</h2>
+ <p>Quale macchina scegliere, come tenerla in forma, come risolvere un problema: parti da qui.</p>
+ ${carteGuide()}
+
  <section class="mx-primo" aria-labelledby="mxPrimoTit">
   <img src="img/xtool-o1-uv.webp" alt="Stampante UV xTool O1 Omni" width="832" height="644" loading="lazy" decoding="async">
   <div>
-   <p class="mx-primo-occhiello">In primo piano · guida gratuita</p>
+   <p class="mx-primo-occhiello">In primo piano</p>
    <h2 id="mxPrimoTit">xTool O1 Omni: Single UV, Dual-Head UV o UV + DT Fabric?</h2>
    <p>La stampante UV A3+ di xTool in tre versioni: cosa cambia, le quattro tecnologie (UV, UV DTF, DTG, DTF) e quale scegliere. Con la guida completa da sfogliare e 7 file di prova per stampante UV da scaricare gratis.</p>
    <div class="mx-cta" style="margin:14px 0 0">
     <a class="btn btn-primary" href="xtool-o1-omni/">Leggi la guida O1 Omni</a>
-    <a class="btn btn-ghost" href="xtool-o1-omni/#sfoglia">Sfoglia la guida</a>
-    <a class="btn btn-ghost" href="xtool-o1-omni/manutenzione/">Manutenzione e SmartCycle 2.0</a>
-    <a class="btn btn-ghost" href="quale-xtool-scegliere/">Quale xTool scegliere</a>
-    <a class="btn btn-ghost" href="manutenzione-xtool/">Manutenzione xTool</a>
     <a class="btn btn-ghost" href="download/ingly-uv-test-kit-stampante-uv.zip" download>File di prova UV</a>
    </div>
   </div>
@@ -263,13 +273,13 @@ export function genera() {
   </div>
  </article>
 
- <h2>Le macchine xTool nel nostro laboratorio</h2>
+ <h2 id="macchine">Le macchine xTool nel nostro laboratorio</h2>
  <p>Le stesse che usiamo per produrre: per ognuna trovi la scheda, la demo gratuita, il corso e l’assistenza.</p>
  <ul class="mx-macchine">
   ${inLab.map(carta).join('\n  ')}
  </ul>
 
- <h2>Cosa facciamo come host xTool Squad</h2>
+ <h2 id="servizi">Cosa facciamo come host xTool Squad</h2>
  <ul class="mx-griglia">
   ${SERVIZI.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join('\n  ')}
  </ul>
@@ -282,7 +292,7 @@ export function genera() {
   <li><b>Impara e produci</b><br><span>Corso pratico, installazione e assistenza quando ti serve.</span></li>
  </ol>
 
- <h2>Corsi xTool</h2>
+ <h2 id="corsi">Corsi xTool</h2>
  <p>Un corso pratico per ogni macchina in laboratorio, con xTool Studio, i materiali e i parametri giusti, fino al primo pezzo da vendere. In officina a Palermo oppure online.</p>
  <ul class="mx-griglia">
   ${corsi.map(c => `<li><b><a href="academy/${esc(c.id)}">${esc(it(c.n))}</a></b><span>${esc(it(c.sommario))}</span></li>`).join('\n  ')}
@@ -310,13 +320,14 @@ export function genera() {
  <div class="mx-box"><p style="margin:0 0 12px">Le recensioni sono pubblicate sul nostro profilo di host nel sito di assistenza ufficiale xTool, dove si prenotano anche le demo: le può lasciare solo chi ha prenotato un servizio.</p>
  <a class="btn btn-ghost" href="${esc(prenota)}" target="_blank" rel="noopener noreferrer">Leggi tutte le recensioni su xTool Support</a>${recGoogle ? ` <a class="btn btn-ghost" href="${esc(recGoogle)}" target="_blank" rel="noopener noreferrer">Lascia una recensione su Google</a>` : ''}</div>
 
- <h2>Domande frequenti</h2>
+ <h2 id="domande">Domande frequenti</h2>
  <div class="mx-faq">
   ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
  </div>
 
  <p class="mx-piede">INGLY DESIGN · host xTool Squad · Palermo, Sicilia · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="mailto:${esc(email)}">${esc(email)}</a> · <a href="macchine">Macchine</a> · <a href="demo">Demo gratuita</a> · <a href="academy">Corsi</a> · <a href="assistenza-xtool-palermo/">Assistenza</a> · <a href="${SHOP}" target="_blank" rel="noopener noreferrer">Shop ufficiale xTool</a></p>
 </main>
+${SCRIPT_INDICE}
 </body>
 </html>
 `;

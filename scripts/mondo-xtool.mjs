@@ -234,6 +234,7 @@ export function genera() {
     <a class="btn btn-ghost" href="xtool-o1-omni/#sfoglia">Sfoglia la guida</a>
     <a class="btn btn-ghost" href="xtool-o1-omni/manutenzione/">Manutenzione e SmartCycle 2.0</a>
     <a class="btn btn-ghost" href="quale-xtool-scegliere/">Quale xTool scegliere</a>
+    <a class="btn btn-ghost" href="manutenzione-xtool/">Manutenzione xTool</a>
     <a class="btn btn-ghost" href="download/ingly-uv-test-kit-stampante-uv.zip" download>File di prova UV</a>
    </div>
   </div>

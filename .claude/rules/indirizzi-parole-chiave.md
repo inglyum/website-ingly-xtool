@@ -10,6 +10,10 @@ di numeri o di sigle.
   l'UNICO punto che costruisce un indirizzo prodotto: build, pannello, sito,
   sitemap, dati strutturati e condivisione lo usano tutti.
   MAI scrivere `'/product/' + p.id + '/'` a mano.
+- **Schede macchina:** `/macchine/xtool-<modello>/` (es. `/macchine/xtool-o1-omni/`),
+  da `segmentoMacchina()` nello stesso modulo; il campo `slug` in
+  `data/macchine.json` può scegliere le parole (O1 Omni). Vecchio
+  `/macchine/<id>/` = pagina di rimando.
 - Il numero resta in testa: se il nome cambia, il vecchio link funziona ancora.
 - Il vecchio `/product/<id>/` resta come pagina di rimando (canonical +
   refresh immediato, noindex). Non toglierla: è su Google e nei messaggi.

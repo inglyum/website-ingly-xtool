@@ -24,6 +24,7 @@
 import * as CL from './collezioni.js';
 import * as FORN from './forniture.js';
 import { schedeMacchine } from './macchine-xtool.js';
+import { segmentoMacchina } from './indirizzo-prodotto.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -229,13 +230,13 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
     return {
       colonne: [
         col(t('In officina', 'In the workshop'),
-          inOfficina.slice(0, max).map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + m.id), nota: t('provabile', 'you can try it') })),
+          inOfficina.slice(0, max).map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + segmentoMacchina(m)), nota: t('provabile', 'you can try it') })),
           { n: t('Tutta la gamma', 'The whole range'), href: via(base, 'macchine') }),
         /* Qui l'elenco è completo, non tagliato a `max`: una macchina
            nascosta dalla fetta sarebbe una pagina che esiste e dal menu
            non si raggiunge. La colonna è un elenco semplice, ci sta. */
         col(t('Il resto della gamma', 'The rest of the range'),
-          altre.map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + m.id) }))),
+          altre.map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + segmentoMacchina(m)) }))),
         col(t('Esplora il Lab', 'Explore the Lab'), [
           { n: t('Tecnologie di lavorazione', 'Technologies'), href: via(base, 'tecnologie') },
           { n: t('Stampa 3D su misura', 'Custom 3D printing'), href: via(base, 'stampa-3d') },

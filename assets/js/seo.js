@@ -179,7 +179,7 @@ export function updateSeo(page, L, T, product){
      rispecchiarli, e per il prodotto includere l'id, altrimenti tutte le schede
      dichiarano lo stesso canonico e Google ne indicizza una sola. */
   const url = conBarra(page==='home' ? base()+'/'
-            : scheda        ? base()+'/'+scheda.sezione+'/'+scheda.e.id
+            : scheda        ? (scheda.sezione==='macchine' ? LAB.viaMacchina(scheda.e, base()) : base()+'/'+scheda.sezione+'/'+scheda.e.id)
             : raccolta      ? base()+'/collezioni/'+CL.rifDi(raccolta)+'/'
             : vert          ? VERT.indirizzo(vert, base())
             : isProd        ? urlProdotto(product, base())

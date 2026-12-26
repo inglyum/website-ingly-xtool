@@ -18,7 +18,7 @@
    Funzioni pure: nessun DOM, nessun filesystem, nessuna variabile globale.
    Verificate in tests/test-lab.mjs. */
 import { testoProva } from './pagine-seo.js';
-import { urlProdotto } from './indirizzo-prodotto.js';
+import { urlProdotto, segmentoMacchina } from './indirizzo-prodotto.js';
 
 /* ---------- lingua ---------- */
 
@@ -490,10 +490,10 @@ export function briciole(sezione, entita, opt = {}) {
   if (entita) {
     voci.push({
       '@type': 'ListItem', position: 3, name: lingua(entita.n, L),
-      item: urlSez + '/' + entita.id
+      item: urlSez + '/' + (sezione === 'macchine' ? segmentoMacchina(entita) : entita.id)
     });
   }
-  return { '@type': 'BreadcrumbList', '@id': (entita ? urlSez + '/' + entita.id : urlSez) + '#crumbs', itemListElement: voci };
+  return { '@type': 'BreadcrumbList', '@id': (entita ? urlSez + '/' + (sezione === 'macchine' ? segmentoMacchina(entita) : entita.id) : urlSez) + '#crumbs', itemListElement: voci };
 }
 
 /** I file da generare per il Lab. */
@@ -604,7 +604,7 @@ export function elencoPagine(D) {
   ];
   for (const m of materiali(D)) out.push({ file: 'materiali/' + m.id + '/index.html', sezione: 'materiali', id: m.id });
   for (const t of tecnologie(D)) out.push({ file: 'tecnologie/' + t.id + '/index.html', sezione: 'tecnologie', id: t.id });
-  for (const m of catalogo(D)) out.push({ file: 'macchine/' + m.id + '/index.html', sezione: 'macchine', id: m.id });
+  for (const m of catalogo(D)) out.push({ file: 'macchine/' + segmentoMacchina(m) + '/index.html', sezione: 'macchine', id: m.id });
   /* L'Academy entra solo quando è accesa: una sezione vuota prerenderizzata
      è una pagina in sitemap che non dice niente a nessuno. */
   if (academyAttiva(D)) {
@@ -890,7 +890,7 @@ export const catalogo = (D = {}) => ((D.MACCHINE && D.MACCHINE.catalogo) || [])
   /* «archiviato» dall'Admin = tolto dal sito (si ripristina quando vuoi) */
   .filter(m => m && /^[a-z0-9-]+$/.test(String(m.id || '')) && m.stato !== 'bozza' && m.stato !== 'archiviato');
 
-export const modello = (D, id) => catalogo(D).find(m => m.id === id) || null;
+export const modello = (D, id) => catalogo(D).find(m => m.id === id) || catalogo(D).find(m => segmentoMacchina(m) === id) || null;
 export const inOfficina = (D) => catalogo(D).filter(m => m.inOfficina);
 
 /** I materiali che una macchina del catalogo lavora, via le sue famiglie. */
@@ -975,7 +975,12 @@ export function cerca(D, q, { max = 12 } = {}) {
 
 /* ---------- percorsi nuovi ---------- */
 
-export const viaMacchina = (m, base = '') => viaMacchine(base) + '/' + (m && m.id ? m.id : '');
+/* 2026-12-26 — indirizzi con le parole chiave: /macchine/o1-uv → /macchine/xtool-o1-omni.
+   Dal nome («xTool F2 Ultra» → xtool-f2-ultra) o dal campo `slug` della macchina;
+   «xtool» sempre davanti, perché è la parola che la gente cerca. Il vecchio
+   /macchine/<id>/ resta come pagina di rimando (prerender-sito.js). */
+export { segmentoMacchina };
+export const viaMacchina = (m, base = '') => viaMacchine(base) + '/' + segmentoMacchina(m);
 export const viaAcademy = (base = '') => String(base || '').replace(/\/+$/, '') + '/academy';
 export const viaCorso = (c, base = '') => viaAcademy(base) + '/' + (c && c.id ? c.id : '');
 export const viaDemo = (base = '') => String(base || '').replace(/\/+$/, '') + '/demo';

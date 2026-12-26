@@ -16,13 +16,13 @@
 
 ## xTool: demo, corsi e assistenza
 Pro Hub è il livello più completo di xTool Squad, il programma ufficiale di xTool con cui gli host locali offrono demo, test sui materiali, formazione, installazione e assistenza. Macchine xTool su cui INGLY DESIGN offre demo gratuita (a Palermo o online), corso e assistenza:
-- [xTool X1](https://inglydesign.it/macchine/x1/): Una piattaforma, cinque laser: CO₂ 55 W di serie, poi diodo, fibra, MOPA o UV a seconda della configurazione.
-- [xTool C1 Color Cutter](https://inglydesign.it/macchine/c1/): Plotter da taglio che scansiona, stampa a colori e taglia in un solo passaggio: adesivi, etichette, biglietti.
-- [xTool M2](https://inglydesign.it/macchine/m2/): Laser a diodo (moduli 10, 20 e 40 W), incisione IR e stampa CMYK: moduli intercambiabili per prototipi, decorazioni e Print & Cut.
-- [xTool F2](https://inglydesign.it/macchine/f2/): Doppia sorgente su un piano piccolo: il metallo lo marca, non lo taglia.
-- [xTool P3](https://inglydesign.it/macchine/p3/): CO₂ di punta: grande formato, taglio spesso, produzione in serie.
-- [xTool O1 Omni Dual UV](https://inglydesign.it/macchine/o1-uv/): Stampa UV a colori su oggetti rigidi e su cilindri.
-- [xTool WonderPress](https://inglydesign.it/macchine/wonderpress/): Pressa a caldo: chiude il ciclo del DTF sui capi.
+- [xTool X1](https://inglydesign.it/macchine/xtool-x1/): Una piattaforma, cinque laser: CO₂ 55 W di serie, poi diodo, fibra, MOPA o UV a seconda della configurazione.
+- [xTool C1 Color Cutter](https://inglydesign.it/macchine/xtool-c1-color-cutter/): Plotter da taglio che scansiona, stampa a colori e taglia in un solo passaggio: adesivi, etichette, biglietti.
+- [xTool M2](https://inglydesign.it/macchine/xtool-m2/): Laser a diodo (moduli 10, 20 e 40 W), incisione IR e stampa CMYK: moduli intercambiabili per prototipi, decorazioni e Print & Cut.
+- [xTool F2](https://inglydesign.it/macchine/xtool-f2/): Doppia sorgente su un piano piccolo: il metallo lo marca, non lo taglia.
+- [xTool P3](https://inglydesign.it/macchine/xtool-p3/): CO₂ di punta: grande formato, taglio spesso, produzione in serie.
+- [xTool O1 Omni Dual UV](https://inglydesign.it/macchine/xtool-o1-omni/): Stampa UV a colori su oggetti rigidi e su cilindri.
+- [xTool WonderPress](https://inglydesign.it/macchine/xtool-wonderpress/): Pressa a caldo: chiude il ciclo del DTF sui capi.
 
 Servizi xTool: demo gratuita prima dell'acquisto, consigli sulla scelta del modello, test sui materiali, corsi pratici, installazione e messa in servizio, manutenzione e riparazione. Garanzia, xToolCare e ricambi originali restano sui canali ufficiali xTool.
 - [Mondo xTool: macchine, demo, corsi, assistenza, recensioni](https://inglydesign.it/xtool/)

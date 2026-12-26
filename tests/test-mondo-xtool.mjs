@@ -2,6 +2,7 @@
    xTool in Sicilia/Calabria, con macchine, demo, corsi, assistenza e FAQ. */
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
 let ok = 0, ko = 0;
 const t = (n, c) => { c ? ok++ : ko++; console.log((c ? '  ✔ ' : '  ✖ ') + n); };
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
@@ -31,7 +32,7 @@ t('i corsi come Course nel catalogo', (biz.hasOfferCatalog && biz.hasOfferCatalo
 t('nella sitemap', /<loc>https:\/\/inglydesign\.it\/xtool\/?<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')));
 
 console.log('\n=== CONTENUTI ===');
-t('ogni macchina in laboratorio con scheda e demo', inLab.every(m => h.includes('href="macchine/' + m.id + '"')));
+t('ogni macchina in laboratorio con scheda e demo', inLab.every(m => h.includes('href="macchine/' + segmentoMacchina(m) + '"')));
 t('ogni corso collegato', corsi.every(c => h.includes('href="academy/' + c.id + '"')));
 t('collegamento all\'assistenza e alla prenotazione demo xTool', h.includes('href="assistenza-xtool-palermo/"') && /support\.xtool\.com\/demo-room\/host-instruction\?id=2528/.test(h));
 t('niente prezzi né sconti inventati', !/€\s*\d|sconto|scontat/i.test(h.replace(/<script[^]*?<\/script>/g, '')));

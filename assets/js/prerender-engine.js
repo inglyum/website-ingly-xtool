@@ -25,6 +25,7 @@ import { soloTesto } from './seo-engine.js';
 import * as VAR from './varianti.js';
 import { descHtml } from './testo-ricco.js';
 import { testoProva } from './pagine-seo.js';
+import { accorcia } from './meta-seo.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -143,7 +144,9 @@ export function lazyFuoriPagina(html){
    modifica futura a index.html (script, stili, struttura) resta valida senza
    dover aggiornare anche questo generatore. */
 export function componi(guscio, opt = {}){
-  const { titolo = '', descrizione = '', canonico = '', contenuto = '', jsonld = null, base = '/', pagina = '' } = opt;
+  const { titolo = '', canonico = '', contenuto = '', jsonld = null, base = '/', pagina = '' } = opt;
+  /* mai oltre ~158 caratteri: Google taglierebbe a metà frase (meta-seo.js) */
+  const descrizione = accorcia(opt.descrizione || '');
   let out = String(guscio || '');
 
   /* La sezione giusta deve partire già attiva. Prima ogni pagina statica

@@ -20,6 +20,7 @@ import { applicaCatalogo, statoCatalogo, asideAvvisoVetrina } from './catalogo-s
 import * as CL from './collezioni.js';
 import * as PSEO from './pagine-seo.js';
 import { dominio, normalizzaLink } from './indirizzo-vero.js';
+import { descrizioneSeo } from './meta-seo.js';
 
 const copia = x => JSON.parse(JSON.stringify(x == null ? null : x));
 
@@ -56,6 +57,7 @@ export function generaSito(dati, guscio){
     SCH.servizi(contenuti.TECH || [], { base, azienda }),
   ];
 
+  const AGGIUNTA_SITO = 'INGLY DESIGN, laboratorio laser a Palermo e xTool Squad Pro Hub: spedizioni in tutta Italia.';
   const TITOLI = {
     forniture:'Forniture per il laser', 'stampa-3d':'Stampa 3D su misura',
     /* catalogo, business, portfolio, chi siamo, FAQ, preventivo, digitale e
@@ -78,6 +80,8 @@ export function generaSito(dati, guscio){
     const canonico = P.indirizzo('product', { base, prodotto: p });
     const titolo = (p.n && p.n[L]) + ' — ' + azienda;
     const desc = P.soloTesto((p.desc && p.desc[L]) || S.descrizione || '').slice(0, 300);
+    /* per Google: 110–158 caratteri, con il nome e dove lo facciamo (meta-seo.js) */
+    const descMeta = descrizioneSeo(desc, [((p.n && p.n[L]) || 'Oggetto') + ' realizzato da INGLY DESIGN a Palermo con incisione laser e stampa UV, spedizione in tutta Italia.', 'Personalizzazione e spedizione in tutta Italia.']);
     const ctx = { L, azienda, base, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: prezzoVisibile, prezziNascosti: !PR.mostraPrezzi(cfg) };
     /* Le domande sono la parte che i motori AI citano più volentieri: vanno
        nell'HTML statico, non solo nei dati strutturati. */
@@ -99,13 +103,13 @@ export function generaSito(dati, guscio){
         offers:PR.offertaSchema(p, cfg, { url:canonico, venditore:{ '@id': base + SCH.ID.org } }),
       }),
     ]);
-    return P.componi(guscio, { pagina: 'product', titolo, descrizione:desc, canonico, contenuto, jsonld });
+    return P.componi(guscio, { pagina: 'product', titolo, descrizione:descMeta, canonico, contenuto, jsonld });
   }
 
   function paginaSito(pg){
     const canonico = P.indirizzo(pg, { base });
     const titolo = pg === 'home' ? (S.titolo || azienda) : (TITOLI[pg] || pg) + ' — ' + azienda;
-    const desc = (pg !== 'home' && PSEO.descrizionePagina(pg, L)) || S.descrizione || '';
+    const desc = descrizioneSeo((pg !== 'home' && PSEO.descrizionePagina(pg, L)) || S.descrizione || '', [AGGIUNTA_SITO]);
     let contenuto = P.corpoPagina(pg, {
       L, base, titolo: pg === 'home' ? azienda : (TITOLI[pg] || pg), descrizione: desc,
       prodotti: pg === 'shop' ? prodotti.filter(x => !x.hidden) : [],
@@ -159,7 +163,8 @@ export function generaSito(dati, guscio){
      catalogo generico non può soddisfare, perché non parla quella lingua. */
   function paginaVerticale(v){
     const canonico = VERT.indirizzo(v, base);
-    const { titolo, descrizione } = VERT.meta(v, { L, azienda, citta: S.citta || '' });
+    const mv = VERT.meta(v, { L, azienda, citta: S.citta || '' });
+    const titolo = mv.titolo, descrizione = descrizioneSeo(mv.descrizione, [AGGIUNTA_SITO]);
     const contenuto = VERT.corpo(v, { L, base, prodotti, prezzo: prezzoVisibile });
     const jsonld = SCH.grafo([
       ...entitaBase,
@@ -183,8 +188,8 @@ export function generaSito(dati, guscio){
     const nome = CL.lingua(c.n, L);
     const seoT = c.seo && CL.lingua(c.seo.titolo, L);
     const seoD = c.seo && CL.lingua(c.seo.descrizione, L);
-    const titolo = (seoT || nome) + ' | ' + azienda;
-    const desc = seoD || CL.lingua(c.s, L) || S.descrizione || '';
+    const titolo = (seoT || (nome + ': regali personalizzati incisi al laser')) + ' | ' + azienda;
+    const desc = descrizioneSeo(seoD || CL.lingua(c.s, L) || S.descrizione || '', [nome + ': oggetti personalizzati incisi al laser e stampati in UV da INGLY DESIGN a Palermo.', 'Da INGLY DESIGN a Palermo, spedizione in tutta Italia.', 'Spedizione in tutta Italia.']);
     const items = CL.prodottiDi(c, DCOLL);
     const sorelle = CL.pubblicate(DCOLL).filter(x => x.id !== c.id && (x.gruppo || 'vetrina') === (c.gruppo || 'vetrina'));
     const contenuto = [
@@ -209,10 +214,10 @@ export function generaSito(dati, guscio){
      plexiglass» o «quale legno per un'incisione fine»: ricerche che il
      catalogo non può soddisfare, perché non parla quella lingua. */
   const TITOLI_LAB = {
-    materiali: { t: 'Materiali', d: 'Nove materiali in lavorazione corrente, ognuno con le sue tecnologie, i suoi spessori e i suoi limiti dichiarati.' },
-    tecnologie: { t: 'Tecnologie', d: 'Laser CO₂, fibra, MOPA, stampa UV, DTF e stampa 3D: cosa fa ognuna e quando conviene.' },
+    materiali: { t: 'Materiali per incisione e taglio laser: legno, plexiglass, metallo, pelle', d: 'Materiali per incisione e taglio laser e stampa UV a Palermo: legno, plexiglass, metallo, pelle, vetro. Tecnologie, spessori e limiti dichiarati per ognuno.' },
+    tecnologie: { t: 'Tecnologie: laser CO₂, fibra, MOPA, stampa UV, DTF e stampa 3D', d: 'Laser CO₂, fibra, MOPA, stampa UV, DTF e stampa 3D a Palermo: cosa fa ognuna, su quali materiali e quando conviene. Il laboratorio INGLY DESIGN spiegato.' },
     macchine: { t: 'Macchine laser xTool a Palermo: demo, consigli e assistenza', d: 'Le macchine xTool che conosciamo come host xTool Squad a Palermo: demo, consigli sulla scelta, formazione, manutenzione e riparazione per la Sicilia e il Sud Italia.' },
-    academy: { t: 'INGLY Academy', d: 'Imparare a usare le macchine da chi ci produce tutti i giorni, in officina a Palermo o collegati.' },
+    academy: { t: 'Corsi xTool e laser a Palermo e online — INGLY Academy', d: 'Imparare a usare le macchine da chi ci produce tutti i giorni, in officina a Palermo o collegati.' },
     demo: { t: 'Demo xTool gratuita a Palermo, Sicilia: M2 10/20/40W, C1, X1', d: 'Prova gratis le macchine xTool a Palermo con INGLY DESIGN, host ufficiale xTool Squad: M2 10, 20 e 40 W, C1 Color Cutter, X1, P3, F2, O1 UV e WonderPress. Prenoti dalla Demo Room xTool Support; demo anche online in tutta Italia.' }
   };
 
@@ -239,8 +244,10 @@ export function generaSito(dati, guscio){
       : sezione === 'tecnologie' ? LAB.metaTecnologia(e, { L, azienda })
       : sezione === 'macchine'
         ? { titolo: `${nome} — ${e.inOfficina && e.demoDisponibile ? 'demo gratuita e assistenza a Palermo, Sicilia' : e.inOfficina ? 'demo e assistenza a Palermo' : 'assistenza e riparazione a Palermo'} | ${azienda}`,
-            descrizione: LAB.lingua(e.ruolo, L) }
-        : { titolo: `${nome} | ${azienda}`, descrizione: LAB.lingua(e.sommario, L) };
+            descrizione: descrizioneSeo(LAB.lingua(e.ruolo, L), [`${nome}: ${e.inOfficina && e.demoDisponibile ? 'demo gratuita, ' : ''}consigli, corsi, manutenzione e assistenza a Palermo, in Sicilia e online con INGLY DESIGN, xTool Squad Pro Hub.`, `${e.inOfficina && e.demoDisponibile ? 'Demo gratuita, corsi' : 'Corsi'} e assistenza a Palermo, in Sicilia e online con INGLY DESIGN, xTool Squad Pro Hub.`, 'Demo, corsi e assistenza xTool a Palermo con INGLY DESIGN.', 'Assistenza xTool a Palermo con INGLY DESIGN.']) }
+        : { titolo: `${nome} | ${azienda}`, descrizione: descrizioneSeo(LAB.lingua(e.sommario, L), [`Corso ${nome} con INGLY DESIGN, xTool Squad Pro Hub: in laboratorio a Palermo o online.`, 'Corso con INGLY DESIGN, xTool Squad Pro Hub, a Palermo o online.', 'Corso a Palermo o online con INGLY DESIGN.']) };
+    if (sezione === 'materiali') meta.descrizione = descrizioneSeo(meta.descrizione, [`Incisione e taglio laser su ${nome.toLowerCase()} a Palermo con INGLY DESIGN: oggetti personalizzati e lavorazioni su misura.`, 'Lavorazioni su misura a Palermo.']);
+    if (sezione === 'tecnologie') meta.descrizione = descrizioneSeo(meta.descrizione, [`${nome} a Palermo con INGLY DESIGN: oggetti personalizzati, prove sui materiali e preventivi gratuiti.`, 'Preventivi gratuiti a Palermo.']);
     const contenuto = sezione === 'materiali' ? LAB.corpoMateriale(DLAB, e, { L, base, prezzo: prezzoVisibile })
       : sezione === 'tecnologie' ? LAB.corpoTecnologia(DLAB, e, { L, base, prezzo: prezzoVisibile })
       : sezione === 'macchine' ? LAB.corpoMacchina(DLAB, e, { L, base })

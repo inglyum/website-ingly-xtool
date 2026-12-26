@@ -11,6 +11,7 @@ execFileSync(process.execPath, ['scripts/assistenza-xtool.mjs'], { stdio: 'inher
 execFileSync(process.execPath, ['scripts/mondo-xtool.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/guida-o1-omni.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/guida-o1-omni-manutenzione.mjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/guida-scegliere-xtool.mjs'], { stdio: 'inherit' });
 /* llms.txt: la scheda per i motori di ricerca AI, dai dati */
 execFileSync(process.execPath, ['scripts/llms-txt.mjs'], { stdio: 'inherit' });
 import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, readFileSync, writeFileSync } from 'fs';

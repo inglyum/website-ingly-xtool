@@ -24,8 +24,11 @@ t('nella sitemap e in llms.txt', readFileSync('sitemap.xml', 'utf8').includes('h
 t('nel build', readFileSync('scripts/build.mjs', 'utf8').includes('scripts/guida-manutenzione-xtool.mjs'));
 t('collegata da Assistenza, Mondo xTool, Quale xTool e manutenzione O1', ['assistenza-xtool-palermo/index.html', 'xtool/index.html', 'quale-xtool-scegliere/index.html', 'xtool-o1-omni/manutenzione/index.html'].every(f => readFileSync(f, 'utf8').includes('manutenzione-xtool/')));
 const DM = JSON.parse(readFileSync('data/macchine.json', 'utf8'));
-const uscita = DM.catalogo.filter(m => m.fuoriProduzione && m.fuoriProduzione.inUscita).map(m => m.id);
+const uscita = DM.catalogo.filter(m => m.fuoriProduzione).map(m => m.id);
 t('macchine in uscita (P2S, S1, F1 Ultra) non consigliate: fuori da guida principale, FAQ e descrizione', ['p2s', 's1', 'f1-ultra'].every(id => uscita.includes(id)) && MACCHINE_GUIDA.every(m => !uscita.includes(m.id)) && FAQ.every(([q, a]) => !/P2S|S1\b|F1 Ultra/.test(q + a)) && !/P2S|S1\b/.test(d));
 t('chi ha già una P2S o una S1 trova la manutenzione', GIA_IN_USO.map(m => m.id).sort().join() === 'p2s,s1' && /Hai già una P2S o una S1\?/.test(h));
+const R = f => existsSync(f) ? readFileSync(f, 'utf8') : '';
+t('P2S, S1, F1 Ultra archiviate: i vecchi indirizzi portano alla sostituta', DM.catalogo.filter(m => ['p2s', 's1', 'f1-ultra'].includes(m.id)).every(m => m.stato === 'archiviato') && /macchine\/xtool-x1\//.test(R('macchine/xtool-p2s/index.html')) && /macchine\/xtool-x1\//.test(R('macchine/xtool-s1/index.html')) && /macchine\/xtool-f2-ultra\//.test(R('macchine/xtool-f1-ultra/index.html')) && /noindex/.test(R('macchine/xtool-p2s/index.html')));
+t('schede archiviate fuori dalla sitemap', !/xtool-(p2s|s1|f1-ultra)\//.test(readFileSync('sitemap.xml', 'utf8')));
 console.log(`guida-manutenzione-xtool: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

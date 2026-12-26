@@ -317,6 +317,29 @@ export function generaSito(dati, guscio){
       '<script>location.replace(' + JSON.stringify(dove) + '+location.search+location.hash)</script></head>' +
       '<body><h1>' + e(nome) + '</h1><p>Questa pagina ora si trova qui: <a href="' + e(dove) + '">' + e(nome) + '</a>.</p></body></html>\n';
   }
+  /* 2026-12-26 — macchine archiviate con una sostituta (fuoriProduzione.sostituitaDa):
+     /macchine/xtool-p2s/ e /macchine/p2s/, già su Google, portano alla scheda nuova */
+  for(const m of ((DLAB.MACCHINE && DLAB.MACCHINE.catalogo) || [])){
+    if(!m || m.stato !== 'archiviato' || !m.fuoriProduzione || !m.fuoriProduzione.sostituitaDa) continue;
+    /* catena: P2 → P2S (archiviata anche lei) → X1 */
+    const tutte = (DLAB.MACCHINE && DLAB.MACCHINE.catalogo) || [];
+    let idN = m.fuoriProduzione.sostituitaDa, nuova = null;
+    for(let i = 0; i < 5 && idN && !(nuova = LAB.modello(DLAB, idN)); i++){
+      const x = tutte.find(y => y && y.id === idN); idN = x && x.fuoriProduzione && x.fuoriProduzione.sostituitaDa;
+    }
+    if(!nuova) continue;
+    const dove = LAB.viaMacchina(nuova).slice(1) + '/', canon = LAB.viaMacchina(nuova, base) + '/';
+    const nome = LAB.lingua(nuova.n, L) || nuova.id;
+    for(const file of new Set(['macchine/' + m.id + '/index.html', 'macchine/' + LAB.segmentoMacchina(m) + '/index.html'])){
+      if(pagine[file]) continue;
+      pagine[file] = '<!doctype html>\n<html lang="' + L + '"><head><meta charset="utf-8">' +
+        '<base href="../../"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(nome) + ' — ' + e(azienda) + '</title>' +
+        '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + e(canon) + '">' +
+        '<meta http-equiv="refresh" content="0; url=' + e(dove) + '">' +
+        '<script>location.replace(' + JSON.stringify(dove) + '+location.search+location.hash)</script></head>' +
+        '<body><h1>' + e(nome) + '</h1><p>Questo modello è uscito di produzione: guarda la ' + e(nome) + '.</p><p><a href="' + e(dove) + '">' + e(nome) + '</a></p></body></html>\n';
+    }
+  }
   for(const p of prodotti){
     if(!p || !p.hidden || p.sostituitoDa == null) continue;
     const nuovo = prodotti.find(x => x.id === +p.sostituitoDa && !x.hidden);

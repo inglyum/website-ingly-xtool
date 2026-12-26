@@ -51,5 +51,14 @@ t('dalla guida O1 Omni', readFileSync('xtool-o1-omni/index.html', 'utf8').includ
 t('dal Mondo xTool', /href="[^"]*xtool-o1-omni\/manutenzione\/"/.test(readFileSync('xtool/index.html', 'utf8')));
 t('demo e WhatsApp per farsi contattare', /support\.xtool\.com\/demo-room/.test(h) && /wa\.me\/\d+\?text=/.test(h));
 
+/* guida interattiva: link cliccabili sulle pagine + lettore a schermo intero */
+const hot = [...h.matchAll(/<a class="go-hot" href="([^"]+)"/g)].map(m => m[1]);
+t('pagine interattive: 26 link sulle pagine', hot.length === 26);
+t('ogni fonte A–M cliccabile sulla pagina 10', FONTI.every(([u]) => hot.includes(u.replace(/&/g, '&amp;'))));
+t('«Riferimenti» delle pagine 2–9 portano alle fonti', hot.filter(u => u.endsWith('#fonti')).length === 9 && /data-pagina="10"/.test(h));
+t('link esterni in nuova scheda, sicuri', [...h.matchAll(/<a class="go-hot" href="https[^>]+>/g)].every(m => /target="_blank"/.test(m[0]) && /rel="noopener noreferrer"/.test(m[0])));
+t('ogni link ha un nome leggibile', [...h.matchAll(/<a class="go-hot"[^>]+>/g)].every(m => /aria-label="[^"]{6,}"/.test(m[0])));
+t('lettore a schermo intero (frecce, Esc, dito)', /<dialog class="go-let"/.test(h) && /showModal/.test(h) && /ArrowRight/.test(h) && /touchend/.test(h) && (h.match(/data-apri="/g) || []).length === 10);
+
 console.log(`guida-o1-omni-manutenzione: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

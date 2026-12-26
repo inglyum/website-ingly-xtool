@@ -362,6 +362,27 @@ export const FONTI = [
 ];
 const LETTERE = 'ABCDEFGHIJKLM';
 
+/* Link cliccabili sulle pagine da sfogliare (richiesta del titolare, 2026-12-26:
+   «la guida deve essere interattiva, cliccandoci vedi i link di riferimento»).
+   Posizioni ricavate dalle annotazioni del PDF da cui nascono le immagini:
+   [pagina, x%, y%, larghezza%, altezza%, destinazione]; «#fonti» = elenco delle fonti (pagina 10). */
+export const LINK_PAGINE = [[1, 32.72, 9.52, 10.95, 1.42, "https://inglydesign.it/"], [2, 25.8, 12.46, 4.66, 1.33, "#fonti"], [3, 25.8, 14.41, 4.91, 1.33, "#fonti"], [4, 25.8, 14.41, 3.15, 1.33, "#fonti"], [5, 25.8, 4.18, 8.68, 1.33, "#fonti"], [5, 25.8, 82.22, 6.42, 1.33, "#fonti"], [6, 25.8, 71.54, 7.17, 1.33, "#fonti"], [7, 25.8, 83.29, 7.05, 1.33, "#fonti"], [8, 25.8, 85.24, 7.93, 1.33, "#fonti"], [9, 25.8, 72.07, 10.45, 1.33, "#fonti"], [10, 10.7, 27.05, 23.91, 4.09, "https://support.xtool.com/demo-room/host-instruction?id=2528&name=Giuseppe+Inglima"], [10, 10.7, 32.39, 10.45, 1.42, "https://inglydesign.it/"], [10, 10.7, 45.91, 27.44, 1.42, "https://www.xtool.com/blogs/xtool-academy/xtool-o1-ink-and-maintenance"], [10, 10.7, 48.41, 19.13, 1.42, "https://www.xtool.com/pages/the-worlds-first-4-in-1-xtool-o1-omni-printer"], [10, 10.7, 50.9, 22.65, 1.42, "https://support.xtool.com/article/3081"], [10, 10.7, 53.39, 20.64, 1.42, "https://support.xtool.com/article/3701"], [10, 10.7, 55.88, 12.21, 1.42, "https://support.xtool.com/article/3084"], [10, 10.7, 58.37, 26.43, 1.42, "https://support.xtool.com/article/3478"], [10, 10.7, 60.86, 24.42, 1.42, "https://support.xtool.com/article/3542"], [10, 10.7, 63.35, 18.63, 1.42, "https://support.xtool.com/article/3555"], [10, 10.7, 65.85, 20.77, 1.42, "https://support.xtool.com/article/3539"], [10, 10.7, 68.34, 19.51, 1.42, "https://support.xtool.com/article/3540"], [10, 10.7, 70.83, 25.05, 1.42, "https://support.xtool.com/academy/lesson/3541?courseId=335"], [10, 10.7, 73.32, 26.93, 1.42, "https://support.xtool.com/academy/lesson/3713?courseId=335"], [10, 10.7, 75.81, 28.07, 1.42, "https://support.xtool.com/article/3669"], [10, 35.11, 89.87, 10.32, 1.42, "https://inglydesign.it/"]];
+const PAG_FONTI = PAGINE.length;
+function etichettaLink(u) {
+  if (u === '#fonti') return 'Riferimenti: apri le fonti ufficiali xTool (pagina ' + PAG_FONTI + ')';
+  const f = FONTI.find(([x]) => x === u);
+  if (f) return 'Fonte ufficiale xTool: ' + f[1];
+  if (/demo-room/.test(u)) return 'Prenota una demo xTool con INGLY DESIGN';
+  return 'inglydesign.it — Home';
+}
+function hotspot([, x, y, w, h, u]) {
+  const pos = `left:${(x - 0.6).toFixed(2)}%;top:${(y - 0.4).toFixed(2)}%;width:${(w + 1.2).toFixed(2)}%;height:${(h + 0.8).toFixed(2)}%`;
+  const lab = esc(etichettaLink(u));
+  return u === '#fonti'
+    ? `<a class="go-hot" href="xtool-o1-omni/manutenzione/#fonti" data-pagina="${PAG_FONTI}" style="${pos}" aria-label="${lab}" title="${lab}"></a>`
+    : `<a class="go-hot" href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="${pos}" aria-label="${lab}" title="${lab}"></a>`;
+}
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -444,6 +465,22 @@ export function genera() {
  .go-sfoglia figure{flex:0 0 min(440px,82%);margin:0;scroll-snap-align:start}
  .go-sfoglia img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
  .go-sfoglia figcaption{text-align:center;color:var(--rs-muted);font-size:13.5px;margin-top:8px}
+ .go-pag{position:relative;cursor:zoom-in}
+ .go-hot{position:absolute;display:block;border-radius:5px;background:rgba(8,125,232,.12);box-shadow:0 0 0 2px rgba(8,125,232,.55);transition:background .2s ease}
+ .go-hot:hover,.go-hot:focus-visible{background:rgba(8,125,232,.3);outline:none;box-shadow:0 0 0 3px #087de8}
+ .go-apri{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(17,26,43,.82);color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center}
+ .go-apri:focus-visible{outline:3px solid var(--rs-gold)}
+ .go-aiuto{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--rs-muted);margin:4px 0 0}
+ .go-aiuto i{display:inline-block;width:22px;height:12px;border-radius:3px;background:rgba(8,125,232,.15);box-shadow:0 0 0 2px rgba(8,125,232,.55);vertical-align:-1px;margin-right:6px}
+ dialog.go-let{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+ dialog.go-let::backdrop{background:rgba(10,13,24,.92)}
+ .go-let-in{height:100%;display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:10px 10px 14px;box-sizing:border-box}
+ .go-let-barra{width:min(100%,900px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .go-let-barra button{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;padding:0 14px}
+ .go-let-barra button:focus-visible{outline:3px solid var(--rs-gold)}
+ .go-let-n{font-size:15px}
+ .go-let-pag{position:relative;align-self:center;height:min(calc(100vh - 80px),calc((100vw - 20px)*1.414));aspect-ratio:1000/1414;max-width:100%}
+ .go-let-pag img{width:100%;height:100%;display:block;border-radius:8px;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
  .go-kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--rs-gold);margin:56px 0 0}
  .go-kicker+h2{margin-top:4px}
  .go-griglia{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
@@ -504,10 +541,17 @@ export function genera() {
  </ul>
 
  <h2 id="sfoglia">Sfoglia la guida INGLY DESIGN (${PAGINE.length} pagine)</h2>
- <p>La guida completa si legge qui, pagina per pagina: scorri di lato. Il contenuto è di INGLY DESIGN; per citarla, condividi il link di questa pagina.</p>
+ <p>La guida completa si legge qui, pagina per pagina: scorri di lato e <b>tocca una pagina per aprirla a schermo intero</b>. È interattiva: i riquadri azzurri sono link alle fonti ufficiali xTool e ai riferimenti. Il contenuto è di INGLY DESIGN; per citarla, condividi il link di questa pagina.</p>
+ <p class="go-aiuto"><span><i></i>link cliccabile</span><span>⤢ schermo intero · ← → per sfogliare · Esc per chiudere</span></p>
  <div class="go-sfoglia" role="region" aria-label="Pagine della guida manutenzione xTool O1 Omni" tabindex="0">
-  ${PAGINE.map((p, i) => `<figure><img src="${esc(p)}" alt="Guida manutenzione xTool O1 Omni INGLY DESIGN, pagina ${i + 1} di ${PAGINE.length}" width="1000" height="1414" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false"><figcaption>Pagina ${i + 1} di ${PAGINE.length}</figcaption></figure>`).join('\n  ')}
+  ${PAGINE.map((p, i) => `<figure><div class="go-pag"><img src="${esc(p)}" alt="Guida manutenzione xTool O1 Omni INGLY DESIGN, pagina ${i + 1} di ${PAGINE.length}" width="1000" height="1414" loading="${i ? 'lazy' : 'eager'}" decoding="async" draggable="false">${LINK_PAGINE.filter(l => l[0] === i + 1).map(hotspot).join('')}<button type="button" class="go-apri" data-apri="${i}" aria-label="Apri la pagina ${i + 1} a schermo intero">⤢</button></div><figcaption>Pagina ${i + 1} di ${PAGINE.length}${LINK_PAGINE.some(l => l[0] === i + 1) ? ' · ' + LINK_PAGINE.filter(l => l[0] === i + 1).length + (LINK_PAGINE.filter(l => l[0] === i + 1).length === 1 ? ' link' : ' link') : ''}</figcaption></figure>`).join('\n  ')}
  </div>
+ <dialog class="go-let" id="goLettore" aria-label="Guida manutenzione xTool O1 Omni a schermo intero">
+  <div class="go-let-in">
+   <div class="go-let-barra"><button type="button" data-let="giu" aria-label="Pagina precedente">←</button><span class="go-let-n" aria-live="polite"></span><button type="button" data-let="su" aria-label="Pagina successiva">→</button><button type="button" data-let="chiudi" aria-label="Chiudi">✕</button></div>
+   <div class="go-let-pag"><img class="go-let-img" alt="" draggable="false"></div>
+  </div>
+ </dialog>
 
  ${CAPITOLI.map(c => `<p class="go-kicker">${esc(c.kicker)}</p>
  <h2 id="${c.id}">${esc(c.h2)}</h2>
@@ -556,6 +600,33 @@ export function genera() {
 
  <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="xtool-o1-omni/">Guida xTool O1 Omni</a> · <a href="macchine/xtool-o1-omni">xTool O1 Omni</a> · <a href="tecnologie/uv">Stampa UV</a> · <a href="demo">Demo gratuita</a> · <a href="assistenza-xtool-palermo/">Assistenza</a></p>
 </main>
+<script>
+/* lettore della guida: schermo intero, frecce, scorrimento col dito, link attivi */
+(function(){
+ var d=document.getElementById('goLettore');var figs=[].slice.call(document.querySelectorAll('.go-sfoglia figure'));
+ if(!d||!figs.length)return;
+ var img=d.querySelector('.go-let-img'),box=d.querySelector('.go-let-pag'),cnt=d.querySelector('.go-let-n'),i=0;
+ var puo=typeof d.showModal==='function';
+ function mostra(n){i=Math.max(0,Math.min(figs.length-1,n));var f=figs[i],s=f.querySelector('img');
+  img.src=s.currentSrc||s.src;img.alt=s.alt;
+  [].slice.call(box.querySelectorAll('.go-hot')).forEach(function(x){x.remove()});
+  [].slice.call(f.querySelectorAll('.go-hot')).forEach(function(h){box.appendChild(h.cloneNode(true))});
+  cnt.textContent='Pagina '+(i+1)+' di '+figs.length;}
+ function apri(n){if(!puo){figs[n].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});return}mostra(n);if(!d.open)d.showModal();}
+ document.addEventListener('click',function(e){
+  var h=e.target.closest('.go-hot[data-pagina]');
+  if(h){e.preventDefault();var n=+h.getAttribute('data-pagina')-1;if(d.open)mostra(n);else figs[n].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});return}
+  if(e.target.closest('a'))return;
+  var b=e.target.closest('[data-apri]');if(b){apri(+b.getAttribute('data-apri'));return}
+  var f=e.target.closest('.go-sfoglia figure');if(f){apri(figs.indexOf(f));return}
+  var c=e.target.closest('[data-let]');if(c){var a=c.getAttribute('data-let');if(a==='chiudi')d.close();else mostra(i+(a==='su'?1:-1));return}
+  if(e.target===d)d.close();
+ });
+ d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')mostra(i+1);else if(e.key==='ArrowLeft')mostra(i-1);});
+ var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ box.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mostra(i+(dx<0?1:-1));x0=null});
+})();
+</script>
 </body>
 </html>
 `;

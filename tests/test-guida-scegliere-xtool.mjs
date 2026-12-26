@@ -27,5 +27,8 @@ t('nella sitemap', readFileSync('sitemap.xml', 'utf8').includes('https://inglyde
 t('in llms.txt', readFileSync('llms.txt', 'utf8').includes('/quale-xtool-scegliere/'));
 t('nel build', readFileSync('scripts/build.mjs', 'utf8').includes('scripts/guida-scegliere-xtool.mjs'));
 t('collegata da Mondo xTool, Macchine e Assistenza', readFileSync('xtool/index.html', 'utf8').includes('quale-xtool-scegliere/') && readFileSync('macchine/index.html', 'utf8').includes('quale-xtool-scegliere/') && readFileSync('assistenza-xtool-palermo/index.html', 'utf8').includes('quale-xtool-scegliere/'));
+const DM = JSON.parse(readFileSync('data/macchine.json', 'utf8'));
+const uscita = DM.catalogo.filter(m => m.fuoriProduzione && m.fuoriProduzione.inUscita).map(m => m.id);
+t('P2S, S1 e F1 Ultra in uscita: mai consigliate (tabella, lavori, confronti, FAQ)', ['p2s', 's1', 'f1-ultra'].every(id => uscita.includes(id)) && MACCHINE.every(m => !uscita.includes(m.id)) && LAVORI.every(l => l.ids.every(id => !uscita.includes(id))) && CONFRONTI.every(c => c.every(id => !uscita.includes(id))) && !/P2S|xTool S1|F1 Ultra/.test(h));
 console.log(`guida-scegliere-xtool: ${ok} ok, ${ko} falliti`);
 if (ko) process.exit(1);

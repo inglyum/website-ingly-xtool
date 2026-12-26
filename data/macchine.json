@@ -1170,6 +1170,12 @@
           "it": "Incisione veloce su metallo, gioielli e piccoli oggetti",
           "en": "Fast engraving on metal, jewellery and small items"
         }
+      },
+      "fuoriProduzione": {
+        "data": "2026-12-26",
+        "inUscita": true,
+        "sostituitaDa": "f2-ultra",
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
       }
     },
     {
@@ -1346,6 +1352,12 @@
       "fonte": {
         "nome": "xTool",
         "url": "https://www.xtool.com/collections/xtool-p2"
+      },
+      "fuoriProduzione": {
+        "data": "2026-12-26",
+        "inUscita": true,
+        "sostituitaDa": "x1",
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
       }
     },
     {
@@ -1426,6 +1438,12 @@
           "it": "Legno, pelle, acrilico opaco: hobby e piccola produzione in casa",
           "en": "Wood, leather, opaque acrylic: hobby and small-batch work at home"
         }
+      },
+      "fuoriProduzione": {
+        "data": "2026-12-26",
+        "inUscita": true,
+        "sostituitaDa": "x1",
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
       }
     },
     {

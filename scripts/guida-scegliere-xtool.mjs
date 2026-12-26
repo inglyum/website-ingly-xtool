@@ -26,7 +26,9 @@ const wa = String(cfg.whatsapp || 'https://wa.me/393296904627').split('?')[0];
 const waTxt = wa + '?text=' + encodeURIComponent('Ciao INGLY DESIGN, ho letto la guida «Quale xTool scegliere». Vorrei un consiglio su quale macchina fa per me: …');
 const prenota = String((cfg.demo && cfg.demo.bookingUrl) || 'https://support.xtool.com/demo-room/host-instruction?id=2528');
 
-export const MACCHINE = DM.catalogo.filter(m => m.stato === 'pubblicato');
+/* solo le macchine in vendita: P2S, S1 e F1 Ultra sono in uscita (indicazione del
+   titolare 2026-12-26, campo fuoriProduzione) e non si consigliano più */
+export const MACCHINE = DM.catalogo.filter(m => m.stato === 'pubblicato' && !m.fuoriProduzione);
 const M = id => MACCHINE.find(m => m.id === id);
 const via = m => 'macchine/' + segmentoMacchina(m) + '/';
 const nome = m => it(m.n);
@@ -47,9 +49,9 @@ const demo = m => !!(m.inOfficina && m.demoDisponibile);
 
 /* «quale macchina per quale lavoro»: la risposta che cercano Google e le AI */
 export const LAVORI = [
-  { t: 'Tagliare e incidere legno, acrilico e pelle in grande formato o in serie', ids: ['p3', 'p2s', 'x1'], f: 'Laser CO₂: è la tecnologia che taglia i materiali organici in spessore. La P3 è la CO₂ di punta (grande formato, taglio spesso, serie), la P2S è la CO₂ 55 W da banco, la X1 ha la CO₂ 55 W di serie più altri laser.' },
-  { t: 'Iniziare in casa: hobby, regali, piccola produzione', ids: ['m2', 's1'], f: 'Laser a diodo. La M2 ha moduli intercambiabili (diodo 10, 20 e 40 W, IR per il metallo, stampa CMYK); la S1 è un diodo in macchina chiusa, pensata per stare in casa.' },
-  { t: 'Marcare metallo, gioielli e piccoli oggetti', ids: ['f2', 'f1-ultra', 'f2-ultra'], f: 'Serie F: sorgente per il metallo (IR, fibra o MOPA) più diodo. Marcano il metallo, non lo tagliano. Con la F2 Ultra (MOPA) si ottiene anche il colore sull’acciaio.' },
+  { t: 'Tagliare e incidere legno, acrilico e pelle in grande formato o in serie', ids: ['p3', 'x1'], f: 'Laser CO₂: è la tecnologia che taglia i materiali organici in spessore. La P3 è la CO₂ di punta (grande formato, taglio spesso, serie); la X1 ha la CO₂ 55 W di serie più gli altri laser secondo la configurazione.' },
+  { t: 'Iniziare: hobby, regali, piccola produzione', ids: ['m2', 'x1'], f: 'La M2 ha moduli intercambiabili (diodo 10, 20 e 40 W, IR per il metallo, stampa CMYK) ed è di Classe 1. Se vuoi una sola piattaforma che cresce con te, la X1 parte dalla CO₂ 55 W e si completa con gli altri laser.' },
+  { t: 'Marcare metallo, gioielli e piccoli oggetti', ids: ['f2', 'f2-ultra'], f: 'Serie F: sorgente per il metallo (IR o MOPA) più diodo. Marcano il metallo, non lo tagliano. Con la F2 Ultra (MOPA) si ottiene anche il colore sull’acciaio.' },
   { t: 'Vetro, plastiche ed elettronica: materiali che temono il calore', ids: ['f2-ultra-uv'], f: 'Sorgente UV: incide «a freddo» dove il calore rovinerebbe il pezzo.' },
   { t: 'Stampare a colori su oggetti, cilindri e tessuti', ids: ['o1-uv', 'wonderpress'], f: 'La O1 Omni non è un laser: è una stampante UV a colori su oggetti rigidi e cilindri; nella versione UV + DT Fabric stampa anche per il tessile. La WonderPress è la pressa a caldo che chiude il ciclo del DTF sui capi.' },
   { t: 'Adesivi, etichette e biglietti', ids: ['c1'], f: 'La C1 Color Cutter scansiona, stampa a colori e taglia in un solo passaggio.' },
@@ -58,21 +60,21 @@ export const LAVORI = [
 ];
 
 /* confronti più cercati: testi costruiti dai dati delle due macchine */
-export const CONFRONTI = [['m2', 's1'], ['p3', 'p2s'], ['f2', 'f2-ultra'], ['o1-uv', 'f2-ultra-uv'], ['x1', 'p3']];
+export const CONFRONTI = [['m2', 'x1'], ['x1', 'p3'], ['f2', 'f2-ultra'], ['o1-uv', 'f2-ultra-uv'], ['c1', 'm2']];
 
 export const DOMANDE = [
   ['Quanti e quali materiali vuoi lavorare?', 'Legno, acrilico e pelle chiedono un laser CO₂ o diodo; il metallo una sorgente IR, fibra o MOPA; vetro e plastiche delicate una sorgente UV; la stampa a colori su oggetti una stampante UV come la O1 Omni.'],
-  ['Devi tagliare o basta incidere?', 'Il taglio in spessore è il punto forte della CO₂ (P3, P2S, X1). Le macchine della serie F marcano il metallo ma non lo tagliano: per il taglio della lamiera serve la MetalFab.'],
+  ['Devi tagliare o basta incidere?', 'Il taglio in spessore è il punto forte della CO₂ (P3, X1). Le macchine della serie F marcano il metallo ma non lo tagliano: per il taglio della lamiera serve la MetalFab.'],
   ['Quanto sono grandi i pezzi?', 'Guarda l’area di lavoro nella tabella: dai 115 × 115 mm della F2 ai 915 × 458 mm della P3. Per pezzi lunghi contano anche passaggio e convogliatore.'],
-  ['Dove la metti?', 'In casa conta una macchina chiusa e silenziosa (S1, M2 di Classe 1); in laboratorio contano aspirazione, spazio e potenza.'],
+  ['Dove la metti?', 'In casa conta una macchina sicura e compatta (la M2 è di Classe 1); in laboratorio contano aspirazione, spazio e potenza.'],
   ['Hobby o produzione?', 'Per regali e prototipi basta una macchina versatile; per la produzione in serie contano velocità, formato e automazioni.'],
 ];
 
 export function faq() {
   const inLab = MACCHINE.filter(demo).map(nome);
   return [
-    ['Qual è la xTool migliore per iniziare?', `Per chi inizia in casa le più indicate sono la ${nome(M('m2'))} (moduli diodo 10, 20 e 40 W intercambiabili, IR per il metallo e stampa CMYK) e la ${nome(M('s1'))} (diodo in macchina chiusa). Se pensi già a tagliare spesso o in serie, guarda una CO₂ come la P2S o la P3.`],
-    ['Quale xTool taglia il metallo?', 'Le macchine della serie F (F2, F1 Ultra, F2 Ultra) marcano e incidono il metallo ma non lo tagliano. Per saldare e tagliare la lamiera xTool propone la MetalFab, con fibra e taglio CNC.'],
+    ['Qual è la xTool migliore per iniziare?', `Per chi inizia la più indicata è la ${nome(M('m2'))} (moduli diodo 10, 20 e 40 W intercambiabili, IR per il metallo e stampa CMYK, Classe 1). Se vuoi una sola piattaforma che cresce con te, la ${nome(M('x1'))}; se pensi già a tagliare spesso o in serie, la ${nome(M('p3'))}.`],
+    ['Quale xTool taglia il metallo?', 'Le macchine della serie F (F2, F2 Ultra) marcano e incidono il metallo ma non lo tagliano. Per saldare e tagliare la lamiera xTool propone la MetalFab, con fibra e taglio CNC.'],
     ['La xTool O1 Omni è un laser?', 'No: è una stampante UV a colori per oggetti rigidi e cilindri (e, nella versione UV + DT Fabric, anche per il tessile). Abbiamo una guida dedicata alle tre versioni e una alla manutenzione.'],
     ['Posso provare una xTool prima di comprarla?', `Sì: come xTool Squad Pro Hub a Palermo offriamo demo gratuite dal vivo o online. Macchine in laboratorio: ${inLab.join(', ')}. Prenoti dal sito ufficiale xTool.`],
     ['Dove trovo assistenza xTool in Sicilia e in Italia?', 'INGLY DESIGN a Palermo offre demo, test sui materiali, corsi, installazione, manutenzione e riparazione delle macchine xTool, dal vivo in Sicilia e online in tutta Italia e in Europa. Garanzia, xToolCare e ricambi originali restano sui canali ufficiali xTool.'],
@@ -100,7 +102,7 @@ const link = m => `<a href="${esc(via(m))}">${esc(nome(m))}</a>`;
 function confronto([a, b]) {
   const A = M(a), B = M(b);
   if (!A || !B) return '';
-  const riga = m => `<p><b>${link(m)}</b> — ${esc(tecnologia(m) || it(m.ruolo))}${area(m) ? ', area ' + esc(area(m)) : ''}. ${esc(it(m.ruolo))} <i>Ideale per:</i> ${esc(idealePer(m))}${demo(m) ? ' · <b>demo gratuita a Palermo</b>' : ''}.</p>`;
+  const riga = m => `<p><b>${link(m)}</b> — ${esc(tecnologia(m) || it(m.ruolo))}${area(m) ? ', area ' + esc(area(m)) : ''}. ${esc(it(m.ruolo))}${idealePer(m) !== it(m.ruolo) ? ' <i>Ideale per:</i> ' + esc(idealePer(m)) + '.' : ''}${demo(m) ? ' <b>Demo gratuita a Palermo.</b>' : ''}</p>`;
   return `<li><h3>${esc(nome(A))} o ${esc(nome(B))}?</h3>${riga(A)}${riga(B)}</li>`;
 }
 
@@ -203,7 +205,7 @@ export function genera() {
  </div>
 
  <section class="go-breve" id="in-breve" aria-label="In breve">
-  <p><b>In breve.</b> Per <b>tagliare</b> legno e acrilico in spessore serve una <b>CO₂</b> (P3, P2S, X1). Per <b>iniziare in casa</b> un <b>diodo</b> (M2, S1). Per il <b>metallo</b> la <b>serie F</b>, che marca ma non taglia. Per <b>stampare a colori</b> su oggetti la <b>O1 Omni</b>, che è una stampante UV, non un laser. Per gli <b>adesivi</b> la <b>C1</b>. Prima di comprare, <b>provala</b>: demo gratuita a Palermo o online.</p>
+  <p><b>In breve.</b> Per <b>tagliare</b> legno e acrilico in spessore serve una <b>CO₂</b> (P3, X1). Per <b>iniziare</b> la <b>M2</b>, o la <b>X1</b> se vuoi una piattaforma che cresce con te. Per il <b>metallo</b> la <b>serie F</b>, che marca ma non taglia. Per <b>stampare a colori</b> su oggetti la <b>O1 Omni</b>, che è una stampante UV, non un laser. Per gli <b>adesivi</b> la <b>C1</b>. Prima di comprare, <b>provala</b>: demo gratuita a Palermo o online.</p>
  </section>
 
  <ul class="go-indice" aria-label="In questa guida">
@@ -247,6 +249,7 @@ export function genera() {
    <a class="btn btn-ghost" href="demo/">Demo xTool a Palermo</a>
    <a class="btn btn-ghost" href="assistenza-xtool-palermo/">Assistenza xTool</a>
    <a class="btn btn-ghost" href="xtool-o1-omni/">Guida O1 Omni</a>
+   <a class="btn btn-ghost" href="manutenzione-xtool/">Manutenzione xTool</a>
   </div>
  </div>
 
@@ -258,7 +261,7 @@ export function genera() {
 
  <section class="go-en" lang="en" aria-labelledby="go-en-tit">
   <h2 id="go-en-tit">Which xTool should I buy? (English summary)</h2>
-  <p>To cut wood and acrylic in thickness choose a CO₂ laser (xTool P3, P2S, X1). To start at home choose a diode (M2, S1). For metal choose the F series, which marks but does not cut metal. For colour printing on objects choose the O1 Omni, a UV printer rather than a laser. For stickers choose the C1 Color Cutter. INGLY DESIGN in Palermo, Italy, is an xTool Squad Pro Hub: free demos in person or online, training and support across Italy and Europe.</p>
+  <p>To cut wood and acrylic in thickness choose a CO₂ laser (xTool P3, X1). To start, choose the M2, or the X1 if you want one platform that grows with you. For metal choose the F series, which marks but does not cut metal. For colour printing on objects choose the O1 Omni, a UV printer rather than a laser. For stickers choose the C1 Color Cutter. INGLY DESIGN in Palermo, Italy, is an xTool Squad Pro Hub: free demos in person or online, training and support across Italy and Europe.</p>
  </section>
 
  <p class="go-piede">INGLY DESIGN · host xTool Squad Pro Hub · Palermo, Sicilia · <a href="tel:${esc(tel.replace(/\s+/g, ''))}">${esc(tel)}</a> · <a href="xtool/">Mondo xTool</a> · <a href="macchine/">Macchine xTool</a> · <a href="xtool-o1-omni/manutenzione/">Manutenzione O1 Omni</a></p>

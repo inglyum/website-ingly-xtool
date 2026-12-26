@@ -584,6 +584,7 @@ export function genera() {
    <a class="btn btn-ghost" href="${esc(waMan)}" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
    <a class="btn btn-ghost" href="xtool-o1-omni/">Le 3 versioni della O1 Omni</a>
    <a class="btn btn-ghost" href="assistenza-xtool-palermo/">Assistenza xTool</a>
+   <a class="btn btn-ghost" href="manutenzione-xtool/">Manutenzione delle altre xTool</a>
   </div>
  </div>
 

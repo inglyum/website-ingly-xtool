@@ -14,6 +14,7 @@
         node scripts/guida-o1-omni-manutenzione.mjs --verifica (controlla che sia aggiornata) */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
+import { CSS_GUIDE, altreGuide } from './guide-ui.mjs';
 
 export const DIR = 'xtool-o1-omni/manutenzione';
 export const FILE = DIR + '/index.html';
@@ -506,7 +507,8 @@ export function genera() {
  .go-piede{margin-top:56px;padding-top:20px;border-top:1px solid var(--rs-line);font-size:14px;color:var(--rs-muted)}
  :root[data-mode="dark"] :is(.go-griglia>li,.go-box,.go-check li,.go-breve){border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,var(--au-edge,linear-gradient(#ffffff22,#ffffff22)) border-box}
  @media(max-width:640px){.go-tab{font-size:14px}.go-tab th,.go-tab td{padding:9px 8px}}
-</style>
+ .gu-foto{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:#fff;padding:6%;box-sizing:border-box}
+${CSS_GUIDE}</style>
 </head>
 <body>
 <header class="mx-testa">
@@ -593,6 +595,8 @@ export function genera() {
   ${FONTI.map(([u, t], i) => `<li id="fonte-${LETTERE[i]}"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join('\n  ')}
  </ol>
  <p class="go-piccolo">Guida editoriale indipendente, aggiornata al 26 dicembre 2026. Testi e infografiche originali INGLY DESIGN. Dati dichiarati dal produttore, non prove fisiche indipendenti. Non sostituisce il manuale xTool.</p>
+
+ ${altreGuide('o1-manutenzione')}
 
  <section class="go-en" lang="en" aria-labelledby="go-en-tit">
   <h2 id="go-en-tit">xTool O1 Omni maintenance and SmartCycle 2.0 (English summary)</h2>

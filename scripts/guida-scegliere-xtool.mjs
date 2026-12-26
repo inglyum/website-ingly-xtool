@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
-import { imgMacchina, CSS as CSS_UI, barra, SCRIPT_INDICE } from './guide-ui.mjs';
+import { imgMacchina, CSS as CSS_UI, CSS_QUIZ, CSS_GUIDE, barra, altreGuide, SCRIPT_INDICE } from './guide-ui.mjs';
 
 export const DIR = 'quale-xtool-scegliere';
 export const FILE = DIR + '/index.html';
@@ -231,21 +231,7 @@ export function genera() {
  .go-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
  .go-hero-foto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .go-hero-foto .gu-foto:first-child{grid-column:1/-1}
- .gs-quiz{margin-top:30px;padding:22px;border-radius:22px;border:1px solid var(--rs-line);background:linear-gradient(160deg,rgba(176,124,46,.10),rgba(176,124,46,.02))}
- .gs-quiz h2{margin:0 0 4px!important}
- .gs-quiz fieldset{border:0;margin:16px 0 0;padding:0}
- .gs-quiz legend{font-weight:700;margin-bottom:8px}
- .gs-quiz legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rs-gold);color:var(--rs-on-gold);font-size:13px;margin-right:8px}
- .gs-opz{display:flex;flex-wrap:wrap;gap:8px}
- .gs-opz label{cursor:pointer}
- .gs-opz input{position:absolute;opacity:0;pointer-events:none}
- .gs-opz label span{display:inline-block;padding:8px 14px;border:1px solid var(--rs-line);border-radius:999px;font-size:15px;background:var(--rs-bg);transition:background var(--dur,.2s),border-color var(--dur,.2s)}
- .gs-opz input:checked+span{background:var(--rs-gold);border-color:var(--rs-gold);color:var(--rs-on-gold)}
- .gs-opz input:focus-visible+span{outline:2px solid var(--rs-gold);outline-offset:2px}
- .gs-esito{margin-top:18px}
- .gs-esito[hidden]{display:none}
- .gs-esito>p{font-weight:700;margin:0 0 10px}
- .gs-cards{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+${CSS_QUIZ} .gs-cards{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
 
  .gs-card{display:flex;flex-direction:column;border:1px solid var(--rs-line);border-radius:18px;padding:12px;background:var(--rs-bg)}
  .gs-card-testo{padding:10px 4px 2px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -298,7 +284,7 @@ ${CSS_UI}
   .go-confronti>li{flex:0 0 90%;scroll-snap-align:center}
   .gs-scorri{display:block;font-size:13px;color:var(--rs-muted);margin:4px 0 0}
  }
-</style>
+${CSS_GUIDE}</style>
 </head>
 <body>
 <header class="mx-testa">
@@ -390,6 +376,8 @@ ${CSS_UI}
   ${MACCHINE.filter(fonte).map(m => `<li>${esc(nome(m))}: <a href="${esc(fonte(m))}" target="_blank" rel="noopener noreferrer">${esc(fonte(m).replace(/^https?:\/\//, ''))}</a></li>`).join('\n  ')}
  </ul>
  <p class="go-piccolo">Guida editoriale indipendente di INGLY DESIGN, aggiornata al 26 dicembre 2026. Prezzi e disponibilità cambiano: controlla sempre il sito ufficiale xTool.</p>
+
+ ${altreGuide('scegliere')}
 
  <section class="go-en" lang="en" aria-labelledby="go-en-tit">
   <h2 id="go-en-tit">Which xTool should I buy? (English summary)</h2>

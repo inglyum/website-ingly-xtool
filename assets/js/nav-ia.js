@@ -70,7 +70,7 @@ export const FAMIGLIE = [
   /* Mondo xTool: la pagina pilastro /xtool/ (statica, generata dalla build):
      `url` è il vero indirizzo, `statica` evita che il router della SPA la intercetti. */
   { id: 'mondo', rotta: 'xtool', url: 'xtool/', statica: true, n: { it: 'Mondo xTool', en: 'xTool world' },
-    claim: { it: 'Pro Hub xTool Squad: demo, assistenza, recensioni.', en: 'xTool Squad Pro Hub: demos, support, reviews.' } }
+    claim: { it: 'Guide gratuite, demo, assistenza e recensioni.', en: 'Free guides, demos, support and reviews.' } }
 ];
 
 /* IMMAGINI DEL MENU (cassetto mobile e pannelli): una per famiglia.
@@ -311,11 +311,17 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
   if (id === 'mondo') {
     return {
       colonne: [
+        /* Le guide per prime (2026-12-26): devono trovarsi subito. Stesso elenco di scripts/guide-ui.mjs. */
+        col(t('Guide xTool gratuite', 'Free xTool guides'), [
+          { n: t('Quale xTool scegliere', 'Which xTool to choose'), href: via(base, 'quale-xtool-scegliere/') },
+          { n: t('xTool O1 Omni: quale versione', 'xTool O1 Omni: which edition'), href: via(base, 'xtool-o1-omni/') },
+          { n: t('Manutenzione xTool', 'xTool maintenance'), href: via(base, 'manutenzione-xtool/') },
+          { n: t('Manutenzione O1 Omni', 'O1 Omni maintenance'), href: via(base, 'xtool-o1-omni/manutenzione/') }
+        ], { n: t('Tutte le guide', 'All guides'), href: via(base, 'xtool/#guide') }),
         col(t('Il tuo Pro Hub a Palermo', 'Your Pro Hub in Palermo'), [
           { n: t('Profilo host e recensioni', 'Host profile and reviews'), href: via(base, 'xtool/#host') },
           { n: t('Prenota una demo gratuita', 'Book a free demo'), href: via(base, 'demo') },
-          { n: t('Corsi su ogni macchina', 'Courses on every machine'), href: via(base, 'academy') },
-          { n: t('Guida xTool O1 Omni · gratis', 'xTool O1 Omni guide · free'), href: via(base, 'xtool-o1-omni/') }
+          { n: t('Corsi su ogni macchina', 'Courses on every machine'), href: via(base, 'academy') }
         ], { n: t('Tutto il Mondo xTool', 'The whole xTool world'), href: via(base, 'xtool/') }),
         col(t('Assistenza xTool', 'xTool support'), [
           { n: t('In tutta Italia e in Europa', 'Across Italy and Europe'), href: via(base, 'assistenza-xtool-palermo/') },

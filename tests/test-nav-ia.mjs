@@ -152,6 +152,8 @@ const idsVert = new Set(D.VERTICALI.map(v => v.id));
 const rotti = [];
 for (const h of IA.destinazioni(D)) {
   const seg = h.split('?')[0].replace(/^\/+/, '').split('/');
+  /* pagine statiche (guide): il collegamento è buono se la pagina esiste davvero */
+  if (/\/$/.test(h.split('#')[0]) && !['materiali', 'tecnologie', 'macchine', 'business', 'academy'].includes(seg[0]) && seg[0] && existsSync(h.split(/[?#]/)[0].replace(/^\/+/, '') + 'index.html')) continue;
   if (!rotte.has(seg[0])) { rotti.push(h); continue; }
   if (seg[1] && !seg[1].startsWith('#')) {
     const ok = seg[0] === 'materiali' ? idsMat.has(seg[1])

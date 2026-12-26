@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { dominio, normalizzaLink } from '../assets/js/indirizzo-vero.js';
 import { segmentoMacchina } from '../assets/js/indirizzo-prodotto.js';
-import { imgMacchina, CSS as CSS_UI, barra, SCRIPT_INDICE } from './guide-ui.mjs';
+import { imgMacchina, CSS as CSS_UI, CSS_GUIDE, barra, altreGuide, SCRIPT_INDICE } from './guide-ui.mjs';
 
 export const DIR = 'manutenzione-xtool';
 export const FILE = DIR + '/index.html';
@@ -258,7 +258,7 @@ ${CSS_UI}
  .go .gm-passi li.gm-ultimo{color:var(--rs-ink);font-weight:600}
  .go .gm-passi li.gm-ultimo::before{content:"✓";background:var(--rs-gold);color:var(--rs-on-gold)}
  @media(max-width:640px){.gm-chips{grid-template-columns:repeat(3,1fr)}.gm-testa .gu-foto{width:76px;flex-basis:76px}}
-</style>
+${CSS_GUIDE}</style>
 </head>
 <body>
 <header class="mx-testa">
@@ -328,6 +328,8 @@ ${CSS_UI}
   ${FONTI.map(([u, t], i) => `<li id="fonte-${LETTERE[i]}"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join('\n  ')}
  </ol>
  <p class="go-piccolo">Guida editoriale indipendente di INGLY DESIGN, aggiornata al 26 dicembre 2026, basata sugli articoli ufficiali del xTool Support Center. Non sostituisce il manuale del tuo modello: in caso di differenze vale il manuale xTool.</p>
+
+ ${altreGuide('manutenzione')}
 
  <section class="go-en" lang="en" aria-labelledby="go-en-tit">
   <h2 id="go-en-tit">xTool maintenance and common problems (English summary)</h2>

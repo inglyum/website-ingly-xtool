@@ -40,6 +40,7 @@
 .ia-colonne[data-col="1"]{grid-template-columns:1fr}
 .ia-colonne[data-col="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ia-colonne[data-col="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ia-colonne[data-col="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-lg)}
 
 .ia-col-tit{font-family:var(--fd);font-size:11.5px;font-weight:700;letter-spacing:var(--ls-caps);
   text-transform:uppercase;opacity:.5;margin:0 0 var(--sp-md)}
@@ -139,7 +140,7 @@ html:not(.ia-attiva) .ia-barra:not([data-statica]){display:none}
 .dr-testa{padding:0 0 var(--sp-lg)}
 .dr-eyebrow{font-family:var(--fd);font-size:11px;font-weight:700;
   letter-spacing:var(--ls-caps);text-transform:uppercase;opacity:.45}
-.dr-corpo{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dr-corpo{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .dr-fondo{padding-top:var(--sp-lg);display:grid;gap:var(--sp-md);justify-items:start}
 
 /* Il menu mobile è un pannello a tutta altezza: intestazione ferma,
@@ -215,7 +216,6 @@ html:not(.ia-attiva) .ia-barra:not([data-statica]){display:none}
 .dr-freccia{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;
   padding:0;border:1px solid var(--line);border-radius:12px;background:transparent;
   color:var(--ink);cursor:pointer;transition:transform var(--dur-ui,220ms) var(--ease-out,ease)}
-.dr-freccia[aria-expanded="true"]{transform:rotate(45deg)}
 .dr-freccia:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 

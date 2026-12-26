@@ -28,7 +28,7 @@ export function campiMancanti(p = {}, opt = {}){
 
 /* La richiesta: dati certi come contesto, campi mancanti come domanda. */
 export function prompt(p = {}, opt = {}){
-  const { L = 'it', categoria = '', materiale = '', azienda = 'INGLY DESIGN', campi = [] } = opt;
+  const { L = 'it', categoria = '', materiale = '', azienda = 'INGLY DESIGN', citta = 'Palermo', campi = [] } = opt;
   const fatti = [
     `Nome: ${(p.n && p.n[L]) || ''}`,
     categoria && `Categoria: ${categoria}`,
@@ -50,7 +50,7 @@ export function prompt(p = {}, opt = {}){
   const chiesti = (campi.length ? campi : Object.keys(richieste))
     .filter(c => richieste[c]).map(c => '- ' + richieste[c]).join('\n');
 
-  return `Prodotto artigianale di ${azienda}, laboratorio di incisione laser e stampa personalizzata a Cesena.
+  return `Prodotto artigianale di ${azienda}, laboratorio di incisione laser e stampa personalizzata a ${citta}.
 
 DATI CERTI (non contraddirli, non inventarne altri):
 ${fatti}

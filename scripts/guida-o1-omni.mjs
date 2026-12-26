@@ -345,6 +345,7 @@ export function genera() {
 
  <h2 id="manutenzione">Manutenzione e accessori</h2>
  <p>Una stampante UV richiede cura regolare: l’automazione riduce il lavoro, ma non elimina la manutenzione.</p>
+ <p><a class="btn btn-ghost" href="xtool-o1-omni/manutenzione/">Leggi la guida completa: manutenzione e SmartCycle 2.0</a></p>
  <ul class="go-griglia">
   ${MANUTENZIONE.map(([n, d]) => `<li><b>${esc(n)}</b><p>${esc(d)}</p></li>`).join('\n  ')}
  </ul>

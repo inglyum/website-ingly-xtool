@@ -26,7 +26,7 @@ const cfg = J('data/config.json'), P = J('data/products.json');
 t(+cfg.ultimoIdProdotto >= 181, 'config.ultimoIdProdotto ricorda il numero più alto usato (' + cfg.ultimoIdProdotto + ')');
 t(/function nuovoIdProdotto\(\)\{const id=Math\.max\(\+\(S\.CONFIG&&S\.CONFIG\.ultimoIdProdotto\)/.test(ad), 'il pannello calcola i numeri nuovi da ultimoIdProdotto');
 t(/\$\('pNew'\)\.onclick=\(\)=>\{const id=nuovoIdProdotto\(\)/.test(ad) && /ep_dup'\)\.onclick=\(\)=>\{const nid=nuovoIdProdotto\(\)/.test(ad), '«Nuovo prodotto» e «Duplica» non riusano i numeri eliminati');
-t(P.filter(p => p.id >= 130 && p.id <= 181).every(p => p.hidden && !p.img), 'prodotti #130–#181: nascosti e senza foto finché non li completi');
+t(P.filter(p => p.id >= 130 && p.id <= 181).every(p => p.hidden || (p.price > 0 && p.img)), 'prodotti #130–#181: online solo quando hanno foto e prezzo');
 
 console.log('\n=== Shop senza scatti ===');
 const s = statoCatalogo({ catalogo: { stato: 'vetrina' } });

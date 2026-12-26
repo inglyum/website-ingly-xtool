@@ -18,6 +18,7 @@
    Funzioni pure: nessun DOM, nessun filesystem, nessuna variabile globale.
    Verificate in tests/test-lab.mjs. */
 import { testoProva } from './pagine-seo.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 /* ---------- lingua ---------- */
 
@@ -302,7 +303,7 @@ function faqTesto(faq, L) {
 }
 
 const linkProdotti = (lista, L, base, prezzo) => !lista.length ? '' :
-  '<ul>' + lista.map(p => '<li><a href="' + esc(String(base).replace(/\/+$/, '') + '/product/' + p.id + '/') + '">' +
+  '<ul>' + lista.map(p => '<li><a href="' + esc(urlProdotto(p, base)) + '">' +
     esc(lingua(p.n, L)) + '</a>' + (prezzo ? ' — ' + esc(prezzo(p.price)) : '') + '</li>').join('') + '</ul>';
 
 export function corpoMateriale(D, m, opt = {}) {
@@ -424,7 +425,7 @@ export function schemaMateriale(D, m, opt = {}) {
       itemListElement: prods.map((p, i) => ({
         '@type': 'ListItem', position: i + 1,
         name: lingua(p.n, L),
-        url: String(base).replace(/\/+$/, '') + '/product/' + p.id + '/'
+        url: urlProdotto(p, base)
       }))
     });
   }

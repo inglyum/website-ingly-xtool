@@ -55,7 +55,7 @@ check('conta i prodotti', coll.mainEntity.numberOfItems === 3);
    un indirizzo e la pagina ne dichiara un altro, Google riceve due versioni
    della stessa scheda e ne sceglie una a caso. */
 check('ogni voce usa lo stesso indirizzo del canonical',
-  coll.mainEntity.itemListElement.every(x => /\/product\/\d+\/$/.test(x.url)));
+  coll.mainEntity.itemListElement.every(x => /\/product\/\d+(-[a-z0-9-]+)?\/$/.test(x.url)));
 check('nessun residuo del vecchio formato con query',
   !JSON.stringify(coll).includes('product?id='));
 check('le posizioni partono da 1', coll.mainEntity.itemListElement[0].position === 1);

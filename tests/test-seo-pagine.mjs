@@ -12,6 +12,9 @@
    Nessuno dei due era visibile ai test esistenti, che non guardano i file
    pubblicati. */
 import { readFileSync, existsSync } from 'fs';
+import { readdirSync as _rd, existsSync as _ex } from 'fs';
+/* la scheda vera vive in product/<id>-<parole-chiave>/; product/<id>/ è il rimando */
+const fileProdotto = id => { const d = _ex('product') && _rd('product').find(x => x.startsWith(id + '-')); return d ? 'product/' + d + '/index.html' : 'product/' + id + '/index.html'; };
 /* Con il catalogo «in aggiornamento» (scelta dell'Admin) le schede prodotto
    non esistono: il test lo verifica invece di pretenderle. */
 const CFG = JSON.parse(readFileSync('data/config.json', 'utf8'));
@@ -37,9 +40,9 @@ const conta = html => {
 };
 
 console.log('\n=== PAGINE STATICHE — una entità, una volta sola ===');
-const pagine = ['index.html', 'shop/index.html', 'faq/index.html', ...(APERTO ? ['product/7/index.html'] : []),
+const pagine = ['index.html', 'shop/index.html', 'faq/index.html', ...(APERTO ? [fileProdotto(7)] : []),
   'business/ristoranti/index.html'];
-if (!APERTO) check('catalogo in aggiornamento: nessuna scheda prodotto pubblicata', !existsSync('product/7/index.html'));
+if (!APERTO) check('catalogo in aggiornamento: nessuna scheda prodotto pubblicata', !existsSync(fileProdotto(7)));
 for (const f of pagine) {
   if (!existsSync(f)) { check(f + ' generata', false, 'esegui node scripts/prerender.mjs'); continue }
   const html = readFileSync(f, 'utf8');
@@ -53,8 +56,8 @@ for (const f of pagine) {
 }
 
 console.log('\n=== PAGINA PRODOTTO — cosa legge un crawler senza JavaScript ===');
-if (existsSync('product/7/index.html')) {
-  const html = readFileSync('product/7/index.html', 'utf8');
+if (existsSync(fileProdotto(7))) {
+  const html = readFileSync(fileProdotto(7), 'utf8');
   const n = conta(html);
   check('dichiara il prodotto', n.Product === 1);
   check('dichiara l\'azienda che lo vende', (n.LocalBusiness || n.Organization) === 1);
@@ -67,7 +70,7 @@ if (existsSync('product/7/index.html')) {
                      : 'con i prezzi spenti l\'offerta NON dichiara nessuna cifra',
     /"priceCurrency"/.test(html) === prezziAccesi);
   check('il titolo principale è nel codice HTML', /<h1>/.test(html));
-  check('ha un canonico assoluto', /<link rel="canonical" href="https?:\/\/[^"]+\/product\/7\//.test(html));
+  check('ha un canonico assoluto', /<link rel="canonical" href="https?:\/\/[^"]+\/product\/7-[a-z0-9-]+\//.test(html));
 }
 
 console.log('\n=== PAGINE DI SETTORE — cosa legge un crawler ===');
@@ -106,7 +109,7 @@ else {
   /* il difetto originale: '#' rende l'indirizzo un frammento della home */
   const hash = loc.filter(u => u.includes('#'));
   check('nessun indirizzo con il cancelletto', hash.length === 0, hash.slice(0, 2).join(' '));
-  check(APERTO ? 'le schede prodotto sono dichiarate' : 'catalogo in aggiornamento: nessuna scheda in sitemap', loc.some(u => /\/product\/\d+\/$/.test(u)) === APERTO,
+  check(APERTO ? 'le schede prodotto sono dichiarate' : 'catalogo in aggiornamento: nessuna scheda in sitemap', loc.some(u => /\/product\/\d+-[a-z0-9-]+\/$/.test(u)) === APERTO,
     loc.filter(u => u.includes('/product/')).length + ' schede');
   check('il catalogo è dichiarato', loc.some(u => /\/shop\/$/.test(u)));
   /* ogni indirizzo deve corrispondere a un file che esiste davvero */

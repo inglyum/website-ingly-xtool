@@ -32,6 +32,6 @@ for(const href of ['#','', '#contenuto','mailto:info@example.com','tel:+39000000
 const navigation=readFileSync('assets/js/navigation.js','utf8');
 assert.match(navigation,/routeClickTarget\(e,a,/,'Router must apply link policy');
 assert.match(navigation,/page==='home'\?'':page/,'Home must map to site root, not /home');
-assert.match(navigation,/page==='product'&&seg\[1\]/,'Prerendered product ID must be preserved');
+assert.match(navigation,/page==='product'&&idDaSegmento\(seg\[1\]\)/,'Prerendered product ID must be preserved');
 dom.window.close();
 console.log('✔ Browser link policy: base path, native browser clicks, anchors, product IDs and home.');

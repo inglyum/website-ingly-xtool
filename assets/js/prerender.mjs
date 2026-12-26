@@ -37,8 +37,8 @@ export const prezzoEur = n =>
 
 /* Percorso del file generato per un prodotto. Cartella + index.html così
    l'indirizzo resta pulito: /product/7/ */
-export const percorsoProdotto = id => 'product/' + id + '/index.html';
-export const urlProdotto = (id, base = '') => base + '/product/' + id + '/';
+export { percorsoProdotto, urlProdotto } from './indirizzo-prodotto.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 /* Il contenuto leggibile senza JavaScript. */
 export function contenutoProdotto(p, opt = {}){
@@ -81,7 +81,7 @@ export function contenutoProdotto(p, opt = {}){
 export function testaProdotto(p, opt = {}){
   const { L = 'it', base = '', titolo = '', descrizione = '', jsonld = null, cartella = 'img/' } = opt;
   const nome = (p.n && p.n[L]) || (p.n && p.n.it) || ('Prodotto ' + p.id);
-  const url = urlProdotto(p.id, base);
+  const url = urlProdotto(p, base);
   const img = base + '/' + String(p.img || (cartella + p.id + '.webp')).replace(/^\/+/, '');
   const t = titolo || nome;
   const d = pulisci(descrizione || (p.desc && (p.desc[L] || p.desc.it)) || '');

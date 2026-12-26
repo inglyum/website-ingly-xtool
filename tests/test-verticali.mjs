@@ -78,7 +78,7 @@ check('il titolo è quello del settore', /<h1>Menu QR per il tuo locale<\/h1>/.t
 check('contiene il testo introduttivo', /menu stampato si sporca/.test(html));
 check('elenca i servizi del settore', /Menu QR da tavolo/.test(html));
 check('elenca i prodotti con il prezzo', /Set QR Menu Ristorante/.test(html) && /€75/.test(html));
-check('i prodotti sono collegati alla loro scheda', /href="https:\/\/x\.it\/product\/30\/"/.test(html));
+check('i prodotti sono collegati alla loro scheda', /href="https:\/\/x\.it\/product\/30-[a-z0-9-]+\/"/.test(html));
 check('riporta le domande frequenti del settore', /Quanto costa\?/.test(html));
 /* i testi li scrive una persona nell'Admin: devono restare testo */
 const cattivo = { ...RIST, titolo: { it: '<script>alert(1)</script>' } };

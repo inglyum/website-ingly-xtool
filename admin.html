@@ -3699,6 +3699,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
     const raw=await callAI('Copywriter di ecommerce artigianale. Rispondi SOLO con JSON valido.',
       AI.prompt(fresh,{L:'it',campi:mancanti,
         azienda:(S.CONFIG.seo&&S.CONFIG.seo.azienda)||'INGLY DESIGN',
+        citta:(S.CONFIG.seo&&S.CONFIG.seo.citta)||'Palermo',
         categoria:(cat&&cat.n&&cat.n.it)||'',
         materiale:(MATN[fresh.mat]&&MATN[fresh.mat].it)||fresh.mat||''}));
     const {prodotto,scritti}=AI.applica(fresh,AI.interpreta(raw),{L:'it'});
@@ -5530,7 +5531,7 @@ function renderSponsor(){bindAll();
      <div class="row c3"><div><label>Livello</label><select data-spf="${i},livello">${TIERS.map(x=>`<option value="${x[0]}"${(s.livello||'')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></div>
       <div><label>Stato</label><select data-spb="${i},attivo"><option value="1">Visibile</option><option value=""${s.attivo===false?' selected':''}>Nascosto</option></select></div>
       <div><label>Scadenza accordo</label><input type="text" value="${esc(s.fino||'')}" data-spf="${i},fino" placeholder="12/2026"></div></div>
-     <div class="row c2"><div><label>Descrizione (IT)</label><input type="text" value="${esc((s.desc&&s.desc.it)||'')}" data-spd="${i},it" placeholder="Falegnameria · Cesena"></div>
+     <div class="row c2"><div><label>Descrizione (IT)</label><input type="text" value="${esc((s.desc&&s.desc.it)||'')}" data-spd="${i},it" placeholder="Falegnameria · Palermo"></div>
       <div><label>Description (EN)</label><input type="text" value="${esc((s.desc&&s.desc.en)||'')}" data-spd="${i},en"></div></div>
      <div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap">
       <button class="btn sm" data-spu="${i}">📷 ${s.logo?'Sostituisci logo':'Carica logo'}</button>
@@ -7750,7 +7751,7 @@ async function aiGenDesc(p){
  const cat=(S.CATS||[]).find(c=>c.id===p.cat);
  const sub=cat?.sub?.[p.sub-1]?.it||'';
  const userPrompt=`Prodotto: ${p.n.it} / ${p.n.en}\nCategoria: ${cat?.n?.it||p.cat}${sub?' · '+sub:''}\nMateriale: ${p.mat}\nPrezzo: €${p.price}\nTag: ${p.tag||'—'}\n\nGenera una descrizione professionale e persuasiva in JSON: {"it":"…","en":"…"}.\nIT: 70-100 parole, tono artigianale made-in-Italy, includi materiale e uso pratico.\nEN: traduzione fedele ma naturale. Niente parole come straordinario, meraviglioso, fantastico.`;
- const sys='Sei un copywriter esperto di prodotti artigianali laser engraving e stampa personalizzata per INGLY DESIGN, Cesena IT. Rispondi SOLO con JSON valido, nessun testo extra.';
+ const sys='Sei un copywriter esperto di prodotti artigianali laser engraving e stampa personalizzata per INGLY DESIGN, '+((S.CONFIG.seo&&S.CONFIG.seo.citta)||'Palermo')+' IT. Rispondi SOLO con JSON valido, nessun testo extra.';
  status.textContent='Generazione in corso…';$('ep_aiGen').disabled=true;
  try{const raw=await callClaude(sys,userPrompt);
   const desc=JSON.parse(raw.trim().replace(/^```json\n?|\n?```$/g,''));
@@ -7837,7 +7838,7 @@ async function aiGenTags(p){
       const cat=(S.CATS||[]).find(c=>c.id===p.cat);
       const sub=cat?.sub?.[p.sub-1]?.it||'';
       const prompt=`Prodotto: ${p.n.it} / ${p.n.en}\nCategoria: ${cat?.n?.it||p.cat}${sub?' · '+sub:''}\nMateriale: ${p.mat}\nPrezzo: €${p.price}\n\nGenera JSON: {"it":"…","en":"…"}.\nIT: 70-100 parole, tono artigianale made-in-Italy.\nEN: traduzione naturale. No aggettivi vuoti.`;
-      const sys='Copywriter per INGLY DESIGN Cesena. Rispondi SOLO con JSON valido.';
+      const sys='Copywriter per INGLY DESIGN '+((S.CONFIG.seo&&S.CONFIG.seo.citta)||'Palermo')+'. Rispondi SOLO con JSON valido.';
       try{
         const raw=await callClaude(sys,prompt);
         const desc=JSON.parse(raw.trim().replace(/^```json\n?|\n?```$/g,''));
@@ -7863,7 +7864,7 @@ $('seoAiGen').onclick=async()=>{
  const status=$('seoAiStatus');
  const seo=S.CONFIG.seo||{};
  const cats=(S.CATS||[]).map(c=>c.n.it).join(', ');
- const userPrompt=`Sito: INGLY DESIGN, studio di incisione laser, stampa UV, DTF e 3D printing. Cesena, Italia.\nCategorie prodotto: ${cats}\nAzienda: ${seo.azienda||'INGLY DESIGN'} · Città: ${seo.citta||'Cesena'}\n\nGenera in JSON: {"titolo":"…","descrizione":"…","keywords":"…"}.\nTitolo: max 60 caratteri, include brand + keyword principale.\nDescrizione: max 155 caratteri, persuasiva con CTA.\nKeywords: 8-10 keywords IT separate da virgola.`;
+ const userPrompt=`Sito: INGLY DESIGN, studio di incisione laser, stampa UV, DTF e 3D printing. ${seo.citta||'Palermo'}, Italia.\nCategorie prodotto: ${cats}\nAzienda: ${seo.azienda||'INGLY DESIGN'} · Città: ${seo.citta||'Palermo'}\n\nGenera in JSON: {"titolo":"…","descrizione":"…","keywords":"…"}.\nTitolo: max 60 caratteri, include brand + keyword principale.\nDescrizione: max 155 caratteri, persuasiva con CTA.\nKeywords: 8-10 keywords IT separate da virgola.`;
  const sys='Sei un esperto SEO per ecommerce artigianali italiani. Rispondi SOLO con JSON valido.';
  status.textContent='Generazione in corso…';$('seoAiGen').disabled=true;
  try{const raw=await callClaude(sys,userPrompt);

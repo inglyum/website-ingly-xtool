@@ -2,6 +2,9 @@
    Ogni controllo è un problema misurato che non deve tornare. */
 import { readFileSync, existsSync } from 'fs';
 import { rendiResponsive } from '../assets/js/img-responsive.js';
+import { readdirSync as _rd, existsSync as _ex } from 'fs';
+/* la scheda vera vive in product/<id>-<parole-chiave>/; product/<id>/ è il rimando */
+const fileProdotto = id => { const d = _ex('product') && _rd('product').find(x => x.startsWith(id + '-')); return d ? 'product/' + d + '/index.html' : 'product/' + id + '/index.html'; };
 let ok = 0, ko = 0;
 const t = (c, m, d = '') => { if (c) { ok++; console.log('  ✔ ' + m); } else { ko++; console.log('  ✖ ' + m + (d ? ' — ' + d : '')); } };
 const H = readFileSync('index.html', 'utf8');
@@ -45,7 +48,7 @@ t(!/fonts\.googleapis\.com\/css2\?family=(?:Inter|DM\+Serif|Playfair|Manrope)/.t
 
 /* 6. pagine che non sono la Home: le foto della Home nascosta non si scaricano
    (19 file, ~450 KB, misurati su /product/2/ il 2026-11-30) */
-const PROD = existsSync('product/2/index.html') ? readFileSync('product/2/index.html', 'utf8') : '';
+const PROD = existsSync(fileProdotto(2)) ? readFileSync(fileProdotto(2), 'utf8') : '';
 const iniH = PROD.indexOf('id="page-home"'), fineH = PROD.indexOf('<section class="page', iniH);
 const homeNascosta = iniH >= 0 && fineH > iniH ? PROD.slice(iniH, fineH) : '';
 const eager = [...homeNascosta.matchAll(/<img(?![^>]*\sloading=)[^>]*src="([^"]+)"/g)].map(m => m[1]).filter(s => !/\.svg/.test(s));

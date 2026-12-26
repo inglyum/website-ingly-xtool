@@ -54,7 +54,7 @@
 
     const colore = n => n > ENG.LIMITI.titoloMax ? 'var(--warn)' : 'var(--ok)';
     box.innerHTML =
-      `<div style="font-size:12px;color:#9aa3c7;margin-bottom:2px">${esc(dom)}/product?id=${p.id}</div>
+      `<div style="font-size:12px;color:#9aa3c7;margin-bottom:2px">${esc(dom)}/product/${p.id}-…/</div>
        <div style="color:#8ab4f8;font-size:17px;line-height:1.3">${esc(t)}</div>
        <div style="color:#bdc1c6;font-size:13px;line-height:1.5;margin-top:3px">${esc(d)}</div>
        <div class="hint" style="margin-top:9px">

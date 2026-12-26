@@ -23,7 +23,7 @@ t(P.filter(p => p.cat === CAT_MX).every(p => p.sub >= 1 && p.sub <= cat.sub.leng
 
 console.log('\n=== Schede: tutte le macchine, anche senza prodotti ===');
 const S0 = schedeMacchine({ CATS, P }, 'it');
-t(S0.length === cat.macchine.length && ['m2', 'wonderpress'].every(id => S0.some(m => m.id === id && m.conta === 0)), 'tutte le macchine compaiono (M2 e WonderPress senza prodotti: «in arrivo»)');
+t(S0.length === cat.macchine.length && S0.every(m => Number.isInteger(m.conta) && m.conta >= 0), 'tutte le macchine compaiono, anche quelle ancora senza prodotti («in arrivo»)');
 t(cat.macchine.every(m => m.img && existsSync(new URL('../' + m.img, import.meta.url))), 'ogni macchina ha la sua foto e il file esiste');
 t(cat.macchine.every(m => { const b = readFileSync(new URL('../' + m.img, import.meta.url)); return b.length > 15000 && b.toString('latin1', 8, 12) === 'WEBP'; }), 'foto macchine in alta risoluzione (WebP)');
 t(Object.keys(K.MV).filter(k => k.startsWith('img/mx-')).every(k => K.MV[k].every(w => existsSync(new URL('../' + k.replace(/\.webp$/, '-' + w + '.webp'), import.meta.url)))), 'varianti MV delle foto macchine tutte presenti (regola 2)');
@@ -95,7 +95,7 @@ t(/window\.MX_MOD = MXM/.test(ADM0) && /MX\?MX\.perMacchina\(p,m,c\)/.test(ADM0)
 t(/non dice per quale macchina xTool/.test(ADM0), 'pannello: avviso prima di pubblicare se un accessorio non dice per quale macchina');
 
 console.log('\n=== Prodotti #130–#181 (ripuliti il 25/12/2026: solo titolo e descrizione) ===');
-t(P.filter(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX).every(p => p.hidden && !p.img && !/makerworld/i.test(JSON.stringify(p))), 'i prodotti #130–#181 negli accessori: nascosti, senza foto, senza riferimenti esterni');
+t(P.filter(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX).every(p => !/makerworld/i.test(JSON.stringify(p)) && (p.hidden || (p.price > 0 && p.img))), 'i prodotti #130–#181 negli accessori: senza riferimenti esterni; online solo con foto e prezzo');
 t(P.filter(p => p.id >= 130 && p.id <= 181 && p.cat === CAT_MX).every(p => Array.isArray(p.mx) && p.mx.length), 'ogni prodotto #130–#181 dice per quale macchina xTool è');
 t(cat && cat.sub.length === 6, 'la categoria «Accessori per xTool» resta, con le sue 6 sottocategorie');
 

@@ -53,7 +53,7 @@ const shop = P.corpoPagina('shop', { base: BASE, titolo: 'Catalogo',
   prodotti: [{ id: 1, n: { it: 'Targa' }, price: 10 }, { id: 2, n: { it: 'Lampada' }, price: 20 }],
   categorie: [{ id: 'casa', n: { it: 'Casa' } }] });
 check('elenca i prodotti', shop.includes('Targa') && shop.includes('Lampada'));
-check('i link usano il percorso nuovo', shop.includes('/product/1/'));
+check('i link usano il percorso nuovo', /\/product\/1-[a-z0-9-]+\//.test(shop));
 check('elenca le categorie', shop.includes('Casa'));
 check('una pagina senza elenchi resta valida',
   P.corpoPagina('faq', { titolo: 'FAQ' }).includes('<h1>FAQ</h1>'));

@@ -38,6 +38,7 @@ const suRichiesta = () => PR.etichetta(CONFIG, L);
 const matArt = m => MAT_ART[m] || MAT_ART[Object.keys(MAT_ART)[0]] || { bg:'#3a2f26,#6b543e' };
 import { go, BASE } from './navigation.js';
 import { CAT_MX, UNIVERSALE, schedeMacchine, htmlMacchine, htmlXtoolAgg, perMacchina } from './macchine-xtool.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 /* ---- stato ---- */
 export const F={cat:new Set(),mat:new Set(),sub:new Set(),coll:'',mx:''};
@@ -1714,7 +1715,7 @@ export function openProject(idx){
     +(D.video?`<div class="proj-video"><video src="${D.video}" controls preload="none" playsinline></video></div>`:'')
     +(linked.length?`<div class="proj-eyebrow" style="margin-top:18px">Prodotti del progetto</div>
         <div class="proj-linked">${linked.map(pr=>
-        `<a class="btn" href="/product?id=${pr.id}" data-action="close-proj">${pr.n[L]}</a>`).join('')}</div>`:'')
+        `<a class="btn" href="${urlProdotto(pr).slice(1)}" data-action="close-proj">${pr.n[L]}</a>`).join('')}</div>`:'')
     +((D.social||t[4])?`<div class="proj-linked"><a class="btn btn-primary" href="${D.social||t[4]}" target="_blank" rel="noopener">Guarda su Instagram ↗</a></div>`:'');
   box.hidden=false; document.body.style.overflow='hidden';
   initPrimaDopo();

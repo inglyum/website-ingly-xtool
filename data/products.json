@@ -5411,5 +5411,55 @@
    "it": "Sistema di posizionamento con guida e braccio trasversale scorrevole; consente di predisporre riferimenti ortogonali durante il setup. Una volta posizionato il pezzo, la guida va rimossa prima della lavorazione.",
    "en": "Sliding cross-square alignment guide for placing workpieces on the X1 bed. The rail and sliding arm establish perpendicular references during setup; remove before operating the machine."
   }
+ },
+ {
+  "id": 185,
+  "cat": "accessori-xtool",
+  "sub": 1,
+  "n": {
+   "it": "Dima modulare xTool Omni O1 – Piastra forata Small Plate Jig per stampa UV",
+   "en": "Dima modulare xTool Omni O1 – Piastra forata Small Plate Jig per stampa UV"
+  },
+  "mat": "PETG",
+  "price": 39.99,
+  "icon": "🧩",
+  "rev": 0,
+  "prod": 3,
+  "hidden": false,
+  "creato": "2026-12-26",
+  "mx": [
+   "omni-o1"
+  ],
+  "tags": [
+   "accessori-xtool/6"
+  ],
+  "desc": {
+   "it": "## Dima modulare per xTool Omni O1 – Small Plate Jig\n\nOttimizza il tuo processo di personalizzazione con una dima modulare progettata per la piastra piccola della stampante UV xTool Omni O1.\n\nGrazie alla superficie forata e alle guide di posizionamento riposizionabili, puoi configurare l'area di lavoro in base alla forma e alle dimensioni degli oggetti da personalizzare, facilitando l'allineamento e la ripetibilità delle lavorazioni.\n\n### Caratteristiche principali\n\n- Compatibile con xTool Omni O1 Small Plate.\n- Sistema modulare con piastra forata.\n- Guide di posizionamento riconfigurabili.\n- Allineamento preciso degli oggetti.\n- Design espandibile e versatile.\n- Configurazione bianca con componenti verdi.\n- Ideale per la produzione in serie di piccoli gadget.\n\n### Applicazioni\n\n- Portachiavi in legno, acrilico e metallo.\n- Targhette personalizzate.\n- Magneti e souvenir.\n- Piccoli accessori.\n- Gadget aziendali.\n- Articoli promozionali.\n- Prodotti personalizzati con stampa UV.\n\nUna soluzione pensata per maker, laboratori creativi, artigiani e professionisti che desiderano migliorare l'organizzazione e la produttività della propria postazione xTool Omni O1.\n\n**INGLY DESIGN – Accessori, dime e soluzioni per la personalizzazione professionale.**",
+   "en": "# xTool Omni O1 Modular Small Plate Jig\n\n**Flexible positioning. Precise alignment. Consistent results.**\n\nUpgrade your xTool Omni O1 UV printing workflow with a versatile modular positioning jig designed specifically for the Small Build Plate.\n\nThe perforated base and repositionable guides allow you to create customized layouts for different objects, making positioning easier and improving consistency across repeated printing jobs.\n\n## Key Features\n\n- **Dedicated compatibility:** Designed for the xTool Omni O1 Small Build Plate.\n- **Modular design:** Flexible and expandable positioning system.\n- **Precision alignment:** Helps maintain consistent object positioning.\n- **Adjustable guides:** Easily configure the layout for different shapes and sizes.\n- **Professional appearance:** White perforated base with green PETG positioning guides.\n- **Batch production:** Ideal for repetitive customization projects.\n- **Versatile applications:** Suitable for a wide range of small printable objects.\n\n## Ideal Applications\n\n- Wooden, acrylic and metal keychains\n- Personalized tags and nameplates\n- Magnets and souvenirs\n- Promotional merchandise\n- Small decorative objects\n- Corporate gifts\n- Custom UV printing projects\n\n## Designed for Makers and Professionals\n\nWhether you run a professional customization business, a creative workshop or a personal maker studio, this modular jig helps streamline your workflow and improve positioning consistency.\n\nSpend less time aligning your products and more time creating.\n\n**INGLY DESIGN – Accessories, jigs and creative solutions for professional customization.**"
+  },
+  "seoTitolo": "Dima modulare xTool Omni O1 Small Plate - INGLY DESIGN",
+  "seoDescrizione": "Acquista la dima modulare in PETG per xTool Omni O1 Small Plate. Ottimizza la stampa UV e la produzione in serie. Ordinata ora da INGLY DESIGN!",
+  "keywords": [
+   "dima modulare xTool Omni O1",
+   "Small Plate Jig",
+   "accessori xTool",
+   "piastra forata stampa UV",
+   "dima PETG xTool",
+   "INGLY DESIGN Cesena",
+   "attrezzatura xTool Omni O1"
+  ],
+  "caratteristiche": [
+   "Compatibile con xTool Omni O1 Small Plate",
+   "Sistema modulare con piastra forata in PETG",
+   "Guide di posizionamento riconfigurabili",
+   "Ideale per la produzione in serie di piccoli gadget",
+   "Produzione artigianale in 3 giorni"
+  ],
+  "img": "img/185-g3.webp",
+  "gallery": [
+   "img/185.webp",
+   "img/185-g1.webp",
+   "img/185-g2.webp"
+  ]
  }
 ]

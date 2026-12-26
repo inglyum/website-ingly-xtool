@@ -8,6 +8,7 @@
    I dati NON vengono modificati: categorie nascoste e catalogo in
    aggiornamento si applicano su una copia. */
 import * as P from './prerender-engine.js';
+import { urlProdotto, segmentoProdotto, percorsoProdotto, percorsoVecchioProdotto } from './indirizzo-prodotto.js';
 import * as SCH from './schema-engine.js';
 import * as FAQ from './faq-engine.js';
 import * as FORN from './forniture.js';
@@ -74,7 +75,7 @@ export function generaSito(dati, guscio){
   const prezzoVisibile = n => PR.testoPrezzo(n, cfg, { L, eur: P.prezzo });
 
   function paginaProdotto(p){
-    const canonico = P.indirizzo('product', { base, id: p.id });
+    const canonico = P.indirizzo('product', { base, prodotto: p });
     const titolo = (p.n && p.n[L]) + ' — ' + azienda;
     const desc = P.soloTesto((p.desc && p.desc[L]) || S.descrizione || '').slice(0, 300);
     const ctx = { L, azienda, base, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: prezzoVisibile, prezziNascosti: !PR.mostraPrezzi(cfg) };
@@ -116,7 +117,7 @@ export function generaSito(dati, guscio){
       contenuto += '\n<h2>Guarda prima come viene</h2><ul>' + STRUMENTI.map(([h, n]) =>
         `<li><a href="${base}/${h}">${esc(n)}</a></li>`).join('') + '</ul>';
       if (pers.length) contenuto += '\n<h2>Oggetti da personalizzare</h2><ul>' + pers.map(p =>
-        `<li><a href="${esc(P.indirizzo('product', { base, id: p.id }))}">${esc((p.n && p.n[L]) || '')}</a></li>`).join('') + '</ul>';
+        `<li><a href="${esc(P.indirizzo('product', { base, prodotto: p }))}">${esc((p.n && p.n[L]) || '')}</a></li>`).join('') + '</ul>';
     }
     /* il catalogo statico porta anche le raccolte: è da qui che un crawler
        scopre le pagine per occasione e per oggetto */
@@ -191,7 +192,7 @@ export function generaSito(dati, guscio){
       `<h1>${esc(nome)}</h1>`,
       `<p>${esc(CL.lingua(c.intro, L) || CL.lingua(c.s, L))}</p>`,
       `<h2>${items.length === 1 ? '1 creazione' : items.length + ' creazioni'}</h2>`,
-      '<ul>' + items.map(p => `<li><a href="${base}/product/${p.id}/">${esc(p.n && p.n[L])}</a>${nomeCategoria(p.cat) ? ' — ' + esc(nomeCategoria(p.cat)) : ''}</li>`).join('') + '</ul>',
+      '<ul>' + items.map(p => `<li><a href="${esc(urlProdotto(p, base))}">${esc(p.n && p.n[L])}</a>${nomeCategoria(p.cat) ? ' — ' + esc(nomeCategoria(p.cat)) : ''}</li>`).join('') + '</ul>',
       `<p>Non trovi quello che cerchi? Lo realizziamo su misura: <a href="${base}/quote">chiedi un preventivo</a>.</p>`,
       sorelle.length ? `<h2>${esc(GRUPPI[c.gruppo] || 'Altre raccolte')}</h2><ul>` + sorelle.map(x => `<li><a href="${base}/collezioni/${CL.rifDi(x)}">${esc(CL.lingua(x.n, L))}</a></li>`).join('') + '</ul>' : '',
     ].join('\n');
@@ -277,20 +278,31 @@ export function generaSito(dati, guscio){
      indirizzo (già su Google, nei messaggi WhatsApp) porta al nuovo invece di
      finire nel nulla. GitHub Pages non fa redirect 301: si usa la pagina con
      canonical + refresh immediato, che Google tratta come redirect. */
-  for(const p of prodotti){
-    if(!p || !p.hidden || p.sostituitoDa == null) continue;
-    const nuovo = prodotti.find(x => x.id === +p.sostituitoDa && !x.hidden);
-    if(!nuovo) continue;
-    const e = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const e = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function rimando(file, nuovo){
+    if(pagine[file]) return;   /* mai sopra una pagina vera */
     /* la base `../../` come tutte le pagine generate: i link si scrivono dalla radice del sito */
-    const dove = 'product/' + nuovo.id + '/', canon = base + '/product/' + nuovo.id + '/';
+    const dove = urlProdotto(nuovo).slice(1), canon = urlProdotto(nuovo, base);
     const nome = (nuovo.n && (nuovo.n[L] || nuovo.n.it)) || ('Prodotto ' + nuovo.id);
-    pagine['product/' + p.id + '/index.html'] = '<!doctype html>\n<html lang="' + L + '"><head><meta charset="utf-8">' +
+    pagine[file] = '<!doctype html>\n<html lang="' + L + '"><head><meta charset="utf-8">' +
       '<base href="../../"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(nome) + ' — ' + e(azienda) + '</title>' +
       '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + e(canon) + '">' +
       '<meta http-equiv="refresh" content="0; url=' + e(dove) + '">' +
       '<script>location.replace(' + JSON.stringify(dove) + '+location.search+location.hash)</script></head>' +
       '<body><h1>' + e(nome) + '</h1><p>Questo prodotto ora si trova qui: <a href="' + e(dove) + '">' + e(nome) + '</a>.</p></body></html>\n';
+  }
+  /* 2026-12-26 — indirizzi con le parole chiave (/product/7-dima-…/): il
+     vecchio /product/7/, già su Google e nei messaggi, porta alla pagina nuova */
+  for(const p of prodotti){
+    if(!p || p.hidden || segmentoProdotto(p) === String(p.id)) continue;
+    rimando(percorsoVecchioProdotto(p.id), p);
+  }
+  for(const p of prodotti){
+    if(!p || !p.hidden || p.sostituitoDa == null) continue;
+    const nuovo = prodotti.find(x => x.id === +p.sostituitoDa && !x.hidden);
+    if(!nuovo) continue;
+    rimando(percorsoVecchioProdotto(p.id), nuovo);
+    rimando(percorsoProdotto(p), nuovo);
   }
   return { pagine, problemi, prodotti, verticali };
 }

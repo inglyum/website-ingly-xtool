@@ -11,6 +11,7 @@
      JavaScript non parte, porta comunque dove si può cercare. */
 
 import { T, L, imgV, variantsOf, eur, fotoDisponibili } from './utils.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 /* «Targhe in plexiglass» e «targa plexi» devono incontrarsi: minuscole,
    senza accenti, senza punteggiatura. */
@@ -117,7 +118,7 @@ function disegna(q) {
   }
   const blocchi = [];
   if (r.prodotti.length) blocchi.push(`<p class="rc-gruppo">${esc(T('rcProdotti'))}</p><ul class="rc-lista" role="listbox">` +
-    r.prodotti.map(p => voce('product/' + p.id + '/', lingua(p.n, L),
+    r.prodotti.map(p => voce(urlProdotto(p).slice(1), lingua(p.n, L),
       p.price != null && Number(p.price) > 0 ? eur(Number(p.price)) : '', miniatura(p), p.icon)).join('') + '</ul>');
   if (r.categorie.length) blocchi.push(`<p class="rc-gruppo">${esc(T('rcCategorie'))}</p><ul class="rc-lista" role="listbox">` +
     r.categorie.map(c => voce('shop?cat=' + encodeURIComponent(c.id), lingua(c.n, L), lingua(c.s, L), '', c.ic)).join('') + '</ul>');

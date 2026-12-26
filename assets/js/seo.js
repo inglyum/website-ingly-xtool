@@ -11,6 +11,7 @@ import * as PR from './prezzi.js';
 import * as CL from './collezioni.js';
 import { dominio, conBarra, normalizzaLink } from './indirizzo-vero.js';
 import * as PSEO from './pagine-seo.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 const { CONFIG } = window.INGLY;
 const S = CONFIG.seo || {};
 const base = () => S.dominio ? dominio(S) : location.origin.replace(/\/+$/,'');
@@ -181,7 +182,7 @@ export function updateSeo(page, L, T, product){
             : scheda        ? base()+'/'+scheda.sezione+'/'+scheda.e.id
             : raccolta      ? base()+'/collezioni/'+CL.rifDi(raccolta)+'/'
             : vert          ? VERT.indirizzo(vert, base())
-            : isProd        ? base()+'/product/'+product.id+'/'
+            : isProd        ? urlProdotto(product, base())
             :                 base()+'/'+page);
   const img = isProd ? abs((CONFIG.cartellaImmagini||'img/')+product.id+'.webp') : abs(S.immagineSocial||'assets/images/og-image.jpg');
 

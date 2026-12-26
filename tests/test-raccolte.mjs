@@ -34,7 +34,7 @@ const mat = existsSync('collezioni/matrimonio/index.html') ? readFileSync('colle
 t('titolo per Google della raccolta', /<title>Matrimonio: segnaposto, bomboniere e cake topper incisi al laser \| INGLY DESIGN<\/title>/.test(mat));
 t('canonico della pagina di raccolta', /rel="canonical" href="https:\/\/inglydesign\.it\/collezioni\/matrimonio\/"/.test(mat));
 t('un solo titolo principale, con il nome della raccolta', (mat.match(/<h1>/g) || []).length === 1 && /<h1>Matrimonio<\/h1>/.test(mat));
-t('collega i prodotti e le altre occasioni', /\/product\/\d+\//.test(mat) && /\/collezioni\/nascita-battesimo\/"/.test(mat));
+t('collega i prodotti e le altre occasioni', /\/product\/\d+-[a-z0-9-]+\//.test(mat) && /\/collezioni\/nascita-battesimo\/"/.test(mat));
 t('dati strutturati CollectionPage e percorso', /"@type":"CollectionPage"/.test(mat) && /"@type":"BreadcrumbList"/.test(mat));
 t('la base dei link relativi risale di due livelli', /<base href="\.\.\/\.\.\/">/.test(mat));
 const sitemap = readFileSync('sitemap.xml', 'utf8');

@@ -12,6 +12,7 @@ import { routeClickTarget } from './navigation-link-policy.js';
    riceve dal build. Erano due copie, e la seconda era rimasta indietro di
    cinque rotte. */
 import { ID as PAGES_ID } from './rotte.js';
+import { urlProdotto, idDaSegmento } from './indirizzo-prodotto.js';
 export const PAGES = PAGES_ID;
 
 /* ===== PERCORSO BASE =====
@@ -88,7 +89,7 @@ export function currentSearch(){
      JavaScript leggono il contenuto. Resta valido anche /product?id=7,
      perché è la forma finora condivisa e i link non devono morire. */
   const seg=relPath().split('?')[0].split('/').filter(Boolean);
-  if(seg[0]==='product' && seg[1] && /^\d+$/.test(seg[1])) return seg[1];
+  if(seg[0]==='product' && idDaSegmento(seg[1])) return idDaSegmento(seg[1]);
   const params=new URLSearchParams(location.search||'');
   return params.get('id')||null;
 }
@@ -169,7 +170,9 @@ export function go(page,search){
   /* gli indirizzi nascono sempre sotto la base: in produzione "/shop",
      in un'anteprima su GitHub Pages "/website-ingly-xtool/shop" */
   const mId=page==='product'&&/^id=(\d+)$/.exec(search||'');
-  const url=mId ? BASE+'product/'+mId[1]+'/' : BASE+(page==='home'?'':page)+(search?'?'+search:'');
+  /* indirizzo con le parole chiave del nome: /product/7-dima-…/ */
+  const pr=mId&&((window.INGLY&&window.INGLY.P)||[]).find(x=>String(x.id)===mId[1]);
+  const url=mId ? BASE+urlProdotto(pr||mId[1]).slice(1) : BASE+(page==='home'?'':page)+(search?'?'+search:'');
   if(relPath().split('?')[0]===page&&!search){show(page);return;}
   ricordaScroll();
   history.pushState({page,search:search||null},'',(url));
@@ -220,9 +223,9 @@ export function initNav(){
 
     /* I prodotti prerenderizzati hanno URL /product/7/ — non perdere l'ID
        convertendoli in /product senza query. */
-    if(page==='product'&&seg[1]&&/^\d+$/.test(seg[1])&&seg.length===2){
+    if(page==='product'&&idDaSegmento(seg[1])&&seg.length===2){
       e.preventDefault();
-      go('product','id='+seg[1]);
+      go('product','id='+idDaSegmento(seg[1]));
       return;
     }
 

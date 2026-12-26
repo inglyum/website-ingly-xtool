@@ -125,7 +125,7 @@ console.log('\n=== Pannello e sito sincronizzati ===');
   t(Object.entries(doppioni).every(([o, n]) => { const p = P2.find(x => x.id === +o); return p && p.hidden === true && p.sostituitoDa === n && !P2.find(x => x.id === n).hidden; }),
     'doppioni nascosti, ognuno collegato al prodotto nuovo');
   const stub = R('product/19/index.html');
-  t(/rel="canonical" href="[^"]*\/product\/121\/"/.test(stub) && /<base href="\.\.\/\.\.\/">/.test(stub) && /http-equiv="refresh" content="0; url=product\/121\/"/.test(stub) && /noindex/.test(stub), 'il vecchio indirizzo /product/19/ porta a /product/121/ (canonical + refresh)');
+  t(/rel="canonical" href="[^"]*\/product\/121-[a-z0-9-]+\/"/.test(stub) && /<base href="\.\.\/\.\.\/">/.test(stub) && /http-equiv="refresh" content="0; url=product\/121-[a-z0-9-]+\/"/.test(stub) && /noindex/.test(stub), 'il vecchio indirizzo /product/19/ porta a /product/121/ (canonical + refresh)');
   t(!/product\/19\//.test(R('sitemap.xml')), 'la sitemap non contiene i doppioni');
   t(/export function destinazione\(id\)/.test(R('assets/js/products.js')) && /id=destinazione\(id\)/.test(R('assets/js/products.js')), 'sito: un link al vecchio prodotto apre quello nuovo');
   t(/id="ep_sost"/.test(A2) && /pcarta-infos/.test(A2) && /SEO ✓/.test(A2), 'pannello: «sostituito da», varianti e SEO visibili sulle schede');

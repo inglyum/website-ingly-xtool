@@ -143,6 +143,11 @@ These rules are derived from real production bugs. Violating any will break the 
 
 ---
 
+### Rule 15 — Keyword URLs (owner request, 2026-12-26)
+Every public page URL must contain the search keywords: product pages are
+`/product/<id>-<keywords>/`, built ONLY by `assets/js/indirizzo-prodotto.js`.
+Old URLs keep a redirect page. See `.claude/rules/indirizzi-parole-chiave.md`.
+
 ## 6. DATA STRUCTURES
 
 ### Product

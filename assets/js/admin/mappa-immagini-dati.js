@@ -38,6 +38,7 @@ export const ZONE = [
 ];
 
 import { ILLUSTRAZIONI_SERVIZI, ILLUSTRAZIONI_SETTORI, HERO_BASE } from '../business-ui.js';
+import { urlProdotto } from '../indirizzo-prodotto.js';
 
 const valido = p => typeof p === 'string' && /^(img|assets\/images)\/[\w\-./]+\.(webp|jpe?g|png|svg)$/i.test(p) && !p.includes('..');
 const remoto = p => typeof p === 'string' && /^https:\/\//i.test(p);
@@ -108,12 +109,12 @@ export function slotDelSito(D = {}) {
     const main = p.img || ('img/' + p.id + '.webp');
     add('prodotti', { chiave: 'p:' + p.id, tipo: 'dest', dest: 'p:' + p.id, ruolo: 'main',
       titolo: '#' + p.id + ' · ' + (it(p.n) || 'Prodotto'), sotto: 'Foto principale',
-      path: main, pagina: 'product/' + p.id + '/', nascosto: p.hidden === true,
+      path: main, pagina: urlProdotto(p).slice(1), nascosto: p.hidden === true,
       indicativa: p.imgIndicativa === true, prodotto: p.id });
     (Array.isArray(p.gallery) ? p.gallery : []).forEach((g, i) => add('prodotti', {
       chiave: 'p:' + p.id + ':g' + i, tipo: 'galleria', prodotto: p.id, indice: i,
       titolo: '#' + p.id + ' · gallery ' + (i + 1), sotto: it(p.n), path: g,
-      pagina: 'product/' + p.id + '/', nascosto: p.hidden === true }));
+      pagina: urlProdotto(p).slice(1), nascosto: p.hidden === true }));
   });
 
   /* --- Categorie --- */

@@ -1,4 +1,5 @@
 import * as VAR from './varianti.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 /* ============ SCHEMA ENGINE ============
    Costruisce i dati strutturati (JSON-LD) come UN GRAFO di entità collegate,
    invece che come blocchi separati.
@@ -125,7 +126,7 @@ export function paginaCollezione(prodotti = [], opt = {}){
       itemListElement: prodotti.slice(0, 50).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: base + '/product/' + p.id + '/',   /* stesso indirizzo del canonical */
+        url: urlProdotto(p, base),   /* stesso indirizzo del canonical */
         name: (p.n && p.n[L]) || '',
       })),
     },

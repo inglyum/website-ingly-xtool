@@ -18,6 +18,7 @@
    l'unico modo di avere davvero una pagina per prodotto.
 
    Funzioni pure: nessun DOM, nessun filesystem. Testabili da riga di comando. */
+import { urlProdotto, percorsoProdotto } from './indirizzo-prodotto.js';
 import { PAGINE_STATICHE } from './rotte.js';
 
 import { soloTesto } from './seo-engine.js';
@@ -42,9 +43,9 @@ export function prezzo(n){
 
 /* Indirizzo canonico di una pagina o di un prodotto. */
 export function indirizzo(pagina, opt = {}){
-  const { base = '', id = null } = opt;
+  const { base = '', id = null, prodotto = null } = opt;
   if(pagina === 'home') return base + '/';
-  if(pagina === 'product' && id != null) return base + '/product/' + id + '/';
+  if(pagina === 'product' && (prodotto || id != null)) return urlProdotto(prodotto || id, base);
   return base + '/' + pagina;
 }
 
@@ -105,7 +106,7 @@ export function corpoPagina(pagina, opt = {}){
 
   if(pagina === 'shop' && prodotti.length){
     righe.push('<h2>Catalogo</h2><ul>' + prodotti.map(p =>
-      '<li><a href="' + esc(indirizzo('product', { base, id: p.id })) + '">' +
+      '<li><a href="' + esc(indirizzo('product', { base, prodotto: p })) + '">' +
       esc((p.n && p.n[L]) || '') + '</a> — ' + esc(scriviPrezzo(p.price)) + '</li>').join('') + '</ul>');
   }
   if(pagina === 'shop' && categorie.length){
@@ -240,7 +241,7 @@ export function elenco(dati = {}, opt = {}){
     out.push({ file: 'business/' + v.id + '/index.html', pagina: 'verticale', id: v.id });
   }
   for(const p of prodotti.filter(x => !x.hidden)){
-    out.push({ file: 'product/' + p.id + '/index.html', pagina: 'product', id: p.id });
+    out.push({ file: percorsoProdotto(p), pagina: 'product', id: p.id });
   }
   return out;
 }

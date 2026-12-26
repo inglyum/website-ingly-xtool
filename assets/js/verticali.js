@@ -17,6 +17,7 @@
    Funzioni pure: nessun DOM, nessun filesystem. Verificabili in
    tests/test-verticali.mjs. */
 import { inCategoria } from './tag-prodotti.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 const esc = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -106,7 +107,7 @@ export function corpo(v = {}, opt = {}){
   const lista = prodottiDi(v, prodotti, opt);
   if(lista.length){
     righe.push('<h2>' + esc(L === 'it' ? 'Prodotti per il settore' : 'Products for this sector') + '</h2><ul>' +
-      lista.map(p => '<li><a href="' + esc(String(base).replace(/\/+$/, '') + '/product/' + p.id + '/') + '">' +
+      lista.map(p => '<li><a href="' + esc(urlProdotto(p, base)) + '">' +
         esc(lingua(p.n, L)) + '</a> — ' + esc(prezzo(p.price)) + '</li>').join('') + '</ul>');
   }
 

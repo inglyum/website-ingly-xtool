@@ -7,6 +7,7 @@
    sezione per sezione dall'Admin senza toccare il codice. Puro: nessun DOM,
    lo usano sia la pagina (stampa3d-ui.js) sia il prerender. */
 
+import { urlProdotto } from './indirizzo-prodotto.js';
 export const BASE_DATI = Object.freeze({
   titolo: { it: 'Il pezzo che non esiste,<br>lo <span class="hl">stampiamo a strati.</span>', en: 'Parts that don’t exist,<br><span class="hl">printed layer by layer.</span>' },
   titoloPiano: { it: 'Stampa 3D su misura', en: 'Custom 3D printing' },
@@ -96,7 +97,7 @@ export function corpoStatico(D, { L = 'it', base = '', esc, prodotti = [] } = {}
   r.push('<h2>Materiali</h2><ul>' + D.materiali.map(m => '<li><strong>' + e(lingua(m.n, L)) + '</strong>: ' + e(lingua(m.uso, L)) + '. ' + e(lingua(m.nota, L)) + '</li>').join('') + '</ul>');
   r.push('<h2>Dal file al pezzo</h2><ol>' + D.passi.map(p => '<li><strong>' + e(lingua(p.t, L)) + '</strong> — ' + e(lingua(p.d, L)) + '</li>').join('') + '</ol>');
   r.push('<p>Formati accettati: ' + D.formati.map(e).join(', ') + '. <a href="' + base + '/quote">Chiedi un preventivo</a> · <a href="' + base + '/litofania.html">Crea una litofania dalla tua foto</a> · <a href="' + base + '/tecnologie/stampa3d">La tecnologia</a></p>');
-  if (prodotti.length) r.push('<h2>Creazioni stampate in 3D</h2><ul>' + prodotti.map(p => '<li><a href="' + base + '/product/' + p.id + '/">' + e(lingua(p.n, L)) + '</a></li>').join('') + '</ul>');
+  if (prodotti.length) r.push('<h2>Creazioni stampate in 3D</h2><ul>' + prodotti.map(p => '<li><a href="' + urlProdotto(p, base) + '">' + e(lingua(p.n, L)) + '</a></li>').join('') + '</ul>');
   r.push('<h2>Domande frequenti</h2>' + D.faq.map(f => '<h3>' + e(lingua(f.d, L)) + '</h3><p>' + e(lingua(f.r, L)) + '</p>').join(''));
   return r.join('\n');
 }

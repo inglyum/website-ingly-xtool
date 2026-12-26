@@ -6,6 +6,7 @@
    - Google Reviews widget embed
 */
 import { T, L, $ } from './utils.js';
+import { urlProdotto } from './indirizzo-prodotto.js';
 
 /* ---------- WEB SHARE API su scheda prodotto ---------- */
 export function initShare(){
@@ -47,7 +48,7 @@ export function buildWhatsAppMessage(product, qty, lang){
   const sku=product.sku?` (${product.sku})`:'';
   const imgPath=(window.INGLY?.CONFIG?.cartellaImmagini||'img/')+product.id+'.webp';
   const siteUrl=(window.INGLY?.CONFIG?.seo?.dominio||location.origin).replace(/\/+$/,'');
-  const productUrl=siteUrl+'/product?id='+product.id;
+  const productUrl=urlProdotto(product,siteUrl);
 
   const lines=L2==='it'?[
     `🛒 *Nuovo ordine da inglydesign.it*`,

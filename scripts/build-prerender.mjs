@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { paginaProdotto, percorsoProdotto } from '../assets/js/prerender.mjs';
+import { urlProdotto, segmentoProdotto } from '../assets/js/indirizzo-prodotto.js';
 import * as SCH from '../assets/js/schema-engine.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,7 +59,7 @@ for(const p of visibili){
       offers: {
         '@type': 'Offer', price: p.price, priceCurrency: 'EUR',
         availability: 'https://schema.org/InStock',
-        url: base + '/product/' + p.id + '/',
+        url: urlProdotto(p, base),
         seller: { '@id': base + SCH.ID.org },
       },
     },
@@ -71,7 +72,7 @@ for(const p of visibili){
     jsonld,
   });
 
-  const rel = percorsoProdotto(p.id);
+  const rel = percorsoProdotto(p);
   const dest = join(ROOT, rel);
   const esistente = existsSync(dest) ? readFileSync(dest, 'utf8') : null;
 
@@ -86,7 +87,7 @@ for(const p of visibili){
 /* pagine di prodotti non più visibili: vanno tolte, altrimenti restano
    indicizzate schede che il catalogo non mostra più */
 const cartellaProd = join(ROOT, 'product');
-const idsVisibili = new Set(visibili.map(p => String(p.id)));
+const idsVisibili = new Set(visibili.flatMap(p => [String(p.id), segmentoProdotto(p)]));
 let rimosse = [];
 if(existsSync(cartellaProd)){
   for(const d of readdirSync(cartellaProd)){

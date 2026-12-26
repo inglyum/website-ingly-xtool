@@ -41,6 +41,7 @@ export const PAGINE_FISSE = [
   { file: 'xtool/index.html', pagina: 'assistenza', id: 'mondo-xtool' },
   { file: 'xtool-o1-omni/index.html', pagina: 'assistenza', id: 'guida-o1-omni' },
   { file: 'xtool-o1-omni/manutenzione/index.html', pagina: 'assistenza', id: 'guida-o1-omni-manutenzione' },
+  { file: 'quale-xtool-scegliere/index.html', pagina: 'assistenza', id: 'guida-scegliere-xtool' },
 ];
 
 export const base = seo => dominio(seo);

@@ -369,6 +369,7 @@ export function corpoSezione(D, sezione, opt = {}) {
   const { L = 'it', base = '', titolo = '', descrizione = '' } = opt;
   const r = ['<h1>' + esc(titolo || sezione) + '</h1>'];
   if (descrizione) r.push('<p>' + esc(senzaTag(descrizione)) + '</p>');
+  if (sezione === 'macchine') r.push('<p><a href="' + esc(String(base || '').replace(/\/+$/, '') + '/quale-xtool-scegliere/') + '">Quale xTool scegliere: guida e confronto di tutte le macchine</a></p>');
 
   if (sezione === 'materiali') {
     r.push('<ul>' + materiali(D).map(m =>

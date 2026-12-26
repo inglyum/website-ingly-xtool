@@ -109,7 +109,7 @@ export function genera() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assistenza xTool a Palermo, Catania, Messina · Italia ed Europa, xTool Squad Pro Hub | INGLY DESIGN</title>
-<meta name="description" content="INGLY DESIGN è host xTool Squad a Palermo: demo prima dell'acquisto, test sui materiali, formazione, installazione, manutenzione e riparazione delle macchine xTool: dal vivo a Palermo, online in tutta Italia e in Europa.">
+<meta name="description" content="Assistenza xTool a Palermo da INGLY DESIGN, xTool Squad Pro Hub: demo, test sui materiali, corsi, installazione, manutenzione e riparazione, anche online.">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="Assistenza xTool in Italia ed Europa · xTool Squad Pro Hub — INGLY DESIGN">

@@ -1160,7 +1160,7 @@
       "corso": null,
       "specs": {},
       "daCompletare": true,
-      "stato": "pubblicato",
+      "stato": "archiviato",
       "confronto": {
         "tecnologia": {
           "it": "Fibra + diodo, portatile",
@@ -1173,9 +1173,8 @@
       },
       "fuoriProduzione": {
         "data": "2026-12-26",
-        "inUscita": true,
         "sostituitaDa": "f2-ultra",
-        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26). Tenuta in archivio, non mostrata: il vecchio indirizzo porta alla macchina che la sostituisce."
       }
     },
     {
@@ -1325,7 +1324,7 @@
       "corso": null,
       "specs": {},
       "daCompletare": true,
-      "stato": "pubblicato",
+      "stato": "archiviato",
       "id": "p2s",
       "n": {
         "it": "xTool P2S",
@@ -1355,9 +1354,8 @@
       },
       "fuoriProduzione": {
         "data": "2026-12-26",
-        "inUscita": true,
         "sostituitaDa": "x1",
-        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26). Tenuta in archivio, non mostrata: il vecchio indirizzo porta alla macchina che la sostituisce."
       }
     },
     {
@@ -1428,7 +1426,7 @@
       "corso": null,
       "specs": {},
       "daCompletare": true,
-      "stato": "pubblicato",
+      "stato": "archiviato",
       "confronto": {
         "tecnologia": {
           "it": "Diodo, macchina chiusa",
@@ -1441,9 +1439,8 @@
       },
       "fuoriProduzione": {
         "data": "2026-12-26",
-        "inUscita": true,
         "sostituitaDa": "x1",
-        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26): la scheda resta per chi la possiede già, ma la macchina non si consiglia più nelle guide, nei confronti e nelle domande frequenti."
+        "nota": "In uscita di produzione (indicazione del titolare, 2026-12-26). Tenuta in archivio, non mostrata: il vecchio indirizzo porta alla macchina che la sostituisce."
       }
     },
     {

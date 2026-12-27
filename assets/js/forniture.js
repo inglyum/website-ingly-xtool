@@ -58,6 +58,9 @@ export const negozio = (F, id) => (F.negozi || []).find(n => n.id === id && n.at
 const CODICE = /^[A-Za-z0-9._-]{1,64}$/;
 export const codiceValido = c => CODICE.test(String(c || '').trim());
 
+const hostDi = url => { try { return new URL(String(url || '')).hostname.toLowerCase(); } catch (e) { return ''; } };
+const reteAwin = h => h === 'awin1.com' || h === 'www.awin1.com';
+
 /** L'indirizzo appartiene al negozio? Solo https e solo i suoi domini. */
 export function dominioAmmesso(url, neg) {
   if (!neg) return false;
@@ -65,6 +68,8 @@ export function dominioAmmesso(url, neg) {
   try { u = new URL(String(url || '')); } catch (e) { return false; }
   if (u.protocol !== 'https:' || u.username || u.password) return false;
   const h = u.hostname.toLowerCase();
+  /* link di una rete (Awin): vale solo se la destinazione dichiarata è del negozio */
+  if (reteAwin(h)) { const dest = u.searchParams.get('ued') || ''; return !!dest && !reteAwin(hostDi(dest)) && dominioAmmesso(dest, neg); }
   return (neg.domini || []).some(d => { d = String(d || '').toLowerCase(); return d && (h === d || h.endsWith('.' + d)); });
 }
 
@@ -81,17 +86,93 @@ export function link(a, F) {
   }
   if (!url || !dominioAmmesso(url, neg)) return '';
   const u = new URL(url);
-  if (neg.parametro && codiceValido(neg.codice) && !u.searchParams.has(neg.parametro)) u.searchParams.set(neg.parametro, String(neg.codice).trim());
+  if (neg.parametro && codiceValido(neg.codice) && !reteAwin(u.hostname.toLowerCase()) && !u.searchParams.has(neg.parametro)) u.searchParams.set(neg.parametro, String(neg.codice).trim());
   return u.href;
+}
+
+/** Il link è stato creato dal programma di affiliazione? (si riconosce dall'indirizzo) */
+export function generatoDalProgramma(url, neg) {
+  const h = hostDi(url);
+  return !!h && dominioAmmesso(url, neg) && (reteAwin(h) || (neg.linkAffiliati || []).some(d => h === String(d).toLowerCase()));
 }
 
 /** Il link porta una commissione? (serve a contare e a dirlo bene nell'avviso) */
 export const affiliato = (a, F) => {
   const neg = negozio(F, a && a.negozio);
   if (!neg) return false;
+  if (a.url && generatoDalProgramma(a.url, neg)) return true;
   if (neg.parametro) return codiceValido(neg.codice);
-  return neg.affiliato === true;
+  /* senza codice da aggiungere conta solo un link già affiliato, mai una ricerca */
+  return !!a.url && (a.affiliato === true || neg.affiliato === true);
 };
+
+/* ---- Aggiungere un articolo incollando il link (Admin) ---- */
+
+/** Toglie dal link di un prodotto i parametri inutili (sessione, ricerca, codici altrui). */
+export function pulisci(url) {
+  let u;
+  try { u = new URL(String(url || '').trim()); } catch (e) { return String(url || '').trim(); }
+  const h = u.hostname.toLowerCase();
+  if (/(^|\.)amazon\.[a-z.]+$/.test(h)) {
+    const m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?=\/|$)/i);
+    if (m) return u.origin + '/dp/' + m[1].toUpperCase();
+  }
+  if (/(^|\.)aliexpress\.com$/.test(h)) {
+    const m = u.pathname.match(/\/item\/(\d+)\.html/);
+    if (m) return u.origin + '/item/' + m[1] + '.html';
+  }
+  return u.href;
+}
+
+/* i link corti delle app non dicono dove portano e non accettano il codice */
+const CORTI = ['amzn.eu', 'amzn.to', 'a.co'];
+
+/**
+ * Dal link incollato al negozio giusto.
+ * { ok, negozio, url, nome, affiliato, messaggio }
+ */
+export function riconosci(testo, F) {
+  const grezzo = String(testo || '').trim();
+  const no = messaggio => ({ ok: false, negozio: '', url: '', nome: '', affiliato: false, messaggio });
+  let u;
+  try { u = new URL(grezzo); } catch (e) { return no('Non è un indirizzo valido: copialo intero, con https://'); }
+  if (u.protocol !== 'https:') return no('Il link deve iniziare con https://');
+  if (CORTI.includes(u.hostname.toLowerCase())) return no('È un link corto di Amazon: aprilo nel browser e copia l’indirizzo lungo (amazon.it/…/dp/…), così il tuo codice viene aggiunto');
+  const neg = (F.negozi || []).find(n => dominioAmmesso(grezzo, n));
+  if (!neg) return no('Negozio non riconosciuto (' + u.hostname + '): aggiungilo tra i negozi oppure controlla il link');
+  if (neg.attivo === false) return no(neg.nome + ' è spento: riaccendilo tra i negozi');
+  const url = generatoDalProgramma(grezzo, neg) ? grezzo : pulisci(grezzo);
+  const aff = affiliato({ negozio: neg.id, url }, { negozi: [neg] });
+  /* Amazon scrive il nome del prodotto nell'indirizzo: è un buon punto di partenza */
+  let nome = '';
+  const m = u.pathname.match(/^\/(?:-\/[a-z]{2}\/)?([^/]{4,})\/dp\//i);
+  if (m) { try { nome = decodeURIComponent(m[1]).replace(/-+/g, ' ').trim().slice(0, 80); } catch (e) {} }
+  return { ok: true, negozio: neg.id, url, nome, affiliato: aff,
+    messaggio: aff ? neg.nome + ': link con commissione'
+      : neg.parametro ? neg.nome + ': manca il tuo codice affiliato, per ora nessuna commissione'
+      : neg.nome + ': sembra un link normale, senza commissione. Se l’hai creato dal programma affiliati, spunta «Link affiliato» nell’articolo' };
+}
+
+/** Più link insieme, uno per riga. Segnala i doppi, anche con quelli già presenti. */
+export function riconosciTutti(testo, F) {
+  const visti = new Set((F.articoli || []).filter(a => a.url).map(a => pulisci(a.url)));
+  return [...new Set(String(testo || '').split(/\s+/).filter(Boolean))].slice(0, 50).map(riga => {
+    const x = { riga, ...riconosci(riga, F) };
+    if (x.ok && visti.has(pulisci(x.url))) return { ...x, ok: false, messaggio: 'Già presente tra gli articoli' };
+    if (x.ok) visti.add(pulisci(x.url));
+    return x;
+  });
+}
+
+/** I numeri per il riepilogo dell'Admin. */
+export function conteggi(F) {
+  const vivi = articoli({ ...F, attivo: true });
+  const con = vivi.filter(a => affiliato(a, F)).length;
+  return { attivi: vivi.length, conCommissione: con, senzaCommissione: vivi.length - con, bozze: (F.articoli || []).filter(a => a.stato !== 'attivo').length };
+}
+
+/** La foto della scheda: solo un file nostro (img/…), mai una foto presa dal negozio. */
+export const foto = a => { const p = String((a && a.img) || '').trim(); return /^img\/[A-Za-z0-9._\/-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..') ? p : ''; };
 
 /** Gli articoli che si vedono: attivi, con un link valido, filtrabili. */
 export function articoli(F, filtro = {}) {
@@ -138,6 +219,17 @@ export const nomeNegozio = (a, F) => (negozio(F, a && a.negozio) || {}).nome || 
 /** Il nome dell'evento statistico per il clic (GoatCounter accetta solo a-z0-9-). */
 export const evento = a => ('fornitura-' + String((a && a.negozio) || 'negozio') + '-' + String((a && a.id) || '')).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
 
+/* I negozi arrivati dopo: una bozza o un backup più vecchio non li contiene.
+   L'Admin li aggiunge se mancano; un negozio spento dal titolare resta spento. */
+const NEGOZI_NUOVI = [
+  {"id": "aliexpress", "nome": "AliExpress", "domini": ["aliexpress.com"], "linkAffiliati": ["s.click.aliexpress.com"], "parametro": "", "codice": "", "ricerca": "", "affiliato": false, "attivo": true},
+  {"id": "temu", "nome": "Temu", "domini": ["temu.com"], "linkAffiliati": ["www.awin1.com"], "parametro": "", "codice": "", "ricerca": "", "affiliato": false, "attivo": true}
+];
+export function completaNegozi(negozi) {
+  NEGOZI_NUOVI.forEach(n => { if (!negozi.some(x => x && x.id === n.id)) negozi.push(JSON.parse(JSON.stringify(n))); });
+  return negozi;
+}
+
 /** Problemi da mostrare nell'Admin prima di pubblicare. */
 export function problemi(F) {
   const out = [];
@@ -147,6 +239,14 @@ export function problemi(F) {
     ids.add(a.id);
     if (!negozio(F, a.negozio)) out.push({ grave: true, testo: a.id + ': negozio sconosciuto o spento (' + a.negozio + ')' });
     else if (a.stato === 'attivo' && !link(a, F)) out.push({ grave: true, testo: a.id + ': il link non è del negozio indicato o non è https' });
+    const neg = negozio(F, a.negozio);
+    if (neg && a.stato === 'attivo' && !neg.parametro && a.url && link(a, F) && !affiliato(a, F) && (neg.linkAffiliati || []).length) out.push({ grave: false, testo: a.id + ': link normale di ' + neg.nome + ', non porta commissioni' });
+    if (neg && neg.parametro && codiceValido(neg.codice) && a.url) {
+      let altro = ''; try { altro = new URL(a.url).searchParams.get(neg.parametro) || ''; } catch (e) {}
+      if (altro && altro !== String(neg.codice).trim()) out.push({ grave: false, testo: a.id + ': il link contiene il codice di un altro (' + altro + '), la commissione non è tua' });
+    }
+    if (a.stato === 'attivo' && a.daCompletare) out.push({ grave: true, testo: a.id + ': articolo aggiunto dal link e ancora da completare' });
+    if (a.img && !foto(a)) out.push({ grave: true, testo: a.id + ': la foto deve essere un file del sito (img/…)' });
     if (!lingua(a.n, 'it')) out.push({ grave: true, testo: a.id + ': manca il nome' });
     if (a.n && !a.n.en) out.push({ grave: false, testo: a.id + ': manca il nome in inglese' });
     if (a.cat && !(F.categorie || []).some(c => c.id === a.cat)) out.push({ grave: false, testo: a.id + ': categoria inesistente (' + a.cat + ')' });
@@ -167,7 +267,8 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
   const nostra = a.provato ? `<span class="forn-prova">${L === 'en' ? 'We use it in our workshop' : 'Lo usiamo in laboratorio'}</span>` : '';
   const consiglio = lingua(a.consiglio, L);
   return `<article class="forn-card${compatta ? ' forn-card--mini' : ''}${reveal ? ' reveal' : ''}">
-  <div class="forn-tinta" style="--forn-tinta:${e(tinta || 'var(--rs-bg-2)')}" aria-hidden="true"><span>${e(a.icona || '◇')}</span></div>
+  ${foto(a) ? `<div class="forn-foto"><img src="${e(foto(a))}" alt="${e(lingua(a.n, L))}" width="640" height="360" loading="lazy" decoding="async"></div>`
+    : `<div class="forn-tinta" style="--forn-tinta:${e(tinta || 'var(--rs-bg-2)')}" aria-hidden="true"><span>${e(a.icona || '◇')}</span></div>`}
   <div class="forn-corpo">
     ${nostra}
     <h3>${e(lingua(a.n, L))}</h3>

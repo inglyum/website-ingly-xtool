@@ -5753,6 +5753,36 @@
     "attivo": true
    },
    {
+    "id": "aliexpress",
+    "nome": "AliExpress",
+    "domini": [
+     "aliexpress.com"
+    ],
+    "linkAffiliati": [
+     "s.click.aliexpress.com"
+    ],
+    "parametro": "",
+    "codice": "",
+    "ricerca": "",
+    "affiliato": false,
+    "attivo": true
+   },
+   {
+    "id": "temu",
+    "nome": "Temu",
+    "domini": [
+     "temu.com"
+    ],
+    "linkAffiliati": [
+     "www.awin1.com"
+    ],
+    "parametro": "",
+    "codice": "",
+    "ricerca": "",
+    "affiliato": false,
+    "attivo": true
+   },
+   {
     "id": "xtool",
     "nome": "xTool Store",
     "domini": [

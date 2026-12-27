@@ -568,6 +568,8 @@
 :root[data-mode][data-mode] .forn-tinta{position:relative;aspect-ratio:16/9;background:var(--forn-tinta);display:grid;place-items:center;overflow:hidden;isolation:isolate}
 :root[data-mode][data-mode] .forn-tinta::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(23,17,10,.16);-webkit-mask:url('../patterns/venature.svg') center/520px auto repeat;mask:url('../patterns/venature.svg') center/520px auto repeat}
 :root[data-mode][data-mode] .forn-tinta span{font-size:2.4rem;color:rgba(23,17,10,.55);line-height:1}
+:root[data-mode][data-mode] .forn-foto{aspect-ratio:16/9;overflow:hidden;background:var(--rs-bg-2)}
+:root[data-mode][data-mode] .forn-foto img{display:block;width:100%;height:100%;object-fit:cover}
 :root[data-mode][data-mode] .forn-corpo{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem 1.2rem;flex:1}
 :root[data-mode][data-mode] .forn-card .forn-corpo h3{font-size:1.18rem!important;line-height:1.25!important;margin:0;letter-spacing:-.005em}
 :root[data-mode][data-mode] .forn-corpo p{margin:0;color:var(--rs-muted);font-size:.93rem;line-height:1.5}

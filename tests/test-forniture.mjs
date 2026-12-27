@@ -34,6 +34,30 @@ t('ogni scheda dice dove si compra, in una nuova scheda, come link sponsorizzato
 t('«Lo usiamo in laboratorio» solo se spuntato', !/Lo usiamo/.test(sch) && /Lo usiamo in laboratorio/.test(F.scheda({ ...A.articoli[0], provato: true }, A, { L: 'it' })));
 t('i testi dei dati sono messi in sicurezza', !/<b>x/.test(F.scheda({ ...A.articoli[0], n: { it: '<b>x</b>' } }, A, { L: 'it' })));
 
+console.log('\n=== INCOLLA IL LINK: AMAZON, ALIEXPRESS, TEMU ===');
+const V = { attivo: true, negozi: D0.negozi.map(n => n.id === 'amazon' ? { ...n, codice: 'inglydesign-21' } : n), categorie: [{ id: 'c' }], articoli: [] };
+t('di serie ci sono Amazon, AliExpress, Temu e xTool', ['amazon', 'aliexpress', 'temu', 'xtool'].every(id => D0.negozi.some(n => n.id === id)));
+const am = F.riconosci('https://www.amazon.it/Compensato-Pioppo-3mm/dp/B0ABCDEF12/ref=sr_1_1?keywords=x&tag=altro-21', V);
+t('Amazon: negozio riconosciuto, indirizzo ripulito, nome proposto', am.ok && am.negozio === 'amazon' && am.url === 'https://www.amazon.it/dp/B0ABCDEF12' && am.nome === 'Compensato Pioppo 3mm' && am.affiliato, JSON.stringify(am));
+t('Amazon: link corto delle app rifiutato con spiegazione', !F.riconosci('https://amzn.eu/d/abc123', V).ok && /link corto/.test(F.riconosci('https://amzn.eu/d/abc123', V).messaggio));
+const ali = F.riconosci('https://s.click.aliexpress.com/e/_abc123', V), aliN = F.riconosci('https://it.aliexpress.com/item/100500123.html?spm=a2g0o&algo=1', V);
+t('AliExpress: link del programma = commissione, link normale = no', ali.ok && ali.affiliato && aliN.ok && !aliN.affiliato && aliN.url === 'https://it.aliexpress.com/item/100500123.html');
+const awin = d => 'https://www.awin1.com/cread.php?awinmid=1&awinaffid=2&ued=' + encodeURIComponent(d);
+t('Temu via Awin: riconosciuto dalla destinazione', F.riconosci(awin('https://www.temu.com/it/x.html'), V).negozio === 'temu' && F.riconosci(awin('https://www.temu.com/it/x.html'), V).affiliato);
+t('Awin verso un sito estraneo, senza destinazione o a catena: non esce', !F.riconosci(awin('https://evil.io/'), V).ok && !F.riconosci('https://www.awin1.com/cread.php?awinmid=1', V).ok && !F.riconosci(awin(awin('https://www.temu.com/')), V).ok);
+t('Temu normale: affiliato solo se il titolare lo dichiara', !F.affiliato({ negozio: 'temu', url: 'https://www.temu.com/it/x.html' }, V) && F.affiliato({ negozio: 'temu', url: 'https://www.temu.com/it/x.html', affiliato: true }, V));
+const molti = F.riconosciTutti('https://www.amazon.it/dp/B0ABCDEF12\nhttps://www.amazon.it/x-y-z-k/dp/B0ABCDEF12?th=1\nhttps://sconosciuto.it/a', V);
+t('più link insieme: i doppi e gli sconosciuti sono segnalati', molti.length === 3 && molti[0].ok && !molti[1].ok && /Già presente/.test(molti[1].messaggio) && !molti[2].ok);
+const vecchi = F.completaNegozi([{ id: 'amazon' }, { id: 'temu', attivo: false }]);
+t('bozza vecchia: i negozi nuovi si aggiungono, uno spento resta spento', vecchi.length === 3 && vecchi.find(n => n.id === 'temu').attivo === false && vecchi.some(n => n.id === 'aliexpress') && F.completaNegozi(vecchi).length === 3);
+const base = { id: 'q', n: { it: 'Q', en: 'Q' }, cat: 'c', stato: 'attivo' };
+t('avviso di affiliazione presente anche solo con AliExpress o Temu', /link di affiliazione/.test(F.avviso({ ...V, articoli: [{ ...base, negozio: 'aliexpress', url: 'https://s.click.aliexpress.com/e/_a' }] }, 'it')));
+t('un articolo «da completare» non si può pubblicare attivo', F.problemi({ ...V, articoli: [{ ...base, negozio: 'amazon', url: am.url, daCompletare: true }] }).some(p => p.grave));
+t('codice di un altro nel link: avviso', F.problemi({ ...V, articoli: [{ ...base, negozio: 'amazon', url: am.url + '?tag=altro-21' }] }).some(p => /codice di un altro/.test(p.testo)));
+t('foto: solo file del sito, mai foto dei negozi', F.foto({ img: 'img/a.webp' }) === 'img/a.webp' && !F.foto({ img: 'https://m.media-amazon.com/a.jpg' }) && !F.foto({ img: 'img/../a.webp' }));
+const k = F.conteggi({ ...V, articoli: [{ ...base, negozio: 'amazon', url: am.url }, { ...base, id: 'r', negozio: 'temu', url: 'https://www.temu.com/it/x.html' }, { ...base, id: 's', stato: 'bozza', negozio: 'temu' }] });
+t('riepilogo: con commissione, senza, bozze', k.conCommissione === 1 && k.senzaCommissione === 1 && k.bozze === 1);
+
 console.log('\n=== SELEZIONE PUBBLICATA ===');
 t('almeno 15 articoli visibili in almeno 4 categorie', F.articoli(D).length >= 15 && F.categorieVive(D).length >= 4, F.articoli(D).length + '/' + F.categorieVive(D).length);
 t('nessun problema grave nei dati', !F.problemi(D).some(p => p.grave), F.problemi(D).filter(p => p.grave).map(p => p.testo).join(' | '));
@@ -80,6 +104,7 @@ t('voce «Forniture (affiliati)» nel menu', /\['forn','🧺','Forniture \(affil
 t('codice affiliato e articoli modificabili', /data-forn-cod=/.test(admin) && /function editForn\(/.test(admin) && /id="fa_prova"/.test(admin));
 t('un link sbagliato blocca la pubblicazione', /FORN_MOD\.problemi\(FORN_MOD\.dati\(\{FORNITURE:S\.C\.FORNITURE\}\)\)\.forEach\(x=>\(x\.grave\?err:warn\)/.test(admin));
 t('se il sito pubblicato non ha forniture si parte dalla selezione di serie', /FORN_SEME/.test(admin));
+t('incolla link, categorie e nuovi negozi dal pannello', /id="fornIncolla"/.test(admin) && /id="fornCatNew"/.test(admin) && /id="fornNegNew"/.test(admin) && /riconosciTutti\(/.test(admin));
 t('interruttore «Mostra la sezione Forniture sul sito»', /id="fornAttivo"/.test(admin) && /F\.attivo=sw\.checked/.test(admin));
 
 console.log(`\n=========== FORNITURE: ${ok} passati, ${ko} falliti ===========`);

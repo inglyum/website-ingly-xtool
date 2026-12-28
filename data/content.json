@@ -6621,8 +6621,8 @@
      "en": "Rectangular wooden keychains, 30 pcs"
     },
     "desc": {
-     "it": "Etichette in legno da personalizzare per auto, casa o piccoli regali.",
-     "en": "Wooden tags to personalise for cars, homes or small gifts."
+     "it": "Targhette in legno con passante e anello in metallo: 2,8 cm di larghezza, 10,5 cm in tutto.",
+     "en": "Wooden tags with strap and metal ring: 2.8 cm wide, 10.5 cm overall."
     },
     "consiglio": {
      "it": "Trenta pezzi sono la quantità giusta per iniziare con la M2: incidi il primo, controlla il contrasto, poi fai gli altri.",
@@ -6693,12 +6693,12 @@
      "en": "Rectangular beech keychains, 23, 49 or 99 pcs"
     },
     "desc": {
-     "it": "Portachiavi Dofiki in legno di faggio, indicati dal venditore per incisione laser.",
-     "en": "Dofiki beech wood keychains, listed by the seller for laser engraving."
+     "it": "Targhette Dofiki in faggio con passante e anello in metallo: 2,8 cm di larghezza, 11,5 cm in tutto.",
+     "en": "Dofiki beech tags with strap and metal ring: 2.8 cm wide, 11.5 cm overall."
     },
     "consiglio": {
-     "it": "Il faggio ha una venatura fine: rende bene anche scritte piccole e loghi con dettagli sottili.",
-     "en": "Beech has a fine grain: small lettering and detailed logos come out well."
+     "it": "Tieni il passante fuori dall’area di incisione: non sappiamo di che materiale è. Il faggio ha una venatura fine e rende bene anche scritte piccole.",
+     "en": "Keep the strap outside the engraving area: its material is unknown. Beech has a fine grain, so small lettering comes out well."
     },
     "materiali": [
      "legno"
@@ -6761,16 +6761,16 @@
     "icona": "⚿",
     "img": "img/forn-portachiavi-faggio-100.webp",
     "n": {
-     "it": "Portachiavi in faggio naturale, 100 pezzi",
-     "en": "Natural beech keychains, 100 pcs"
+     "it": "Portachiavi tondi in faggio 4 cm, 100 pezzi",
+     "en": "Round beech keychains 4 cm, 100 pcs"
     },
     "desc": {
-     "it": "Basi in legno di faggio con anelli in metallo, per serie di gadget e regali.",
-     "en": "Beech wood blanks with metal rings, for batches of gifts and giveaways."
+     "it": "Dischi in faggio da 4 cm, spessi 7 mm, con anello in metallo: per serie di gadget e regali.",
+     "en": "4 cm beech discs, 7 mm thick, with metal ring: for batches of gifts and giveaways."
     },
     "consiglio": {
-     "it": "Controlla forma e misure nella pagina del negozio prima di preparare la dima: cento pezzi si incidono bene solo se stanno tutti fermi allo stesso posto.",
-     "en": "Check shape and size on the store page before cutting the jig: a hundred pieces only come out right if each one sits in the same spot."
+     "it": "Prepara una dima con fori da 41 mm: cento dischi si incidono bene solo se stanno tutti fermi allo stesso posto.",
+     "en": "Cut a jig with 41 mm holes: a hundred discs only come out right if each one sits in the same spot."
     },
     "materiali": [
      "legno"
@@ -6805,8 +6805,8 @@
      "en": "Unfinished oval tags, suitable for engraving and painting."
     },
     "consiglio": {
-     "it": "L’ovale lascia poco spazio ai lati: centra il testo e tienilo più corto della parte larga.",
-     "en": "An oval leaves little room at the ends: centre the text and keep it shorter than the widest part."
+     "it": "La forma è allungata con i lati corti tondi: centra il testo e lascia qualche millimetro dal bordo stondato.",
+     "en": "The shape is elongated with rounded short sides: centre the text and stay a few millimetres off the rounded edge."
     },
     "materiali": [
      "legno"
@@ -6873,12 +6873,12 @@
      "en": "Unfinished wooden keychain set"
     },
     "desc": {
-     "it": "Targhette grezze con anello per regali personalizzati e piccole prove.",
-     "en": "Unfinished tags with ring for personalised gifts and small tests."
+     "it": "Targhette stondate con anello, circa 5 × 3,2 cm, per regali personalizzati e piccole prove.",
+     "en": "Rounded tags with ring, about 5 × 3.2 cm, for personalised gifts and small tests."
     },
     "consiglio": {
-     "it": "Forma e numero di pezzi cambiano con la variante: controllali nella pagina del negozio prima di ordinare.",
-     "en": "Shape and quantity depend on the variant: check them on the store page before ordering."
+     "it": "Il numero di pezzi cambia con la variante: controllalo nella pagina del negozio prima di ordinare.",
+     "en": "The quantity depends on the variant: check it on the store page before ordering."
     },
     "materiali": [
      "legno"
@@ -6929,31 +6929,34 @@
     "ordine": 31
    },
    {
-    "id": "portachiavi-rfid-50",
+    "id": "portachiavi-similpelle-tondi-rettangolari-50",
     "cat": "portachiavi",
     "negozio": "temu",
     "ricerca": "",
     "url": "https://temu.to/k/ex2fcfjbc85",
     "affiliato": true,
-    "tinta": "Plexiglass",
+    "tinta": "Pelle",
     "icona": "◉",
-    "img": "img/forn-portachiavi-rfid-50.webp",
+    "img": "img/forn-portachiavi-similpelle-tondi-rettangolari-50.webp",
     "n": {
-     "it": "Portachiavi RFID rettangolari e tondi, 50 pezzi",
-     "en": "Rectangular and round RFID key fobs, 50-pc set"
+     "it": "Portachiavi in similpelle tondi e rettangolari, 50 pezzi",
+     "en": "Round and rectangular leatherette keychains, 50 pcs"
     },
     "desc": {
-     "it": "Set con anelli e portachiavi RFID in due forme, per gadget e badge aziendali.",
-     "en": "Set with rings and RFID fobs in two shapes, for giveaways and company badges."
+     "it": "25 tondi da 5,5 cm e 25 rettangolari da 4 × 6,5 cm con anelli, in più colori: per gadget aziendali e regali.",
+     "en": "25 round (5.5 cm) and 25 rectangular (4 × 6.5 cm) with rings, in several colours: for company gifts and presents."
     },
     "consiglio": {
-     "it": "Il venditore non dichiara la plastica: molti RFID sono in ABS, che non va lavorato al laser. Meglio la stampa UV, dopo una prova di tenuta. Il chip va programmato a parte.",
-     "en": "The seller does not state the plastic: many RFID fobs are ABS, which must not be lasered. UV printing is the safer route, after an adhesion test. The chip is programmed separately."
+     "it": "Nel titolo c’è scritto RFID, ma nelle foto non si vede nessun chip: compralo come portachiavi, non come badge. Chiedi conferma che non sia PVC: al laser libera cloro.",
+     "en": "The title says RFID, but the photos show no chip: buy it as a keychain, not as an access badge. Ask the seller to confirm it is not PVC, which releases chlorine when lasered."
     },
     "materiali": [],
     "generatori": [],
     "macchine": [
-     "o1-uv"
+     "m2",
+     "x1",
+     "p3",
+     "f2"
     ],
     "stato": "attivo",
     "provato": false,
@@ -7001,20 +7004,25 @@
     "icona": "♥",
     "img": "img/forn-portachiavi-cuore-multicolore.webp",
     "n": {
-     "it": "Portachiavi a cuore multicolore, 3 o 30 pezzi",
-     "en": "Multicolour heart keychains, 3 or 30 pcs"
+     "it": "Portachiavi a cuore in similpelle, 3 o 30 pezzi",
+     "en": "Heart leatherette keychains, 3 or 30 pcs"
     },
     "desc": {
-     "it": "Già finiti e colorati: da abbinare a un biglietto o a una targhetta incisa da te.",
-     "en": "Finished and coloured: pair them with a card or a tag you engrave yourself."
+     "it": "Cuori colorati con cucitura e anello, circa 6 × 5,5 cm: per San Valentino, matrimoni e piccoli regali.",
+     "en": "Coloured, stitched hearts with ring, about 6 × 5.5 cm: for Valentine’s Day, weddings and small gifts."
     },
     "consiglio": {
-     "it": "Il venditore non dichiara il materiale: non metterli nel laser. Usali come sono e personalizza la targhetta o la confezione.",
-     "en": "The seller does not state the material: do not laser them. Use them as they are and personalise the tag or the packaging."
+     "it": "Scegli i colori in tinta unita: su quelli fantasia l’incisione si perde. Potenza bassa, e prima fatti confermare dal venditore che non sia PVC.",
+     "en": "Pick the plain colours: engraving gets lost on patterned ones. Use low power, and first have the seller confirm it is not PVC."
     },
     "materiali": [],
     "generatori": [],
-    "macchine": [],
+    "macchine": [
+     "m2",
+     "x1",
+     "p3",
+     "f2"
+    ],
     "stato": "attivo",
     "provato": false,
     "ordine": 34
@@ -7123,30 +7131,36 @@
     "ordine": 37
    },
    {
-    "id": "sottobicchieri-cuore-esagono-23",
+    "id": "sottobicchieri-ardesia-cuore-23",
     "cat": "tavola",
     "negozio": "temu",
     "ricerca": "",
     "url": "https://temu.to/k/emrmvm7nek9",
     "affiliato": true,
-    "tinta": "Legno",
-    "icona": "⬡",
-    "img": "img/forn-sottobicchieri-cuore-esagono-23.webp",
+    "tinta": "Ardesia",
+    "icona": "♥",
+    "img": "img/forn-sottobicchieri-ardesia-cuore-23.webp",
     "n": {
-     "it": "Sottobicchieri a cuore ed esagono, 23 pezzi",
-     "en": "Heart and hexagon coasters, 23 pcs"
+     "it": "Sottobicchieri a cuore effetto ardesia, 23 pezzi",
+     "en": "Slate-look heart coasters, 23 pcs"
     },
     "desc": {
-     "it": "Set di forme miste per vino, caffè e tavola.",
-     "en": "A mixed-shape set for wine, coffee and the table."
+     "it": "Cuori scuri con bordo naturale, circa 10 cm e spessi 8 mm: per matrimoni, enoteche e regali.",
+     "en": "Dark hearts with a natural edge, about 10 cm and 8 mm thick: for weddings, wine bars and gifts."
     },
     "consiglio": {
-     "it": "Il materiale non è indicato nel titolo del venditore: controllalo nella pagina prima di pensare all’incisione. Se è legno, sughero o ardesia vanno bene P3, X1 e M2.",
-     "en": "The seller’s title does not state the material: check the page before planning any engraving. If it is wood, cork or slate, the P3, X1 and M2 all work."
+     "it": "Dalle foto sembrano di ardesia, ma il titolo non lo scrive: verificalo prima di ordinare. L’ardesia si incide e diventa chiara, non si taglia.",
+     "en": "They look like slate in the photos, but the title does not say so: check before ordering. Slate engraves light; it cannot be cut."
     },
-    "materiali": [],
+    "materiali": [
+     "ardesia"
+    ],
     "generatori": [],
-    "macchine": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
     "stato": "attivo",
     "provato": false,
     "ordine": 38
@@ -7162,12 +7176,12 @@
     "icona": "▤",
     "img": "img/forn-taglieri-bambu-set-4.webp",
     "n": {
-     "it": "Set di 4 taglieri in bambù con base",
-     "en": "Set of 4 bamboo cutting boards with stand"
+     "it": "Set di taglieri in bambù con base, 4 pezzi",
+     "en": "Bamboo cutting board set with stand, 4 pcs"
     },
     "desc": {
-     "it": "Con scanalature per i succhi e base portataglieri, per separare cibi crudi e cotti.",
-     "en": "With juice grooves and a storage stand, to keep raw and cooked food apart."
+     "it": "Tre taglieri di misure diverse con scanalature per i succhi, più la base che li tiene in piedi.",
+     "en": "Three boards in different sizes with juice grooves, plus the stand that holds them."
     },
     "consiglio": {
      "it": "Incidi il bordo o il retro, non la zona dove si taglia. Dopo pulisci bene la fuliggine e usa solo olio adatto al contatto con gli alimenti.",
@@ -7197,16 +7211,16 @@
     "icona": "▯",
     "img": "img/forn-tavolette-legno-corda-18.webp",
     "n": {
-     "it": "Tavolette in legno 30 × 16 cm con corda, 18 pezzi",
-     "en": "Wooden boards 30 × 16 cm with rope, 18 pcs"
+     "it": "Taglieri decorativi in legno 30 × 16 cm, 18 pezzi",
+     "en": "Decorative wooden paddle boards 30 × 16 cm, 18 pcs"
     },
     "desc": {
-     "it": "Tavole grezze SNVLOM con corda di canapa: insegne, decorazioni e fuoriporta.",
-     "en": "Unfinished SNVLOM boards with hemp rope: signs, decorations and door hangers."
+     "it": "Tavolette sottili a forma di tagliere, grezze, con corda di canapa a parte: insegne, menu e decorazioni.",
+     "en": "Thin, unfinished paddle-shaped boards with separate hemp rope: signs, menus and decorations."
     },
     "consiglio": {
-     "it": "Con 30 cm di lunghezza serve un piano ampio: P3, X1 e M2 le prendono intere, la F2 da 115 mm no. Togli la corda prima di incidere.",
-     "en": "At 30 cm long they need a wide bed: P3, X1 and M2 take them whole, the 115 mm F2 does not. Remove the rope first."
+     "it": "Sono sottili: appoggiale bene in piano e fermale agli angoli, altrimenti si imbarcano e il fuoco cambia. Con 30 cm servono P3, X1 o M2, la F2 non basta.",
+     "en": "They are thin: lay them flat and hold down the corners, or they warp and the focus shifts. At 30 cm you need a P3, X1 or M2; the F2 is too small."
     },
     "materiali": [
      "legno"
@@ -7236,12 +7250,12 @@
      "en": "Wooden signs 10 × 20 cm with rope, 10 or 20 pcs"
     },
     "desc": {
-     "it": "Rettangoli grezzi già forati, da appendere: nomi, camerette, cartelli per negozi.",
-     "en": "Unfinished, pre-drilled rectangles to hang: names, kids’ rooms, shop signs."
+     "it": "Rettangoli grezzi in legno sottile, circa 2 mm, già forati e con corda: nomi, camerette, cartelli per negozi.",
+     "en": "Unfinished thin wood rectangles, about 2 mm, pre-drilled and with rope: names, kids’ rooms, shop signs."
     },
     "consiglio": {
-     "it": "Metti del nastro di carta sulla superficie prima di incidere: su targhe chiare come queste il fumo si vede subito.",
-     "en": "Cover the surface with paper tape before engraving: on pale signs like these smoke stains show at once."
+     "it": "Con 2 mm di spessore basta poca potenza: se esageri il segno passa dall’altra parte. Il nastro di carta tiene lontano il fumo.",
+     "en": "At 2 mm thick, little power is enough: too much and the mark goes right through. Paper tape keeps the smoke off."
     },
     "materiali": [
      "legno"
@@ -7441,16 +7455,16 @@
     "icona": "◎",
     "img": "img/forn-magneti-tondi-272.webp",
     "n": {
-     "it": "Magneti tondi in 3 misure, 272 pezzi",
-     "en": "Round magnets in 3 sizes, 272 pcs"
+     "it": "Magneti tondi da 3, 4 e 5 mm, 272 pezzi",
+     "en": "Round magnets 3, 4 and 5 mm, 272 pcs"
     },
     "desc": {
-     "it": "Per trasformare in calamite da frigo le sagome incise e tagliate al laser.",
-     "en": "Turn laser-cut and engraved shapes into fridge magnets."
+     "it": "Cilindretti spessi 2 mm: si incassano in un foro cieco o tra due strati di legno, per chiusure e calamite piccole.",
+     "en": "Tiny 2 mm thick cylinders: set them in a pocket or between two layers of wood, for closures and small magnets."
     },
     "consiglio": {
-     "it": "Incolla il magnete a lavoro finito, lontano dal laser. I magneti piccoli sono pericolosi se ingeriti: non usarli per oggetti destinati ai bambini.",
-     "en": "Glue the magnet on once the work is done, away from the laser. Small magnets are dangerous if swallowed: keep them out of items for children."
+     "it": "Sono minuscoli e molto pericolosi se ingeriti: mai in oggetti per bambini o lasciati in giro. Incollali a lavoro finito, lontano dal laser.",
+     "en": "They are tiny and very dangerous if swallowed: never in children’s items, never left lying around. Glue them in after the work is done, away from the laser."
     },
     "materiali": [],
     "generatori": [],
@@ -7474,8 +7488,8 @@
      "en": "Self-adhesive round magnets, 50 or 100 pcs"
     },
     "desc": {
-     "it": "Con retro adesivo: si applicano dietro a calamite, foto e targhette leggere.",
-     "en": "With adhesive backing: stick them behind fridge magnets, photos and light tags."
+     "it": "Dischi neri flessibili da circa 2 cm con retro adesivo: si attaccano dietro a calamite, foto e targhette leggere.",
+     "en": "Flexible black discs of about 2 cm with adhesive backing: stick them behind fridge magnets, photos and light tags."
     },
     "consiglio": {
      "it": "Pulisci il retro dalla fuliggine prima di attaccarli, altrimenti l’adesivo non tiene. Non adatti a oggetti per bambini.",

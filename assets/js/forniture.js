@@ -11,7 +11,10 @@
      (senza, l'account viene chiuso e le commissioni perse) e la legge sulla
      pubblicità trasparente. Lo stile e la scelta sono INGLY; il venditore
      è il negozio.
-   - Niente prezzi e niente foto prese dai negozi: cambiano ogni giorno e i
+   - Accanto a OGNI pulsante con commissione c'è scritto «Link affiliato»: la
+     politica affiliati di Temu lo vuole vicino al link, non in fondo pagina.
+   - Niente prezzi e niente foto prese dai negozi (i termini di Temu chiedono il
+     consenso del proprietario, verificato il 2026-12-28): cambiano ogni giorno e i
      programmi li permettono solo tramite le loro API. Le schede usano le
      tinte dei materiali del sito.
    - Un link esce SOLO verso i domini dichiarati per quel negozio, in https.
@@ -329,7 +332,8 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
     ${lingua(a.desc, L) ? `<p>${e(lingua(a.desc, L))}</p>` : ''}
     ${consiglio && !compatta ? `<p class="forn-consiglio"><b>${L === 'en' ? 'INGLY tip' : 'Il consiglio INGLY'}</b> ${e(consiglio)}</p>` : ''}
     ${conMacchina}
-    <a class="btn btn-ghost forn-vai" href="${e(href)}" target="_blank" rel="sponsored nofollow noopener" data-forn="${e(evento(a))}">${vai}${e(nomeNegozio(a, F))} <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-ghost forn-vai" href="${e(href)}" target="_blank" rel="sponsored nofollow noopener" data-forn="${e(evento(a))}">${vai}${e(nomeNegozio(a, F))} <span aria-hidden="true">↗</span></a>${affiliato(a, F) ? `
+    <small class="forn-aff">${L === 'en' ? 'Affiliate link: we may earn a commission' : 'Link affiliato: possiamo ricevere una commissione'}</small>` : ''}
   </div>
 </article>`;
 }

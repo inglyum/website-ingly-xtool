@@ -11152,6 +11152,7 @@ html .bcard.bcard--photo h3,html .bcard.bcard--photo p{color:#fff!important;text
 :root[data-mode][data-mode] .forn-vai{margin-top:auto;align-self:flex-start;border-radius:0}
 :root[data-mode][data-mode] .forn-card--mini .forn-tinta{aspect-ratio:3/1}
 :root[data-mode][data-mode] .forn-mat{margin-top:2.4rem}
+:root[data-mode][data-mode] .forn-aff{font-size:.76rem;line-height:1.35;color:var(--rs-muted)}
 /* circuito macchina ↔ prodotto (2026-12-28) */
 :root[data-mode][data-mode] .forn-mx{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;border-top:1px solid var(--rs-line);padding-top:.6rem;font-size:.88rem!important}
 :root[data-mode][data-mode] .forn-mx b{color:var(--rs-ink);font-weight:600}

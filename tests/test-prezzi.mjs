@@ -67,10 +67,12 @@ check('un prodotto esaurito è dichiarato esaurito',
 console.log('\n=== IL SITO USA DAVVERO L\'INTERRUTTORE ===');
 const prodotti = readFileSync('assets/js/products.js', 'utf8');
 check('la scheda prodotto passa dall\'interruttore', /prezzo\(x\.price\)/.test(prodotti));
-check('il carrello passa dall\'interruttore', /drTotal'\)\.textContent=prezzo\(/.test(prodotti));
-check('il subtotale passa dall\'interruttore', /drSubtotal'\); if\(subEl\) subEl\.textContent=prezzo\(/.test(prodotti));
+check('il carrello passa dall\'interruttore', /drTotal'\)\.textContent=prezzoC\(/.test(prodotti) && /prezzoC=v=>visC\?eur\(v\):prezzo\(v\)/.test(prodotti));
+check('il subtotale passa dall\'interruttore', /drSubtotal'\); if\(subEl\) subEl\.textContent=prezzoC\(/.test(prodotti));
+/* unica eccezione all'interruttore: un prodotto acquistabile subito (vendita-diretta.js) */
+check('l\'eccezione vale solo per i prodotti acquistabili', /visP = p => prezziVisibili\(\) \|\| VD\.vendibile\(CONFIG, p\)/.test(prodotti) && /visC=prezziVisibili\(\)\|\|pagabile/.test(prodotti));
 /* senza prezzi il pulsante «+ €29.90» del catalogo non ha senso */
-check('il pulsante rapido sparisce senza prezzi', /!prezziVisibili\(\)\)\?'':`<button class="qadd"/.test(prodotti));
+check('il pulsante rapido sparisce senza prezzi', /!visP\(x\)\)\?'':`<button class="qadd"/.test(prodotti));
 check('l\'ordinamento per prezzo sparisce senza prezzi', /o\[0\]!=='pa'&&o\[0\]!=='pd'/.test(prodotti));
 /* il messaggio del carrello si scrive in un posto solo (commerce.js):
    l'interruttore dei prezzi va passato lì, o le cifre tornano da sole */
@@ -91,7 +93,7 @@ console.log('\n=== IL CSS ===');
 const css = readFileSync('assets/css/components.css', 'utf8').replace(/\s+/g, '');
 check('esiste lo stile dell\'etichetta', /\.price--rich/.test(css));
 check('il filtro «prezzo massimo» sparisce', /senza-prezzi\.fgroup:has\(#pRange\)\{display:none/.test(css));
-check('il prezzo unitario «cad.» sparisce', /senza-prezzi\.di-unit/.test(css));
+check('il prezzo unitario «cad.» sparisce', /senza-prezzi:where\(#drawer:not\(\.prezzo-on\)\)\.di-unit/.test(css));
 /* la rete di sicurezza delle foto non deve essere stata toccata */
 check('la rete di sicurezza delle foto è intatta', /img\.pimgph,img\.gimg,img\.bimg\{opacity:1!important\}/.test(css));
 

@@ -289,6 +289,12 @@
   "stripe": {
    "attivo": false,
    "_nota": "Pagamento con carta tramite Stripe Payment Links: predisposto ma SPENTO. Si accende dall'Admin (Contatti & Social → Pagamento con carta) solo dopo aver creato i link in Stripe. Guida: docs/STRIPE-ATTIVAZIONE.md"
+  },
+  "shopify": {
+   "attivo": false,
+   "dominio": "",
+   "provaFatta": false,
+   "_nota": "Vendita diretta con pagamento su Shopify: predisposta ma SPENTA. Si gestisce da Admin → Vendita diretta. Guida: docs/VENDITA-DIRETTA.md"
   }
  },
  "conversione": {
@@ -501,5 +507,6 @@
  "ultimoIdProdotto": 185,
  "provaCover": {
   "prezzo": 35
- }
+ },
+ "shopifyVarianti": {}
 }

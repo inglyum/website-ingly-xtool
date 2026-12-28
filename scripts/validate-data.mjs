@@ -2,6 +2,7 @@
    Eseguito da GitHub Actions a ogni modifica in data/.
    Blocca il merge se il catalogo è incoerente — non dopo che è già online. */
 import { readdirSync, readFileSync, existsSync } from 'fs';
+import { problemi as problemiVendita } from '../assets/js/vendita-diretta.js';
 
 let errors = [];
 const warn = [];
@@ -133,6 +134,13 @@ if (CONFIG) {
     if (!ids.has(String(id))) errors.push(`config.json → stripeLinks.${id}: il prodotto ${id} non esiste`);
   }
   if (C.checkout && C.checkout.stripe && typeof C.checkout.stripe.attivo !== 'boolean') errors.push('config.json → checkout.stripe.attivo deve essere true o false');
+}
+
+/* ---- VENDITA DIRETTA (Shopify, spenta di serie) ----
+   Stessi controlli dell'Admin: assets/js/vendita-diretta.js */
+{
+  let C = {}; try { C = JSON.parse(readFileSync('data/config.json', 'utf8')) } catch {}
+  for (const x of problemiVendita(C, Array.isArray(P) ? P : [])) if (x.grave) errors.push('Vendita diretta: ' + x.testo);
 }
 
 /* ---- FILE DIGITALI ----

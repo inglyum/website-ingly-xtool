@@ -1953,20 +1953,20 @@ behold-widget{display:block;min-height:240px}
    È un testo, non una cifra: deve smettere di sembrare un numero — stesso
    posto, stesso peso visivo, ma tono da etichetta e non da importo. */
 .price--rich,
-:root.senza-prezzi .di-price,
+:root.senza-prezzi :where(#drawer:not(.prezzo-on)) .di-price,
 :root.senza-prezzi .pcard .pr,
-:root.senza-prezzi #ppPrice,
-:root.senza-prezzi #ppTotal,
-:root.senza-prezzi #drTotal,
-:root.senza-prezzi #drSubtotal{
+:root.senza-prezzi :where(#page-product:not(.prezzo-on)) #ppPrice,
+:root.senza-prezzi :where(#page-product:not(.prezzo-on)) #ppTotal,
+:root.senza-prezzi :where(#drawer:not(.prezzo-on)) #drTotal,
+:root.senza-prezzi :where(#drawer:not(.prezzo-on)) #drSubtotal{
   font-family:var(--f);font-weight:600;font-size:var(--fs-sm);
   letter-spacing:.01em;color:var(--accent);white-space:normal}
 /* nel pulsante d'acquisto il totale sparisce: resta solo l'invito a chiedere */
-:root.senza-prezzi .addbtn-tot{display:none}
+:root.senza-prezzi :where(#page-product:not(.prezzo-on)) .addbtn-tot{display:none}
 /* il «cad.» e il prezzo barrato non hanno più niente da confrontare */
-:root.senza-prezzi .di-unit,
+:root.senza-prezzi :where(#drawer:not(.prezzo-on)) .di-unit,
 :root.senza-prezzi .price small,
-:root.senza-prezzi #ppUnit{display:none}
+:root.senza-prezzi :where(#page-product:not(.prezzo-on)) #ppUnit{display:none}
 /* il filtro «prezzo massimo» non può filtrare quello che non si vede */
 :root.senza-prezzi .fgroup:has(#pRange){display:none}
 

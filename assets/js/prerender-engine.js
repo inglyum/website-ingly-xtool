@@ -18,6 +18,7 @@
    l'unico modo di avere davvero una pagina per prodotto.
 
    Funzioni pure: nessun DOM, nessun filesystem. Testabili da riga di comando. */
+import { daPartner, testoPartner } from './vendita-diretta.js';
 import { urlProdotto, percorsoProdotto } from './indirizzo-prodotto.js';
 import { PAGINE_STATICHE } from './rotte.js';
 
@@ -68,7 +69,8 @@ export function corpoProdotto(p = {}, opt = {}){
   if(materiale) fatti.push(['Materiale', materiale]);
   if(categoria) fatti.push(['Categoria', categoria]);
   if(p.price != null) fatti.push(['Prezzo', scriviPrezzo(p.price)]);
-  if(p.prod) fatti.push(['Tempo di produzione', p.prod + (p.prod === 1 ? ' giorno lavorativo' : ' giorni lavorativi')]);
+  if(p.prod && !daPartner(p)) fatti.push(['Tempo di produzione', p.prod + (p.prod === 1 ? ' giorno lavorativo' : ' giorni lavorativi')]);
+  if(daPartner(p)) fatti.push(['Vendita e spedizione', testoPartner(p, L)]);
   if(p.sku) fatti.push(['Codice', p.sku]);
   if(fatti.length){
     righe.push('<dl>' + fatti.map(([k, v]) =>

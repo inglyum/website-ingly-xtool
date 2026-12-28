@@ -2,6 +2,7 @@
    Meta dinamici per pagina, Open Graph, Twitter Card, canonical, hreflang
    e dati strutturati Schema.org (Organization + Product sulla pagina prodotto).
    Tutto generato dai dati dell'admin: nessuna duplicazione. */
+import * as VD from './vendita-diretta.js';
 import * as ENG from './seo-engine.js';
 import * as SCH from './schema-engine.js';
 import * as FAQ from './faq-engine.js';
@@ -212,13 +213,14 @@ export function updateSeo(page, L, T, product){
       "review":SCH.recensioni(((window.INGLY.REVIEWS)||[]).filter(r=>r&&r.vf===true&&String(r.pid)===String(product.id)),{L}),
       "category":cat?cat.n[L]:undefined,
       "material":product.mat||undefined,
-      "brand":{"@type":"Brand","name":S.azienda||"INGLY DESIGN"},
+      /* un prodotto di un partner non è di marca INGLY */
+      "brand":VD.daPartner(product)?undefined:{"@type":"Brand","name":S.azienda||"INGLY DESIGN"},
       /* solo recensioni verificate e collegate a questo prodotto: mai un voto
          inventato (prima: 4.9 fisso e il numero `rev` dei dati) */
       "aggregateRating":(()=>{const rv=((window.INGLY.REVIEWS)||[]).filter(r=>r&&r.vf===true&&String(r.pid)===String(product.id));
         return rv.length?{"@type":"AggregateRating","ratingValue":String(Math.round(rv.reduce((s,r)=>s+Math.max(1,Math.min(5,+r.st||5)),0)/rv.length*10)/10),
         "reviewCount":rv.length,"bestRating":"5","worstRating":"1"}:undefined})(),
-      "offers":{"@type":"Offer",...(PR.mostraPrezzi(CONFIG)?{"price":product.price,"priceCurrency":"EUR",
+      "offers":{"@type":"Offer",...((PR.mostraPrezzi(CONFIG)||VD.vendibile(CONFIG,product))?{"price":product.price,"priceCurrency":"EUR",
         "priceValidUntil":new Date(Date.now()+31536000000).toISOString().slice(0,10)}:{}),
         "availability":product.hidden?"https://schema.org/OutOfStock":"https://schema.org/InStock",
         "url":url,"itemCondition":"https://schema.org/NewCondition",
@@ -228,7 +230,7 @@ export function updateSeo(page, L, T, product){
           "merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail",
           "returnFees":"https://schema.org/FreeReturn"},
         "shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"},
-          "doesNotShip":false,"deliveryTime":{"@type":"ShippingDeliveryTime","businessDays":{"@type":"QuantitativeValue","minValue":3,"maxValue":7}}}}
+          "doesNotShip":false,"deliveryTime":{"@type":"ShippingDeliveryTime","businessDays":{"@type":"QuantitativeValue","minValue":(VD.partner(product)||{min:3}).min,"maxValue":(VD.partner(product)||{max:7}).max}}}}
     });
     /* briciole di pane: Home › Categoria › Prodotto */
     const crumbs=[{"@type":"ListItem","position":1,"name":"Home","item":base()+'/'}];
@@ -242,7 +244,7 @@ export function updateSeo(page, L, T, product){
       azienda:S.azienda||'INGLY DESIGN',
       categoria:(cat&&cat.n&&cat.n[L])||'',
       materiale:(MATNx[product.mat]&&MATNx[product.mat][L])||product.mat||'',
-      prezziNascosti:!PR.mostraPrezzi(CONFIG)});
+      prezziNascosti:!PR.mostraPrezzi(CONFIG)&&!VD.vendibile(CONFIG,product)});
     const fs=FAQ.schema(faqs,{url});
     if(fs) jsonld('ld-pfaq',Object.assign({"@context":"https://schema.org"},fs));
     else { const e=document.getElementById('ld-pfaq'); if(e) e.remove() }

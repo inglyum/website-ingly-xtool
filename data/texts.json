@@ -291,7 +291,12 @@
     "mxUniversali": "Universali",
     "mxInArrivo": "In arrivo",
     "mxTutteMacchine": "Tutte le macchine",
-    "mxPrestoWaUniv": "Ciao INGLY! Cerco accessori 3D universali per il laboratorio"
+    "mxPrestoWaUniv": "Ciao INGLY! Cerco accessori 3D universali per il laboratorio",
+    "vdCompra": "Acquista ora",
+    "vdPaga": "Vai al pagamento sicuro",
+    "vdFid1": "14 giorni per ripensarci",
+    "vdFid2": "Garanzia legale di 24 mesi",
+    "vdNota": "Spedizione e totale finale si vedono prima di pagare"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -585,7 +590,12 @@
     "mxUniversali": "Universal",
     "mxInArrivo": "Coming soon",
     "mxTutteMacchine": "All machines",
-    "mxPrestoWaUniv": "Hi INGLY! I am looking for universal 3D accessories for my workshop"
+    "mxPrestoWaUniv": "Hi INGLY! I am looking for universal 3D accessories for my workshop",
+    "vdCompra": "Buy now",
+    "vdPaga": "Go to secure payment",
+    "vdFid1": "14 days to change your mind",
+    "vdFid2": "24-month legal warranty",
+    "vdNota": "Shipping and final total are shown before you pay"
   },
   "wOpen": {
     "it": "Apri Wishlist",

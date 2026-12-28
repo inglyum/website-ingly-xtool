@@ -27,6 +27,7 @@ const pulisci = t => String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' '
 const euro = n => '€' + Number(n || 0).toFixed(2).replace('.', ',');
 
 /* Domande costruite sui dati che il prodotto possiede davvero. */
+import { daPartner, faqPartner } from './vendita-diretta.js';
 export function automatiche(p = {}, opt = {}){
   const { L = 'it', materiale = '', categoria = '', azienda = 'INGLY DESIGN', prezziNascosti = false } = opt;
   const nome = (p.n && p.n[L]) || '';
@@ -94,8 +95,10 @@ export function perProdotto(p = {}, globali = [], opt = {}){
     .map(f => Array.isArray(f) ? [testo(f[0]), testo(f[1])] : null)
     .filter(f => f && f[0] && f[1]);
 
-  const auto = automatiche(p, opt);
-  const gen = (Array.isArray(globali) ? globali : [])
+  /* spedito da un partner: le risposte sulla nostra produzione non valgono */
+  const daP = daPartner(p);
+  const auto = daP ? faqPartner(p, L) : automatiche(p, opt);
+  const gen = (Array.isArray(globali) && !daP ? globali : [])
     .map(f => Array.isArray(f) ? [testo(f[0]), testo(f[1])] : null)
     .filter(f => f && f[0] && f[1]);
 

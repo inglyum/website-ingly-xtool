@@ -41,6 +41,7 @@ a{color:var(--blue)}
 .card h3{font-size:14.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h3 .sp{margin-left:auto}
 .hint{font-size:12.5px;color:var(--soft)}
+.vd-passi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}.vd-passo{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}.vd-passo>b{font-size:18px;line-height:1.2}.vd-passo.ok>b{color:var(--ok)}.vd-passo.no>b{color:var(--warn)}.vd-check{display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer}.vd-check input{width:20px;height:20px}.chip.vd-riga{display:block;margin:6px 0;border-radius:10px}.vd-prod{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.vd-testa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.vd-testa>b{flex:1 1 220px}.vd-priv{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px}
 .forn-passi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 12px}.forn-passi>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}.forn-passi b{display:block;font-size:22px;line-height:1.2}.forn-passi .ok b{color:var(--ok)}.forn-passi .no b{color:var(--warn)}.chip.forn-esito{display:block;margin:6px 0;border-radius:10px;padding:6px 10px;overflow-wrap:anywhere}
 label{display:block;font-size:12px;color:var(--soft);margin:10px 0 4px;font-weight:600}
 input[type=text],input[type=number],input[type=password],input[type=url],select,textarea{width:100%;background:#0d1122;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:8px 11px;font-size:13.5px;font-family:inherit;outline:none;transition:border .12s}
@@ -629,6 +630,9 @@ td.pcadm-bt{margin:0;flex-wrap:nowrap}
       <div id="genEngines" class="row c2"></div>
     </div>
   </section>
+
+  <!-- ============ VENDITA DIRETTA (assets/js/admin/vendita-ui.js) ============ -->
+  <section class="view" id="v-vendita"><div id="venditaAdmin"></div></section>
 
   <!-- ============ FORNITURE (affiliati) ============ -->
   <section class="view" id="v-forn">
@@ -2538,7 +2542,7 @@ function syncSocialLinks(){if(!Array.isArray(S.SOCIALS))return;const map={instag
 /* Menu in 4 gruppi (prima 6 gruppi e 27 voci sparse). L'ordine segue il lavoro
    di tutti i giorni: controllo e pubblico → negozio → pagine del sito → impostazioni. */
 const NAV=[['Inizio',[['dash','📊','Dashboard'],['regia','🎛','Regia: Google, AI e marketing'],['pub','🚀','Pubblica & Deploy'],['lancio','✅','Pronto al lancio']]],
- ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['hub3d','🧩','Prodotti 3D'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)']]],
+ ['Negozio',[['prod','📦','Prodotti'],['vetrina','🧭','Vetrina automatica'],['hub3d','🧩','Prodotti 3D'],['cats','🗂','Categorie e materiali'],['prezzi','🏷','Prezzi in vetrina'],['dig','💾','Digitali'],['generators','✳','Generatori INGLY'],['forn','🧺','Forniture (affiliati)'],['vendita','💶','Vendita diretta']]],
  ['Pagine del sito',[['mappa','🗺','Immagini del sito'],['hero','🎯','Home & Hero'],['media','🖼','Media Library'],['lab','🧱','Materiali, macchine, corsi'],['port','🏆','Portfolio'],['pd','↔️','Prima → Dopo'],['cover','📱','Prova cover'],['biz','🏢','Sezione Business'],['tech','🔥','Tecnologie'],['faq','❓','FAQ & Recensioni'],['texts','✍️','Testi IT/EN'],['sponsor','🤝','Sponsor & Partner'],['themes','🎨','Temi stagionali'],['bg','🖌','Sfondo Sito'],['sochub','📱','Social Hub']]],
  ['Impostazioni',[['set','⚙️','Impostazioni'],['contacts','📞','Contatti & Social'],['seo','🔎','SEO'],['seoai','🧠','SEO & AI Engine'],['hist','🕘','Cronologia'],['backup','💾','Backup'],['health','🩺','Health Center'],['adv','🧩','Avanzate']]]];
 const TITLES={};let VIEW='dash';
@@ -2643,7 +2647,7 @@ function go(v){
  VIEW=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.nit').forEach(x=>x.classList.toggle('on',x.dataset.go===v));
  $('vtitle').textContent=TITLES[v]||'';
- const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,media:renderMedia,port:()=>{renderPort();bindAll()},pd:renderPD,cover:renderCover,biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();grStato();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
+ const R={dash:renderDash,prod:renderProd,cats:renderCats,dig:renderDig,generators:renderGenerators,forn:renderForn,vendita:renderVendita,media:renderMedia,port:()=>{renderPort();bindAll()},pd:renderPD,cover:renderCover,biz:renderBiz,sponsor:renderSponsor,themes:renderThemes,tech:renderTech,sochub:renderSocialHub,lab:renderLab,hero:renderHero,texts:renderTexts,faq:renderFaq,adv:renderAdv,contacts:()=>{bindAll();grStato();const c=$('fsAttivo');if(c)c.checked=!!(S.CONFIG.moduli&&S.CONFIG.moduli.attivato);const a=$('fsAuto');if(a)a.checked=fsAutoAttiva();fsStato()},seo:()=>{bindAll();seoLen()},bg:renderSfondi,prezzi:renderPrezzi,vetrina:renderVetrina,hub3d:renderHub3d,pub:renderPub,hist:renderHist,set:renderSet,health:renderEcommerceQuality,lancio:renderLancio,backup:()=>{}};
  if(R[v])R[v]();window.scrollTo(0,0)}
 /* un pulsante può aprire Prodotti già filtrato (es. «non visibili sul sito») */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]');const sel=$('pStatusF');if(f&&sel)sel.value=f.dataset.pfiltro},true);
@@ -5489,6 +5493,8 @@ function validaBozza(){
  try{FILES.forEach(f=>JSON.parse(jstr(S[KEY[f]])))}catch(e){err.push('Dati non serializzabili: '+e.message)}
  /* forniture: un link che esce verso un dominio sbagliato blocca la pubblicazione */
  if(FORN_MOD&&S.C&&S.C.FORNITURE)FORN_MOD.problemi(FORN_MOD.dati({FORNITURE:S.C.FORNITURE})).forEach(x=>(x.grave?err:warn).push('Forniture — '+x.testo));
+ /* vendita diretta: senza P.IVA, senza prova o in perdita non si pubblica accesa */
+ if(VEND_MOD)VEND_MOD.controlli(S).forEach(x=>(x.grave?err:warn).push('Vendita diretta — '+x.testo));
  return {err,warn};
 }
 
@@ -6635,6 +6641,11 @@ function editGenerator(index){
   };
 }
 
+
+/* ================== VENDITA DIRETTA (Shopify + fornitore) ================== */
+let VEND_MOD=null;
+import('./assets/js/admin/vendita-ui.js').then(m=>{VEND_MOD=m;if(VIEW==='vendita')renderVendita()}).catch(e=>console.warn('[INGLY] vendita-ui.js non caricato',e));
+function renderVendita(){if(VEND_MOD)VEND_MOD.disegna({S,esc,toast,segna:markDirty,vai:go})}
 
 /* ================== FORNITURE (link di affiliazione) ================== */
 /* logica condivisa con il sito: assets/js/forniture.js (link sicuri, avviso, controlli) */

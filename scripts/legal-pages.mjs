@@ -59,9 +59,9 @@ export const PAGINE = [
 <h2>1. Prodotti e prezzi</h2>
 <p>I prodotti sono descritti con la massima cura; le fotografie possono differire leggermente dal pezzo finito, soprattutto per i materiali naturali (venature del legno, tonalità della pelle). I prezzi sono espressi in euro e, salvo diversa indicazione, comprendono l'IVA quando dovuta. Le spese di spedizione sono indicate prima della conclusione dell'ordine.</p>
 <h2>2. Come si conclude il contratto</h2>
-<p>L'ordine si conclude con il pagamento con carta tramite la piattaforma sicura Stripe, oppure con l'accettazione scritta di un preventivo personalizzato inviato dal Venditore (via email o WhatsApp). Il Venditore conferma ogni ordine per email.</p>
+<p>L'ordine si conclude con il pagamento con carta tramite la piattaforma sicura indicata al momento dell'acquisto (Shopify o Stripe), oppure con l'accettazione scritta di un preventivo personalizzato inviato dal Venditore (via email o WhatsApp). Il Venditore conferma ogni ordine per email.</p>
 <h2>3. Pagamento</h2>
-<p>Il pagamento con carta avviene sulla pagina sicura di Stripe: il Venditore non riceve né conserva i dati della carta. Per i lavori su preventivo le modalità di pagamento sono indicate nel preventivo stesso.</p>
+<p>Il pagamento con carta avviene sulla pagina sicura della piattaforma indicata al momento dell'acquisto (Shopify o Stripe): il Venditore non riceve né conserva i dati della carta. Per i lavori su preventivo le modalità di pagamento sono indicate nel preventivo stesso.</p>
 <h2>4. Prodotti personalizzati</h2>
 <p>Molti prodotti sono realizzati su misura secondo le indicazioni del cliente (nomi, date, loghi, disegni). Prima della produzione il Venditore può inviare un'anteprima indicativa: il cliente è responsabile della correttezza dei testi e dei contenuti forniti e garantisce di averne i diritti d'uso.</p>
 <h2>5. Diritto di recesso</h2>
@@ -79,6 +79,7 @@ export const PAGINE = [
     corpo: () => `
 <h2>Tempi</h2>
 <p>Produzione: ${f('s.tempiProduzione', 'da definire — confermati per ogni ordine')}. Consegna dopo la spedizione: ${f('s.tempiConsegna', 'da definire — indicati alla conferma dell\'ordine')}. I tempi dei prodotti personalizzati vengono confermati per iscritto prima della produzione.</p>
+<p><strong>Prodotti spediti da un partner.</strong> Alcuni prodotti possono essere spediti direttamente da un nostro partner: in questo caso è scritto nella scheda, con i giorni di consegna stimati. Il venditore resta INGLY DESIGN, che gestisce recesso, garanzia e assistenza.</p>
 <h2>Costi</h2>
 <p>Spedizione in Italia: ${f('s.costoItalia', 'indicata prima del pagamento', { euro: true })}. Spedizione gratuita per ordini da ${f('s.sogliaGratis', 'da definire', { euro: true })}.</p>
 <p>Corriere: ${f('s.corriere', 'indicato alla spedizione, con il numero di tracciamento')}.</p>
@@ -98,12 +99,12 @@ export const PAGINE = [
 <h2>Quali dati e perché</h2>
 <ul>
  <li><strong>Richieste di preventivo e contatti</strong> (nome, email, telefono, contenuto della richiesta, file allegati): per rispondere e preparare l'offerta. Base giuridica: misure precontrattuali richieste dall'interessato (art. 6.1.b).</li>
- <li><strong>Ordini e pagamenti</strong>: per eseguire il contratto e adempiere agli obblighi fiscali (art. 6.1.b e 6.1.c). I dati della carta sono trattati da Stripe e non arrivano al Venditore.</li>
+ <li><strong>Ordini e pagamenti</strong>: per eseguire il contratto e adempiere agli obblighi fiscali (art. 6.1.b e 6.1.c). I dati della carta sono trattati dalla piattaforma di pagamento indicata all'acquisto (Shopify o Stripe) e non arrivano al Venditore. Per i prodotti spediti da un partner comunichiamo a quest'ultimo solo nome, indirizzo e recapito necessari alla consegna; il partner può avere sede fuori dall'Unione europea.</li>
  <li><strong>Newsletter</strong>, solo se ti iscrivi: per inviarti novità. Base giuridica: consenso (art. 6.1.a), revocabile in ogni momento.</li>
  <li><strong>Dati tecnici di navigazione</strong> (indirizzo IP, browser) trattati dai fornitori di hosting per sicurezza e funzionamento del sito (art. 6.1.f).</li>
 </ul>
 <h2>Chi tratta i dati per nostro conto</h2>
-<p>GitHub (hosting del sito), Cloudflare (rete di distribuzione e statistiche di visita <em>senza cookie</em>, se attive), Formspree (ricezione dei moduli), Stripe (pagamenti con carta), Meta/WhatsApp (se scegli di scriverci su WhatsApp), Google (caratteri tipografici del sito). Alcuni di questi fornitori hanno sede negli Stati Uniti: il trasferimento avviene sulla base dell'EU-U.S. Data Privacy Framework o delle clausole contrattuali standard della Commissione europea.</p>
+<p>GitHub (hosting del sito), Cloudflare (rete di distribuzione e statistiche di visita <em>senza cookie</em>, se attive), Formspree (ricezione dei moduli), Shopify e Stripe (ordini e pagamenti con carta, se attivi), Meta/WhatsApp (se scegli di scriverci su WhatsApp), Google (caratteri tipografici del sito). Alcuni di questi fornitori hanno sede negli Stati Uniti: il trasferimento avviene sulla base dell'EU-U.S. Data Privacy Framework o delle clausole contrattuali standard della Commissione europea.</p>
 <h2>Per quanto tempo</h2>
 <p>Richieste senza ordine: fino a 24 mesi. Dati di ordini e fatture: 10 anni, come richiesto dalla legge. Newsletter: fino alla revoca del consenso.</p>
 <h2>I tuoi diritti</h2>

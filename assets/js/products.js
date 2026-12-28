@@ -17,6 +17,7 @@ import * as VAR from './varianti.js';
 import * as VA from './vetrina-auto.js';
 import { descHtml } from './testo-ricco.js';
 import * as CM from './commerce.js';
+import * as VD from './vendita-diretta.js';
 import {canAddUnits,reconcileStock,trackedStock,reservedUnits} from './stock-guards.js';
 import * as CL from './collezioni.js';
 import { statoCatalogo, htmlAvvisoVetrina } from './catalogo-stato.js';
@@ -34,6 +35,9 @@ const { MAT_ART, MATN, CATS, P, DIG, CONFIG } = window.INGLY;
 const prezziVisibili = () => PR.mostraPrezzi(CONFIG);
 const prezzo  = v => PR.testoPrezzo(v, CONFIG, { L, eur });
 const suRichiesta = () => PR.etichetta(CONFIG, L);
+/* un prodotto acquistabile mostra il suo prezzo anche se gli altri sono a preventivo */
+const visP = p => prezziVisibili() || VD.vendibile(CONFIG, p);
+const prezzoP = (v, p) => visP(p) ? eur(v) : prezzo(v);
 /* materiale sempre risolvibile: MAT_ART[mat] mancante faceva crollare l'intero sito */
 const matArt = m => MAT_ART[m] || MAT_ART[Object.keys(MAT_ART)[0]] || { bg:'#3a2f26,#6b543e' };
 import { go, BASE } from './navigation.js';
@@ -219,10 +223,10 @@ export function card(x,pos){const a=matArt(x.mat);
       ${x.tag?`<span class="ptag ${x.tag==='Limited'?'y':x.tag==='B2B'?'b':''}">${x.tag}</span>`:''}
       <button class="wish ${lsWish().has(x.id)?'on':''}" aria-label="Wishlist" data-action="wish" data-id="${x.id}"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 2-3.2 2-5a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 1.8.5 3.5 2 5l7 7z"/></svg></button>
       <div class="art">${artIcona(x)}</div>${foto}${foto2}${stockBadge(x)}${(x.imgIndicativa&&foto)?`<span class="pindic">${T('imgIndicativa')||'Immagine indicativa'}</span>`:''}
-      ${(x.stock===0||!prezziVisibili())?'':`<button class="qadd" data-action="${VAR.haScelte(x)?'open-product':'quick-add'}" data-id="${x.id}">${VAR.haScelte(x)?T('shopScegli')+' →':'+ '+eur(x.price)}</button>`}
+      ${(x.stock===0||!visP(x))?'':`<button class="qadd" data-action="${VAR.haScelte(x)?'open-product':'quick-add'}" data-id="${x.id}">${VAR.haScelte(x)?T('shopScegli')+' →':'+ '+eur(x.price)}</button>`}
     </div>
     <div class="pbody"><span class="mat">${(MATN[x.mat]&&MATN[x.mat][L])||x.mat|| (L==='it'?'Materiale da definire':'Material to be confirmed')} · ${((CATS.find(c=>c.id===x.cat)||{}).n||{})[L]||''}</span><h3 title="${esc(x.n[L])}">${titoloBreve(x.n[L])}</h3>
-    <div class="prow"><span class="price${prezziVisibili()?'':' price--rich'}">${(prezziVisibili()&&VAR.haFascia(x))?'<small class="price-da">'+T('shopDa')+'</small> ':''}${prezzo(x.price)}</span>${(()=>{const rv=recensioniDi(x);return rv.length?`<span class="stars" aria-label="${mediaRecensioni(rv)}/5">${stelle(mediaRecensioni(rv))} <span>(${rv.length})</span></span>`:''})()}</div></div></article>`}
+    <div class="prow"><span class="price${visP(x)?'':' price--rich'}">${(visP(x)&&VAR.haFascia(x))?'<small class="price-da">'+T('shopDa')+'</small> ':''}${prezzoP(x.price,x)}</span>${(()=>{const rv=recensioniDi(x);return rv.length?`<span class="stars" aria-label="${mediaRecensioni(rv)}/5">${stelle(mediaRecensioni(rv))} <span>(${rv.length})</span></span>`:''})()}</div></div></article>`}
 
 export const currentProduct = () => cur;
 
@@ -814,6 +818,7 @@ function escapeMarkup(value){
 }
 function renderMaterialDetails(){
   const box=$('ppMaterialDetails');if(!box)return;
+  if(VD.daPartner(cur)){box.innerHTML='';return}
   const root=window.INGLY||{};
   const list=root.MATERIALI&&Array.isArray(root.MATERIALI.materiali)?root.MATERIALI.materiali:[];
   const material=list.find(m=>String(m.cat||'').toLowerCase()===String(cur.mat||'').toLowerCase()||String(m.id||'').toLowerCase()===String(cur.mat||'').toLowerCase());
@@ -843,9 +848,11 @@ function renderPerfettoPer(){
   const box=$('ppPerfetto'); if(!box||!cur) return;
   const D=window.INGLY;
   const dove=CL.collezioniDi(cur,D).filter(c=>c.gruppo==='occasione'||c.gruppo==='oggetto');
+  /* un prodotto di un partner non è «realizzato nel nostro laboratorio» */
+  const daP=VD.daPartner(cur);
   box.hidden=false;
   box.innerHTML=(dove.length?`<p class="ppf-occ"><b>${T('ppPerfH')}</b> ${dove.map(c=>`<a href="collezioni/${CL.rifDi(c)}/">${esc(CL.lingua(c.n,L))}</a>`).join('')}</p>`:'')+
-    `<ul class="ppf-garanzie"><li>${icon('check')} ${T('ppTrust1')}</li><li>${icon('shield')} ${T('ppTrust2')}</li><li>${icon('whatsapp')} ${T('ppTrust3')}</li></ul>`;
+    `<ul class="ppf-garanzie"><li>${icon('check')} ${T(daP?'vdFid1':'ppTrust1')}</li><li>${icon('shield')} ${T(daP?'vdFid2':'ppTrust2')}</li><li>${icon('whatsapp')} ${T('ppTrust3')}</li></ul>`;
 }
 function renderProductContactLinks(){
   const c=CONFIG.conversione||{};
@@ -898,7 +905,19 @@ function renderProductContactLinks(){
       em.classList.remove('btn-primary');em.classList.add('btn-ghost');
     }
   }
-  const note=$('productContactNote');if(note)note.textContent=L==='it'?'Ti aiutiamo a scegliere materiale, finitura e personalizzazione prima di confermare il preventivo.':'We will help you choose material, finish and personalisation before confirming the quote.';
+  /* Vendita diretta: si paga su Shopify. Compare solo se vendita-diretta.js
+     dice che tutto è a posto (interruttore, P.IVA, dominio, variante). */
+  const sh=$('productContactShopify');
+  if(sh){
+    const link=cur.persObbligatorio===true&&!persTxt?'':VD.linkProdotto(CONFIG,cur,sel.qty,persTxt?T('persMsg')+': '+persTxt:'');
+    sh.hidden=!link;
+    if(link){
+      sh.href=link;sh.querySelector('span').textContent=T('vdCompra');
+      if(st)st.hidden=true;
+      [wa,em].forEach(b=>{b.classList.remove('btn-primary');b.classList.add('btn-ghost')});
+    }else sh.removeAttribute('href');
+  }
+  const note=$('productContactNote');if(note)note.textContent=VD.daPartner(cur)?VD.testoPartner(cur,L):L==='it'?'Ti aiutiamo a scegliere materiale, finitura e personalizzazione prima di confermare il preventivo.':'We will help you choose material, finish and personalisation before confirming the quote.';
 }
 function renderVideoEmbed(url,poster){
   // YouTube: watch?v=ID, youtu.be/ID, shorts/ID
@@ -952,6 +971,7 @@ export function renderPP(){
    $('ppRevCount').textContent=rv.length?'('+rv.length+' '+T('revs')+')':'';}
 
   $('ppProd').textContent=cur.prod+' '+T('days');
+  {const daP=VD.daPartner(cur);['ppMadeIt','ppProdBox'].forEach(id=>{const x=$(id);if(x)x.hidden=daP});}
   $('ppMat').textContent=(MATN[cur.mat]&&MATN[cur.mat][L])||cur.mat||(L==='it'?'Da definire':'To be confirmed');
   $('ppMain').style.background=a.bg;
   renderMaterialDetails();
@@ -1200,6 +1220,8 @@ function paintPers(){
 /* tempi di consegna dall'Admin (config.spedizione.tempiConsegna), se scritti */
 function renderSpedizione(){
   const el=$('ppShip');if(!el)return;
+  const g=VD.partner(cur);
+  if(g){el.textContent=g.min+'–'+g.max+(L==='en'?' days':' giorni');return}
   const sp=CONFIG.spedizione||{},v=sp.tempiConsegna;
   const txt=v&&typeof v==='object'?(v[L]||v.it):v;
   el.textContent=String(txt||'').trim()||T('ppShipV');
@@ -1213,11 +1235,12 @@ const unit=()=>{if(varianteScelta()||secondaScelta())return VAR.prezzoDi(cur,sel
    tenerlo senza tabella avrebbe fatto cambiare il totale da solo, senza che
    il cliente potesse capire perché. Per gli ordini grandi c'è il preventivo. */
 function price(){const u=unit();
-  const visibili=prezziVisibili();
-  $('ppPrice').textContent=prezzo(u);
+  const visibili=visP(cur);
+  $('ppPrice').textContent=prezzoP(u,cur);
   $('ppUnit').textContent=visibili?T('perPiece'):'';
-  $('ppTotal').textContent=prezzo(u*sel.qty);
-  const sb=$('sbPrice');if(sb){sb.textContent=prezzo(u*sel.qty);$('sbName').textContent=cur.n[L]}
+  $('ppTotal').textContent=prezzoP(u*sel.qty,cur);
+  const sbb=$('sbBtn');if(sbb)sbb.firstChild.textContent=(visibili?T('ppAdd'):PR.etichettaAzione(CONFIG,L))+' ';
+  const sb=$('sbPrice');if(sb){sb.textContent=prezzoP(u*sel.qty,cur);$('sbName').textContent=cur.n[L]}
   /* «Aggiungi al carrello» senza un prezzo è un vicolo cieco: diventa una
      richiesta di preventivo, che è quello che si vuole davvero. */
   /* Senza prezzi «Aggiungi — €0,00» non ha senso: il pulsante diventa la
@@ -1228,11 +1251,13 @@ function price(){const u=unit();
     if(!b.dataset.testoOrig) b.dataset.testoOrig=et.textContent;
     et.textContent=visibili?b.dataset.testoOrig:PR.etichettaAzione(CONFIG,L);
   });
-  document.documentElement.classList.toggle('senza-prezzi',!visibili);}
+  /* .prezzo-on: qui il prezzo è una cifra vera anche se il resto del sito è a preventivo */
+  document.documentElement.classList.toggle('senza-prezzi',!prezziVisibili());
+  const pag=$('page-product');if(pag)pag.classList.toggle('prezzo-on',visibili);}
 export function addFromPP(){
   /* Quando i prezzi sono disattivati, la CTA deve aprire un contatto reale,
      non aggiungere silenziosamente una riga al carrello. */
-  if(!prezziVisibili()){
+  if(!visP(cur)){
     renderProductContactLinks();
     const c=CONFIG.conversione||{};
     const primary=String(c.canalePrimario||'whatsapp').toLowerCase();
@@ -1364,6 +1389,9 @@ export function renderCart(){
      tre reduce separati sono tre occasioni di mostrare tre numeri diversi */
   const tot=CM.totali(cart,{coupon:activeCoupon,soglia:FREE_SHIP});
   const n=tot.pezzi;
+  /* carrello tutto acquistabile: prezzi e totale si vedono */
+  const pagabile=!!VD.linkCarrello(CONFIG,cart,P);
+  const visC=prezziVisibili()||pagabile,prezzoC=v=>visC?eur(v):prezzo(v);
   const b=$('cartBadge'); b.textContent=n; b.classList.toggle('on',n>0);
   const dc=$('drCount'); if(dc) dc.textContent=n?n+(L==='it'?' articoli':' items'):'';
 
@@ -1380,7 +1408,7 @@ export function renderCart(){
         const ic=i.icon;
         const bg=i.bg||matArt().bg;
         const meta=CM.nomeIn(i.meta,L);
-        const unitPrice=prezzo(i.unitario);
+        const unitPrice=prezzoC(i.unitario);
         return `<div class="ditem">
           <div class="di-img" style="background:${bg}">${ic}</div>
           <div style="flex:1;min-width:0">
@@ -1392,8 +1420,8 @@ export function renderCart(){
             </div>
           </div>
           <div class="di-price-col">
-            <span class="di-price">${prezzo(CM.prezzoRiga(i))}</span>
-            ${(prezziVisibili()&&i.q>1)?`<span class="di-unit">${unitPrice} cad.</span>`:''}
+            <span class="di-price">${prezzoC(CM.prezzoRiga(i))}</span>
+            ${(visC&&i.q>1)?`<span class="di-unit">${unitPrice} cad.</span>`:''}
           </div>
         </div>`;
       }).join('')
@@ -1425,22 +1453,33 @@ export function renderCart(){
 
   /* totali con coupon */
   const discountAmt=tot.sconto, total=tot.totale;
-  const subEl=$('drSubtotal'); if(subEl) subEl.textContent=prezzo(sub);
+  const subEl=$('drSubtotal'); if(subEl) subEl.textContent=prezzoC(sub);
   const dr=$('drDiscountRow');
   if(dr){
     dr.style.display=activeCoupon?'flex':'none';
     const lbl=$('drCouponLabel'); if(lbl) lbl.textContent=activeCoupon?activeCoupon.label:'Sconto';
     const dv=$('drDiscountVal'); if(dv) dv.textContent='−'+eur(discountAmt);
   }
-  $('drTotal').textContent=prezzo(total);
+  $('drTotal').textContent=prezzoC(total);
   /* senza prezzi il coupon non ha niente da scontare: il pannello sparisce */
   const cpBox=document.querySelector('.dr-coupon'); if(cpBox) cpBox.style.display=prezziVisibili()?'':'none';
   if(dr&&!prezziVisibili()) dr.style.display='none';
   /* il carrello diventa una lista di cose su cui farsi fare un prezzo */
   document.querySelectorAll('[data-action="checkout-wa"]').forEach(b=>{
     if(!b.dataset.testoOrig) b.dataset.testoOrig=b.textContent;
-    b.textContent=prezziVisibili()?b.dataset.testoOrig:PR.etichettaAzione(CONFIG,L);
+    b.textContent=visC?b.dataset.testoOrig:PR.etichettaAzione(CONFIG,L);
   });
+  const cas=$('drawer');if(cas)cas.classList.toggle('prezzo-on',visC);
+  /* tutto il carrello in un pagamento solo, se ogni riga è collegata a Shopify */
+  const pay=$('checkoutShopify');
+  if(pay){
+    const link=VD.linkCarrello(CONFIG,cart,P,{coupon:activeCoupon});
+    pay.hidden=!link;link?pay.setAttribute('href',link):pay.removeAttribute('href');
+    /* la spedizione la calcola Shopify: qui non si promette altro */
+    const nt=document.querySelector('.dr-note span');if(nt)nt.textContent=T(link?'vdNota':'crtN');
+    const wb=$('checkoutBtn');
+    if(wb){wb.classList.toggle('btn-primary',!link);wb.classList.toggle('btn-ghost',!!link)}
+  }
   if(hadItemFocus){
     const idx=Number.isInteger(priorIndex)?priorIndex:0;
     const buttons=[...itemRoot.querySelectorAll('button[data-action]')];

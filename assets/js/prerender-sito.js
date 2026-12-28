@@ -12,6 +12,7 @@ import { urlProdotto, segmentoProdotto, percorsoProdotto, percorsoVecchioProdott
 import * as SCH from './schema-engine.js';
 import * as FAQ from './faq-engine.js';
 import * as FORN from './forniture.js';
+import * as VD from './vendita-diretta.js';
 import * as S3D from './stampa3d.js';
 import * as VERT from './verticali.js';
 import * as PR from './prezzi.js';
@@ -81,8 +82,9 @@ export function generaSito(dati, guscio){
     const titolo = (p.n && p.n[L]) + ' — ' + azienda;
     const desc = P.soloTesto((p.desc && p.desc[L]) || S.descrizione || '').slice(0, 300);
     /* per Google: 110–158 caratteri, con il nome e dove lo facciamo (meta-seo.js) */
-    const descMeta = descrizioneSeo(desc, [((p.n && p.n[L]) || 'Oggetto') + ' realizzato da INGLY DESIGN a Palermo con incisione laser e stampa UV, spedizione in tutta Italia.', 'Personalizzazione e spedizione in tutta Italia.']);
-    const ctx = { L, azienda, base, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: prezzoVisibile, prezziNascosti: !PR.mostraPrezzi(cfg) };
+    const descMeta = descrizioneSeo(desc, VD.daPartner(p) ? [((p.n && p.n[L]) || 'Oggetto') + ': ' + VD.testoPartner(p, L), 'Resi entro 14 giorni e assistenza INGLY DESIGN.'] : [((p.n && p.n[L]) || 'Oggetto') + ' realizzato da INGLY DESIGN a Palermo con incisione laser e stampa UV, spedizione in tutta Italia.', 'Personalizzazione e spedizione in tutta Italia.']);
+    const inVendita = VD.vendibile(cfg, p);
+    const ctx = { L, azienda, base, categoria: nomeCategoria(p.cat), materiale: nomeMateriale(p.mat), prezzo: inVendita ? P.prezzo : prezzoVisibile, prezziNascosti: !inVendita && !PR.mostraPrezzi(cfg) };
     /* Le domande sono la parte che i motori AI citano più volentieri: vanno
        nell'HTML statico, non solo nei dati strutturati. */
     const faqs = FAQ.perProdotto(p, contenuti.FAQS || [], ctx);
@@ -97,10 +99,10 @@ export function generaSito(dati, guscio){
         image:SCH.immagini(p, { base, cartella:cfg.cartellaImmagini || 'img/', L }),
         category:nomeCategoria(p.cat) || undefined,
         material:p.mat || undefined,
-        brand:{ '@type':'Brand', name:azienda },
+        brand:VD.daPartner(p) ? undefined : { '@type':'Brand', name:azienda },
         /* con i prezzi spenti nell'Admin non si dichiara una cifra che la
            pagina non mostra: Google segnala i prezzi che non corrispondono */
-        offers:PR.offertaSchema(p, cfg, { url:canonico, venditore:{ '@id': base + SCH.ID.org } }),
+        offers:PR.offertaSchema(p, inVendita ? { ...cfg, catalogo: null, prezzi: { ...cfg.prezzi, mostra: true } } : cfg, { url:canonico, venditore:{ '@id': base + SCH.ID.org } }),
       }),
     ]);
     return P.componi(guscio, { pagina: 'product', titolo, descrizione:descMeta, canonico, contenuto, jsonld });

@@ -48,6 +48,10 @@ t('Awin verso un sito estraneo, senza destinazione o a catena: non esce', !F.ric
 t('Temu normale: affiliato solo se il titolare lo dichiara', !F.affiliato({ negozio: 'temu', url: 'https://www.temu.com/it/x.html' }, V) && F.affiliato({ negozio: 'temu', url: 'https://www.temu.com/it/x.html', affiliato: true }, V));
 const molti = F.riconosciTutti('https://www.amazon.it/dp/B0ABCDEF12\nhttps://www.amazon.it/x-y-z-k/dp/B0ABCDEF12?th=1\nhttps://sconosciuto.it/a', V);
 t('più link insieme: i doppi e gli sconosciuti sono segnalati', molti.length === 3 && molti[0].ok && !molti[1].ok && /Già presente/.test(molti[1].messaggio) && !molti[2].ok);
+const pk = D0.articoli.find(a => a.id === 'portachiavi-legno-tondi-100');
+t('Temu, link breve temu.to: esce così com\'è e conta come affiliato se dichiarato', !pk || (F.link(pk, D0) === 'https://temu.to/k/efdn7x0g3ng' && F.affiliato(pk, D0)));
+t('temu.to riconosciuto, imitazioni no', F.riconosci('https://temu.to/k/abc', V).negozio === 'temu' && !F.riconosci('https://temu.to.evil.io/k/abc', V).ok);
+t('bozza vecchia: Temu riceve temu.to', F.completaNegozi([{ id: 'temu', domini: ['temu.com'] }]).find(n => n.id === 'temu').domini.includes('temu.to'));
 const vecchi = F.completaNegozi([{ id: 'amazon' }, { id: 'temu', attivo: false }]);
 t('bozza vecchia: i negozi nuovi si aggiungono, uno spento resta spento', vecchi.length === 3 && vecchi.find(n => n.id === 'temu').attivo === false && vecchi.some(n => n.id === 'aliexpress') && F.completaNegozi(vecchi).length === 3);
 const base = { id: 'q', n: { it: 'Q', en: 'Q' }, cat: 'c', stato: 'attivo' };

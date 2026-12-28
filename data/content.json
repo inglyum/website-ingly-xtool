@@ -5771,7 +5771,8 @@
     "id": "temu",
     "nome": "Temu",
     "domini": [
-     "temu.com"
+     "temu.com",
+     "temu.to"
     ],
     "linkAffiliati": [
      "www.awin1.com"
@@ -6423,6 +6424,38 @@
     "stato": "attivo",
     "provato": false,
     "ordine": 19
+   },
+   {
+    "id": "portachiavi-legno-tondi-100",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/efdn7x0g3ng",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "◎",
+    "img": "img/forn-portachiavi-legno-tondi.webp",
+    "n": {
+     "it": "Portachiavi tondi in legno, 100 pezzi",
+     "en": "Round wooden keychains, 100 pieces"
+    },
+    "desc": {
+     "it": "Dischi in legno da 4 cm, spessi 7 mm, già montati con anello in metallo: pronti da incidere per eventi, negozi e bomboniere. Prima di pagare controlla le eventuali spese di importazione.",
+     "en": "4 cm wooden discs, 7 mm thick, already fitted with a metal ring: ready to engrave for events, shops and party favours. Check for any import charges before you pay."
+    },
+    "consiglio": {
+     "it": "Tieni nome o logo entro 34 mm, così non arrivi al bordo stondato. Ferma i dischi con una dima in compensato e fai la prima prova su un pezzo: la venatura cambia da uno all’altro.",
+     "en": "Keep the name or logo within 34 mm so it stays clear of the rounded edge. Hold the discs in a plywood jig and test on one piece first: the grain varies from disc to disc."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [
+     "portachiavi"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 20
    }
   ]
  }

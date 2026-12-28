@@ -223,10 +223,15 @@ export const evento = a => ('fornitura-' + String((a && a.negozio) || 'negozio')
    L'Admin li aggiunge se mancano; un negozio spento dal titolare resta spento. */
 const NEGOZI_NUOVI = [
   {"id": "aliexpress", "nome": "AliExpress", "domini": ["aliexpress.com"], "linkAffiliati": ["s.click.aliexpress.com"], "parametro": "", "codice": "", "ricerca": "", "affiliato": false, "attivo": true},
-  {"id": "temu", "nome": "Temu", "domini": ["temu.com"], "linkAffiliati": ["www.awin1.com"], "parametro": "", "codice": "", "ricerca": "", "affiliato": false, "attivo": true}
+  {"id": "temu", "nome": "Temu", "domini": ["temu.com", "temu.to"], "linkAffiliati": ["www.awin1.com"], "parametro": "", "codice": "", "ricerca": "", "affiliato": false, "attivo": true}
 ];
 export function completaNegozi(negozi) {
-  NEGOZI_NUOVI.forEach(n => { if (!negozi.some(x => x && x.id === n.id)) negozi.push(JSON.parse(JSON.stringify(n))); });
+  NEGOZI_NUOVI.forEach(n => {
+    const c = negozi.find(x => x && x.id === n.id);
+    if (!c) negozi.push(JSON.parse(JSON.stringify(n)));
+    /* temu.to: i link «Condividi» di Temu, arrivati dopo il negozio */
+    else if (n.id === 'temu' && Array.isArray(c.domini) && c.domini.includes('temu.com') && !c.domini.includes('temu.to')) c.domini.push('temu.to');
+  });
   return negozi;
 }
 

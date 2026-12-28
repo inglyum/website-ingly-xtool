@@ -97,7 +97,8 @@ t('ogni articolo Temu ha la sua immagine disegnata', D.articoli.filter(a => a.ne
 const mxDi = id => D.articoli.find(a => a.id === id).macchine;
 t('acrilico trasparente mai con il diodo (M2, F2)', ['acrilico-colato-3mm', 'targhe-acrilico-esagonali-6'].every(id => !mxDi(id).some(m => ['m2', 'f2', 'f2-ultra'].includes(m))));
 t('acciaio nudo mai con la sola CO₂', !mxDi('dischi-inox-25mm-50').some(m => ['p3', 'x1'].includes(m)));
-t('plastica o materiale non dichiarato: nessun laser consigliato', ['portachiavi-rfid-50', 'portachiavi-cuore-multicolore', 'sottobicchieri-cuore-esagono-23'].every(id => mxDi(id).every(m => m === 'o1-uv')));
+t('similpelle: la scheda avvisa sempre del PVC', ['portachiavi-similpelle-tondi-rettangolari-50', 'portachiavi-cuore-multicolore', 'portachiavi-pu-rettangolari-30'].every(id => /PVC/.test(D.articoli.find(a => a.id === id).consiglio.it)));
+t('«Link affiliato» scritto accanto a ogni pulsante con commissione, e solo lì', D.articoli.every(a => /Link affiliato:/.test(F.scheda(a, D, { L: 'it', compatta: true })) === F.affiliato(a, D)));
 t('sublimazione: pressa, non laser', mxDi('portachiavi-sublimazione-tondi-100').join() === 'wonderpress');
 t('le tavolette da 30 cm non vanno sulla F2 da 115 mm', !mxDi('tavolette-legno-corda-18').includes('f2'));
 t('filtro per macchina e conteggi coerenti', F.macchineVive(D).every(m => m.conta === F.articoli(D, { macchina: m.id }).length) && F.macchineVive(D).length === F.MACCHINE.length && F.macchineVive(D0).length === 0);

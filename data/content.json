@@ -5813,6 +5813,20 @@
     }
    },
    {
+    "id": "portachiavi",
+    "n": {
+     "it": "Portachiavi da incidere",
+     "en": "Keychain blanks"
+    }
+   },
+   {
+    "id": "tavola",
+    "n": {
+     "it": "Sottobicchieri e taglieri",
+     "en": "Coasters and boards"
+    }
+   },
+   {
     "id": "minuterie",
     "n": {
      "it": "Minuterie e accessori",
@@ -5870,7 +5884,12 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 1
+    "ordine": 1,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "compensato-betulla-3mm",
@@ -5904,7 +5923,12 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 2
+    "ordine": 2,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "mdf-3mm",
@@ -5937,7 +5961,12 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 3
+    "ordine": 3,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "acrilico-colato-3mm",
@@ -5970,7 +5999,11 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 4
+    "ordine": 4,
+    "macchine": [
+     "p3",
+     "x1"
+    ]
    },
    {
     "id": "acrilico-specchiato",
@@ -6002,11 +6035,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 5
+    "ordine": 5,
+    "macchine": [
+     "p3",
+     "x1"
+    ]
    },
    {
     "id": "sottobicchieri-ardesia",
-    "cat": "oggetti",
+    "cat": "tavola",
     "negozio": "amazon",
     "ricerca": "sottobicchieri ardesia set",
     "url": "",
@@ -6024,18 +6061,25 @@
      "it": "L’ardesia si incide, non si taglia: nello Studio usa la rosetta guilloché con «Taglia il disco» spento, o i sottobicchieri solo per la grafica.",
      "en": "Slate is engraved, not cut: in the Studio use the guilloché rosette with “Cut the disc” off, or the coaster generator for the artwork only."
     },
-    "materiali": [],
+    "materiali": [
+     "ardesia"
+    ],
     "generatori": [
      "rosetta",
      "sottobicchiere"
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 6
+    "ordine": 6,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "sottobicchieri-sughero",
-    "cat": "oggetti",
+    "cat": "tavola",
     "negozio": "amazon",
     "ricerca": "sottobicchieri sughero rotondi",
     "url": "",
@@ -6060,11 +6104,16 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 7
+    "ordine": 7,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "sottobicchieri-bambu",
-    "cat": "oggetti",
+    "cat": "tavola",
     "negozio": "amazon",
     "ricerca": "sottobicchieri bambù set",
     "url": "",
@@ -6091,7 +6140,12 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 8
+    "ordine": 8,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ]
    },
    {
     "id": "pelle-vegetale",
@@ -6122,11 +6176,17 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 9
+    "ordine": 9,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ]
    },
    {
     "id": "portachiavi-alluminio",
-    "cat": "oggetti",
+    "cat": "portachiavi",
     "negozio": "amazon",
     "ricerca": "portachiavi alluminio anodizzato da incidere",
     "url": "",
@@ -6152,7 +6212,13 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 10
+    "ordine": 10,
+    "macchine": [
+     "f2",
+     "f2-ultra",
+     "m2",
+     "p3"
+    ]
    },
    {
     "id": "bicchieri-inox",
@@ -6180,7 +6246,12 @@
     "generatori": [],
     "stato": "attivo",
     "provato": false,
-    "ordine": 11
+    "ordine": 11,
+    "macchine": [
+     "f2",
+     "f2-ultra",
+     "o1-uv"
+    ]
    },
    {
     "id": "nastro-mascheratura",
@@ -6427,7 +6498,7 @@
    },
    {
     "id": "portachiavi-legno-tondi-100",
-    "cat": "oggetti",
+    "cat": "portachiavi",
     "negozio": "temu",
     "ricerca": "",
     "url": "https://temu.to/k/efdn7x0g3ng",
@@ -6455,7 +6526,996 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 20
+    "ordine": 20,
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ]
+   },
+   {
+    "id": "portachiavi-legno-rettangolari-70",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eu6bd9rmitp",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-legno-rettangolari-70.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in legno, 70 pezzi",
+     "en": "Rectangular wooden keychains, 70 pcs"
+    },
+    "desc": {
+     "it": "Basi in legno grezzo già sagomate, da incidere con nome, logo o data.",
+     "en": "Unfinished wooden blanks, already shaped, ready for a name, logo or date."
+    },
+    "consiglio": {
+     "it": "Settanta pezzi uguali sono un lavoro da piano grande: con una dima in compensato la P3 ne incide molti in un solo passaggio.",
+     "en": "Seventy identical pieces suit a large bed: with a plywood jig the P3 engraves many of them in one pass."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 21
+   },
+   {
+    "id": "portachiavi-legno-rettangolari-60",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ekrvj6v5d0v",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-legno-rettangolari-60.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in legno con anello, 60 pezzi",
+     "en": "Rectangular wooden keychains with ring, 60 pcs"
+    },
+    "desc": {
+     "it": "Targhette in legno grezzo con anello portachiavi, indicate dal venditore per incisione laser.",
+     "en": "Unfinished wooden tags with key ring, listed by the seller for laser engraving."
+    },
+    "consiglio": {
+     "it": "Sposta l’anello fuori dall’area di lavoro prima di partire: se resta sotto la testa sfuoca il punto e può segnare il legno.",
+     "en": "Move the ring out of the work area before starting: left under the head it spoils the focus and can mark the wood."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 22
+   },
+   {
+    "id": "portachiavi-legno-rettangolari-30",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ezedkgw1l37",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-legno-rettangolari-30.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in legno, 30 pezzi",
+     "en": "Rectangular wooden keychains, 30 pcs"
+    },
+    "desc": {
+     "it": "Etichette in legno da personalizzare per auto, casa o piccoli regali.",
+     "en": "Wooden tags to personalise for cars, homes or small gifts."
+    },
+    "consiglio": {
+     "it": "Trenta pezzi sono la quantità giusta per iniziare con la M2: incidi il primo, controlla il contrasto, poi fai gli altri.",
+     "en": "Thirty pieces are a good start with the M2: engrave one, check the contrast, then do the rest."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "m2",
+     "f2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 23
+   },
+   {
+    "id": "portachiavi-legno-rettangolari-20-50",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/enefqti9a7y",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-legno-rettangolari-20-50.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in legno, 20 o 50 pezzi",
+     "en": "Rectangular wooden keychains, 20 or 50 pcs"
+    },
+    "desc": {
+     "it": "Basi in legno grezzo in due formati di confezione: scegli la quantità nella pagina del negozio.",
+     "en": "Unfinished wooden blanks in two pack sizes: choose the quantity on the store page."
+    },
+    "consiglio": {
+     "it": "Prendi sempre qualche pezzo in più del necessario: servono per trovare potenza e velocità su quel legno.",
+     "en": "Always get a few more than you need: you will use them to find power and speed for that wood."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "m2",
+     "f2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 24
+   },
+   {
+    "id": "portachiavi-faggio-rettangolari",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eqjd9srb860",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-faggio-rettangolari.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in faggio, 23, 49 o 99 pezzi",
+     "en": "Rectangular beech keychains, 23, 49 or 99 pcs"
+    },
+    "desc": {
+     "it": "Portachiavi Dofiki in legno di faggio, indicati dal venditore per incisione laser.",
+     "en": "Dofiki beech wood keychains, listed by the seller for laser engraving."
+    },
+    "consiglio": {
+     "it": "Il faggio ha una venatura fine: rende bene anche scritte piccole e loghi con dettagli sottili.",
+     "en": "Beech has a fine grain: small lettering and detailed logos come out well."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 25
+   },
+   {
+    "id": "portachiavi-faggio-45x32",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eqf1v28dith",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▢",
+    "img": "img/forn-portachiavi-faggio-45x32.webp",
+    "n": {
+     "it": "Portachiavi in faggio 4,5 × 3,2 cm, 50 pezzi",
+     "en": "Beech keychains 4.5 × 3.2 cm, 50 pcs"
+    },
+    "desc": {
+     "it": "Con anello in metallo: per bomboniere, targhette aziendali o medagliette per animali.",
+     "en": "With metal ring: for wedding favours, business tags or pet tags."
+    },
+    "consiglio": {
+     "it": "In 4,5 × 3,2 cm sta bene un nome su una riga oppure un logo semplice. Per un QR fai prima una prova di lettura con il telefono.",
+     "en": "A 4.5 × 3.2 cm piece takes one line of text or a simple logo. For a QR code, test it with your phone first."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 26
+   },
+   {
+    "id": "portachiavi-faggio-100",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/epkzi6y62jv",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "⚿",
+    "img": "img/forn-portachiavi-faggio-100.webp",
+    "n": {
+     "it": "Portachiavi in faggio naturale, 100 pezzi",
+     "en": "Natural beech keychains, 100 pcs"
+    },
+    "desc": {
+     "it": "Basi in legno di faggio con anelli in metallo, per serie di gadget e regali.",
+     "en": "Beech wood blanks with metal rings, for batches of gifts and giveaways."
+    },
+    "consiglio": {
+     "it": "Controlla forma e misure nella pagina del negozio prima di preparare la dima: cento pezzi si incidono bene solo se stanno tutti fermi allo stesso posto.",
+     "en": "Check shape and size on the store page before cutting the jig: a hundred pieces only come out right if each one sits in the same spot."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 27
+   },
+   {
+    "id": "portachiavi-legno-ovali-50",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e90efc9iqx4",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "⬭",
+    "img": "img/forn-portachiavi-legno-ovali-50.webp",
+    "n": {
+     "it": "Portachiavi ovali in legno, 50 pezzi",
+     "en": "Oval wooden keychains, 50 pcs"
+    },
+    "desc": {
+     "it": "Targhette ovali grezze, adatte a incisione e pittura.",
+     "en": "Unfinished oval tags, suitable for engraving and painting."
+    },
+    "consiglio": {
+     "it": "L’ovale lascia poco spazio ai lati: centra il testo e tienilo più corto della parte larga.",
+     "en": "An oval leaves little room at the ends: centre the text and keep it shorter than the widest part."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 28
+   },
+   {
+    "id": "portachiavi-legno-casetta-10",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/epvzuk8151f",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "⌂",
+    "img": "img/forn-portachiavi-legno-casetta-10.webp",
+    "n": {
+     "it": "Portachiavi a casetta in legno, 10 pezzi",
+     "en": "House-shaped wooden keychains, 10 pcs"
+    },
+    "desc": {
+     "it": "La forma giusta per agenzie immobiliari, case vacanza, B&B e regali per la casa nuova.",
+     "en": "A natural fit for estate agents, holiday homes, B&Bs and housewarming gifts."
+    },
+    "consiglio": {
+     "it": "Incidi il numero della camera o il nome della casa: per i B&B aggiungi sul retro un recapito, così le chiavi perse tornano.",
+     "en": "Engrave the room number or house name: for B&Bs add a contact on the back so lost keys come home."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "m2",
+     "f2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 29
+   },
+   {
+    "id": "portachiavi-legno-set-grezzo",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e4funmwpa2i",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "⚿",
+    "img": "img/forn-portachiavi-legno-set-grezzo.webp",
+    "n": {
+     "it": "Set di portachiavi in legno grezzo",
+     "en": "Unfinished wooden keychain set"
+    },
+    "desc": {
+     "it": "Targhette grezze con anello per regali personalizzati e piccole prove.",
+     "en": "Unfinished tags with ring for personalised gifts and small tests."
+    },
+    "consiglio": {
+     "it": "Forma e numero di pezzi cambiano con la variante: controllali nella pagina del negozio prima di ordinare.",
+     "en": "Shape and quantity depend on the variant: check them on the store page before ordering."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "m2",
+     "f2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 30
+   },
+   {
+    "id": "portachiavi-pu-rettangolari-30",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/efuttf0kien",
+    "affiliato": true,
+    "tinta": "Pelle",
+    "icona": "▭",
+    "img": "img/forn-portachiavi-pu-rettangolari-30.webp",
+    "n": {
+     "it": "Portachiavi rettangolari in PU, 30 pezzi",
+     "en": "Rectangular PU keychains, 30 pcs"
+    },
+    "desc": {
+     "it": "Targhette in similpelle PU con anelli, indicate dal venditore per incisione laser.",
+     "en": "PU leatherette tags with rings, listed by the seller for laser engraving."
+    },
+    "consiglio": {
+     "it": "Potenza bassa e aspirazione accesa. Verifica che sia davvero PU e non PVC: il PVC al laser libera cloro, tossico per te e dannoso per la macchina.",
+     "en": "Low power and extraction on. Make sure it really is PU and not PVC: lasered PVC releases chlorine, toxic to you and harmful to the machine."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [
+     "m2",
+     "x1",
+     "p3",
+     "f2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 31
+   },
+   {
+    "id": "portachiavi-rfid-50",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ex2fcfjbc85",
+    "affiliato": true,
+    "tinta": "Plexiglass",
+    "icona": "◉",
+    "img": "img/forn-portachiavi-rfid-50.webp",
+    "n": {
+     "it": "Portachiavi RFID rettangolari e tondi, 50 pezzi",
+     "en": "Rectangular and round RFID key fobs, 50-pc set"
+    },
+    "desc": {
+     "it": "Set con anelli e portachiavi RFID in due forme, per gadget e badge aziendali.",
+     "en": "Set with rings and RFID fobs in two shapes, for giveaways and company badges."
+    },
+    "consiglio": {
+     "it": "Il venditore non dichiara la plastica: molti RFID sono in ABS, che non va lavorato al laser. Meglio la stampa UV, dopo una prova di tenuta. Il chip va programmato a parte.",
+     "en": "The seller does not state the plastic: many RFID fobs are ABS, which must not be lasered. UV printing is the safer route, after an adhesion test. The chip is programmed separately."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [
+     "o1-uv"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 32
+   },
+   {
+    "id": "portachiavi-sublimazione-tondi-100",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/enlnfvw8pm6",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "◍",
+    "img": "img/forn-portachiavi-sublimazione-tondi-100.webp",
+    "n": {
+     "it": "Portachiavi tondi per sublimazione, 100 set",
+     "en": "Round sublimation keychains, 100 sets"
+    },
+    "desc": {
+     "it": "Piastre stampabili fronte e retro, cornici e fibbie in plastica: per foto, eventi e ricordi.",
+     "en": "Double-sided printable plates, frames and plastic buckles: for photos, events and keepsakes."
+    },
+    "consiglio": {
+     "it": "Qui non serve il laser ma una pressa a caldo, più una stampa con inchiostri per sublimazione. Pressa solo la piastra, mai le parti in plastica.",
+     "en": "No laser here: you need a heat press plus a print made with sublimation inks. Press the plate only, never the plastic parts."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [
+     "wonderpress"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 33
+   },
+   {
+    "id": "portachiavi-cuore-multicolore",
+    "cat": "portachiavi",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eizuecv10md",
+    "affiliato": true,
+    "tinta": "Pelle",
+    "icona": "♥",
+    "img": "img/forn-portachiavi-cuore-multicolore.webp",
+    "n": {
+     "it": "Portachiavi a cuore multicolore, 3 o 30 pezzi",
+     "en": "Multicolour heart keychains, 3 or 30 pcs"
+    },
+    "desc": {
+     "it": "Già finiti e colorati: da abbinare a un biglietto o a una targhetta incisa da te.",
+     "en": "Finished and coloured: pair them with a card or a tag you engrave yourself."
+    },
+    "consiglio": {
+     "it": "Il venditore non dichiara il materiale: non metterli nel laser. Usali come sono e personalizza la targhetta o la confezione.",
+     "en": "The seller does not state the material: do not laser them. Use them as they are and personalise the tag or the packaging."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 34
+   },
+   {
+    "id": "sottobicchieri-sughero-tondi-99",
+    "cat": "tavola",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/er5vp1r1ccj",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "●",
+    "img": "img/forn-sottobicchieri-sughero-tondi-99.webp",
+    "n": {
+     "it": "Sottobicchieri tondi in sughero 9 cm, 99 o 199 pezzi",
+     "en": "Round cork coasters 9 cm, 99 or 199 pcs"
+    },
+    "desc": {
+     "it": "Dischi Dofiki da 90 mm, spessi 5 mm, indicati dal venditore per incisione laser: per locali, eventi e bomboniere.",
+     "en": "Dofiki 90 mm discs, 5 mm thick, listed by the seller for laser engraving: for venues, events and favours."
+    },
+    "consiglio": {
+     "it": "Il sughero si scurisce subito: velocità alta e potenza bassa. Loghi pieni e tratti spessi rendono più delle linee sottili.",
+     "en": "Cork darkens at once: high speed, low power. Solid logos and thick strokes work better than fine lines."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 35
+   },
+   {
+    "id": "sottobicchieri-ardesia-tondi-quadrati",
+    "cat": "tavola",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e6nu6xs3ajz",
+    "affiliato": true,
+    "tinta": "Ardesia",
+    "icona": "◼",
+    "img": "img/forn-sottobicchieri-ardesia-tondi-quadrati.webp",
+    "n": {
+     "it": "Sottobicchieri in ardesia tondi e quadrati, 24 o 48 pezzi",
+     "en": "Round and square slate coasters, 24 or 48 pcs"
+    },
+    "desc": {
+     "it": "Set Dofiki da circa 10 cm, metà tondi e metà quadrati, per ristoranti, enoteche e regali.",
+     "en": "Dofiki set of about 10 cm, round and square, for restaurants, wine bars and gifts."
+    },
+    "consiglio": {
+     "it": "L’incisione sull’ardesia viene chiara: inverti le foto prima di incidere. Dopo passa un velo d’olio minerale per aumentare il contrasto.",
+     "en": "Engraving on slate turns light: invert photos first. A thin coat of mineral oil afterwards boosts the contrast."
+    },
+    "materiali": [
+     "ardesia"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 36
+   },
+   {
+    "id": "sottobicchieri-legno-tondi-quadrati-100",
+    "cat": "tavola",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/emtufhccnjp",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "◐",
+    "img": "img/forn-sottobicchieri-legno-tondi-quadrati-100.webp",
+    "n": {
+     "it": "Sottobicchieri in legno 10 cm, 50 tondi e 50 quadrati",
+     "en": "Wooden coasters 10 cm, 50 round and 50 square"
+    },
+    "desc": {
+     "it": "Cento pezzi Dofiki da 10 × 10 × 0,5 cm con cuscinetto antiscivolo in schiuma.",
+     "en": "One hundred Dofiki pieces, 10 × 10 × 0.5 cm, with a non-slip foam pad."
+    },
+    "consiglio": {
+     "it": "Incidi soltanto, senza tagliare: sotto c’è la schiuma. Dopo l’incisione proteggi il legno con olio o vernice, altrimenti il bicchiere lascia l’alone.",
+     "en": "Engrave only, do not cut: there is foam underneath. Seal the wood with oil or varnish afterwards or glasses will leave rings."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 37
+   },
+   {
+    "id": "sottobicchieri-cuore-esagono-23",
+    "cat": "tavola",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/emrmvm7nek9",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "⬡",
+    "img": "img/forn-sottobicchieri-cuore-esagono-23.webp",
+    "n": {
+     "it": "Sottobicchieri a cuore ed esagono, 23 pezzi",
+     "en": "Heart and hexagon coasters, 23 pcs"
+    },
+    "desc": {
+     "it": "Set di forme miste per vino, caffè e tavola.",
+     "en": "A mixed-shape set for wine, coffee and the table."
+    },
+    "consiglio": {
+     "it": "Il materiale non è indicato nel titolo del venditore: controllalo nella pagina prima di pensare all’incisione. Se è legno, sughero o ardesia vanno bene P3, X1 e M2.",
+     "en": "The seller’s title does not state the material: check the page before planning any engraving. If it is wood, cork or slate, the P3, X1 and M2 all work."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 38
+   },
+   {
+    "id": "taglieri-bambu-set-4",
+    "cat": "tavola",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e0iq0w8st62",
+    "affiliato": true,
+    "tinta": "Bamboo",
+    "icona": "▤",
+    "img": "img/forn-taglieri-bambu-set-4.webp",
+    "n": {
+     "it": "Set di 4 taglieri in bambù con base",
+     "en": "Set of 4 bamboo cutting boards with stand"
+    },
+    "desc": {
+     "it": "Con scanalature per i succhi e base portataglieri, per separare cibi crudi e cotti.",
+     "en": "With juice grooves and a storage stand, to keep raw and cooked food apart."
+    },
+    "consiglio": {
+     "it": "Incidi il bordo o il retro, non la zona dove si taglia. Dopo pulisci bene la fuliggine e usa solo olio adatto al contatto con gli alimenti.",
+     "en": "Engrave the edge or the back, not the cutting area. Clean off the soot and finish only with food-safe oil."
+    },
+    "materiali": [
+     "bamboo"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 39
+   },
+   {
+    "id": "tavolette-legno-corda-18",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eywiitsno44",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▯",
+    "img": "img/forn-tavolette-legno-corda-18.webp",
+    "n": {
+     "it": "Tavolette in legno 30 × 16 cm con corda, 18 pezzi",
+     "en": "Wooden boards 30 × 16 cm with rope, 18 pcs"
+    },
+    "desc": {
+     "it": "Tavole grezze SNVLOM con corda di canapa: insegne, decorazioni e fuoriporta.",
+     "en": "Unfinished SNVLOM boards with hemp rope: signs, decorations and door hangers."
+    },
+    "consiglio": {
+     "it": "Con 30 cm di lunghezza serve un piano ampio: P3, X1 e M2 le prendono intere, la F2 da 115 mm no. Togli la corda prima di incidere.",
+     "en": "At 30 cm long they need a wide bed: P3, X1 and M2 take them whole, the 115 mm F2 does not. Remove the rope first."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 40
+   },
+   {
+    "id": "targhe-legno-corda-10x20",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e8hxt1mtdnc",
+    "affiliato": true,
+    "tinta": "Legno",
+    "icona": "▯",
+    "img": "img/forn-targhe-legno-corda-10x20.webp",
+    "n": {
+     "it": "Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi",
+     "en": "Wooden signs 10 × 20 cm with rope, 10 or 20 pcs"
+    },
+    "desc": {
+     "it": "Rettangoli grezzi già forati, da appendere: nomi, camerette, cartelli per negozi.",
+     "en": "Unfinished, pre-drilled rectangles to hang: names, kids’ rooms, shop signs."
+    },
+    "consiglio": {
+     "it": "Metti del nastro di carta sulla superficie prima di incidere: su targhe chiare come queste il fumo si vede subito.",
+     "en": "Cover the surface with paper tape before engraving: on pale signs like these smoke stains show at once."
+    },
+    "materiali": [
+     "legno"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 41
+   },
+   {
+    "id": "penne-bambu-100-nero",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ewec48qnq28",
+    "affiliato": true,
+    "tinta": "Bamboo",
+    "icona": "✎",
+    "img": "img/forn-penne-bambu-100-nero.webp",
+    "n": {
+     "it": "Penne a sfera in bambù, 100 pezzi",
+     "en": "Bamboo ballpoint pens, 100 pcs"
+    },
+    "desc": {
+     "it": "Penne a scatto AGDUKE con fusto in bambù e inchiostro nero, per aziende, scuole ed eventi.",
+     "en": "AGDUKE retractable pens with bamboo barrel and black ink, for companies, schools and events."
+    },
+    "consiglio": {
+     "it": "La F2 è la più rapida sui pezzi piccoli e stretti. Il fusto è curvo: tieni il logo stretto e lungo, così resta a fuoco.",
+     "en": "The F2 is the quickest on small, narrow pieces. The barrel is curved: keep the logo long and narrow so it stays in focus."
+    },
+    "materiali": [
+     "bamboo"
+    ],
+    "generatori": [],
+    "macchine": [
+     "f2",
+     "m2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 42
+   },
+   {
+    "id": "penne-bambu-dofiki-100",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ewcqva50h8b",
+    "affiliato": true,
+    "tinta": "Bamboo",
+    "icona": "✎",
+    "img": "img/forn-penne-bambu-dofiki-100.webp",
+    "n": {
+     "it": "Penne in bambù Dofiki 1,0 mm, 100 pezzi",
+     "en": "Dofiki bamboo pens 1.0 mm, 100 pcs"
+    },
+    "desc": {
+     "it": "Penne a scatto con punta da 1,0 mm, da personalizzare con nome o logo.",
+     "en": "Retractable pens with a 1.0 mm tip, to personalise with a name or logo."
+    },
+    "consiglio": {
+     "it": "Prepara una dima con le sedi affiancate e incidi tutte le clip dallo stesso lato: il lavoro in serie riesce più ordinato.",
+     "en": "Make a jig with side-by-side slots and keep every clip on the same side: the batch comes out tidier."
+    },
+    "materiali": [
+     "bamboo"
+    ],
+    "generatori": [],
+    "macchine": [
+     "f2",
+     "m2",
+     "x1",
+     "p3"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 43
+   },
+   {
+    "id": "targhe-acrilico-esagonali-6",
+    "cat": "oggetti",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ee6kxh6bjcy",
+    "affiliato": true,
+    "tinta": "Plexiglass",
+    "icona": "⬡",
+    "img": "img/forn-targhe-acrilico-esagonali-6.webp",
+    "n": {
+     "it": "Targhe da tavolo esagonali in acrilico, 6 pezzi",
+     "en": "Hexagonal acrylic table signs, 6 pcs"
+    },
+    "desc": {
+     "it": "Acrilico trasparente con base in legno: segnatavolo, menu, matrimoni e reception.",
+     "en": "Clear acrylic with wooden base: table numbers, menus, weddings and reception desks."
+    },
+    "consiglio": {
+     "it": "Sull’acrilico trasparente il diodo blu non lascia segno: serve una CO₂ (P3, X1) o un laser UV. Per il colore c’è la stampa UV della O1 Omni.",
+     "en": "A blue diode leaves no mark on clear acrylic: use a CO₂ (P3, X1) or a UV laser. For colour, the O1 Omni prints in UV."
+    },
+    "materiali": [
+     "plexiglass"
+    ],
+    "generatori": [],
+    "macchine": [
+     "p3",
+     "x1",
+     "f2-ultra-uv",
+     "o1-uv"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 44
+   },
+   {
+    "id": "dischi-inox-25mm-50",
+    "cat": "minuterie",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/eaxj6c0wsje",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "○",
+    "img": "img/forn-dischi-inox-25mm-50.webp",
+    "n": {
+     "it": "Dischi in acciaio inox 25 mm, 50 pezzi",
+     "en": "Stainless steel discs 25 mm, 50 pcs"
+    },
+    "desc": {
+     "it": "Medagliette WINKIT lisce per bracciali, collane e piccole targhette.",
+     "en": "Plain WINKIT discs for bracelets, necklaces and small tags."
+    },
+    "consiglio": {
+     "it": "L’acciaio nudo si marca con l’infrarosso (F2, modulo IR della M2) o con il MOPA della F2 Ultra. CO₂ e diodo da soli non bastano.",
+     "en": "Bare steel is marked with infrared (F2, the M2 IR module) or the F2 Ultra’s MOPA. CO₂ and diode alone will not do it."
+    },
+    "materiali": [
+     "metallo"
+    ],
+    "generatori": [],
+    "macchine": [
+     "f2",
+     "f2-ultra",
+     "m2"
+    ],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 45
+   },
+   {
+    "id": "anelli-catenelle-portachiavi-450",
+    "cat": "minuterie",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/ejwdfjhy3lm",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "⚯",
+    "img": "img/forn-anelli-catenelle-portachiavi-450.webp",
+    "n": {
+     "it": "Anelli, catenelle e occhielli per portachiavi, 450 pezzi",
+     "en": "Key rings, chains and eye pins, 450 pcs"
+    },
+    "desc": {
+     "it": "150 anelli, 150 catenelle e 150 occhielli a vite per montare i portachiavi tagliati da te.",
+     "en": "150 rings, 150 chains and 150 eye pins to finish the keychains you cut yourself."
+    },
+    "consiglio": {
+     "it": "Taglia le sagome con il generatore di portachiavi e monta gli anelli alla fine, dopo l’incisione e la finitura.",
+     "en": "Cut the shapes with the keychain generator and fit the rings last, after engraving and finishing."
+    },
+    "materiali": [],
+    "generatori": [
+     "portachiavi"
+    ],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 46
+   },
+   {
+    "id": "magneti-tondi-272",
+    "cat": "minuterie",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/elqa9qwuq94",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "◎",
+    "img": "img/forn-magneti-tondi-272.webp",
+    "n": {
+     "it": "Magneti tondi in 3 misure, 272 pezzi",
+     "en": "Round magnets in 3 sizes, 272 pcs"
+    },
+    "desc": {
+     "it": "Per trasformare in calamite da frigo le sagome incise e tagliate al laser.",
+     "en": "Turn laser-cut and engraved shapes into fridge magnets."
+    },
+    "consiglio": {
+     "it": "Incolla il magnete a lavoro finito, lontano dal laser. I magneti piccoli sono pericolosi se ingeriti: non usarli per oggetti destinati ai bambini.",
+     "en": "Glue the magnet on once the work is done, away from the laser. Small magnets are dangerous if swallowed: keep them out of items for children."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 47
+   },
+   {
+    "id": "magneti-adesivi-tondi-100",
+    "cat": "minuterie",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/emcwgc38vp8",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "◎",
+    "img": "img/forn-magneti-adesivi-tondi-100.webp",
+    "n": {
+     "it": "Magneti tondi autoadesivi, 50 o 100 pezzi",
+     "en": "Self-adhesive round magnets, 50 or 100 pcs"
+    },
+    "desc": {
+     "it": "Con retro adesivo: si applicano dietro a calamite, foto e targhette leggere.",
+     "en": "With adhesive backing: stick them behind fridge magnets, photos and light tags."
+    },
+    "consiglio": {
+     "it": "Pulisci il retro dalla fuliggine prima di attaccarli, altrimenti l’adesivo non tiene. Non adatti a oggetti per bambini.",
+     "en": "Wipe the soot off the back before sticking them, or the adhesive will not hold. Not suitable for children’s items."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 48
+   },
+   {
+    "id": "pinze-taglio-diagonale",
+    "cat": "laboratorio",
+    "negozio": "temu",
+    "ricerca": "",
+    "url": "https://temu.to/k/e4v4prx4o28",
+    "affiliato": true,
+    "tinta": "Metallo",
+    "icona": "✂",
+    "img": "img/forn-pinze-taglio-diagonale.webp",
+    "n": {
+     "it": "Pinze a taglio diagonale in acciaio",
+     "en": "Steel diagonal cutting pliers"
+    },
+    "desc": {
+     "it": "Per tagliare catenelle, fili e perni quando monti portachiavi e bigiotteria.",
+     "en": "For trimming chains, wire and pins when assembling keychains and jewellery."
+    },
+    "consiglio": {
+     "it": "Usa occhiali protettivi: i pezzetti di metallo tagliati saltano via.",
+     "en": "Wear eye protection: offcuts of metal fly off."
+    },
+    "materiali": [],
+    "generatori": [],
+    "macchine": [],
+    "stato": "attivo",
+    "provato": false,
+    "ordine": 49
    }
   ]
  }

@@ -147,10 +147,13 @@ export function generaSito(dati, guscio){
     if (pg === 'forniture') {
       const DF = FORN.dati(contenuti);
       const sez = FORN.categorieVive(DF).map(c => '<h2>' + esc(FORN.lingua(c.n, L)) + '</h2>' +
-        FORN.articoli(DF, { cat: c.id }).map(a => FORN.scheda(a, DF, { L, esc })).join('\n')).join('\n');
+        FORN.articoli(DF, { cat: c.id }).map(a => FORN.scheda(a, DF, { L, esc, base })).join('\n')).join('\n');
       const av = FORN.avviso(DF, L);
+      const perMx = '\n<h2>Scegli in base alla tua macchina</h2><ul>' + FORN.macchineVive(DF).map(m =>
+        `<li><a href="${esc(FORN.viaMacchina(m, base))}">xTool ${esc(m.n)}</a> (${esc(FORN.lingua(m.tipo, L))}): ${esc(FORN.lingua(m.per, L))}</li>`).join('') +
+        `</ul><p><a href="${base}/quale-xtool-scegliere/">Quale xTool scegliere</a></p>`;
       return P.componi(guscio, { pagina: pg, titolo, descrizione: FORN.lingua(DF.intro, L) || desc, canonico,
-        contenuto: contenuto + '\n<p>' + esc(FORN.lingua(DF.intro, L)) + '</p>\n' + sez + (av ? '\n<p>' + esc(av) + '</p>' : ''),
+        contenuto: contenuto + '\n<p>' + esc(FORN.lingua(DF.intro, L)) + '</p>' + perMx + '\n' + sez + (av ? '\n<p>' + esc(av) + '</p>' : ''),
         jsonld: SCH.grafo([...entitaBase]) });
     }
     const extra = pg === 'shop'
@@ -235,6 +238,12 @@ export function generaSito(dati, guscio){
     return P.componi(guscio, { pagina: sezione, titolo, descrizione: info.d, canonico, contenuto, jsonld });
   }
 
+  /* solo a sezione Forniture accesa: cosa lavorare con questa macchina */
+  function fornitureMacchina(id){
+    const DF = FORN.dati(contenuti), m = FORN.MACCHINE.find(x => x.id === id), voci = m ? FORN.perMacchina(DF, id) : [];
+    return voci.length ? `\n<h2>Cosa lavorare con la xTool ${esc(m.n)}</h2><ul>` + voci.map(a => `<li>${esc(FORN.lingua(a.n, L))}: ${esc(FORN.lingua(a.desc, L))}</li>`).join('') + `</ul><p><a href="${base}/forniture">Tutte le forniture per il laser</a></p>` : '';
+  }
+
   function paginaLabScheda(sezione, id){
     const e = sezione === 'materiali' ? LAB.materiale(DLAB, id)
             : sezione === 'tecnologie' ? LAB.tecnologia(DLAB, id)
@@ -252,7 +261,7 @@ export function generaSito(dati, guscio){
     if (sezione === 'tecnologie') meta.descrizione = descrizioneSeo(meta.descrizione, [`${nome} a Palermo con INGLY DESIGN: oggetti personalizzati, prove sui materiali e preventivi gratuiti.`, 'Preventivi gratuiti a Palermo.']);
     const contenuto = sezione === 'materiali' ? LAB.corpoMateriale(DLAB, e, { L, base, prezzo: prezzoVisibile })
       : sezione === 'tecnologie' ? LAB.corpoTecnologia(DLAB, e, { L, base, prezzo: prezzoVisibile })
-      : sezione === 'macchine' ? LAB.corpoMacchina(DLAB, e, { L, base })
+      : sezione === 'macchine' ? LAB.corpoMacchina(DLAB, e, { L, base }) + fornitureMacchina(id)
       : LAB.corpoCorso(DLAB, e, { L, base });
     const schema = sezione === 'materiali' ? LAB.schemaMateriale(DLAB, e, { L, base, azienda, idAzienda: SCH.ID.org })
       : sezione === 'tecnologie' ? LAB.schemaTecnologia(DLAB, e, { L, base, idAzienda: SCH.ID.org })

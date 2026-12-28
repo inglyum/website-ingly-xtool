@@ -6711,6 +6711,7 @@ function renderForn(){
       +'<span class="chip '+(on?'ok':'hint')+'">'+(on?'Attivo':'Bozza')+'</span>'
       +(a.daCompletare?'<span class="chip warn">Da completare</span>':'')
       +(ok?'<span class="chip '+(comm?'ok':'warn')+'">'+(comm?'Con commissione':'Senza commissione')+'</span>':'')
+      +((a.macchine||[]).length&&FORN_MOD?'<span class="chip hint" title="Macchina ideale e alternative">🖨 '+esc(FORN_MOD.macchineDi(a).map(m=>m.n).join(' · '))+'</span>':'')
       +(a.provato?'<span class="chip laser">Lo usiamo</span>':'')
       +(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener nofollow" title="Apre il link come lo vedrà il cliente">Prova ↗</a>':'')
       +'<button class="btn sm" data-fa-up="'+i+'" title="Sposta su">↑</button><button class="btn sm" data-fa-down="'+i+'" title="Sposta giù">↓</button>'
@@ -6788,6 +6789,7 @@ function editForn(index){
    +'<div class="row c2"><label style="display:flex;gap:8px;align-items:center"><input id="fa_aff" type="checkbox" style="width:auto" '+(a.affiliato?'checked':'')+'> Link affiliato (creato dal programma del negozio; per Amazon non serve)</label><div><label>Foto tua (facoltativa, dalla Libreria media)</label><input type="text" id="fa_img" list="fa_imgs" value="'+esc(a.img||'')+'" placeholder="img/nome-foto.webp" spellcheck="false"><datalist id="fa_imgs">'+(mediaInventory()||[]).filter(p=>!isVariant(p)).concat(MEDIA.map(m=>m.path)).slice(0,1500).map(p=>'<option value="'+esc(/^img\//.test(p)?p:'img/'+p)+'">').join('')+'</datalist><span class="hint">Non usare foto prese dai negozi.</span></div></div>'
    +'<div class="row c3"><div><label>Categoria</label><select id="fa_cat">'+opt(F.categorie.map(c=>[c.id,(c.n&&c.n.it)||c.id]),a.cat)+'</select></div><div><label>Tinta della scheda</label><select id="fa_tinta">'+opt(MA.map(k=>[k,k]),a.tinta)+'</select></div><div><label>Icona</label><input type="text" id="fa_ic" value="'+esc(a.icona||'◇')+'"></div></div>'
    +'<div class="row c2"><div><label>Materiali del Lab (virgola) <span class="hint">'+esc(mats.join(', '))+'</span></label><input type="text" id="fa_mat" value="'+esc((a.materiali||[]).join(', '))+'"></div><div><label>Generatori (virgola) <span class="hint">'+esc(gens.join(', '))+'</span></label><input type="text" id="fa_gen" value="'+esc((a.generatori||[]).join(', '))+'"></div></div>'
+   +'<div class="row c2"><div><label>Macchina ideale</label><select id="fa_mx">'+opt([['','Nessuna (accessorio o materiale incerto)']].concat(((FORN_MOD&&FORN_MOD.MACCHINE)||[]).map(m=>[m.id,'xTool '+m.n+' · '+m.tipo.it])),(a.macchine||[])[0]||'')+'</select></div><div><label>Va bene anche con</label><div id="fa_mxs" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:8px">'+((FORN_MOD&&FORN_MOD.MACCHINE)||[]).map(m=>'<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" style="width:auto" value="'+esc(m.id)+'"'+((a.macchine||[]).slice(1).includes(m.id)?' checked':'')+'> '+esc(m.n)+'</label>').join('')+'</div></div></div>'
    +'<div class="row c2"><label style="display:flex;gap:8px;align-items:center"><input id="fa_on" type="checkbox" style="width:auto" '+(a.stato==='attivo'?'checked':'')+'> Attivo sul sito</label><label style="display:flex;gap:8px;align-items:center"><input id="fa_prova" type="checkbox" style="width:auto" '+(a.provato?'checked':'')+'> «Lo usiamo in laboratorio» (solo se è vero)</label></div>'
    +'<div class="hint" id="fa_err" style="margin-top:8px;color:var(--err)"></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="fa_save">✔ Salva articolo</button><button class="btn" onclick="closeModal()">Annulla</button></div>');
   $('fa_save').onclick=()=>{
@@ -6800,6 +6802,9 @@ function editForn(index){
       consiglio:{it:$('fa_cit').value.trim(),en:$('fa_cen').value.trim()},url:$('fa_url').value.trim(),ricerca:$('fa_q').value.trim(),
       materiali:fornLista($('fa_mat').value),generatori:fornLista($('fa_gen').value),stato:$('fa_on').checked?'attivo':'bozza',provato:$('fa_prova').checked};
     delete v.daCompletare;
+    /* la prima è la più adatta; le altre restano nell'ordine in cui erano */
+    if(FORN_MOD){const top=$('fa_mx').value,si=[...document.querySelectorAll('#fa_mxs input:checked')].map(x=>x.value).filter(x=>x!==top),prima=(a.macchine||[]).filter(x=>si.includes(x));
+      v.macchine=(top?[top]:[]).concat(prima,si.filter(x=>!prima.includes(x)))}
     if(FORN_MOD&&v.url&&!FORN_MOD.generatoDalProgramma(v.url,F.negozi.find(n=>n.id===v.negozio)))v.url=$('fa_aff').checked?v.url:FORN_MOD.pulisci(v.url);
     if($('fa_aff').checked)v.affiliato=true;else delete v.affiliato;
     if($('fa_img').value.trim())v.img=$('fa_img').value.trim();else delete v.img;

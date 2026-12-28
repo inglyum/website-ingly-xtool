@@ -579,6 +579,26 @@
 :root[data-mode][data-mode] .forn-vai{margin-top:auto;align-self:flex-start;border-radius:0}
 :root[data-mode][data-mode] .forn-card--mini .forn-tinta{aspect-ratio:3/1}
 :root[data-mode][data-mode] .forn-mat{margin-top:2.4rem}
+/* circuito macchina ↔ prodotto (2026-12-28) */
+:root[data-mode][data-mode] .forn-mx{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;border-top:1px solid var(--rs-line);padding-top:.6rem;font-size:.88rem!important}
+:root[data-mode][data-mode] .forn-mx b{color:var(--rs-ink);font-weight:600}
+:root[data-mode][data-mode] .forn-mx a{color:var(--rs-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rs-line-strong)}
+:root[data-mode][data-mode] .forn-mx .forn-mx-top{font-weight:700;text-decoration:none;border:1px solid var(--rs-gold);background:var(--rs-gold-soft);padding:.2rem .55rem}
+:root[data-mode][data-mode] .forn-mx span{flex-basis:100%}
+:root[data-mode][data-mode] .forn-mx-intro{margin:-.4rem 0 1rem;color:var(--rs-muted)}
+:root[data-mode][data-mode] .forn-mx-intro a{color:var(--rs-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+:root[data-mode][data-mode] #fornMacchine{margin-top:2.4rem;text-align:left}
+:root[data-mode][data-mode] .forn-mxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+:root[data-mode][data-mode] .forn-mxc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border:1px solid var(--rs-line);background:var(--rs-bg);color:var(--rs-ink);font:inherit;text-align:left;cursor:pointer;border-radius:0}
+:root[data-mode][data-mode] .forn-mxc img{width:100%;height:84px;object-fit:contain;margin-bottom:6px}
+:root[data-mode][data-mode] .forn-mxc span{font-size:.8rem;line-height:1.35;color:var(--rs-muted)}
+:root[data-mode][data-mode] .forn-mxc small{margin-top:auto;padding-top:4px;font-size:.78rem;font-weight:600}
+:root[data-mode][data-mode] .forn-mxc:hover{border-color:var(--rs-line-strong)}
+:root[data-mode][data-mode] .forn-mxc.on{border-color:var(--rs-gold);background:var(--rs-gold-soft);box-shadow:0 0 0 1px var(--rs-gold) inset}
+:root[data-mode][data-mode] .forn-mxc:focus-visible{outline:2px solid var(--rs-gold);outline-offset:2px}
+:root[data-mode][data-mode] .forn-scelta{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:14px;padding:1.1rem 1.2rem;border:1px solid var(--rs-line);background:var(--rs-bg-2)}
+:root[data-mode][data-mode] .forn-scelta p{margin:.2rem 0 0;color:var(--rs-muted);max-width:56ch}
+@media (max-width:640px){:root[data-mode][data-mode] .forn-mxs{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-mode][data-mode] .forn-mx-intro a{white-space:normal}}
 @media (max-width:640px){:root[data-mode][data-mode] .forn-grid{grid-template-columns:1fr}:root[data-mode][data-mode] .forn-tinta{aspect-ratio:3/1}:root[data-mode][data-mode] .forn-filtri{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}:root[data-mode][data-mode] .forn-chip{flex:0 0 auto;white-space:nowrap}}
 /* forniture: struttura ed effetti, gli stessi del catalogo */
 :root[data-mode][data-mode] .forn-passi{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rs-line);border-bottom:1px solid var(--rs-line);text-align:left}

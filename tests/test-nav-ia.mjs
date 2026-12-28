@@ -93,13 +93,16 @@ const xt = IA.pannello('xtool', D);
 check('xTOOL Lab mantiene in officina, altre macchine e percorsi', xt.colonne.length === 3);
 /* una macchina tagliata dalla fetta sarebbe una pagina che esiste e dal
    menu non si raggiunge */
-check('nessuna macchina resta fuori dal menu',
-  xt.colonne[0].voci.length + xt.colonne[1].voci.length === D.MACCHINE.catalogo.length);
+const inVendita = D.MACCHINE.catalogo.filter(m => m.stato === 'pubblicato');
+check('nessuna macchina pubblicata resta fuori dal menu',
+  xt.colonne[0].voci.length + xt.colonne[1].voci.length === inVendita.length);
+check('le macchine archiviate non compaiono nel menu', D.MACCHINE.catalogo.filter(m => m.stato !== 'pubblicato')
+  .every(m => ![...xt.colonne[0].voci, ...xt.colonne[1].voci].some(v => v.n === m.n.it)));
 check('la prima colonna sono solo quelle in officina',
-  xt.colonne[0].voci.length === D.MACCHINE.catalogo.filter(m => m.inOfficina).length);
+  xt.colonne[0].voci.length === inVendita.filter(m => m.inOfficina).length);
 check('e lo dichiara su ogni voce', xt.colonne[0].voci.every(v => v.nota));
 check('la seconda colonna è il resto della gamma',
-  xt.colonne[1].voci.length === D.MACCHINE.catalogo.filter(m => !m.inOfficina).length);
+  xt.colonne[1].voci.length === inVendita.filter(m => !m.inOfficina).length);
 check('porta alla demo', /demo/.test(xt.evidenza.cta.href));
 check('Academy e Tecnologie sono nel Lab', ['academy','tecnologie'].every(route=>xt.colonne[2].voci.some(v=>v.href.endsWith('/'+route))));
 check('assistenza xTool Squad nel Lab', xt.colonne[2].voci.some(v=>/xTool Squad/.test(v.n) && v.href.endsWith('/macchine')));

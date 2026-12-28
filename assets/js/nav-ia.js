@@ -117,6 +117,11 @@ export const SECONDARIE = [
 /** Le secondarie da mostrare: «Forniture» solo con l'interruttore dell'Admin acceso. */
 export const secondarieVive = (D = {}) => SECONDARIE.filter(v => v.id !== 'forniture' || FORN.visibile(D));
 
+/** La voce «Forniture» nei menu a tendina (Lab e Mondo xTool): c'è solo a
+    sezione accesa dall'Admin, così il menu non porta mai a una pagina spenta. */
+const voceForniture = (D, base, t) => FORN.visibile(D)
+  ? [{ n: t('Forniture per il laser', 'Laser supplies'), href: via(base, 'forniture'), nota: t('per la tua macchina', 'for your machine') }] : [];
+
 /** Quanti prodotti si possono personalizzare, secondo i dati. */
 const quantiPersonalizzabili = D =>
   ((D && (D.P || D.PRODUCTS)) || []).filter(p => p && !p.hidden && (p.personalizzabile === true || p.creator === true)).length;
@@ -242,7 +247,8 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
           { n: t('Stampa 3D su misura', 'Custom 3D printing'), href: via(base, 'stampa-3d') },
           { n: t('Academy e corsi', 'Academy and courses'), href: via(base, 'academy') },
           { n: t('Prenota una demo gratuita', 'Book a free demo'), href: via(base, 'demo') },
-          { n: t('Assistenza xTool Squad', 'xTool Squad support'), href: via(base, 'macchine') }
+          { n: t('Assistenza xTool Squad', 'xTool Squad support'), href: via(base, 'macchine') },
+          ...voceForniture(D, base, t)
         ])
       ],
       evidenza: {
@@ -323,9 +329,10 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
           { n: t('Prenota una demo gratuita', 'Book a free demo'), href: via(base, 'demo') },
           { n: t('Corsi su ogni macchina', 'Courses on every machine'), href: via(base, 'academy') }
         ], { n: t('Tutto il Mondo xTool', 'The whole xTool world'), href: via(base, 'xtool/') }),
-        col(t('Assistenza xTool', 'xTool support'), [
+        col(FORN.visibile(D) ? t('Assistenza e forniture', 'Support and supplies') : t('Assistenza xTool', 'xTool support'), [
           { n: t('In tutta Italia e in Europa', 'Across Italy and Europe'), href: via(base, 'assistenza-xtool-palermo/') },
-          { n: t('Le macchine del laboratorio', 'The machines in our workshop'), href: via(base, 'macchine') }
+          { n: t('Le macchine del laboratorio', 'The machines in our workshop'), href: via(base, 'macchine') },
+          ...voceForniture(D, base, t)
         ]),
         /* Accessori stampati in 3D per le xTool (2026-12-17): la colonna c'è solo
            quando nello Shop almeno un accessorio è visibile, così il menu non

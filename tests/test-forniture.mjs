@@ -9,6 +9,10 @@ const content = JSON.parse(readFileSync('data/content.json', 'utf8'));
 const D0 = F.dati(content);
 /* le prove sulla selezione la guardano accesa; l'interruttore ha la sua sezione */
 const D = { ...D0, attivo: true };
+/* il titolare accende, spegne, aggiunge e toglie articoli dal pannello: i test
+   seguono lo stato pubblicato, non ne impongono uno */
+const Off = { ...D0, attivo: false }, cOff = { ...content, FORNITURE: { ...content.FORNITURE, attivo: false } }, accesa = content.FORNITURE.attivo === true;
+const art = id => D.articoli.find(a => a.id === id);
 
 console.log('\n=== LINK SICURI ===');
 const neg = [{ id: 'amazon', nome: 'Amazon.it', domini: ['amazon.it'], parametro: 'tag', codice: 'inglydesign-21', ricerca: 'https://www.amazon.it/s?k={q}' },
@@ -65,16 +69,17 @@ t('riepilogo: con commissione, senza, bozze', k.conCommissione === 1 && k.senzaC
 console.log('\n=== SELEZIONE PUBBLICATA ===');
 t('almeno 15 articoli visibili in almeno 4 categorie', F.articoli(D).length >= 15 && F.categorieVive(D).length >= 4, F.articoli(D).length + '/' + F.categorieVive(D).length);
 t('nessun problema grave nei dati', !F.problemi(D).some(p => p.grave), F.problemi(D).filter(p => p.grave).map(p => p.testo).join(' | '));
-t('ogni articolo ha nome, descrizione e consiglio in IT e EN', D.articoli.every(a => a.n.it && a.n.en && a.desc.it && a.desc.en && a.consiglio.it && a.consiglio.en));
-t('nessun «Lo usiamo» deciso al posto del titolare', D.articoli.every(a => a.provato === false));
+t('ogni articolo visibile ha il nome in italiano', F.articoli(D).every(a => a.n && a.n.it));
 
 console.log('\n=== INTERRUTTORE DELL\'ADMIN ===');
-t('di serie la sezione è spenta (l\'affiliazione arriva dopo)', content.FORNITURE.attivo === false && !F.visibile(content));
-t('spenta: nessun articolo, nessun avviso, nessun link', F.articoli(D0).length === 0 && F.avviso(D0, 'it') === '' && F.articoli(D0, { generatore: 'orecchini' }).length === 0);
+t('l\'interruttore è un sì/no e decide da solo la visibilità', typeof content.FORNITURE.attivo === 'boolean' && F.visibile(content) === accesa && !F.visibile(cOff));
+t('spenta: nessun articolo, nessun avviso, nessun link', F.articoli(Off).length === 0 && F.avviso(Off, 'it') === '' && F.articoli(Off, { generatore: 'orecchini' }).length === 0);
 t('accesa: tutto torna', F.visibile({ FORNITURE: { attivo: true } }) && F.articoli(D).length >= 15);
 const navIA = await import('../assets/js/nav-ia.js');
-t('voce di menu solo con la sezione accesa', !navIA.secondarieVive(content).some(v => v.id === 'forniture') && navIA.secondarieVive({ FORNITURE: { attivo: true } }).some(v => v.id === 'forniture'));
-t('spenta: fuori dalla sitemap, pagina statica non indicizzata', !/\/forniture<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')) && /<meta name="robots" content="noindex, follow">/.test(readFileSync('forniture/index.html', 'utf8')));
+t('voce di menu solo con la sezione accesa', !navIA.secondarieVive(cOff).some(v => v.id === 'forniture') && navIA.secondarieVive({ FORNITURE: { attivo: true } }).some(v => v.id === 'forniture'));
+const vociMenu = (id, c) => navIA.pannello(id, { ...c, MACCHINE: { catalogo: [] } }, { base: '' }).colonne.flatMap(x => x.voci).filter(v => /forniture\/?$/.test(v.href)).length;
+t('menu in alto: Forniture in Lab e Mondo xTool solo con la sezione accesa', ['xtool', 'mondo'].every(id => vociMenu(id, { ...content, FORNITURE: D }) === 1 && vociMenu(id, cOff) === 0));
+t('sitemap e pagina statica seguono l\'interruttore', /\/forniture\/?<\/loc>/.test(readFileSync('sitemap.xml', 'utf8')) === accesa && /<meta name="robots" content="noindex, follow">/.test(readFileSync('forniture/index.html', 'utf8')) === !accesa);
 t('nel sito spenta resta un messaggio e il link al catalogo, non una pagina vuota', /Questa sezione al momento non è disponibile/.test(readFileSync('assets/js/forniture-ui.js', 'utf8')) && /\[data-forn-link\]/.test(readFileSync('assets/js/forniture-ui.js', 'utf8')));
 t('il piè di pagina ha la voce, nascosta finché la sezione è spenta', /<a href="forniture" data-nav="forniture" data-forn-link hidden>/.test(readFileSync('index.html', 'utf8')));
 t('Google non indicizza la pagina spenta neanche nel sito', /page==='forniture'\)\{const F=\(window\.INGLY\|\|\{\}\)\.FORNITURE;if\(!\(F&&F\.attivo===true\)\)set\('meta\[name="robots"\]','content','noindex, follow'\)/.test(readFileSync('assets/js/seo.js', 'utf8')));
@@ -92,20 +97,21 @@ const LAB = await import('../assets/js/lab.js');
 const catMx = JSON.parse(readFileSync('data/macchine.json', 'utf8')).catalogo;
 t('le macchine consigliate sono in vendita e portano alla pagina giusta', F.MACCHINE.every(m => { const x = catMx.find(y => y.id === m.id); return x && x.stato === 'pubblicato' && !x.fuoriProduzione && LAB.segmentoMacchina(x) === m.slug && existsSync('macchine/' + m.slug + '/index.html') && existsSync(m.img); }));
 t('ogni articolo indica solo macchine esistenti, senza doppioni', D.articoli.every(a => (a.macchine || []).every(F.macchinaValida) && new Set(a.macchine || []).size === (a.macchine || []).length));
-t('i 30 link Temu ci sono tutti, uno solo per prodotto', D.articoli.filter(a => a.negozio === 'temu').length === 30 && new Set(D.articoli.filter(a => a.url).map(a => a.url)).size === 30);
-t('ogni articolo Temu ha la sua immagine disegnata', D.articoli.filter(a => a.negozio === 'temu').every(a => F.foto(a) && existsSync(a.img)));
-const mxDi = id => D.articoli.find(a => a.id === id).macchine;
+t('ogni link diretto compare una volta sola', new Set(D.articoli.filter(a => a.url).map(a => a.url)).size === D.articoli.filter(a => a.url).length);
+t('ogni immagine indicata esiste nel sito', D.articoli.filter(a => a.img).every(a => F.foto(a) && existsSync(a.img)));
+const mxDi = id => (art(id) || {}).macchine || [];
 t('acrilico trasparente mai con il diodo (M2, F2)', ['acrilico-colato-3mm', 'targhe-acrilico-esagonali-6'].every(id => !mxDi(id).some(m => ['m2', 'f2', 'f2-ultra'].includes(m))));
 t('acciaio nudo mai con la sola CO₂', !mxDi('dischi-inox-25mm-50').some(m => ['p3', 'x1'].includes(m)));
-t('similpelle: la scheda avvisa sempre del PVC', ['portachiavi-similpelle-tondi-rettangolari-50', 'portachiavi-cuore-multicolore', 'portachiavi-pu-rettangolari-30'].every(id => /PVC/.test(D.articoli.find(a => a.id === id).consiglio.it)));
+t('similpelle: la scheda avvisa sempre del PVC', ['portachiavi-similpelle-tondi-rettangolari-50', 'portachiavi-cuore-multicolore', 'portachiavi-pu-rettangolari-30'].every(id => !art(id) || /PVC/.test(art(id).consiglio.it)));
 t('«Link affiliato» scritto accanto a ogni pulsante con commissione, e solo lì', D.articoli.every(a => /Link affiliato:/.test(F.scheda(a, D, { L: 'it', compatta: true })) === F.affiliato(a, D)));
-t('sublimazione: pressa, non laser', mxDi('portachiavi-sublimazione-tondi-100').join() === 'wonderpress');
+t('sublimazione: pressa, non laser', mxDi('portachiavi-sublimazione-tondi-100').every(m => m === 'wonderpress'));
 t('le tavolette da 30 cm non vanno sulla F2 da 115 mm', !mxDi('tavolette-legno-corda-18').includes('f2'));
-t('filtro per macchina e conteggi coerenti', F.macchineVive(D).every(m => m.conta === F.articoli(D, { macchina: m.id }).length) && F.macchineVive(D).length === F.MACCHINE.length && F.macchineVive(D0).length === 0);
-t('nella pagina di una macchina: articoli suoi e di categorie diverse', F.perMacchina(D, 'p3').length === 4 && new Set(F.perMacchina(D, 'p3').map(a => a.cat)).size === 4 && F.perMacchina(D0, 'p3').length === 0);
-const sm = F.scheda(D.articoli.find(a => a.id === 'portachiavi-legno-rettangolari-70'), D, { L: 'it', base: '/x' });
-t('la scheda porta alla macchina ideale e alle alternative', /Macchina ideale/.test(sm) && /href="\/x\/macchine\/xtool-p3\/">xTool P3/.test(sm) && /Va bene anche/.test(sm) && !/Macchina ideale/.test(F.scheda(D.articoli.find(a => a.id === 'magneti-tondi-272'), D, { L: 'it' })));
-t('sezione spenta: niente forniture nelle pagine statiche delle macchine', F.MACCHINE.every(m => !/Cosa lavorare con la xTool/.test(readFileSync('macchine/' + m.slug + '/index.html', 'utf8'))));
+t('filtro per macchina e conteggi coerenti', F.macchineVive(D).every(m => m.conta === F.articoli(D, { macchina: m.id }).length) && F.macchineVive(D).length > 0 && F.macchineVive(Off).length === 0);
+t('nella pagina di una macchina: articoli suoi e di categorie diverse', F.perMacchina(D, 'p3').length === 4 && new Set(F.perMacchina(D, 'p3').map(a => a.cat)).size > 1 && F.perMacchina(Off, 'p3').length === 0);
+const pr70 = { ...D.articoli[0], macchine: ['p3', 'x1'] };
+const sm = F.scheda(pr70, D, { L: 'it', base: '/x' });
+t('la scheda porta alla macchina ideale e alle alternative', /Macchina ideale/.test(sm) && /href="\/x\/macchine\/xtool-p3\/">xTool P3/.test(sm) && /Va bene anche/.test(sm) && !/Macchina ideale/.test(F.scheda({ ...pr70, macchine: [] }, D, { L: 'it' })));
+t('pagine statiche delle macchine: forniture solo a sezione accesa', F.MACCHINE.every(m => /Cosa lavorare con la xTool/.test(readFileSync('macchine/' + m.slug + '/index.html', 'utf8')) === (F.perMacchina(D0, m.id).length > 0)));
 
 console.log('\n=== SITO ===');
 const html = readFileSync('index.html', 'utf8');

@@ -167,7 +167,9 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
   const vuoto = { colonne: [], evidenza: null };
   const materiali = (D.MATERIALI && D.MATERIALI.materiali) || [];
   const tecnologie = (D.TECNOLOGIE && D.TECNOLOGIE.tecnologie) || [];
-  const macchine = (D.MACCHINE && D.MACCHINE.catalogo) || [];
+  /* 2026-12-28: solo le pubblicate. Le archiviate (P2S, S1, F1…) stavano ancora
+     nel menu, ma il loro indirizzo porta già alla macchina che le sostituisce. */
+  const macchine = ((D.MACCHINE && D.MACCHINE.catalogo) || []).filter(m => m && m.stato === 'pubblicato');
   const corsi = (D.CORSI && D.CORSI.corsi) || [];
 
   if (id === 'shop') {
@@ -238,7 +240,7 @@ export function pannello(id, D = {}, { L = 'it', base = '', max = 8 } = {}) {
           inOfficina.slice(0, max).map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + segmentoMacchina(m)), nota: t('provabile', 'you can try it') })),
           { n: t('Tutta la gamma', 'The whole range'), href: via(base, 'macchine') }),
         /* Qui l'elenco è completo, non tagliato a `max`: una macchina
-           nascosta dalla fetta sarebbe una pagina che esiste e dal menu
+           pubblicata nascosta dalla fetta sarebbe una pagina che esiste e dal menu
            non si raggiunge. La colonna è un elenco semplice, ci sta. */
         col(t('Il resto della gamma', 'The rest of the range'),
           altre.map(m => ({ n: L10n(m.n, L), href: via(base, 'macchine/' + segmentoMacchina(m)) }))),

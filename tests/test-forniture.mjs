@@ -87,6 +87,25 @@ t('i generatori citati esistono nello Studio', D.articoli.every(a => (a.generato
 t('ogni generatore del laboratorio ha almeno un materiale consigliato', ['puzzle', 'sottobicchiere', 'segnalibro', 'orecchini', 'rosetta', 'portachiavi', 'cake-topper', 'scatola-incastri'].every(g => F.articoli(D, { generatore: g }).length));
 t('sicurezza: pelle solo conciata al vegetale, acrilico trasparente solo CO2', /conciata al cromo/.test(JSON.stringify(D.articoli)) && /solo con laser CO2/.test(JSON.stringify(D.articoli)));
 
+console.log('\n=== CIRCUITO MACCHINA ↔ PRODOTTO ===');
+const LAB = await import('../assets/js/lab.js');
+const catMx = JSON.parse(readFileSync('data/macchine.json', 'utf8')).catalogo;
+t('le macchine consigliate sono in vendita e portano alla pagina giusta', F.MACCHINE.every(m => { const x = catMx.find(y => y.id === m.id); return x && x.stato === 'pubblicato' && !x.fuoriProduzione && LAB.segmentoMacchina(x) === m.slug && existsSync('macchine/' + m.slug + '/index.html') && existsSync(m.img); }));
+t('ogni articolo indica solo macchine esistenti, senza doppioni', D.articoli.every(a => (a.macchine || []).every(F.macchinaValida) && new Set(a.macchine || []).size === (a.macchine || []).length));
+t('i 30 link Temu ci sono tutti, uno solo per prodotto', D.articoli.filter(a => a.negozio === 'temu').length === 30 && new Set(D.articoli.filter(a => a.url).map(a => a.url)).size === 30);
+t('ogni articolo Temu ha la sua immagine disegnata', D.articoli.filter(a => a.negozio === 'temu').every(a => F.foto(a) && existsSync(a.img)));
+const mxDi = id => D.articoli.find(a => a.id === id).macchine;
+t('acrilico trasparente mai con il diodo (M2, F2)', ['acrilico-colato-3mm', 'targhe-acrilico-esagonali-6'].every(id => !mxDi(id).some(m => ['m2', 'f2', 'f2-ultra'].includes(m))));
+t('acciaio nudo mai con la sola CO₂', !mxDi('dischi-inox-25mm-50').some(m => ['p3', 'x1'].includes(m)));
+t('plastica o materiale non dichiarato: nessun laser consigliato', ['portachiavi-rfid-50', 'portachiavi-cuore-multicolore', 'sottobicchieri-cuore-esagono-23'].every(id => mxDi(id).every(m => m === 'o1-uv')));
+t('sublimazione: pressa, non laser', mxDi('portachiavi-sublimazione-tondi-100').join() === 'wonderpress');
+t('le tavolette da 30 cm non vanno sulla F2 da 115 mm', !mxDi('tavolette-legno-corda-18').includes('f2'));
+t('filtro per macchina e conteggi coerenti', F.macchineVive(D).every(m => m.conta === F.articoli(D, { macchina: m.id }).length) && F.macchineVive(D).length === F.MACCHINE.length && F.macchineVive(D0).length === 0);
+t('nella pagina di una macchina: articoli suoi e di categorie diverse', F.perMacchina(D, 'p3').length === 4 && new Set(F.perMacchina(D, 'p3').map(a => a.cat)).size === 4 && F.perMacchina(D0, 'p3').length === 0);
+const sm = F.scheda(D.articoli.find(a => a.id === 'portachiavi-legno-rettangolari-70'), D, { L: 'it', base: '/x' });
+t('la scheda porta alla macchina ideale e alle alternative', /Macchina ideale/.test(sm) && /href="\/x\/macchine\/xtool-p3\/">xTool P3/.test(sm) && /Va bene anche/.test(sm) && !/Macchina ideale/.test(F.scheda(D.articoli.find(a => a.id === 'magneti-tondi-272'), D, { L: 'it' })));
+t('sezione spenta: niente forniture nelle pagine statiche delle macchine', F.MACCHINE.every(m => !/Cosa lavorare con la xTool/.test(readFileSync('macchine/' + m.slug + '/index.html', 'utf8'))));
+
 console.log('\n=== SITO ===');
 const html = readFileSync('index.html', 'utf8');
 t('la pagina /forniture esiste nel sito', /id="page-forniture"/.test(html) && /id="fornGrid"/.test(html) && /id="fornAvviso"/.test(html));
@@ -109,6 +128,7 @@ t('codice affiliato e articoli modificabili', /data-forn-cod=/.test(admin) && /f
 t('un link sbagliato blocca la pubblicazione', /FORN_MOD\.problemi\(FORN_MOD\.dati\(\{FORNITURE:S\.C\.FORNITURE\}\)\)\.forEach\(x=>\(x\.grave\?err:warn\)/.test(admin));
 t('se il sito pubblicato non ha forniture si parte dalla selezione di serie', /FORN_SEME/.test(admin));
 t('incolla link, categorie e nuovi negozi dal pannello', /id="fornIncolla"/.test(admin) && /id="fornCatNew"/.test(admin) && /id="fornNegNew"/.test(admin) && /riconosciTutti\(/.test(admin));
+t('macchina ideale e alternative si scelgono dal pannello', /id="fa_mx"/.test(admin) && /id="fa_mxs"/.test(admin) && /v\.macchine=/.test(admin));
 t('interruttore «Mostra la sezione Forniture sul sito»', /id="fornAttivo"/.test(admin) && /F\.attivo=sw\.checked/.test(admin));
 
 console.log(`\n=========== FORNITURE: ${ok} passati, ${ko} falliti ===========`);

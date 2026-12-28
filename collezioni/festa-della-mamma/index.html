@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=345b66b889">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=84f4f11751">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -1429,6 +1429,7 @@ setTimeout(function(){
     <p class="sub" id="fornIntro">I materiali e gli accessori che consigliamo per incidere e tagliare.</p>
     <ol class="forn-passi" id="fornPassi"></ol>
     <p class="forn-avviso" id="fornAvviso" hidden></p>
+    <div id="fornMacchine" hidden></div>
     <div id="fornFiltri"></div>
     <div id="fornGrid"></div>
     <div id="fornChiusura"></div>

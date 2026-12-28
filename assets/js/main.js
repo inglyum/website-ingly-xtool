@@ -712,6 +712,7 @@ function renderLab(){
     FORNUI.renderPerMateriale(currentScheda('materiali'),L);
     LABUI.renderTecnologia(currentScheda('tecnologie'),L,p=>prod.card(p));
     LABUI.renderMacchina(currentScheda('macchine'),L,p=>prod.card(p));
+    FORNUI.renderPerMacchina(currentScheda('macchine'),L);
     LABUI.renderCorso(currentScheda('academy'),L);
   }catch(err){
     /* Il Lab è una sezione in più: se i suoi dati mancano o sono malformati
@@ -858,6 +859,7 @@ const actions={
   'pd-esempio':el=>PD.mostraEsempio(el,window.INGLY.PORT,{L,mv:window.INGLY.MV||{},testi:window.INGLY.PRIMADOPO}),
   'pd-progetto':el=>prod.openProject(+el.dataset.arg),
   'forn-cat':el=>FORNUI.filtra(el.dataset.arg),
+  'forn-mx':el=>FORNUI.scegliMacchina(el.dataset.arg),
   'demo-slide':(el,e)=>{e.preventDefault();LABUI.scorriDemo(el)},
   'open-product':el=>prod.openProduct(+el.dataset.id),
   'wish':(el,e)=>{e.stopPropagation();wish.toggleWishItem(+el.dataset.id,el)},
@@ -1082,7 +1084,8 @@ document.addEventListener('ingly:pagina',e=>{
      l'indirizzo decide, non un bottone. */
   if(e.detail && e.detail.pagina==='materiali'){ LABUI.renderMateriale(currentScheda('materiali'),L,p=>prod.card(p)); FORNUI.renderPerMateriale(currentScheda('materiali'),L); }
   if(e.detail && e.detail.pagina==='tecnologie') LABUI.renderTecnologia(currentScheda('tecnologie'),L,p=>prod.card(p));
-  if(e.detail && e.detail.pagina==='macchine') LABUI.renderMacchina(currentScheda('macchine'),L,p=>prod.card(p));
+  if(e.detail && e.detail.pagina==='macchine'){ LABUI.renderMacchina(currentScheda('macchine'),L,p=>prod.card(p)); FORNUI.renderPerMacchina(currentScheda('macchine'),L); }
+  if(e.detail && e.detail.pagina==='forniture') FORNUI.leggiMacchina();
   if(e.detail && e.detail.pagina==='academy') LABUI.renderCorso(currentScheda('academy'),L);
 });
 

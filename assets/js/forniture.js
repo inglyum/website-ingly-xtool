@@ -174,14 +174,57 @@ export function conteggi(F) {
 /** La foto della scheda: solo un file nostro (img/…), mai una foto presa dal negozio. */
 export const foto = a => { const p = String((a && a.img) || '').trim(); return /^img\/[A-Za-z0-9._\/-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..') ? p : ''; };
 
+/* ---- Il circuito macchina ↔ prodotto (2026-12-28) ----
+   Ogni articolo dice con quale xTool lavorarlo: a.macchine = ['p3','x1','m2'],
+   la prima è la più adatta, le altre vanno bene. Senza macchine è un accessorio
+   (magneti, anelli) o un pezzo di materiale non dichiarato: non si inventa.
+   Solo macchine in vendita: tipi e indirizzi sono confrontati con
+   data/macchine.json da tests/test-forniture.mjs. */
+export const MACCHINE = [
+  { id: 'p3', n: 'P3', slug: 'xtool-p3', img: 'img/mx-p3-400.webp', tipo: { it: 'Laser CO₂ 80 W', en: '80 W CO₂ laser' },
+    per: { it: 'Legno, sughero, ardesia e acrilico, anche trasparente: tanti pezzi insieme sul piano da 915 × 458 mm.', en: 'Wood, cork, slate and acrylic, clear included: many pieces at once on the 915 × 458 mm bed.' } },
+  { id: 'x1', n: 'X1', slug: 'xtool-x1', img: 'img/mx-x1-400.webp', tipo: { it: 'Laser CO₂ 55 W + altri moduli', en: '55 W CO₂ laser + other modules' },
+    per: { it: 'Legno e acrilico con la CO₂ di serie; diodo, fibra, MOPA o UV secondo la configurazione.', en: 'Wood and acrylic with the standard CO₂; diode, fibre, MOPA or UV depending on the configuration.' } },
+  { id: 'm2', n: 'M2', slug: 'xtool-m2', img: 'img/mx-m2-400.webp', tipo: { it: 'Laser a diodo 10/20/40 W + IR', en: '10/20/40 W diode laser + IR' },
+    per: { it: 'Per iniziare: legno, bambù, sughero e similpelle con il diodo, metallo con il modulo IR. Non l’acrilico trasparente.', en: 'To get started: wood, bamboo, cork and leatherette with the diode, metal with the IR module. Not clear acrylic.' } },
+  { id: 'f2', n: 'F2', slug: 'xtool-f2', img: 'img/mx-f2-400.webp', tipo: { it: 'Laser IR 5 W + diodo 15 W', en: '5 W IR + 15 W diode laser' },
+    per: { it: 'Pezzi piccoli e veloci: portachiavi, penne, medagliette in metallo. Area da 115 × 115 mm.', en: 'Small pieces, fast: keychains, pens, metal tags. 115 × 115 mm area.' } },
+  { id: 'f2-ultra', n: 'F2 Ultra', slug: 'xtool-f2-ultra', img: 'img/mx-f2-ultra-400.webp', tipo: { it: 'Laser MOPA + diodo', en: 'MOPA + diode laser' },
+    per: { it: 'Il metallo: marcature profonde e colore sull’acciaio.', en: 'Metal: deep marking and colour on steel.' } },
+  { id: 'f2-ultra-uv', n: 'F2 Ultra UV', slug: 'xtool-f2-ultra-uv', img: 'img/mx-f2-ultra-uv-400.webp', tipo: { it: 'Laser UV', en: 'UV laser' },
+    per: { it: 'Vetro, plastiche e materiali che soffrono il calore.', en: 'Glass, plastics and heat-sensitive materials.' } },
+  { id: 'o1-uv', n: 'O1 Omni', slug: 'xtool-o1-omni', img: 'img/mx-omni-o1-400.webp', tipo: { it: 'Stampante UV a colori', en: 'Colour UV printer' },
+    per: { it: 'Loghi e foto a colori su oggetti rigidi: qui si stampa, non si incide.', en: 'Full-colour logos and photos on rigid objects: it prints, it does not engrave.' } },
+  { id: 'wonderpress', n: 'WonderPress', slug: 'xtool-wonderpress', img: 'img/mx-wonderpress-400.webp', tipo: { it: 'Pressa a caldo', en: 'Heat press' },
+    per: { it: 'Sublimazione e trasferimenti su tessuti e basi trattate.', en: 'Sublimation and transfers on textiles and coated blanks.' } },
+];
+const macchinaDi = id => MACCHINE.find(m => m.id === id) || null;
+/** Le macchine di un articolo, in ordine: la prima è la più adatta. */
+export const macchineDi = a => [...new Set(Array.isArray(a && a.macchine) ? a.macchine : [])].map(macchinaDi).filter(Boolean);
+export const macchinaValida = id => !!macchinaDi(id);
+/** Le macchine che hanno almeno un articolo visibile, con il conteggio. */
+export const macchineVive = F => MACCHINE.map(m => ({ ...m, conta: articoli(F, { macchina: m.id }).length })).filter(m => m.conta);
+/** Gli articoli da mostrare nella pagina di una macchina: prima quelli per cui è la più adatta
+    (a parità, quelli con commissione), poi categorie diverse, così il cliente vede cosa può fare e non quattro portachiavi uguali. */
+export function perMacchina(F, id, max = 4) {
+  const peso = a => (macchineDi(a)[0].id === id ? 0 : 2) + (affiliato(a, F) ? 0 : 1);
+  const tutti = articoli(F, { macchina: id }).sort((x, y) => peso(x) - peso(y));
+  const viste = new Set(), primi = tutti.filter(a => !viste.has(a.cat) && viste.add(a.cat));
+  return [...primi, ...tutti.filter(a => !primi.includes(a))].slice(0, max);
+}
+const via = (base, p) => String(base || '').replace(/\/+$/, '') + p;
+export const viaMacchina = (m, base = '') => via(base, '/macchine/' + m.slug + '/');
+export const viaPerMacchina = (m, base = '') => via(base, '/forniture/?macchina=' + m.id);
+
 /** Gli articoli che si vedono: attivi, con un link valido, filtrabili. */
 export function articoli(F, filtro = {}) {
-  const { cat, materiale, generatore } = filtro;
+  const { cat, materiale, generatore, macchina } = filtro;
   if (!F || F.attivo !== true) return [];
   return (F.articoli || [])
     .filter(a => a.stato === 'attivo' && link(a, F))
     .filter(a => !cat || a.cat === cat)
     .filter(a => !materiale || (a.materiali || []).includes(materiale))
+    .filter(a => !macchina || macchineDi(a).some(m => m.id === macchina))
     .filter(a => !generatore || (a.generatori || []).includes(generatore))
     .sort((x, y) => (Number(x.ordine) || 0) - (Number(y.ordine) || 0));
 }
@@ -210,7 +253,8 @@ export function avviso(F, L = 'it') {
   const amazon = usati.some(n => n.id === 'amazon' && codiceValido(n.codice))
     ? (L === 'en' ? ' As an Amazon Associate INGLY DESIGN earns from qualifying purchases.' : ' In qualità di Affiliato Amazon, INGLY DESIGN riceve un guadagno dagli acquisti idonei.')
     : '';
-  return base + amazon;
+  const disegni = articoli(F).some(foto) ? (L === 'en' ? ' Pictures are INGLY illustrations: check exact shape, size and availability on the store page.' : ' Le immagini sono illustrazioni INGLY: forma, misure e disponibilità esatte sono nella pagina del negozio.') : '';
+  return base + amazon + disegni;
 }
 
 /** Nome del negozio per il pulsante: «Vedi su Amazon.it». */
@@ -254,6 +298,7 @@ export function problemi(F) {
     if (a.img && !foto(a)) out.push({ grave: true, testo: a.id + ': la foto deve essere un file del sito (img/…)' });
     if (!lingua(a.n, 'it')) out.push({ grave: true, testo: a.id + ': manca il nome' });
     if (a.n && !a.n.en) out.push({ grave: false, testo: a.id + ': manca il nome in inglese' });
+    (a.macchine || []).filter(x => !macchinaValida(x)).forEach(x => out.push({ grave: false, testo: a.id + ': macchina sconosciuta (' + x + ')' }));
     if (a.cat && !(F.categorie || []).some(c => c.id === a.cat)) out.push({ grave: false, testo: a.id + ': categoria inesistente (' + a.cat + ')' });
   }
   for (const n of F.negozi || []) {
@@ -264,13 +309,17 @@ export function problemi(F) {
 }
 
 /** HTML della scheda di un articolo (sito, pagine statiche e Studio usano lo stesso). */
-export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reveal = false } = {}) {
+export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reveal = false, base = '' } = {}) {
   const e = esc || (s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const href = link(a, F);
   if (!href) return '';
   const vai = L === 'en' ? 'See it on ' : 'Vedi su ';
   const nostra = a.provato ? `<span class="forn-prova">${L === 'en' ? 'We use it in our workshop' : 'Lo usiamo in laboratorio'}</span>` : '';
   const consiglio = lingua(a.consiglio, L);
+  /* la macchina ideale, con il link alla sua scheda: è il giunto del circuito */
+  const [ideale, ...altre] = macchineDi(a);
+  const lk = m => `<a href="${e(viaMacchina(m, base))}">${e(m.n)}</a>`;
+  const conMacchina = ideale ? `<p class="forn-mx"><b>${L === 'en' ? 'Best machine' : 'Macchina ideale'}</b> <a class="forn-mx-top" href="${e(viaMacchina(ideale, base))}">xTool ${e(ideale.n)}</a>${altre.length ? `<span>${L === 'en' ? 'Also works with' : 'Va bene anche'} ${altre.map(lk).join(' · ')}</span>` : ''}</p>` : '';
   return `<article class="forn-card${compatta ? ' forn-card--mini' : ''}${reveal ? ' reveal' : ''}">
   ${foto(a) ? `<div class="forn-foto"><img src="${e(foto(a))}" alt="${e(lingua(a.n, L))}" width="640" height="360" loading="lazy" decoding="async"></div>`
     : `<div class="forn-tinta" style="--forn-tinta:${e(tinta || 'var(--rs-bg-2)')}" aria-hidden="true"><span>${e(a.icona || '◇')}</span></div>`}
@@ -279,6 +328,7 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
     <h3>${e(lingua(a.n, L))}</h3>
     ${lingua(a.desc, L) ? `<p>${e(lingua(a.desc, L))}</p>` : ''}
     ${consiglio && !compatta ? `<p class="forn-consiglio"><b>${L === 'en' ? 'INGLY tip' : 'Il consiglio INGLY'}</b> ${e(consiglio)}</p>` : ''}
+    ${conMacchina}
     <a class="btn btn-ghost forn-vai" href="${e(href)}" target="_blank" rel="sponsored nofollow noopener" data-forn="${e(evento(a))}">${vai}${e(nomeNegozio(a, F))} <span aria-hidden="true">↗</span></a>
   </div>
 </article>`;

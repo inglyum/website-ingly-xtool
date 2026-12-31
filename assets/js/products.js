@@ -974,6 +974,8 @@ export function renderPP(){
   {const daP=VD.daPartner(cur);['ppMadeIt','ppProdBox'].forEach(id=>{const x=$(id);if(x)x.hidden=daP});}
   $('ppMat').textContent=(MATN[cur.mat]&&MATN[cur.mat][L])||cur.mat||(L==='it'?'Da definire':'To be confirmed');
   $('ppMain').style.background=a.bg;
+  /* fotoIntera: oggetti alti e stretti su bianco, da mostrare senza tagli */
+  $('ppMain').classList.toggle('pp-intera',cur.fotoIntera===true);
   renderMaterialDetails();
   renderProductContactLinks();
   renderPerfettoPer();

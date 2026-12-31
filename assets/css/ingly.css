@@ -12013,6 +12013,9 @@ a.iprohub:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
  border:1px solid color-mix(in srgb,var(--rs-ink,#1b1712) 14%,transparent);backdrop-filter:blur(6px)}
 :root[data-mode][data-mode] .pimg .pindic{border-radius:999px!important}
 #ppMain{position:relative}
+/* fotoIntera (prodotti): la foto ha lo sfondo bianco, quindi bianco anche ai lati, in chiaro e in scuro */
+:root[data-mode][data-mode] #ppMain.pp-intera,:root[data-mode][data-mode] #ppMain.pp-intera #ppArt{background:#fff!important}
+:root[data-mode][data-mode] #ppMain.pp-intera #ppArt img{object-fit:contain!important}
 #ppMain .pp-indicativa{position:absolute;left:12px;top:12px;max-width:min(72%,420px);z-index:3;pointer-events:none;
  padding:7px 12px;border-radius:10px;font-size:12.5px;line-height:1.4;
  color:var(--rs-ink,#1b1712);background:color-mix(in srgb,var(--rs-bg,#f6f1e8) 90%,transparent);

@@ -8,6 +8,8 @@
      Le scelte di uno stesso prodotto (misura, colore, formato…). Ogni
      variante ha il SUO prezzo: niente moltiplicatori che il cliente non vede.
      `img` è facoltativa: se c'è, sceglierla mostra quella foto.
+     `pz` è facoltativo: quanti pezzi contiene la scelta (bundle). Con 2 o più
+     la scheda fa scegliere anche i modelli: vedi modelliBundle.
    p.opzioniEtichetta = {it:'Misura', en:'Size'}
      Il titolo sopra le scelte.
    p.price
@@ -32,7 +34,33 @@ export function varianti(p){
       n: { it: testo(v.n.it), en: testo(v.n.en) || testo(v.n.it) },
       price: Math.round(+v.price * 100) / 100,
       img: typeof v.img === 'string' && v.img.trim() ? v.img.trim() : '',
+      pz: pezzi(v),
     }));
+}
+
+/** Quanti pezzi contiene una scelta: 0 = non è un bundle. */
+export function pezzi(v){
+  const n = Math.round(+(v && v.pz));
+  return n >= 1 && n <= 20 ? n : 0;
+}
+const scrivi = x => ({ n: x.n, price: x.price, ...(x.img ? { img: x.img } : {}), ...(x.pz ? { pz: x.pz } : {}) });
+
+/** I modelli che si possono mescolare nel bundle: i prodotti visibili della
+ *  stessa categoria con lo STESSO listino a pezzi. Il prodotto aperto è il primo. */
+export function modelliBundle(p, tutti = []){
+  const listino = x => varianti(x).filter(v => v.pz).map(v => v.pz + ':' + v.price).join('|');
+  const mio = listino(p);
+  if(!mio) return [];
+  const altri = (Array.isArray(tutti) ? tutti : [])
+    .filter(x => x && x.id !== p.id && x.hidden !== true && x.cat === p.cat && listino(x) === mio);
+  return [p, ...altri];
+}
+
+/** Quanto si risparmia rispetto a comprare gli stessi pezzi uno per uno. */
+export function risparmio(p, i){
+  const v = varianti(p), uno = v.find(x => x.pz === 1), q = v[i];
+  if(!uno || !q || q.pz < 2) return 0;
+  return Math.max(0, Math.round((uno.price * q.pz - q.price) * 100) / 100);
 }
 
 /** Una scelta vera c'è solo con almeno due varianti. */
@@ -82,6 +110,14 @@ export function prezzoMax(p){
   return Math.round((base + extraMax(p)) * 100) / 100;
 }
 
+/** Il prezzo di oggi di una scelta salvata nel carrello ({v, v2}: nomi italiani).
+ *  null = quella scelta non esiste più. */
+export function prezzoScelta(p, c = {}){
+  const i = c.v ? varianti(p).findIndex(x => x.n.it === c.v) : 0;
+  const s = secondo(p), j = c.v2 ? (s ? s.valori.findIndex(x => x.n.it === c.v2) : -1) : 0;
+  return i < 0 || j < 0 ? null : prezzoDi(p, i, j);
+}
+
 export function nome(v, L = 'it'){ return (v && v.n && (v.n[L] || v.n.it)) || ''; }
 
 export function etichetta2(p, L = 'it'){ const s = secondo(p); return s ? (s.etichetta[L] || s.etichetta.it) : ''; }
@@ -109,7 +145,7 @@ export function normalizza(p){
     if(!v.length){ delete p.opzioni; delete p.opzioniEtichetta; fatte.push('varianti vuote tolte'); }
     else {
       if(v.length !== p.opzioni.length) fatte.push('varianti non valide tolte');
-      p.opzioni = v.map(x => x.img ? x : { n: x.n, price: x.price });
+      p.opzioni = v.map(scrivi);
       const min = prezzoMin(p);
       if(+p.price !== min){ fatte.push('prezzo ' + p.price + ' -> ' + min + ' (variante più economica)'); p.price = min; }
     }

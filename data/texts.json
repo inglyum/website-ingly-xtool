@@ -296,7 +296,12 @@
     "vdPaga": "Vai al pagamento sicuro",
     "vdFid1": "14 giorni per ripensarci",
     "vdFid2": "Garanzia legale di 24 mesi",
-    "vdNota": "Spedizione e totale finale si vedono prima di pagare"
+    "vdNota": "Spedizione e totale finale si vedono prima di pagare",
+    "bdlScegli": "Scegli i modelli",
+    "bdlTutti": "Nel set ci sono tutti i modelli",
+    "bdlModello": "Modello",
+    "bdlModelli": "Modelli",
+    "bdlRisparmi": "risparmi"
   },
   "en": {
     "topline": "Custom creations and design · Made in Italy",
@@ -595,7 +600,12 @@
     "vdPaga": "Go to secure payment",
     "vdFid1": "14 days to change your mind",
     "vdFid2": "24-month legal warranty",
-    "vdNota": "Shipping and final total are shown before you pay"
+    "vdNota": "Shipping and final total are shown before you pay",
+    "bdlScegli": "Choose the designs",
+    "bdlTutti": "The set includes every design",
+    "bdlModello": "Design",
+    "bdlModelli": "Designs",
+    "bdlRisparmi": "save"
   },
   "wOpen": {
     "it": "Apri Wishlist",

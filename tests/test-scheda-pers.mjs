@@ -14,7 +14,7 @@ const testi = JSON.parse(readFileSync('data/texts.json', 'utf8'));
 check('campo nascosto di partenza, con etichetta collegata', doc.getElementById('ppPers')?.hasAttribute('hidden') && doc.querySelector('label[for="ppPersTxt"]'));
 check('anteprima sopra la foto, ignorata dai lettori di schermo', doc.querySelector('#ppMain #ppPersPrev[aria-hidden="true"]'));
 check('compare solo se il prodotto è personalizzabile', /box\.hidden=!on/.test(prod) && /const on=cur\.personalizzabile===true/.test(prod));
-check('il testo va nel carrello', /addToCart\(cur\.id,sel\.qty,matLabel,pers,unit\(\)\)/.test(prod));
+check('il testo va nel carrello', /addToCart\(cur\.id,sel\.qty,matLabel,pers,unit\(\)/.test(prod));
 check('il testo va nel messaggio WhatsApp/email', /persRiga/.test(prod) && /url\+persRiga/.test(prod));
 check('testo obbligatorio: blocca e spiega', /persObbligatorio===true&&!pers/.test(prod) && /toast\(T\('persReq'\)\)/.test(prod));
 check('il testo si azzera cambiando prodotto', /sel=\{qty:1,pers:''\}/.test(prod));

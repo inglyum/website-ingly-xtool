@@ -112,6 +112,8 @@ tr.rowc.dragging{opacity:.4}tr.rowc.drag-over td{border-top:2px solid var(--lase
 .fp-alt-r img{width:44px;height:44px;object-fit:cover;border-radius:8px}
 .fp-alt-n{font-size:12px;opacity:.7;text-align:center}
 .ep-var-r{display:grid;grid-template-columns:1.4fr 1.2fr 90px 150px auto;gap:6px;align-items:center;margin-top:6px}
+#ep_var .ep-var-r{grid-template-columns:1.4fr 1.2fr 84px 74px 140px auto}
+@media (max-width:640px){#ep_var .ep-var-r{grid-template-columns:1fr 1fr}}
 .ep-var-az{display:flex;gap:4px}
 @media (max-width:640px){.fp-alt-r{grid-template-columns:44px 1fr}.fp-alt-r .fp-alt-n{display:none}.fp-alt-r input{grid-column:2}.ep-var-r{grid-template-columns:1fr 1fr}.ep-var-az{grid-column:1/-1}}
 .h3-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -3408,13 +3410,14 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   ${(()=>{const fp=fotoProd(p);const vv=Array.isArray(p.opzioni)?p.opzioni:[];const et=p.opzioniEtichetta||{};return `<div class="ep-var" id="ep_varBox">
    <h3 style="font-size:14px;margin:12px 0 4px">🎛 Varianti — misura, colore, formato…</h3>
    <div class="hint" style="margin-bottom:8px">Ogni variante ha il <b>suo prezzo</b> e, se vuoi, la <b>sua foto</b> (sceglierla sul sito mostra quella foto).
-    Con almeno due varianti il prezzo del prodotto diventa quello della più economica e nel catalogo compare «da €…». Una sola versione? Lascia vuoto.</div>
+    Con almeno due varianti il prezzo del prodotto diventa quello della più economica e nel catalogo compare «da €…». Una sola versione? Lascia vuoto.<br><b>Bundle:</b> scrivi in «Pezzi» quanti pezzi contiene la scelta (1, 2, 3…). Con 2 o più il cliente sceglie anche i modelli, fra i prodotti visibili della stessa categoria con lo <b>stesso listino</b>: se cambi un prezzo, cambialo in tutti.</div>
    <div class="row c2"><div><label>Titolo della scelta (IT)</label><input type="text" id="ep_varEtIt" value="${esc(et.it||'')}" placeholder="Misura"></div>
     <div><label>Titolo della scelta (EN)</label><input type="text" id="ep_varEtEn" value="${esc(et.en||'')}" placeholder="Size"></div></div>
    <div id="ep_var">${vv.map((v,k)=>`<div class="ep-var-r" data-varrow="${k}">
      <input type="text" data-vit value="${esc((v.n&&v.n.it)||'')}" placeholder="Nome (IT) — es. 30 × 20 cm" aria-label="Nome in italiano della variante ${k+1}">
      <input type="text" data-ven value="${esc((v.n&&v.n.en)||'')}" placeholder="Name (EN)" aria-label="Nome in inglese della variante ${k+1}">
      <input type="number" data-vprice min="0" step="0.5" value="${v.price>0?esc(v.price):''}" placeholder="€" aria-label="Prezzo della variante ${k+1}">
+     <input type="number" data-vpz min="0" max="20" step="1" value="${v.pz>0?esc(v.pz):''}" placeholder="Pezzi" title="Solo per i bundle: quanti pezzi contiene" aria-label="Pezzi nella variante ${k+1} (solo bundle)">
      <select data-vimg aria-label="Foto della variante ${k+1}"><option value="">— foto: nessuna —</option>${fp.map((g,i)=>`<option value="${esc(g)}"${v.img===g?' selected':''}>Foto ${i===0?'principale':i+1}</option>`).join('')}</select>
      <span class="ep-var-az"><button type="button" class="btn sm" data-vmv="${k},-1" aria-label="Sposta su la variante ${k+1}" ${k===0?'disabled':''}>↑</button><button type="button" class="btn sm" data-vmv="${k},1" aria-label="Sposta giù la variante ${k+1}" ${k===vv.length-1?'disabled':''}>↓</button><button type="button" class="btn sm err" data-vx="${k}" aria-label="Togli la variante ${k+1}">✕</button></span>
     </div>`).join('')||'<div class="hint">Nessuna variante: il prodotto ha un solo prezzo.</div>'}</div>
@@ -3613,7 +3616,7 @@ function editProd(id){const p=S.P.find(x=>x.id===id);if(!p)return;
   {const box=$('ep_var');if(box){
    const vv=[...box.querySelectorAll('[data-varrow]')].map(r=>{const it=r.querySelector('[data-vit]').value.trim(),en=r.querySelector('[data-ven]').value.trim(),
      pr=parseFloat(r.querySelector('[data-vprice]').value),img=r.querySelector('[data-vimg]').value;
-     const o={n:{it,en:en||it},price:pr>0?Math.round(pr*100)/100:0};if(img)o.img=img;return o});
+     const o={n:{it,en:en||it},price:pr>0?Math.round(pr*100)/100:0};if(img)o.img=img;const pz=Math.round(+(r.querySelector('[data-vpz]')||{}).value);if(pz>=1&&pz<=20)o.pz=pz;return o});
    if(vv.length){fresh.opzioni=vv;const ok=vv.filter(v=>v.n.it&&v.price>0);if(ok.length)fresh.price=Math.min(...ok.map(v=>v.price))}
    else delete fresh.opzioni;
    const ei=($('ep_varEtIt')||{}).value,ee=($('ep_varEtEn')||{}).value;
@@ -4621,7 +4624,7 @@ function normVarianti(p){
   else{const e=o2.etichetta||{};p.opzioni2={etichetta:{it:String(e.it||'').trim()||'Materiale',en:String(e.en||'').trim()||String(e.it||'').trim()||'Material'},valori:v2};ex2=Math.min(...v2.map(v=>v.extra))}}
  if(p.opzioni===undefined)return;
  const ok=(Array.isArray(p.opzioni)?p.opzioni:[]).filter(v=>v&&v.n&&String(v.n.it||'').trim()&&+v.price>0)
-  .map(v=>{const o={n:{it:String(v.n.it).trim(),en:String(v.n.en||'').trim()||String(v.n.it).trim()},price:Math.round(+v.price*100)/100};if(v.img)o.img=v.img;return o});
+  .map(v=>{const o={n:{it:String(v.n.it).trim(),en:String(v.n.en||'').trim()||String(v.n.it).trim()},price:Math.round(+v.price*100)/100};if(v.img)o.img=v.img;const pz=Math.round(+v.pz);if(pz>=1&&pz<=20)o.pz=pz;return o});
  if(!ok.length){delete p.opzioni;delete p.opzioniEtichetta;return}
  p.opzioni=ok;p.price=Math.round((Math.min(...ok.map(v=>v.price))+ex2)*100)/100;
 }

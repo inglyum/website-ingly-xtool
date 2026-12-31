@@ -5470,8 +5470,8 @@
   },
   "cat": "portachiavi-personalizzati",
   "sub": 1,
-  "mat": "PLA",
-  "price": 8,
+  "mat": "PETG",
+  "price": 5.99,
   "icon": "🔑",
   "img": "img/186.webp",
   "gallery": [
@@ -5538,7 +5538,45 @@
    "it": "Cosa vuoi stampare? (facoltativo)",
    "en": "What would you like printed? (optional)"
   },
-  "persMax": 60
+  "persMax": 60,
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Pack"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 5.99,
+    "pz": 1
+   },
+   {
+    "n": {
+     "it": "Bundle 2 pezzi",
+     "en": "Bundle of 2"
+    },
+    "price": 9.99,
+    "pz": 2
+   },
+   {
+    "n": {
+     "it": "Bundle 3 pezzi",
+     "en": "Bundle of 3"
+    },
+    "price": 13.99,
+    "pz": 3
+   },
+   {
+    "n": {
+     "it": "Set completo 5 pezzi",
+     "en": "Full set of 5"
+    },
+    "price": 19.99,
+    "pz": 5
+   }
+  ]
  },
  {
   "id": 187,
@@ -5548,8 +5586,8 @@
   },
   "cat": "portachiavi-personalizzati",
   "sub": 2,
-  "mat": "PLA",
-  "price": 8,
+  "mat": "PETG",
+  "price": 5.99,
   "icon": "🔑",
   "img": "img/187.webp",
   "gallery": [
@@ -5616,7 +5654,45 @@
    "it": "Cosa vuoi stampare? (facoltativo)",
    "en": "What would you like printed? (optional)"
   },
-  "persMax": 60
+  "persMax": 60,
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Pack"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 5.99,
+    "pz": 1
+   },
+   {
+    "n": {
+     "it": "Bundle 2 pezzi",
+     "en": "Bundle of 2"
+    },
+    "price": 9.99,
+    "pz": 2
+   },
+   {
+    "n": {
+     "it": "Bundle 3 pezzi",
+     "en": "Bundle of 3"
+    },
+    "price": 13.99,
+    "pz": 3
+   },
+   {
+    "n": {
+     "it": "Set completo 5 pezzi",
+     "en": "Full set of 5"
+    },
+    "price": 19.99,
+    "pz": 5
+   }
+  ]
  },
  {
   "id": 188,
@@ -5626,8 +5702,8 @@
   },
   "cat": "portachiavi-personalizzati",
   "sub": 3,
-  "mat": "PLA",
-  "price": 8,
+  "mat": "PETG",
+  "price": 5.99,
   "icon": "🔑",
   "img": "img/188.webp",
   "gallery": [
@@ -5694,7 +5770,45 @@
    "it": "Cosa vuoi stampare? (facoltativo)",
    "en": "What would you like printed? (optional)"
   },
-  "persMax": 60
+  "persMax": 60,
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Pack"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 5.99,
+    "pz": 1
+   },
+   {
+    "n": {
+     "it": "Bundle 2 pezzi",
+     "en": "Bundle of 2"
+    },
+    "price": 9.99,
+    "pz": 2
+   },
+   {
+    "n": {
+     "it": "Bundle 3 pezzi",
+     "en": "Bundle of 3"
+    },
+    "price": 13.99,
+    "pz": 3
+   },
+   {
+    "n": {
+     "it": "Set completo 5 pezzi",
+     "en": "Full set of 5"
+    },
+    "price": 19.99,
+    "pz": 5
+   }
+  ]
  },
  {
   "id": 189,
@@ -5704,8 +5818,8 @@
   },
   "cat": "portachiavi-personalizzati",
   "sub": 3,
-  "mat": "PLA",
-  "price": 8,
+  "mat": "PETG",
+  "price": 5.99,
   "icon": "🔑",
   "img": "img/189.webp",
   "gallery": [
@@ -5772,7 +5886,45 @@
    "it": "Cosa vuoi stampare? (facoltativo)",
    "en": "What would you like printed? (optional)"
   },
-  "persMax": 60
+  "persMax": 60,
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Pack"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 5.99,
+    "pz": 1
+   },
+   {
+    "n": {
+     "it": "Bundle 2 pezzi",
+     "en": "Bundle of 2"
+    },
+    "price": 9.99,
+    "pz": 2
+   },
+   {
+    "n": {
+     "it": "Bundle 3 pezzi",
+     "en": "Bundle of 3"
+    },
+    "price": 13.99,
+    "pz": 3
+   },
+   {
+    "n": {
+     "it": "Set completo 5 pezzi",
+     "en": "Full set of 5"
+    },
+    "price": 19.99,
+    "pz": 5
+   }
+  ]
  },
  {
   "id": 190,
@@ -5782,8 +5934,8 @@
   },
   "cat": "portachiavi-personalizzati",
   "sub": 3,
-  "mat": "PLA",
-  "price": 8,
+  "mat": "PETG",
+  "price": 5.99,
   "icon": "🔑",
   "img": "img/190.webp",
   "gallery": [
@@ -5850,6 +6002,44 @@
    "it": "Cosa vuoi stampare? (facoltativo)",
    "en": "What would you like printed? (optional)"
   },
-  "persMax": 60
+  "persMax": 60,
+  "opzioniEtichetta": {
+   "it": "Formato",
+   "en": "Pack"
+  },
+  "opzioni": [
+   {
+    "n": {
+     "it": "1 pezzo",
+     "en": "1 piece"
+    },
+    "price": 5.99,
+    "pz": 1
+   },
+   {
+    "n": {
+     "it": "Bundle 2 pezzi",
+     "en": "Bundle of 2"
+    },
+    "price": 9.99,
+    "pz": 2
+   },
+   {
+    "n": {
+     "it": "Bundle 3 pezzi",
+     "en": "Bundle of 3"
+    },
+    "price": 13.99,
+    "pz": 3
+   },
+   {
+    "n": {
+     "it": "Set completo 5 pezzi",
+     "en": "Full set of 5"
+    },
+    "price": 19.99,
+    "pz": 5
+   }
+  ]
  }
 ]

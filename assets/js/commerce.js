@@ -29,6 +29,8 @@
 
    Funzioni pure, nessun DOM, nessuna dipendenza: tests/test-commerce.mjs. */
 
+import { prezzoScelta } from './varianti.js';
+
 export const TIPI = ['physical', 'material', 'digital', 'course', 'custom'];
 
 /* ---------- 1. il tipo di un articolo ---------- */
@@ -227,8 +229,12 @@ export function deserializza(raw, D = {}) {
     if (t === 'physical' || t === 'custom') {
       const p = prodotti.find(x => x.id === i.id);
       if (!p) return;                       /* prodotto ritirato: la riga non si ricostruisce */
+      /* una variante o un bundle ha il SUO prezzo: si rilegge quello di oggi,
+         non quello del pezzo singolo. Scelta ritirata = riga ritirata. */
+      const scelta = i.conf && (i.conf.v || i.conf.v2) ? prezzoScelta(p, i.conf) : undefined;
+      if (scelta === null) return;
       out.push(riga({ ...i, tipo: t, nome: p.n, icon: p.icon, sku: p.sku,
-        unitario: i.conf ? i.u : p.price, q: i.q }));
+        unitario: scelta !== undefined ? scelta : i.conf ? i.u : p.price, q: i.q }));
       return;
     }
     if (t === 'digital') {

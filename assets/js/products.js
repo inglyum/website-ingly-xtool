@@ -868,7 +868,7 @@ function renderProductContactLinks(){
   let template=String(c.messaggioProdotto||'Ciao INGLY DESIGN! Vorrei informazioni su: {prodotto}. Materiale: {materiale}. Quantità: {quantita}. Link: {url}');
   const persTxt=cur.personalizzabile===true?String(sel.pers||'').trim():'';
   const vsc=varianteScelta(),vsc2=secondaScelta();
-  const persRiga=(vsc?'\n'+VAR.etichetta(cur,L)+': '+VAR.nome(vsc,L):'')+(vsc2?'\n'+VAR.etichetta2(cur,L)+': '+VAR.nome(vsc2,L):'')+(persTxt?'\n'+T('persMsg')+': «'+persTxt+'»':'');
+  const persRiga=(vsc?'\n'+VAR.etichetta(cur,L)+': '+VAR.nome(vsc,L)+(pezziScelti()>1?'\n'+T('bdlModelli')+': '+nomiBundle():''):'')+(vsc2?'\n'+VAR.etichetta2(cur,L)+': '+VAR.nome(vsc2,L):'')+(persTxt?'\n'+T('persMsg')+': «'+persTxt+'»':'');
   /* «entro quando» è la prima cosa da sapere per dire sì o no a un ordine */
   const entro='\n'+(L==='it'?'Mi serve entro: ':'I need it by: ');
   const message=template.replaceAll('{prodotto}',cur.n[L]||cur.n.it||'Prodotto').replaceAll('{materiale}',material).replaceAll('{quantita}',qty).replaceAll('{url}',url)+'\nCategoria: '+catName+persRiga+entro;
@@ -1143,6 +1143,27 @@ const SIZE_MULS={
      Resta il valore delle taglie, che è quello usato dai capi. */
   'Extra large':1.6,
 };
+/* BUNDLE — la scelta contiene più pezzi: si dice quali modelli.
+   Ogni pezzo ha il suo menu, e lo stesso modello si può prendere due volte.
+   Se i pezzi sono tanti quanti i modelli è il set completo: niente da scegliere. */
+const pezziScelti=()=>{const v=varianteScelta();return v?v.pz:0};
+function modelliScelti(){
+  const n=pezziScelti();if(n<2)return [];
+  const m=VAR.modelliBundle(cur,P);
+  if(n===m.length)return m.map(x=>x.id);
+  return Array.from({length:n},(_,i)=>{const id=(sel.mod||[])[i];return m.some(x=>x.id===id)?id:m[i%m.length].id});
+}
+const nomiBundle=()=>{const c=new Map();modelliScelti().forEach(id=>c.set(id,(c.get(id)||0)+1));
+  return [...c].map(([id,q])=>{const x=P.find(k=>k.id===id);return (q>1?q+'× ':'')+(x.n[L]||x.n.it)}).join(', ')};
+function bundleHtml(){
+  const ids=modelliScelti();if(!ids.length)return '';
+  const m=VAR.modelliBundle(cur,P),nome=x=>esc(x.n[L]||x.n.it),tutti=ids.length===m.length;
+  const foto=x=>`<img src="${imgV((variantsOf(x.img)||[]).includes(400)?x.img.replace(/\.webp$/,'-400.webp'):x.img)}" alt="" width="56" height="56" loading="lazy">`;
+  return `<div class="cfg-var-h" id="ppBdlH">${esc(T(tutti?'bdlTutti':'bdlScegli'))}</div>
+    <div class="cfg-bdl" role="group" aria-labelledby="ppBdlH">${ids.map((id,i)=>{const x=m.find(k=>k.id===id);
+      return tutti?`<div class="cfg-bdl-r">${foto(x)}<span>${nome(x)}</span></div>`
+        :`<div class="cfg-bdl-r">${foto(x)}<select data-bdl="${i}" aria-label="${esc(T('bdlModello'))} ${i+1}">${m.map(k=>`<option value="${k.id}"${k.id===id?' selected':''}>${nome(k)}</option>`).join('')}</select></div>`}).join('')}</div>`;
+}
 function renderConfigurator(){
   const cfg=$('ppConfigurator');
   if(!cfg)return;
@@ -1161,10 +1182,14 @@ function renderConfigurator(){
     const gruppo=(id,tit,items,attr,cur_)=>`<div class="cfg-var-h" id="${id}">${esc(tit)}</div>
     <div class="cfg-var" role="radiogroup" aria-labelledby="${id}">${items.map((it,i)=>{const on=cur_===i;
       return `<button type="button" class="cfg-var-btn${on?' on':''}" role="radio" aria-checked="${on}" ${attr}="${i}"><span>${esc(VAR.nome(it,L))}</span>${it.prezzo?`<small>${it.prezzo}</small>`:''}</button>`}).join('')}</div>`;
-    sizeSel.innerHTML=(vv.length>1?gruppo('ppVarH',VAR.etichetta(cur,L),vv.map((v,i)=>({n:v.n,prezzo:mostra?eur(VAR.prezzoDi(cur,i,sel.vi2)):''})),'data-cfgvar',sel.vi):'')+
+    sizeSel.innerHTML=(vv.length>1?gruppo('ppVarH',VAR.etichetta(cur,L),vv.map((v,i)=>({n:v.n,prezzo:mostra?eur(VAR.prezzoDi(cur,i,sel.vi2))+(VAR.risparmio(cur,i)?' · '+T('bdlRisparmi')+' '+eur(VAR.risparmio(cur,i)):''):''})),'data-cfgvar',sel.vi):'')+bundleHtml()+
       (s2?gruppo('ppVarH2',VAR.etichetta2(cur,L),s2.valori.map(v=>({n:v.n,prezzo:mostra&&v.extra>0?'+ '+eur(v.extra):''})),'data-cfgvar2',sel.vi2):'');
     /* se la seconda scelta è il materiale, la riga «Materiale» segue la scelta */
     if(s2&&/materia/i.test(VAR.etichetta2(cur,'it'))&&$('ppMat'))$('ppMat').textContent=VAR.nome(s2.valori[sel.vi2],L);
+    sizeSel.querySelectorAll('[data-bdl]').forEach(s=>s.onchange=()=>{
+      const i=+s.dataset.bdl;sel.mod=modelliScelti();sel.mod[i]=+s.value;
+      renderConfigurator();renderProductContactLinks();
+      const f=sizeSel.querySelector('[data-bdl="'+i+'"]');if(f)f.focus()});
     const vaiFoto=img=>{if(!img)return;const k=galShots.findIndex(x=>x.split('?')[0]===img);if(k>=0){galIdx=k;renderGalFrame()}};
     sizeSel.querySelectorAll('[data-cfgvar]').forEach(b=>b.onclick=()=>{
       sel.vi=+b.dataset.cfgvar;const v=vv[sel.vi];vaiFoto(v&&v.img);
@@ -1239,7 +1264,7 @@ const unit=()=>{if(varianteScelta()||secondaScelta())return VAR.prezzoDi(cur,sel
 function price(){const u=unit();
   const visibili=visP(cur);
   $('ppPrice').textContent=prezzoP(u,cur);
-  $('ppUnit').textContent=visibili?T('perPiece'):'';
+  $('ppUnit').textContent=visibili&&pezziScelti()<2?T('perPiece'):'';
   $('ppTotal').textContent=prezzoP(u*sel.qty,cur);
   const sbb=$('sbBtn');if(sbb)sbb.firstChild.textContent=(visibili?T('ppAdd'):PR.etichettaAzione(CONFIG,L))+' ';
   const sb=$('sbPrice');if(sb){sb.textContent=prezzoP(u*sel.qty,cur);$('sbName').textContent=cur.n[L]}
@@ -1271,7 +1296,7 @@ export function addFromPP(){
     return;
   }
   const vs=varianteScelta(),vs2=secondaScelta();
-  const size=(vs||vs2)?[vs&&VAR.nome(vs,L),vs2&&VAR.nome(vs2,L)].filter(Boolean).join(' · '):(sel.sizeIdx!==undefined&&cur.misure)?(cur.misure[sel.sizeIdx]?.[1]||''):'';
+  const size=(vs||vs2)?[vs&&VAR.nome(vs,L)+(pezziScelti()>1?' ('+nomiBundle()+')':''),vs2&&VAR.nome(vs2,L)].filter(Boolean).join(' · '):(sel.sizeIdx!==undefined&&cur.misure)?(cur.misure[sel.sizeIdx]?.[1]||''):'';
   const matLabel=[(MATN[cur.mat]&&MATN[cur.mat][L])||cur.mat||'',size].filter(Boolean).join(' · ');
   const pers=cur.personalizzabile===true?String(sel.pers||'').trim():'';
   if(cur.personalizzabile===true&&cur.persObbligatorio===true&&!pers){
@@ -1279,7 +1304,7 @@ export function addFromPP(){
     if(inp){inp.classList.add('err');inp.scrollIntoView({block:'center',behavior:'smooth'});inp.focus({preventScroll:true})}
     toast(T('persReq'));return;
   }
-  addToCart(cur.id,sel.qty,matLabel,pers,unit());
+  addToCart(cur.id,sel.qty,matLabel,pers,unit(),(vs||vs2)?{...(vs?{v:vs.n.it}:{}),...(vs2?{v2:vs2.n.it}:{})}:null);
 }
 
 /* ---- digitale ----
@@ -1339,7 +1364,7 @@ export function addLab(lab,q=1,u=0){
   renderCart();saveCart();toast(T('added'));openCart();
 }
 
-export function addToCart(id,q=1,mat,txt,u){
+export function addToCart(id,q=1,mat,txt,u,conf=null){
   const x=P.find(k=>k.id===+id); if(!x||x.hidden===true) return;
   const allowed=canAddUnits(x,cart,q);
   if(!allowed.allowed){
@@ -1348,7 +1373,7 @@ export function addToCart(id,q=1,mat,txt,u){
   }
   cart=CM.aggiungi(cart,CM.daProdotto(x,{
     q:allowed.quantity, mat:mat||(MATN[x.mat]||{})[L]||x.mat||'',
-    txt:txt||'',unitario:u??x.price,bg:matArt(x.mat).bg,
+    txt:txt||'',unitario:u??x.price,conf,bg:matArt(x.mat).bg,
   }));
   renderCart();saveCart();toast(T('added'));openCart();
 }

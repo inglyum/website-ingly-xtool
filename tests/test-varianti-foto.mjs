@@ -69,7 +69,7 @@ const PJ = R('assets/js/products.js'), DL = R('assets/js/data-loader.js'), A = R
 t(/VAR\.normalizza\(p\)/.test(DL), 'healData ripara le varianti (regola 8: il paracadute si rafforza, non si toglie)');
 t(/'data-cfgvar'/.test(PJ) && /\[data-cfgvar\]/.test(PJ) && /cfg-var-btn/.test(PJ) && /const unit=\(\)=>\{if\(varianteScelta\(\)\|\|secondaScelta\(\)\)return VAR\.prezzoDi/.test(PJ), 'scheda: scelta della variante con il suo prezzo');
 t(/VAR\.etichetta\(cur,L\)\+': '\+VAR\.nome\(vsc,L\)/.test(PJ), 'WhatsApp ed email riportano la variante scelta');
-t(/const size=\(vs\|\|vs2\)\?\[vs&&VAR\.nome\(vs,L\),vs2&&VAR\.nome\(vs2,L\)\]/.test(PJ), 'carrello: la riga porta il nome della variante');
+t(/const size=\(vs\|\|vs2\)\?\[vs&&VAR\.nome\(vs,L\)\+\(pezziScelti\(\)>1\?' \('\+nomiBundle\(\)\+'\)':''\),vs2&&VAR\.nome\(vs2,L\)\]/.test(PJ), 'carrello: la riga porta il nome della variante');
 t(/haFascia\(x\)\)\?'<small class="price-da">'/.test(PJ), 'catalogo: «da €…» quando le varianti costano diverso');
 t(/alt="\$\{esc\(VAR\.altFoto\(cur,src,L\)\)\}"/.test(PJ) && /altFoto\(x, src, L\)/.test(U), 'foto grande, miniature e catalogo usano la descrizione della foto');
 t(/\$\('ppDesc'\)\.innerHTML=descHtml\(dt\)/.test(PJ) && /<div class="ppdesc" id="ppDesc"><\/div>/.test(IX), 'descrizione con titoli ed elenchi (contenitore div, non p)');
@@ -143,6 +143,25 @@ console.log('\n=== Maglie personalizzate (quadro e portachiavi) ===');
     const testo = JSON.stringify([x.n, x.desc, x.keywords, x.seoTitolo, x.seoDescrizione, x.altFoto]).toLowerCase();
     t(!/puma|palermo|johnsen|pohjanpalo|serie a|fc\b/.test(testo), `#${id}: nessun marchio, club o calciatore nei testi`);
   }
+}
+
+console.log('\n=== Bundle portachiavi ===');
+{
+  const P4 = J('products'), k = P4.filter(x => x.cat === 'portachiavi-personalizzati' && x.opzioni);
+  t(k.length >= 5 && k.every(x => x.mat === 'PETG' && VAR.haVarianti(x) && x.price === VAR.prezzoMin(x)), 'portachiavi: PETG, bundle e prezzo del pezzo singolo');
+  const f = { cat: 'a', opzioni: [{ n: { it: '1' }, price: 5.99, pz: 1 }, { n: { it: '2' }, price: 9.99, pz: 2 }, { n: { it: '3' }, price: 13.99, pz: 3 }, { n: { it: '5' }, price: 19.99, pz: 5 }] };
+  t(JSON.stringify([0, 1, 2, 3].map(i => VAR.risparmio(f, i))) === '[0,1.99,3.98,9.96]', 'risparmio dei bundle calcolato dal pezzo singolo');
+  const g = [{ ...f, id: 1 }, { ...f, id: 2 }, { ...f, id: 3, hidden: true }, { ...f, id: 4, cat: 'b' }, { id: 5, cat: 'a', price: 5 }];
+  t(VAR.modelliBundle(g[1], g).map(x => x.id).join() === '2,1', 'modelli: il prodotto aperto per primo, mai nascosti, altre categorie o altri listini');
+  t(VAR.modelliBundle(g[4], g).length === 0, 'senza bundle nessun modello da scegliere');
+  let n = structuredClone(f); VAR.normalizza(n);
+  t(n.opzioni[2].pz === 3 && !('pz' in (VAR.normalizza(n = { opzioni: [{ n: { it: 'x' }, price: 1 }] }), n.opzioni[0])), 'healData conserva i pezzi e non li inventa');
+  const CM4 = await import('../assets/js/commerce.js');
+  const pk = { ...f, id: 9, n: { it: 'K' }, price: 5.99 };
+  const ricarica = conf => CM4.deserializza(JSON.stringify(CM4.serializza([CM4.daProdotto(pk, { unitario: 13.99, conf })])), { P: [pk] });
+  t(ricarica({ v: '3' })[0].unitario === 13.99 && ricarica({ v: 'tolto' }).length === 0, 'carrello: ricaricando la pagina il bundle tiene il suo prezzo');
+  const A4 = R('admin.html');
+  t(/data-vpz/.test(A4) && (A4.match(/o\.pz=pz/g) || []).length === 2, 'pannello: i pezzi si modificano e restano alla pubblicazione');
 }
 
 console.log(`\n=========== VARIANTI E FOTO: ${ok} passati, ${ko} falliti ===========`);

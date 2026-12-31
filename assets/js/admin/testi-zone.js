@@ -11,7 +11,7 @@ export const ZONE_TESTI = [
   { id: 'home',     titolo: 'Home · sezioni',           re: /^(cat(Eye|H2|Sub)|coll(Eye|H2)|t(Best|New|Lim|Seas)|tech\w*|pr(Eye|H2)|gal\w*|rev(Eye)?|ig\w*|journey\w*|c\d)$/ },
   { id: 'cover',    titolo: 'Vetrina «Crea la tua cover» (home, Shop, Personalizza)', re: /^cv[A-Z]\w*$/ },
   { id: 'shop',     titolo: 'Shop, ricerca e filtri',   re: /^(shop\w*|search\w*|f[A-Z]\w*|res\w*|sub\w*|emp\w*|sort\w*|vetrina\w*|catAgg\w*|coll[A-Z]\w*|occ\w*|ogg\w*|sugg\w*|mx[A-Z]\w*)$/ },
-  { id: 'prodotto', titolo: 'Scheda prodotto',          re: /^(pp\w*|rel\w*|up\w*|inc|perPiece|bulk|d(Qty|Disc|Unit)|days|revs|tab\w*|pers\w*|img\w*|sz\w*|zoom\w*|embed\w*|from|desc\w*|rv\w*)$/ },
+  { id: 'prodotto', titolo: 'Scheda prodotto',          re: /^(pp\w*|bdl\w*|rel\w*|up\w*|inc|perPiece|bulk|d(Qty|Disc|Unit)|days|revs|tab\w*|pers\w*|img\w*|sz\w*|zoom\w*|embed\w*|from|desc\w*|rv\w*)$/ },
   { id: 'carrello', titolo: 'Carrello, acquisto e preferiti',     re: /^(crt\w*|vd[A-Z]\w*|added|w[A-Z]\w*|rm|urg|soon)$/ },
   { id: 'moduli',   titolo: 'Preventivo, moduli e newsletter', re: /^(q[A-Z]\w*|qf\w*|forms\w*|nl\w*)$/ },
   { id: 'pagine',   titolo: 'Altre pagine (Digitale, Business, Portfolio, Chi siamo, FAQ)', re: /^(dig\w*|lic|buy|biz\w*|port\w*|ab[A-Z]\w*|about\w*|mat\w*|faq\w*)$/ },

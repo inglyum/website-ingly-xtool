@@ -236,6 +236,50 @@
     }
   },
   {
+    "id": "portachiavi-personalizzati",
+    "ic": "🔑",
+    "n": {
+      "it": "Portachiavi personalizzati",
+      "en": "Personalised keyrings"
+    },
+    "s": {
+      "it": "Illustrati, stampati a colori in rilievo",
+      "en": "Illustrated, printed in full colour on a raised shape"
+    },
+    "sub": [
+      {
+        "it": "Animali",
+        "en": "Animals"
+      },
+      {
+        "it": "Personaggi buffi",
+        "en": "Funny characters"
+      },
+      {
+        "it": "Ritratti a fumetto",
+        "en": "Comic-style portraits"
+      }
+    ],
+    "icon": "accessori",
+    "img": "img/cat-portachiavi-personalizzati.webp",
+    "big": "",
+    "bg": "linear-gradient(150deg,#fbf3e6,#f0dcc0)",
+    "assetKind": "ingly-original",
+    "isDemo": false,
+    "replaceable": true,
+    "altIT": "Cinque portachiavi illustrati INGLY DESIGN a forma di targhetta da hotel, stampati a colori: cane, scimmia e ritratti a fumetto.",
+    "altEN": "Five illustrated INGLY DESIGN keyrings shaped like hotel key tags, printed in full colour: a dog, a monkey and comic-style portraits.",
+    "imageMeta": {
+      "width": 1200,
+      "height": 800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "objectFit": "cover"
+    }
+  },
+  {
     "id": "b2b",
     "ic": "🏢",
     "n": {

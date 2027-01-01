@@ -648,6 +648,13 @@ td.pcadm-bt{margin:0;flex-wrap:nowrap}
       <div id="fornPassi" class="forn-passi"></div>
       <div id="fornProblemi"></div>
     </div>
+    <div class="card" id="fornArticoli">
+      <div class="searchrow"><h3 style="margin:0">📦 Articoli <span class="chip" id="fornConta" aria-live="polite"></span></h3><button class="btn" id="fornVedi" style="margin-left:auto" title="Apre la pagina Forniture con la bozza, anche se la sezione è spenta">👁 Vedi la pagina</button><button class="btn pri" id="fornNew">➕ Nuovo articolo</button></div>
+      <p class="hint">Stesso ordine e stessi gruppi del sito. Clicca una foto per modificare l'articolo; trascina una scheda per spostarla, o una foto dal computer sopra la scheda per cambiarla. Le modifiche restano in bozza fino a <b>Pubblica</b>.</p>
+      <div class="ffiltri"><input id="fornCerca" type="text" inputmode="search" placeholder="Cerca per nome, negozio, descrizione…" aria-label="Cerca un articolo"><select id="fornFCat" aria-label="Filtra per categoria"></select><select id="fornFNeg" aria-label="Filtra per negozio"></select><select id="fornFiltro" aria-label="Filtra gli articoli"><option value="">Tutti gli stati</option><option value="attivo">Solo attivi</option><option value="bozza">Solo bozze</option><option value="nofoto">Senza foto</option><option value="senza">Attivi senza commissione</option></select></div>
+      <div id="fornBarra" class="fbarra" role="group" aria-label="Azioni sugli articoli selezionati" hidden></div>
+      <div id="fornList"></div>
+    </div>
     <div class="card">
       <h3>🔗 Aggiungi prodotti incollando il link</h3>
       <p class="hint">Uno per riga, anche di negozi diversi: il pannello riconosce il negozio, ripulisce l'indirizzo e aggiunge il tuo codice Amazon. Per <b>AliExpress</b> e <b>Temu</b> incolla il link creato dal loro programma affiliati. Gli articoli nascono in <b>bozza</b>: li completi e poi li attivi.</p>
@@ -656,8 +663,7 @@ td.pcadm-bt{margin:0;flex-wrap:nowrap}
       <div id="fornEsito" aria-live="polite"></div>
       <button class="btn pri" id="fornAggiungi" style="margin-top:10px" disabled>➕ Aggiungi in bozza</button>
     </div>
-    <div class="card">
-      <h3>🔑 Negozi e codici affiliato</h3>
+    <details class="card fdet"><summary>🔑 Negozi e codici affiliato</summary>
       <ul class="hint" style="margin:6px 0 12px 18px;line-height:1.7">
         <li><b>Amazon.it</b>: iscriviti su <a href="https://programma-affiliazione.amazon.it/" target="_blank" rel="noopener">programma-affiliazione.amazon.it</a> e scrivi qui il tuo «ID negozio» (es. <span class="mono">inglydesign-21</span>): si aggiunge da solo a tutti i link Amazon.</li>
         <li><b>AliExpress</b>: iscriviti su <a href="https://portals.aliexpress.com/" target="_blank" rel="noopener">portals.aliexpress.com</a> e crea lì il link di ogni prodotto (inizia con <span class="mono">s.click.aliexpress.com</span>).</li>
@@ -667,18 +673,12 @@ td.pcadm-bt{margin:0;flex-wrap:nowrap}
       <p class="hint">I codici affiliato sono pubblici, non sono password. Non scrivere mai qui password o chiavi dei tuoi account.</p>
       <div id="fornNegozi"></div>
       <button class="btn sm" id="fornNegNew" style="margin-top:8px">➕ Altro negozio</button>
-    </div>
-    <div class="card">
-      <h3>🗂 Categorie</h3>
+    </details>
+    <details class="card fdet"><summary>🗂 Categorie</summary>
       <p class="hint">I gruppi mostrati nella pagina. Una categoria senza articoli attivi non compare sul sito.</p>
       <div id="fornCat"></div>
       <button class="btn sm" id="fornCatNew" style="margin-top:8px">➕ Nuova categoria</button>
-    </div>
-    <div class="card">
-      <div class="searchrow"><span class="hint">Articoli: <b>attivo</b> = visibile sul sito, <b>bozza</b> = nascosto. Le modifiche restano in bozza fino a <b>Pubblica</b>.</span><button class="btn pri" id="fornNew" style="margin-left:auto">➕ Nuovo articolo</button></div>
-      <div class="row c2" style="margin:10px 0"><input id="fornCerca" type="text" inputmode="search" placeholder="Cerca un articolo…" aria-label="Cerca un articolo"><select id="fornFiltro" aria-label="Filtra gli articoli"><option value="">Tutti gli articoli</option><option value="attivo">Solo attivi</option><option value="bozza">Solo bozze</option><option value="senza">Attivi senza commissione</option></select></div>
-      <div id="fornList"></div>
-    </div>
+    </details>
   </section>
 
   <!-- ============ MEDIA ============ -->
@@ -2656,14 +2656,14 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-pfiltro]')
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 $('goPub').onclick=()=>go('pub');
 /* ANTEPRIMA: apre il sito reale usando i dati in bozza (sessionStorage, solo per te) */
-function openAdminPreview(forceLoader=false){
+function openAdminPreview(forceLoader=false,pagina='home',cambia={}){
  try{
   const payload=Object.assign({CONFIG:S.CONFIG,D:S.D,SOCIALS:S.SOCIALS,P:S.P,CATS:S.CATS,
     MATERIALI:S.MAT,TECNOLOGIE:S.TEC,MACCHINE:S.MAC,CORSI:S.COR,COLLEZIONI:S.COLL,
-    IMMAGINI_MACCHINE:S.IMGMAC,DIGITALE:S.DIGI,DIG:(S.DIGI&&S.DIGI.bundle)||[]},S.C);
+    IMMAGINI_MACCHINE:S.IMGMAC,DIGITALE:S.DIGI,DIG:(S.DIGI&&S.DIGI.bundle)||[]},S.C,cambia);
   sessionStorage.setItem('__INGLY_PREVIEW__',JSON.stringify(payload));
   const base=location.pathname.replace(/admin\.html?$/,'').replace(/admin\/?$/,'');
-  const url=base+'index.html?__preview=1'+(forceLoader?'&loaderPreview=1':'')+'#/home';
+  const url=base+(pagina==='home'?'index.html':pagina+'/')+'?__preview=1'+(forceLoader?'&loaderPreview=1':'')+(pagina==='home'?'#/home':'');
   const w=window.open(url,'_ingly_preview');
   if(!w)toast('Il browser ha bloccato la finestra: consenti i popup per questo sito');
   else toast('Anteprima aperta: le modifiche restano in bozza');
@@ -4010,7 +4010,7 @@ function editDig(i){
 /* ================== MEDIA LIBRARY ================== */
 let STAGE_TMP=[]; /* file appena caricati, in attesa di destinazione */
 /* ---- Editor di ritaglio: zoom, spostamento, rotazione, punto focale ---- */
-const ASPECTS={prodotto:1,categoria:1.6,portfolio:1.35,about:1,logo:0,libero:0};
+const ASPECTS={fornitura:1.7778,prodotto:1,categoria:1.6,portfolio:1.35,about:1,logo:0,libero:0};
 function openCrop(file,aspectKey,cb){
  const aspect=ASPECTS[aspectKey]!==undefined?ASPECTS[aspectKey]:1;
  const url=URL.createObjectURL(file);
@@ -4022,7 +4022,7 @@ function openCrop(file,aspectKey,cb){
    <div><label>Zoom</label><input type="range" id="crZoom" min="100" max="400" value="100"></div>
    <div><label>Proporzione</label><select id="crAsp">
      <option value="1">Quadrata 1:1 (prodotti)</option><option value="1.6">Larga 16:10 (categorie)</option>
-     <option value="1.35">4:3 (portfolio)</option><option value="0.8">Verticale 4:5</option></select></div>
+     <option value="1.35">4:3 (portfolio)</option><option value="1.7778">Larga 16:9 (forniture)</option><option value="0.8">Verticale 4:5</option></select></div>
    <div><label>Rotazione</label><div style="display:flex;gap:6px"><button class="btn sm" id="crRotL">⟲</button><button class="btn sm" id="crRotR">⟳</button><button class="btn sm" id="crReset">reset</button></div></div>
   </div>
   <hr class="hr"><div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -4355,7 +4355,7 @@ function referencedPaths(){const set=new Set();(S.P||[]).forEach(p=>{set.add(p.i
  ((S.C&&S.C.PORT)||[]).forEach(t=>{if(t[3])set.add(t[3]);const D=t[5]&&typeof t[5]==='object'?t[5]:null;
   if(D){if(D.prima)set.add(D.prima);if(D.dopo)set.add(D.dopo);(Array.isArray(D.foto)?D.foto:[]).forEach(p=>set.add(p))}});
  (S.CATS||[]).forEach(c=>{if(c.img)set.add(c.img)});
- (((S.C&&S.C.FORNITURE)||{}).articoli||[]).forEach(a=>{if(a&&a.img)set.add(a.img)});
+ (((S.C&&S.C.FORNITURE)||{}).articoli||[]).forEach(a=>{if(a)[a.img,...(Array.isArray(a.gallery)?a.gallery:[])].filter(Boolean).forEach(p=>set.add(p))});
  const am=S.CONFIG&&S.CONFIG.aboutMedia;if(am&&am.tipo==='immagine'&&am.src)set.add(am.src);
  /* foto d'esempio della prova cover (di base o scelte nel pannello) */
  const pce=S.CONFIG&&S.CONFIG.provaCover&&Array.isArray(S.CONFIG.provaCover.esempi)?S.CONFIG.provaCover.esempi:[{foto:'img/cover-esempio-1.webp'},{foto:'img/cover-esempio-2.webp'}];pce.forEach(e=>{if(e&&e.foto)set.add(e.foto)});
@@ -6692,7 +6692,7 @@ function renderForn(){
   }
   fornIncollaInit(F);fornCategorie(F);
   $('fornNegNew').onclick=()=>fornNuovoNegozio(F);
-  $('fornCerca').oninput=()=>fornFiltra();$('fornFiltro').onchange=()=>fornFiltra();
+  $('fornCerca').oninput=()=>fornFiltra();['fornFiltro','fornFCat','fornFNeg'].forEach(id=>$(id).onchange=()=>fornFiltra());
   const pr=FORN_MOD?FORN_MOD.problemi(FORN_MOD.dati({FORNITURE:F})):[];
   $('fornProblemi').innerHTML=pr.length?pr.map(x=>'<div class="chip '+(x.grave?'err':'hint')+'" style="display:block;margin:4px 0">'+(x.grave?'⛔ ':'⚠ ')+esc(x.testo)+'</div>').join(''):'<div class="chip ok">✔ Nessun problema nei link</div>';
   $('fornNegozi').innerHTML=F.negozi.map((n,i)=>'<div class="row c3" style="align-items:end;margin:8px 0">'
@@ -6704,35 +6704,113 @@ function renderForn(){
   document.querySelectorAll('[data-forn-aff]').forEach(x=>x.onchange=()=>{F.negozi[+x.dataset.fornAff].affiliato=x.checked;markDirty();renderForn()});
   document.querySelectorAll('[data-forn-dom]').forEach(x=>x.onchange=()=>{F.negozi[+x.dataset.fornDom].domini=fornLista(x.value).map(d=>d.toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,''));markDirty();renderForn()});
   document.querySelectorAll('[data-forn-on]').forEach(x=>x.onchange=()=>{F.negozi[+x.dataset.fornOn].attivo=x.checked;markDirty();renderForn()});
-  const D=FORN_MOD?FORN_MOD.dati({FORNITURE:F}):null;
-  $('fornList').innerHTML=F.articoli.length?F.articoli.map((a,i)=>{
-    const on=a.stato==='attivo',url=D?FORN_MOD.link(a,D):'',ok=!D||url,comm=D&&ok&&FORN_MOD.affiliato(a,D);
-    const cat=(F.categorie.find(c=>c.id===a.cat)||{}).n;
-    return '<div class="list-it" data-fa-riga data-stato="'+(on?'attivo':'bozza')+'" data-comm="'+(comm?1:0)+'" data-testo="'+esc((((a.n&&a.n.it)||'')+' '+a.id+' '+a.negozio+' '+((cat&&cat.it)||'')).toLowerCase())+'" style="align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin:8px 0">'
-      +'<span style="font-size:22px;width:30px;text-align:center">'+esc(a.icona||'◇')+'</span>'
-      +'<span style="flex:1;min-width:180px"><b>'+esc((a.n&&a.n.it)||a.id)+'</b><br><small class="hint">'+esc((cat&&cat.it)||a.cat||'—')+' · '+esc(((F.negozi.find(n=>n.id===a.negozio)||{}).nome)||a.negozio)+(a.url?' · link diretto':' · ricerca «'+esc(a.ricerca||'')+'»')+(ok?'':' · ⛔ link non valido')+'</small></span>'
-      +'<span class="chip '+(on?'ok':'hint')+'">'+(on?'Attivo':'Bozza')+'</span>'
-      +(a.daCompletare?'<span class="chip warn">Da completare</span>':'')
-      +(ok?'<span class="chip '+(comm?'ok':'warn')+'">'+(comm?'Con commissione':'Senza commissione')+'</span>':'')
-      +((a.macchine||[]).length&&FORN_MOD?'<span class="chip hint" title="Macchina ideale e alternative">🖨 '+esc(FORN_MOD.macchineDi(a).map(m=>m.n).join(' · '))+'</span>':'')
-      +(a.provato?'<span class="chip laser">Lo usiamo</span>':'')
-      +(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener nofollow" title="Apre il link come lo vedrà il cliente">Prova ↗</a>':'')
-      +'<button class="btn sm" data-fa-up="'+i+'" title="Sposta su">↑</button><button class="btn sm" data-fa-down="'+i+'" title="Sposta giù">↓</button>'
-      +'<button class="btn sm" data-fa-toggle="'+i+'">'+(on?'Metti in bozza':'Attiva')+'</button>'
-      +'<button class="btn sm" data-fa-edit="'+i+'">✎ Modifica</button><button class="btn sm err" data-fa-del="'+i+'">🗑</button></div>';
-  }).join(''):'<p class="hint">Nessun articolo. Aggiungine uno per iniziare.</p>';
-  const rinumera=()=>F.articoli.forEach((x,k)=>x.ordine=k+1);
-  document.querySelectorAll('[data-fa-toggle]').forEach(b=>b.onclick=()=>{const a=F.articoli[+b.dataset.faToggle];if(a.stato!=='attivo'&&a.daCompletare){editForn(+b.dataset.faToggle);toast('Completa nome e categoria, poi spunta «Attivo sul sito»');return}a.stato=a.stato==='attivo'?'bozza':'attivo';markDirty();renderForn()});
-  document.querySelectorAll('[data-fa-up],[data-fa-down]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.faUp??b.dataset.faDown),j=i+(b.hasAttribute('data-fa-up')?-1:1);if(j<0||j>=F.articoli.length)return;[F.articoli[i],F.articoli[j]]=[F.articoli[j],F.articoli[i]];rinumera();markDirty();renderForn()});
-  document.querySelectorAll('[data-fa-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.faDel;if(!confirm('Rimuovere «'+((F.articoli[i].n&&F.articoli[i].n.it)||F.articoli[i].id)+'» dalle forniture?'))return;F.articoli.splice(i,1);rinumera();markDirty();renderForn();toast('Articolo rimosso dalla bozza')});
-  document.querySelectorAll('[data-fa-edit]').forEach(b=>b.onclick=()=>editForn(+b.dataset.faEdit));
+  fornArticoli(F);
   $('fornNew').onclick=()=>editForn(-1);
+  /* anteprima della pagina vera: accesa solo in questa finestra, non nei dati */
+  $('fornVedi').onclick=()=>{openAdminPreview(false,'forniture',{FORNITURE:{...F,attivo:true}});if(MEDIA.length)toast('Anteprima aperta. Le foto nuove qui si vedono solo dopo Pubblica: per controllarle usa l\'anteprima nella scheda.')};
   fornFiltra();
 }
+/* ---- Articoli: griglia con le foto, nello stesso ordine e con gli stessi gruppi del sito ---- */
+const FORN_SEL=new Set();
+const fornTinta=a=>{const M=(S.C&&S.C.MAT_ART)||{};const t=M[a&&a.tinta]||M[Object.keys(M)[0]];return (t&&t.bg)||'linear-gradient(140deg,#f2e6cf,#d9bf94)'};
+const fornFoto=a=>FORN_MOD?FORN_MOD.fotoTutte(a):[a&&a.img].filter(Boolean);
+const fornNome=a=>(a&&a.n&&a.n.it)||(a&&a.id)||'';
+const fornPerOrdine=F=>F.articoli.map((a,i)=>({a,i})).sort((x,y)=>(Number(x.a.ordine)||0)-(Number(y.a.ordine)||0)||x.i-y.i);
+function fornRinumera(F,lista){(lista||fornPerOrdine(F).map(x=>x.a)).forEach((a,k)=>a.ordine=k+1);F.articoli.sort((x,y)=>x.ordine-y.ordine)}
+/* sposta un articolo prima o dopo un altro: cambia l'ordine sul sito */
+function fornSposta(F,a,verso,dopo){if(!a||!verso||a===verso)return;const L=fornPerOrdine(F).map(x=>x.a).filter(x=>x!==a);
+  a.cat=verso.cat;L.splice(L.indexOf(verso)+(dopo?1:0),0,a);fornRinumera(F,L);markDirty();renderForn()}
+/* mette in coda di pubblicazione le foto (percorsi nuovi, mai sopra un file esistente) */
+async function fornCarica(a,files){
+  const fatti=[];
+  for(const f of [...files]){try{const proc=await processImage(f);fatti.push(await fornMettiFoto(a,proc))}
+    catch(e){toast('File non accettato: '+(f.name||'')+' — '+(e.message||e))}}
+  return fatti;
+}
+async function fornMettiFoto(a,proc){
+  const base='img/forn-'+(genSlug(a.id||fornNome(a))||'articolo').slice(0,50)+'-'+Date.now().toString(36);let p=base+'.'+proc.ext,k=2;
+  while(hasStaged(p))p=base+'-'+(k++)+'.'+proc.ext;
+  await stageWithVariants(p,proc);return p;
+}
+function fornScriviFoto(a,lista){const L=[...new Set(lista.filter(Boolean))];
+  if(L.length)a.img=L[0];else delete a.img;
+  if(L.length>1)a.gallery=L.slice(1);else delete a.gallery;
+  if(a.altFoto){Object.keys(a.altFoto).forEach(k=>{if(!L.includes(k))delete a.altFoto[k]});if(!Object.keys(a.altFoto).length)delete a.altFoto}}
+function fornCarta(a,i,F,D){
+  const on=a.stato==='attivo',url=D?FORN_MOD.link(a,D):'',ok=!D||!!url,comm=!!(D&&ok&&FORN_MOD.affiliato(a,D));
+  const cat=(F.categorie.find(c=>c.id===a.cat)||{}).n,neg=(F.negozi.find(n=>n.id===a.negozio)||{}).nome||a.negozio,foto=fornFoto(a),nome=fornNome(a);
+  return '<article class="pcarta fcarta'+(on?'':' off')+(FORN_SEL.has(a.id)?' scelta':'')+'" draggable="true" data-fa-riga="'+i+'" data-stato="'+(on?'attivo':'bozza')+'" data-comm="'+(comm?1:0)+'" data-foto="'+foto.length+'" data-cat="'+esc(a.cat||'')+'" data-neg="'+esc(a.negozio||'')+'" data-testo="'+esc((nome+' '+((a.n&&a.n.en)||'')+' '+a.id+' '+neg+' '+((cat&&cat.it)||'')+' '+((a.desc&&a.desc.it)||'')).toLowerCase())+'">'
+    +'<div class="fcarta-sopra"><button type="button" class="pcarta-foto" data-fa-edit="'+i+'" aria-label="Modifica '+esc(nome)+'">'
+    +(foto.length?'<img src="'+esc(imgPreviewSrc(foto[0]))+'" alt="" loading="lazy" onerror="this.style.opacity=.15">':'<span class="fcarta-tinta" style="background:'+esc(fornTinta(a))+'"><span>'+esc(a.icona||'◇')+'</span><small>Senza foto · clicca o trascinala qui</small></span>')+'</button>'
+    +'<span class="pcarta-stato '+(on&&ok?'ok':'off')+'">'+(on?(ok?'● Attivo':'⛔ Link non valido'):'○ Bozza')+'</span>'
+    +(foto.length>1?'<span class="pcarta-nfoto">📷 '+foto.length+'</span>':'')
+    +'<label class="fcarta-sel" title="Seleziona"><input type="checkbox" data-fa-sel="'+i+'" aria-label="Seleziona '+esc(nome)+'"'+(FORN_SEL.has(a.id)?' checked':'')+'></label></div>'
+    +'<div class="pcarta-corpo"><div class="pcarta-cat">'+esc(neg)+(a.daCompletare?' · <b class="fcarta-avv">da completare</b>':'')+(ok&&!comm?' · senza commissione':'')+(a.provato?' · lo usiamo':'')+'</div>'
+    +'<div class="pcarta-nome" title="'+esc(nome)+'">'+esc(nome)+'</div>'
+    +'<div class="pcarta-azioni"><button type="button" class="btn sm pri" data-fa-edit="'+i+'">✎ Modifica</button><button type="button" class="btn sm" data-fa-toggle="'+i+'">'+(on?'🚫 Bozza':'👁 Attiva')+'</button>'
+    +'<button type="button" class="btn sm" data-fa-up="'+i+'" title="Sposta prima" aria-label="Sposta prima '+esc(nome)+'">←</button><button type="button" class="btn sm" data-fa-down="'+i+'" title="Sposta dopo" aria-label="Sposta dopo '+esc(nome)+'">→</button>'
+    +'<button type="button" class="btn sm" data-fa-dup="'+i+'" title="Duplica" aria-label="Duplica '+esc(nome)+'">⧉</button>'
+    +(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener nofollow" title="Apre il link come lo vedrà il cliente" aria-label="Prova il link di '+esc(nome)+'">↗</a>':'')
+    +'<button type="button" class="btn sm err" data-fa-del="'+i+'" title="Elimina" aria-label="Elimina '+esc(nome)+'">🗑</button></div></div></article>';
+}
+function fornArticoli(F){
+  const D=FORN_MOD?FORN_MOD.dati({FORNITURE:F}):null,ord=fornPerOrdine(F);
+  [...FORN_SEL].forEach(id=>{if(!F.articoli.some(a=>a.id===id))FORN_SEL.delete(id)});
+  const riempi=(id,tutti,voci)=>{const s=$(id),v=s.value;s.innerHTML='<option value="">'+tutti+'</option>'+voci.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('');s.value=voci.some(x=>x[0]===v)?v:''};
+  riempi('fornFCat','Tutte le categorie',F.categorie.map(c=>[c.id,(c.n&&c.n.it)||c.id]));
+  riempi('fornFNeg','Tutti i negozi',F.negozi.map(n=>[n.id,n.nome||n.id]));
+  const gruppi=F.categorie.map(c=>({id:c.id,nome:(c.n&&c.n.it)||c.id})),note=new Set(gruppi.map(g=>g.id));
+  if(ord.some(x=>!note.has(x.a.cat)))gruppi.push({id:null,nome:'Senza categoria'});
+  $('fornList').innerHTML=F.articoli.length?gruppi.map(g=>{const v=ord.filter(x=>g.id===null?!note.has(x.a.cat):x.a.cat===g.id);
+    return v.length?'<section class="fgruppo"><h4>'+esc(g.nome)+' <span class="chip" data-fa-conta>'+v.length+'</span></h4><div class="pgriglia">'+v.map(x=>fornCarta(x.a,x.i,F,D)).join('')+'</div></section>':''}).join('')
+    :'<p class="hint">Nessun articolo. Aggiungine uno per iniziare.</p>';
+  const box=$('fornList'),su=(sel,fn)=>box.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  su('[data-fa-edit]',b=>editForn(+b.dataset.faEdit));
+  su('[data-fa-toggle]',b=>{const a=F.articoli[+b.dataset.faToggle];if(a.stato!=='attivo'&&a.daCompletare){editForn(+b.dataset.faToggle);toast('Completa nome e categoria, poi spunta «Attivo sul sito»');return}a.stato=a.stato==='attivo'?'bozza':'attivo';markDirty();renderForn()});
+  su('[data-fa-up],[data-fa-down]',b=>{const giu=b.hasAttribute('data-fa-down'),a=F.articoli[+(giu?b.dataset.faDown:b.dataset.faUp)];
+    const v=fornPerOrdine(F).map(x=>x.a).filter(x=>x.cat===a.cat),j=v.indexOf(a)+(giu?1:-1);if(v[j])fornSposta(F,a,v[j],giu)});
+  su('[data-fa-dup]',b=>{const a=F.articoli[+b.dataset.faDup],c=JSON.parse(JSON.stringify(a));let k=2;while(F.articoli.some(x=>x.id===a.id+'-'+k))k++;
+    c.id=a.id+'-'+k;c.stato='bozza';c.n={it:fornNome(a)+' (copia)',en:a.n&&a.n.en?a.n.en+' (copy)':''};const L=fornPerOrdine(F).map(x=>x.a);L.splice(L.indexOf(a)+1,0,c);F.articoli.push(c);fornRinumera(F,L);markDirty();renderForn();editForn(F.articoli.indexOf(c));toast('Copia creata in bozza')});
+  su('[data-fa-del]',b=>fornElimina(F,[F.articoli[+b.dataset.faDel]]));
+  box.querySelectorAll('[data-fa-sel]').forEach(c=>c.onchange=()=>{const a=F.articoli[+c.dataset.faSel];c.checked?FORN_SEL.add(a.id):FORN_SEL.delete(a.id);c.closest('.fcarta').classList.toggle('scelta',c.checked);fornBarra(F)});
+  /* trascina: una foto dal computer diventa la principale; una scheda cambia posto */
+  let da=null;
+  box.querySelectorAll('.fcarta').forEach(c=>{const a=F.articoli[+c.dataset.faRiga];
+    c.ondragstart=ev=>{da=a;c.classList.add('drag');try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',a.id)}catch(_){}};
+    c.ondragend=()=>{da=null;c.classList.remove('drag')};
+    c.ondragover=ev=>{ev.preventDefault();c.classList.add('sopra')};
+    c.ondragleave=ev=>{if(!c.contains(ev.relatedTarget))c.classList.remove('sopra')};
+    c.ondrop=async ev=>{ev.preventDefault();c.classList.remove('sopra');const files=ev.dataTransfer&&ev.dataTransfer.files;
+      if(files&&files.length&&!da){const nuove=await fornCarica(a,files);if(nuove.length){fornScriviFoto(a,[...nuove,...fornFoto(a)]);markDirty();renderForn();toast('📷 Foto aggiunta a «'+fornNome(a)+'» (in bozza)')}return}
+      if(da&&da!==a){const r=c.getBoundingClientRect();fornSposta(F,da,a,ev.clientX>r.left+r.width/2)}};
+  });
+  fornBarra(F);
+}
+async function fornElimina(F,lista){if(!lista.length)return;
+  if(!await chiedi(lista.length===1?'Eliminare «'+fornNome(lista[0])+'» dalle forniture?\nLe foto restano nella Media Library.':'Eliminare '+lista.length+' articoli dalle forniture?\nLe foto restano nella Media Library.',{si:'Elimina'}))return;
+  lista.forEach(a=>{const i=F.articoli.indexOf(a);if(i>=0)F.articoli.splice(i,1);FORN_SEL.delete(a.id)});fornRinumera(F);markDirty();renderForn();toast(lista.length===1?'Articolo rimosso dalla bozza':lista.length+' articoli rimossi dalla bozza')}
+/* azioni su più articoli insieme */
+function fornBarra(F){
+  const b=$('fornBarra'),sel=F.articoli.filter(a=>FORN_SEL.has(a.id));b.hidden=!sel.length;if(!sel.length){b.innerHTML='';return}
+  b.innerHTML='<b>'+sel.length+(sel.length===1?' selezionato':' selezionati')+'</b><button type="button" class="btn sm" data-fb="attivo">👁 Attiva</button><button type="button" class="btn sm" data-fb="bozza">🚫 Metti in bozza</button>'
+    +'<select id="fornBCat" aria-label="Sposta nella categoria"><option value="">Sposta in…</option>'+F.categorie.map(c=>'<option value="'+esc(c.id)+'">'+esc((c.n&&c.n.it)||c.id)+'</option>').join('')+'</select>'
+    +'<button type="button" class="btn sm err" data-fb="elimina">🗑 Elimina</button><button type="button" class="btn sm" data-fb="niente">Deseleziona</button>';
+  b.querySelectorAll('[data-fb]').forEach(x=>x.onclick=()=>{const k=x.dataset.fb;
+    if(k==='elimina')return fornElimina(F,sel);
+    if(k!=='niente'){const salta=k==='attivo'?sel.filter(a=>a.daCompletare):[];sel.filter(a=>!salta.includes(a)).forEach(a=>a.stato=k);markDirty();
+      toast(salta.length?salta.length+' da completare prima di attivarli':'Fatto (in bozza)')}
+    FORN_SEL.clear();renderForn()});
+  $('fornBCat').onchange=e=>{if(!e.target.value)return;sel.forEach(a=>a.cat=e.target.value);FORN_SEL.clear();markDirty();renderForn();toast('Categoria cambiata')};
+}
 function fornFiltra(){
-  const q=$('fornCerca').value.trim().toLowerCase(),f=$('fornFiltro').value;
+  const q=$('fornCerca').value.trim().toLowerCase(),f=$('fornFiltro').value,c=$('fornFCat').value,n=$('fornFNeg').value;let vis=0;
   document.querySelectorAll('[data-fa-riga]').forEach(r=>{const d=r.dataset;
-    r.style.display=(!q||d.testo.includes(q))&&(!f||(f==='senza'?d.stato==='attivo'&&d.comm==='0':d.stato===f))?'':'none'});
+    const si=(!q||q.split(/\s+/).every(p=>d.testo.includes(p)))&&(!c||d.cat===c)&&(!n||d.neg===n)
+      &&(!f||(f==='senza'?d.stato==='attivo'&&d.comm==='0':f==='nofoto'?d.foto==='0':d.stato===f));
+    r.hidden=!si;if(si)vis++});
+  document.querySelectorAll('.fgruppo').forEach(g=>{const k=g.querySelectorAll('[data-fa-riga]:not([hidden])').length;g.hidden=!k;g.querySelector('[data-fa-conta]').textContent=k});
+  const tot=document.querySelectorAll('[data-fa-riga]').length;
+  $('fornConta').textContent=tot?(vis===tot?tot+' articoli':vis+' di '+tot+' articoli')+(vis?'':' — nessuno corrisponde ai filtri'):'';
 }
 /* incolla i link: riconoscimento immediato, poi tutto in bozza */
 function fornIncollaInit(F){
@@ -6775,49 +6853,128 @@ function fornNuovoNegozio(F){
     if(cod&&!FORN_MOD.codiceValido(cod)){er.textContent='Il codice contiene caratteri non ammessi.';return}
     F.negozi.push({id,nome,domini,parametro:par,codice:cod,ricerca:'',affiliato:false,attivo:true});markDirty();closeModal();renderForn();toast('Negozio aggiunto in bozza')};
 }
+/* ---- Scheda dell'articolo: si lavora su una copia (FE.v) e si scrive nei dati solo con «Salva».
+   Ritaglio e libreria usano la stessa finestra: la copia resta e la scheda si riapre da sola. ---- */
+let FE=null;
+window.addEventListener('ingly:modal-chiuso',async()=>{
+  if(!FE||$('ovl').classList.contains('on'))return;
+  if(FE.fuori){FE.fuori=false;fornScheda();return}
+  /* chiusa con Esc: il modulo è ancora nella pagina, si controlla se c'era qualcosa da salvare */
+  fornLeggi();const mia=FE;FE=null;
+  if(JSON.stringify(mia.v)!==mia.prima&&await chiedi('Hai cambiato «'+(fornNome(mia.v)||'questo articolo')+'» senza salvare.',{titolo:'Modifiche non salvate',si:'Torna alla scheda',no:'Lascia perdere'})){FE=mia;fornScheda()}
+});
 function editForn(index){
   const F=fornDati(),nuovo=index<0;
-  const a=JSON.parse(JSON.stringify(nuovo?{id:'',stato:'bozza',negozio:(F.negozi[0]||{}).id||'amazon',cat:(F.categorie[0]||{}).id||'',n:{it:'',en:''},desc:{it:'',en:''},consiglio:{it:'',en:''},ricerca:'',url:'',materiali:[],generatori:[],tinta:'Legno',icona:'◇',provato:false}:F.articoli[index]));
+  FE={index,nuovo,orig:nuovo?null:F.articoli[index],lang:'it',fuori:false,v:JSON.parse(JSON.stringify(nuovo?{id:'',stato:'bozza',negozio:(F.negozi[0]||{}).id||'amazon',cat:$('fornFCat').value||(F.categorie[0]||{}).id||'',n:{it:'',en:''},desc:{it:'',en:''},consiglio:{it:'',en:''},ricerca:'',url:'',materiali:[],generatori:[],macchine:[],tinta:'Legno',icona:'◇',provato:false}:F.articoli[index]))};
+  fornScheda();fornLeggi();FE.prima=JSON.stringify(FE.v);
+}
+function fornScheda(){
+  const F=fornDati(),a=FE.v,nuovo=FE.nuovo,foto=fornFoto(a);
   const MA=Object.keys((S.C&&S.C.MAT_ART)||{});
-  const gens=((S.C&&S.C.GENERATORI)||[]).filter(g=>g.modulo!=='link-esterno'&&g.modulo!=='link-interno').map(g=>g.id);
-  const mats=((S.MAT&&S.MAT.materiali)||[]).map(m=>m.id);
-  const opt=(lista,val)=>lista.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===val?' selected':'')+'>'+esc(x[1])+'</option>').join('');
-  modal('<h3>🧺 '+(nuovo?'Nuovo articolo':'Modifica articolo')+'</h3>'
-   +'<p class="hint">Metti un <b>link diretto</b> al prodotto (es. https://www.amazon.it/dp/…) oppure solo le <b>parole di ricerca</b>: il sito crea il link alla ricerca del negozio. Il codice affiliato si aggiunge da solo.</p>'
-   +'<div class="row c2"><div><label>ID univoco</label><input type="text" id="fa_id" value="'+esc(a.id)+'" placeholder="es. compensato-pioppo-3mm"></div><div><label>Negozio</label><select id="fa_neg">'+opt(F.negozi.map(n=>[n.id,n.nome||n.id]),a.negozio)+'</select></div></div>'
-   +'<div class="row c2"><div><label>Nome (IT)</label><input type="text" id="fa_it" value="'+esc((a.n&&a.n.it)||'')+'"></div><div><label>Name (EN)</label><input type="text" id="fa_en" value="'+esc((a.n&&a.n.en)||'')+'"></div></div>'
-   +'<div class="row c2"><div><label>Descrizione breve (IT)</label><textarea id="fa_dit" rows="2">'+esc((a.desc&&a.desc.it)||'')+'</textarea></div><div><label>Short description (EN)</label><textarea id="fa_den" rows="2">'+esc((a.desc&&a.desc.en)||'')+'</textarea></div></div>'
-   +'<div class="row c2"><div><label>Il consiglio INGLY (IT)</label><textarea id="fa_cit" rows="3">'+esc((a.consiglio&&a.consiglio.it)||'')+'</textarea></div><div><label>INGLY tip (EN)</label><textarea id="fa_cen" rows="3">'+esc((a.consiglio&&a.consiglio.en)||'')+'</textarea></div></div>'
-   +'<div class="row c2"><div><label>Link diretto (https)</label><input id="fa_url" type="url" value="'+esc(a.url||'')+'" placeholder="https://www.amazon.it/dp/..."></div><div><label>…oppure parole di ricerca</label><input type="text" id="fa_q" value="'+esc(a.ricerca||'')+'" placeholder="compensato pioppo 3mm laser"></div></div>'
-   +'<div class="row c2"><label style="display:flex;gap:8px;align-items:center"><input id="fa_aff" type="checkbox" style="width:auto" '+(a.affiliato?'checked':'')+'> Link affiliato (creato dal programma del negozio; per Amazon non serve)</label><div><label>Foto tua (facoltativa, dalla Libreria media)</label><input type="text" id="fa_img" list="fa_imgs" value="'+esc(a.img||'')+'" placeholder="img/nome-foto.webp" spellcheck="false"><datalist id="fa_imgs">'+(mediaInventory()||[]).filter(p=>!isVariant(p)).concat(MEDIA.map(m=>m.path)).slice(0,1500).map(p=>'<option value="'+esc(/^img\//.test(p)?p:'img/'+p)+'">').join('')+'</datalist><span class="hint">Non usare foto prese dai negozi.</span></div></div>'
-   +'<div class="row c3"><div><label>Categoria</label><select id="fa_cat">'+opt(F.categorie.map(c=>[c.id,(c.n&&c.n.it)||c.id]),a.cat)+'</select></div><div><label>Tinta della scheda</label><select id="fa_tinta">'+opt(MA.map(k=>[k,k]),a.tinta)+'</select></div><div><label>Icona</label><input type="text" id="fa_ic" value="'+esc(a.icona||'◇')+'"></div></div>'
-   +'<div class="row c2"><div><label>Materiali del Lab (virgola) <span class="hint">'+esc(mats.join(', '))+'</span></label><input type="text" id="fa_mat" value="'+esc((a.materiali||[]).join(', '))+'"></div><div><label>Generatori (virgola) <span class="hint">'+esc(gens.join(', '))+'</span></label><input type="text" id="fa_gen" value="'+esc((a.generatori||[]).join(', '))+'"></div></div>'
-   +'<div class="row c2"><div><label>Macchina ideale</label><select id="fa_mx">'+opt([['','Nessuna (accessorio o materiale incerto)']].concat(((FORN_MOD&&FORN_MOD.MACCHINE)||[]).map(m=>[m.id,'xTool '+m.n+' · '+m.tipo.it])),(a.macchine||[])[0]||'')+'</select></div><div><label>Va bene anche con</label><div id="fa_mxs" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:8px">'+((FORN_MOD&&FORN_MOD.MACCHINE)||[]).map(m=>'<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" style="width:auto" value="'+esc(m.id)+'"'+((a.macchine||[]).slice(1).includes(m.id)?' checked':'')+'> '+esc(m.n)+'</label>').join('')+'</div></div></div>'
-   +'<div class="row c2"><label style="display:flex;gap:8px;align-items:center"><input id="fa_on" type="checkbox" style="width:auto" '+(a.stato==='attivo'?'checked':'')+'> Attivo sul sito</label><label style="display:flex;gap:8px;align-items:center"><input id="fa_prova" type="checkbox" style="width:auto" '+(a.provato?'checked':'')+'> «Lo usiamo in laboratorio» (solo se è vero)</label></div>'
-   +'<div class="hint" id="fa_err" style="margin-top:8px;color:var(--err)"></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="fa_save">✔ Salva articolo</button><button class="btn" onclick="closeModal()">Annulla</button></div>');
-  $('fa_save').onclick=()=>{
-    const er=$('fa_err'),id=genSlug($('fa_id').value||$('fa_it').value);
-    if(!id){er.textContent='Inserisci un ID o un nome.';return}
-    if(!$('fa_it').value.trim()){er.textContent='Il nome italiano è obbligatorio.';return}
-    if(F.articoli.some((x,k)=>k!==index&&x.id===id)){er.textContent='Questo ID esiste già.';return}
-    const v={...a,id,negozio:$('fa_neg').value,cat:$('fa_cat').value,tinta:$('fa_tinta').value,icona:$('fa_ic').value.trim()||'◇',
-      n:{it:$('fa_it').value.trim(),en:$('fa_en').value.trim()},desc:{it:$('fa_dit').value.trim(),en:$('fa_den').value.trim()},
-      consiglio:{it:$('fa_cit').value.trim(),en:$('fa_cen').value.trim()},url:$('fa_url').value.trim(),ricerca:$('fa_q').value.trim(),
-      materiali:fornLista($('fa_mat').value),generatori:fornLista($('fa_gen').value),stato:$('fa_on').checked?'attivo':'bozza',provato:$('fa_prova').checked};
-    delete v.daCompletare;
-    /* la prima è la più adatta; le altre restano nell'ordine in cui erano */
-    if(FORN_MOD){const top=$('fa_mx').value,si=[...document.querySelectorAll('#fa_mxs input:checked')].map(x=>x.value).filter(x=>x!==top),prima=(a.macchine||[]).filter(x=>si.includes(x));
-      v.macchine=(top?[top]:[]).concat(prima,si.filter(x=>!prima.includes(x)))}
-    if(FORN_MOD&&v.url&&!FORN_MOD.generatoDalProgramma(v.url,F.negozi.find(n=>n.id===v.negozio)))v.url=$('fa_aff').checked?v.url:FORN_MOD.pulisci(v.url);
-    if($('fa_aff').checked)v.affiliato=true;else delete v.affiliato;
-    if($('fa_img').value.trim())v.img=$('fa_img').value.trim();else delete v.img;
-    if(v.img&&FORN_MOD&&!FORN_MOD.foto(v)){er.textContent='La foto deve essere un file del sito, es. img/nome-foto.webp';return}
-    if(v.img&&mediaInventory()&&!mediaInventory().includes(v.img.replace(/^img\//,''))&&!mediaInventory().includes(v.img)&&!MEDIA.some(m=>m.path===v.img)){er.textContent='Questa foto non è nella Libreria media: caricala prima lì.';return}
-    if(!v.url&&!v.ricerca){er.textContent='Serve un link diretto oppure le parole di ricerca.';return}
-    if(FORN_MOD&&!FORN_MOD.link(v,FORN_MOD.dati({FORNITURE:F}))){er.textContent='Il link non è https o non appartiene ai domini del negozio scelto.';return}
-    if(nuovo){v.ordine=F.articoli.length+1;F.articoli.push(v)}else F.articoli[index]=v;
-    markDirty();closeModal();renderForn();toast('Articolo salvato in bozza');
-  };
+  const gens=((S.C&&S.C.GENERATORI)||[]).filter(g=>g.modulo!=='link-esterno'&&g.modulo!=='link-interno').map(g=>[g.id,(g.n&&g.n.it)||g.nome||g.id]);
+  const mats=((S.MAT&&S.MAT.materiali)||[]).map(m=>[m.id,(m.n&&m.n.it)||m.nome||m.id]);
+  const mx=((FORN_MOD&&FORN_MOD.MACCHINE)||[]);
+  const opt=(lista,val)=>(lista.some(x=>x[0]===val)||!val?lista:lista.concat([[val,val+' (non esiste più)']])).map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===val?' selected':'')+'>'+esc(typeof x[1]==='string'?x[1]:x[0])+'</option>').join('');
+  const scelte=(id,lista,val)=>'<div id="'+id+'" class="fe-scelte">'+lista.concat((val||[]).filter(x=>!lista.some(l=>l[0]===x)).map(x=>[x,x])).map(x=>'<label><input type="checkbox" value="'+esc(x[0])+'"'+((val||[]).includes(x[0])?' checked':'')+'> '+esc(typeof x[1]==='string'?x[1]:x[0])+'</label>').join('')+'</div>';
+  const due=(k,it,en,righe)=>'<div class="row c2"><div><label for="fa_'+k[0]+'">'+it+'</label>'+(righe?'<textarea id="fa_'+k[0]+'" rows="'+righe+'">'+esc((a[k[2]]&&a[k[2]].it)||'')+'</textarea>':'<input type="text" id="fa_'+k[0]+'" value="'+esc((a[k[2]]&&a[k[2]].it)||'')+'">')+'</div><div><label for="fa_'+k[1]+'">'+en+'</label>'+(righe?'<textarea id="fa_'+k[1]+'" rows="'+righe+'">'+esc((a[k[2]]&&a[k[2]].en)||'')+'</textarea>':'<input type="text" id="fa_'+k[1]+'" value="'+esc((a[k[2]]&&a[k[2]].en)||'')+'">')+'</div></div>';
+  const scrolla=['ovl','modal'].map(id=>$('fa_it')?$(id).scrollTop:0);
+  modal('<div class="fe"><h3>🧺 '+(nuovo?'Nuovo articolo':esc(fornNome(a)||'Modifica articolo'))+'</h3><div class="fe-col"><div class="fe-campi">'
+   +'<div class="fotoprod" id="fa_foto" aria-label="Foto dell\'articolo: la prima è la principale">'
+   +foto.map((g,i)=>'<figure class="fp'+(i===0?' main':'')+'" draggable="true" data-ff="'+i+'"><img src="'+esc(imgPreviewSrc(g))+'" alt="" onerror="this.style.opacity=.15">'+(i===0?'<span class="fp-star">★ Principale</span>':'<span class="fp-n">'+(i+1)+'</span>')+(hasStaged(g)?'<span class="fp-new">NUOVA</span>':'')
+     +'<div class="fp-az">'+(i?'<button type="button" data-ffmain="'+i+'" title="Rendi principale" aria-label="Rendi principale la foto '+(i+1)+'">★</button>':'')+(/\.svg$/i.test(g)?'':'<button type="button" data-ffcrop="'+i+'" title="Ritaglia" aria-label="Ritaglia la foto '+(i+1)+'">✂</button>')+'<button type="button" data-ffmv="'+i+',-1" aria-label="Sposta prima la foto '+(i+1)+'"'+(i?'':' disabled')+'>←</button><button type="button" data-ffmv="'+i+',1" aria-label="Sposta dopo la foto '+(i+1)+'"'+(i===foto.length-1?' disabled':'')+'>→</button><button type="button" data-ffx="'+i+'" title="Togli" aria-label="Togli la foto '+(i+1)+'">✕</button></div></figure>').join('')
+   +'<button type="button" class="fp-add" id="fa_su"><b>＋</b>Carica foto<small>anche più insieme, o trascinale qui</small></button><button type="button" class="fp-add" id="fa_lib"><b>🗂</b>Dalla libreria<small>foto già caricate</small></button></div>'
+   +'<p class="hint" style="margin:6px 0 0">La prima è quella della scheda. Usa foto tue o che puoi usare: quelle dei negozi sono protette.</p>'
+   +(foto.length?'<details id="fa_alt"'+(FE.altAperto?' open':'')+'><summary>Descrizione delle foto (Google e accessibilità)</summary>'+foto.map(g=>{const t=(a.altFoto&&a.altFoto[g])||{};return '<div class="fp-alt-r" style="grid-template-columns:44px 1fr 1fr" data-ffalt="'+esc(g)+'"><img src="'+esc(imgPreviewSrc(g))+'" alt=""><input type="text" data-ait value="'+esc(t.it||'')+'" placeholder="Italiano — vuoto = nome" aria-label="Descrizione in italiano"><input type="text" data-aen value="'+esc(t.en||'')+'" placeholder="English" aria-label="Descrizione in inglese"></div>'}).join('')+'</details>':'')
+   +due(['it','en','n'],'Nome (IT) *','Name (EN)')
+   +due(['dit','den','desc'],'Descrizione breve (IT)','Short description (EN)',3)
+   +due(['cit','cen','consiglio'],'Il consiglio INGLY (IT)','INGLY tip (EN)',3)
+   +'<div class="row c2"><div><label for="fa_neg">Negozio</label><select id="fa_neg">'+opt(F.negozi.map(n=>[n.id,n.nome||n.id]),a.negozio)+'</select></div><div><label for="fa_cat">Categoria</label><select id="fa_cat">'+opt(F.categorie.map(c=>[c.id,(c.n&&c.n.it)||c.id]),a.cat)+'</select></div></div>'
+   +'<label for="fa_url">Link diretto al prodotto (https)</label><input id="fa_url" type="url" value="'+esc(a.url||'')+'" placeholder="https://www.amazon.it/dp/…" spellcheck="false">'
+   +'<label for="fa_q">…oppure parole di ricerca nel negozio</label><input type="text" id="fa_q" value="'+esc(a.ricerca||'')+'" placeholder="compensato pioppo 3mm laser">'
+   +'<div id="fa_linkEsito" class="hint" style="margin-top:6px" aria-live="polite"></div>'
+   +'<label class="fe-si"><input id="fa_aff" type="checkbox"'+(a.affiliato?' checked':'')+'> Link affiliato (creato dal programma del negozio; per Amazon non serve)</label>'
+   +'<label class="fe-si"><input id="fa_on" type="checkbox"'+(a.stato==='attivo'?' checked':'')+'> <b>Attivo sul sito</b></label>'
+   +'<label class="fe-si"><input id="fa_prova" type="checkbox"'+(a.provato?' checked':'')+'> «Lo usiamo in laboratorio» (solo se è vero)</label>'
+   +'<details id="fa_det1"'+(FE.d1?' open':'')+'><summary>🖨 Macchine, materiali e generatori collegati</summary><label for="fa_mx">Macchina ideale</label><select id="fa_mx">'+opt([['','Nessuna (accessorio o materiale incerto)']].concat(mx.map(m=>[m.id,'xTool '+m.n+' · '+m.tipo.it])),(a.macchine||[])[0]||'')+'</select>'
+   +'<label>Va bene anche con</label>'+scelte('fa_mxs',mx.map(m=>[m.id,m.n]),(a.macchine||[]).slice(1))
+   +'<label>Materiali del Lab: compare in «Dove comprarlo»</label>'+scelte('fa_mat',mats,a.materiali)+'<label>Generatori: compare nei «Materiali consigliati»</label>'+scelte('fa_gen',gens,a.generatori)+'</details>'
+   +'<details id="fa_det2"'+(FE.d2?' open':'')+'><summary>⚙ Aspetto senza foto e codice interno</summary><div class="row c3"><div><label for="fa_tinta">Tinta</label><select id="fa_tinta">'+opt(MA.map(k=>[k,k]),a.tinta)+'</select></div><div><label for="fa_ic">Icona</label><input type="text" id="fa_ic" value="'+esc(a.icona||'◇')+'"></div><div><label for="fa_id">ID univoco</label><input type="text" id="fa_id" value="'+esc(a.id)+'" placeholder="si crea dal nome"></div></div></details>'
+   +'</div><aside class="fe-ant"><div class="fe-ant-t"><b>Come appare sul sito</b><span><button type="button" class="btn sm" data-fel="it">IT</button> <button type="button" class="btn sm" data-fel="en">EN</button></span></div><iframe id="fa_ant" title="Anteprima della scheda"></iframe></aside></div>'
+   +'<div class="fe-piede"><div class="hint" id="fa_err" role="alert"></div><button type="button" class="btn pri" id="fa_save">✔ Salva articolo</button>'+(nuovo?'':'<button type="button" class="btn" id="fa_next">Salva e vai al prossimo →</button><button type="button" class="btn err" id="fa_del">🗑 Elimina</button>')+'<button type="button" class="btn" id="fa_no">Annulla</button></div></div>');
+  const ridisegna=()=>{fornLeggi();fornScheda()},lista=()=>fornFoto(FE.v);
+  const scrivi=L=>{fornLeggi();fornScriviFoto(FE.v,L);fornScheda()};
+  const carica=async files=>{fornLeggi();const mia=FE,nuove=await fornCarica(FE.v,files);if(FE!==mia||!nuove.length)return;scrivi([...lista(),...nuove]);toast(nuove.length===1?'Foto aggiunta: premi «Salva articolo»':nuove.length+' foto aggiunte: premi «Salva articolo»')};
+  $('fa_su').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*,.svg';inp.multiple=true;inp.onchange=()=>carica(inp.files);inp.click()};
+  $('fa_lib').onclick=()=>{fornLeggi();if(!mediaInventory()){toast('Inventario non disponibile: collega il repository o carica il manifest.');return}
+    pickFromLibrary(sel=>{FE.fuori=false;fornScriviFoto(FE.v,[...lista(),...sel]);fornScheda()});FE.fuori=true};
+  const box=$('fa_foto'),su=(s,fn)=>box.querySelectorAll(s).forEach(b=>b.onclick=()=>fn(b));
+  su('[data-ffmain]',b=>{const L=lista();L.unshift(L.splice(+b.dataset.ffmain,1)[0]);scrivi(L)});
+  su('[data-ffmv]',b=>{const [i,d]=b.dataset.ffmv.split(',').map(Number),L=lista();if(!L[i+d])return;[L[i],L[i+d]]=[L[i+d],L[i]];scrivi(L)});
+  su('[data-ffx]',b=>{const L=lista();L.splice(+b.dataset.ffx,1);scrivi(L);toast('Foto tolta (il file resta nella libreria)')});
+  su('[data-ffcrop]',async b=>{const i=+b.dataset.ffcrop,g=lista()[i];fornLeggi();const mia=FE;
+    try{const r=await fetch(imgPreviewSrc(g));if(!r.ok)throw Error('foto non raggiungibile');const bl=await r.blob();if(FE!==mia)return;
+      openCrop(new File([bl],g.split('/').pop(),{type:bl.type||'image/webp'}),'fornitura',async proc=>{try{const p=await fornMettiFoto(mia.v,proc);if(FE!==mia)return;const L=lista();
+        if(mia.v.altFoto&&mia.v.altFoto[g])mia.v.altFoto[p]=mia.v.altFoto[g];L[i]=p;scrivi(L)}catch(e){toast('Errore: '+(e.message||e))}});FE.fuori=true}
+    catch(e){toast('Non riesco ad aprire la foto: '+(e.message||e))}});
+  let da=null;
+  box.querySelectorAll('[data-ff]').forEach(f=>{f.ondragstart=ev=>{da=+f.dataset.ff;try{ev.dataTransfer.setData('text/plain',String(da))}catch(_){}};f.ondragend=()=>{da=null}});
+  box.ondragover=ev=>{ev.preventDefault();box.classList.add('drag-file')};box.ondragleave=ev=>{if(!box.contains(ev.relatedTarget))box.classList.remove('drag-file')};
+  box.ondrop=ev=>{ev.preventDefault();box.classList.remove('drag-file');const fl=ev.dataTransfer&&ev.dataTransfer.files;if(fl&&fl.length&&da===null)return void carica(fl);
+    const f=ev.target.closest('[data-ff]');if(da===null||!f||+f.dataset.ff===da)return;const L=lista(),[x]=L.splice(da,1);L.splice(+f.dataset.ff,0,x);scrivi(L)};
+  /* anteprima: la stessa funzione e lo stesso foglio di stile del sito */
+  const fr=$('fa_ant');fr.onload=()=>fornAnteprima();
+  fr.srcdoc='<!doctype html><html lang="it" data-mode="light"><head><link rel="stylesheet" href="assets/css/ingly.min.css"><style>html,body{margin:0;min-height:0;background:#f7f2ea!important;overflow-x:hidden}body{padding:12px;box-sizing:border-box}body::before,body::after{display:none!important}a{pointer-events:none}</style></head><body></body></html>';
+  document.querySelectorAll('[data-fel]').forEach(b=>{b.classList.toggle('pri',b.dataset.fel===FE.lang);b.onclick=()=>{FE.lang=b.dataset.fel;document.querySelectorAll('[data-fel]').forEach(x=>x.classList.toggle('pri',x===b));fornAnteprima()}});
+  const campi=document.querySelector('#modal .fe-campi');campi.oninput=campi.onchange=()=>{fornLeggi();fornAnteprima()};
+  $('fa_save').onclick=()=>fornSalva()&&closeModal();
+  if($('fa_next'))$('fa_next').onclick=()=>{const vis=[...document.querySelectorAll('#fornList [data-fa-riga]:not([hidden])')].map(r=>F.articoli[+r.dataset.faRiga].id),p=vis[vis.indexOf(FE.orig.id)+1];if(!fornSalva())return;
+    const i=F.articoli.findIndex(x=>x.id===p);if(i<0){closeModal();toast('Salvato: era l\'ultimo dell\'elenco')}else editForn(i)};
+  if($('fa_del'))$('fa_del').onclick=()=>{const o=FE.orig;FE=null;fornElimina(F,[o])};
+  $('fa_no').onclick=()=>{FE=null;closeModal()};
+  ['ovl','modal'].forEach((id,k)=>{$(id).scrollTop=scrolla[k]});
+  fornAnteprima();
+}
+/* dal modulo alla copia di lavoro */
+function fornLeggi(){
+  if(!FE||!$('fa_it'))return;const v=FE.v,si=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value),t=id=>$(id).value.trim();
+  Object.assign(v,{id:t('fa_id'),negozio:$('fa_neg').value,cat:$('fa_cat').value,tinta:$('fa_tinta').value,icona:t('fa_ic')||'◇',n:{it:t('fa_it'),en:t('fa_en')},desc:{it:t('fa_dit'),en:t('fa_den')},consiglio:{it:t('fa_cit'),en:t('fa_cen')},
+    url:t('fa_url'),ricerca:t('fa_q'),materiali:si('fa_mat'),generatori:si('fa_gen'),stato:$('fa_on').checked?'attivo':'bozza',provato:$('fa_prova').checked});
+  if($('fa_aff').checked)v.affiliato=true;else delete v.affiliato;
+  /* la prima macchina è la più adatta; le altre restano nell'ordine in cui erano */
+  const top=$('fa_mx').value,altre=si('fa_mxs').filter(x=>x!==top),prima=(v.macchine||[]).filter(x=>altre.includes(x));
+  v.macchine=(top?[top]:[]).concat(prima,altre.filter(x=>!prima.includes(x)));
+  const alt={};document.querySelectorAll('[data-ffalt]').forEach(r=>{const it=r.querySelector('[data-ait]').value.trim(),en=r.querySelector('[data-aen]').value.trim();if(it||en)alt[r.dataset.ffalt]={it:it||en,en:en||it}});
+  if(Object.keys(alt).length)v.altFoto=alt;else delete v.altFoto;
+  FE.altAperto=!!($('fa_alt')&&$('fa_alt').open);FE.d1=$('fa_det1').open;FE.d2=$('fa_det2').open;
+}
+function fornAnteprima(){
+  const fr=$('fa_ant');if(!FE||!fr||!FORN_MOD)return;
+  const D=FORN_MOD.dati({FORNITURE:fornDati()}),url=FORN_MOD.link(FE.v,D),es=$('fa_linkEsito');
+  es.innerHTML=url?(FORN_MOD.affiliato(FE.v,D)?'✔ Link valido, con commissione':'✔ Link valido, <b>senza commissione</b>')+' · <a href="'+esc(url)+'" target="_blank" rel="noopener nofollow">prova ↗</a>'
+    :(FE.v.url||FE.v.ricerca?'⛔ Il link non è https, non è del negozio scelto, oppure il negozio non accetta la ricerca.':'Serve un link diretto oppure le parole di ricerca.');
+  const doc=fr.contentDocument;if(!doc||!doc.body)return;
+  /* finché manca il link la scheda si vede lo stesso, con il pulsante finto */
+  const a=url?FE.v:{...FE.v,url:'https://esempio.invalid/'},D2=url?D:{...D,negozi:[{id:a.negozio,nome:((D.negozi.find(n=>n.id===a.negozio)||{}).nome)||'negozio',domini:['esempio.invalid'],attivo:true}]};
+  doc.body.innerHTML=FORN_MOD.scheda({...a,n:{it:a.n.it||'Nome dell\'articolo',en:a.n.en}},D2,{L:FE.lang,esc,tinta:fornTinta(a)});
+  doc.querySelectorAll('img').forEach(i=>{i.loading='eager';i.src=imgPreviewSrc(i.getAttribute('src'))});
+  fr.style.height=Math.max(300,doc.body.scrollHeight)+'px';doc.querySelectorAll('img').forEach(i=>i.onload=()=>{fr.style.height=Math.max(300,doc.body.scrollHeight)+'px'});
+}
+function fornSalva(){
+  const F=fornDati(),er=$('fa_err'),no=(t,c)=>{er.textContent=t;const x=c&&$(c);if(x){const d=x.closest('details');if(d)d.open=true;x.focus()}return false};
+  fornLeggi();const v=JSON.parse(JSON.stringify(FE.v)),index=FE.nuovo?-1:F.articoli.indexOf(FE.orig);
+  if(!FE.nuovo&&index<0)return no('Questo articolo non è più nell\'elenco: chiudi e riapri.');
+  if(!v.n.it)return no('Il nome italiano è obbligatorio.','fa_it');
+  const base=genSlug(v.id||v.n.it);if(!base)return no('Scrivi un nome con almeno una lettera.','fa_it');
+  v.id=base;if(!FE.v.id){let k=2;while(F.articoli.some((x,i)=>i!==index&&x.id===v.id))v.id=base+'-'+k++}
+  if(F.articoli.some((x,k)=>k!==index&&x.id===v.id))return no('Questo ID esiste già.','fa_id');
+  if(v.url&&FORN_MOD&&!FORN_MOD.generatoDalProgramma(v.url,F.negozi.find(n=>n.id===v.negozio)))v.url=v.affiliato?v.url:FORN_MOD.pulisci(v.url);
+  if(!v.url&&!v.ricerca)return no('Serve un link diretto oppure le parole di ricerca.','fa_url');
+  if(FORN_MOD&&!FORN_MOD.link(v,FORN_MOD.dati({FORNITURE:F})))return no('Il link non è https o non appartiene ai domini del negozio scelto.','fa_url');
+  delete v.daCompletare;
+  if(FE.nuovo){v.ordine=F.articoli.reduce((m,x)=>Math.max(m,Number(x.ordine)||0),0)+1;F.articoli.push(v)}
+  else F.articoli[index]=v;
+  if(FE.orig&&FORN_SEL.delete(FE.orig.id))FORN_SEL.add(v.id);
+  FE=null;markDirty();renderForn();toast('Articolo salvato in bozza: premi «Pubblica» quando hai finito');return true;
 }
 
 /* ================== AVANZATE (JSON validato) ================== */

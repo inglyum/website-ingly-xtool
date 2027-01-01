@@ -135,8 +135,19 @@ t('codice affiliato e articoli modificabili', /data-forn-cod=/.test(admin) && /f
 t('un link sbagliato blocca la pubblicazione', /FORN_MOD\.problemi\(FORN_MOD\.dati\(\{FORNITURE:S\.C\.FORNITURE\}\)\)\.forEach\(x=>\(x\.grave\?err:warn\)/.test(admin));
 t('se il sito pubblicato non ha forniture si parte dalla selezione di serie', /FORN_SEME/.test(admin));
 t('incolla link, categorie e nuovi negozi dal pannello', /id="fornIncolla"/.test(admin) && /id="fornCatNew"/.test(admin) && /id="fornNegNew"/.test(admin) && /riconosciTutti\(/.test(admin));
-t('macchina ideale e alternative si scelgono dal pannello', /id="fa_mx"/.test(admin) && /id="fa_mxs"/.test(admin) && /v\.macchine=/.test(admin));
+t('macchina ideale e alternative si scelgono dal pannello', /id="fa_mx"/.test(admin) && /scelte\('fa_mxs'/.test(admin) && /v\.macchine=/.test(admin));
 t('interruttore «Mostra la sezione Forniture sul sito»', /id="fornAttivo"/.test(admin) && /F\.attivo=sw\.checked/.test(admin));
+
+const G = { id: 'g', n: { it: 'G' }, cat: 'c', negozio: 'amazon', ricerca: 'x', stato: 'attivo', img: 'img/a.webp', gallery: ['img/b.webp', 'img/a.webp', '../no.webp'], altFoto: { 'img/b.webp': { it: 'Retro "b"' } } };
+const sG = F.scheda(G, A, { L: 'it' });
+t('più foto: principale per prima, senza doppioni né percorsi strani', F.fotoTutte(G).join() === 'img/a.webp,img/b.webp' && (sG.match(/<img /g) || []).length === 2 && /forn-foto--piu/.test(sG));
+t('ogni foto ha la sua descrizione, messa in sicurezza', /alt="Retro &quot;b&quot;"/.test(sG) && /alt="G"/.test(sG));
+t('scheda compatta: una foto sola', (F.scheda(G, A, { L: 'it', compatta: true }).match(/<img /g) || []).length === 1);
+t('una foto fuori da img/ blocca la pubblicazione', F.problemi({ ...A, articoli: [G] }).some(x => x.grave && /foto/.test(x.testo)));
+t('pannello: griglia con le foto, filtri, selezione multipla', /function fornCarta\(/.test(admin) && /imgPreviewSrc\(foto\[0\]\)/.test(admin) && /id="fornFCat"/.test(admin) && /id="fornFNeg"/.test(admin) && /data-fa-sel/.test(admin));
+t('pannello: foto caricate, ritagliate, riordinate e tolte', ['fa_su', 'fa_lib', 'data-ffcrop', 'data-ffmv', 'data-ffx', 'data-ffmain'].every(k => admin.includes(k)));
+t('pannello: l\'anteprima usa la stessa scheda e lo stesso CSS del sito', /FORN_MOD\.scheda\(/.test(admin) && /srcdoc=.*ingly\.min\.css/.test(admin));
+t('le foto della gallery contano come usate nella Media Library', /\[a\.img,\.\.\.\(Array\.isArray\(a\.gallery\)/.test(admin));
 
 console.log(`\n=========== FORNITURE: ${ok} passati, ${ko} falliti ===========`);
 process.exit(ko ? 1 : 0);

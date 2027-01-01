@@ -175,7 +175,10 @@ export function conteggi(F) {
 }
 
 /** La foto della scheda: solo un file nostro (img/…), mai una foto presa dal negozio. */
-export const foto = a => { const p = String((a && a.img) || '').trim(); return /^img\/[A-Za-z0-9._\/-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..') ? p : ''; };
+const fotoBuona = v => { const p = String(v || '').trim(); return /^img\/[A-Za-z0-9._\/-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..') ? p : ''; };
+export const foto = a => fotoBuona(a && a.img);
+/** Tutte le foto dell'articolo: la principale (img) e poi la gallery. */
+export const fotoTutte = a => [...new Set([a && a.img, ...(a && Array.isArray(a.gallery) ? a.gallery : [])].map(fotoBuona).filter(Boolean))];
 
 /* ---- Il circuito macchina ↔ prodotto (2026-12-28) ----
    Ogni articolo dice con quale xTool lavorarlo: a.macchine = ['p3','x1','m2'],
@@ -298,7 +301,7 @@ export function problemi(F) {
       if (altro && altro !== String(neg.codice).trim()) out.push({ grave: false, testo: a.id + ': il link contiene il codice di un altro (' + altro + '), la commissione non è tua' });
     }
     if (a.stato === 'attivo' && a.daCompletare) out.push({ grave: true, testo: a.id + ': articolo aggiunto dal link e ancora da completare' });
-    if (a.img && !foto(a)) out.push({ grave: true, testo: a.id + ': la foto deve essere un file del sito (img/…)' });
+    if ([a.img, ...(Array.isArray(a.gallery) ? a.gallery : [])].some(p => p && !fotoBuona(p))) out.push({ grave: true, testo: a.id + ': la foto deve essere un file del sito (img/…)' });
     if (!lingua(a.n, 'it')) out.push({ grave: true, testo: a.id + ': manca il nome' });
     if (a.n && !a.n.en) out.push({ grave: false, testo: a.id + ': manca il nome in inglese' });
     (a.macchine || []).filter(x => !macchinaValida(x)).forEach(x => out.push({ grave: false, testo: a.id + ': macchina sconosciuta (' + x + ')' }));
@@ -319,12 +322,14 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
   const vai = L === 'en' ? 'See it on ' : 'Vedi su ';
   const nostra = a.provato ? `<span class="forn-prova">${L === 'en' ? 'We use it in our workshop' : 'Lo usiamo in laboratorio'}</span>` : '';
   const consiglio = lingua(a.consiglio, L);
+  /* nella versione compatta basta la principale */
+  const foti = compatta ? fotoTutte(a).slice(0, 1) : fotoTutte(a);
   /* la macchina ideale, con il link alla sua scheda: è il giunto del circuito */
   const [ideale, ...altre] = macchineDi(a);
   const lk = m => `<a href="${e(viaMacchina(m, base))}">${e(m.n)}</a>`;
   const conMacchina = ideale ? `<p class="forn-mx"><b>${L === 'en' ? 'Best machine' : 'Macchina ideale'}</b> <a class="forn-mx-top" href="${e(viaMacchina(ideale, base))}">xTool ${e(ideale.n)}</a>${altre.length ? `<span>${L === 'en' ? 'Also works with' : 'Va bene anche'} ${altre.map(lk).join(' · ')}</span>` : ''}</p>` : '';
   return `<article class="forn-card${compatta ? ' forn-card--mini' : ''}${reveal ? ' reveal' : ''}">
-  ${foto(a) ? `<div class="forn-foto"><img src="${e(foto(a))}" alt="${e(lingua(a.n, L))}" width="640" height="360" loading="lazy" decoding="async"></div>`
+  ${foti.length ? `<div class="forn-foto${foti.length > 1 ? ' forn-foto--piu' : ''}"${foti.length > 1 ? ` tabindex="0" role="group" aria-label="${foti.length} ${L === 'en' ? 'photos of' : 'foto di'} ${e(lingua(a.n, L))}"` : ''}>${foti.map(p => `<img src="${e(p)}" alt="${e(lingua((a.altFoto || {})[p], L) || lingua(a.n, L))}" width="640" height="360" loading="lazy" decoding="async">`).join('')}</div>${foti.length > 1 ? `<small class="forn-nfoto">${foti.length} ${L === 'en' ? 'photos · swipe' : 'foto · scorri'} →</small>` : ''}`
     : `<div class="forn-tinta" style="--forn-tinta:${e(tinta || 'var(--rs-bg-2)')}" aria-hidden="true"><span>${e(a.icona || '◇')}</span></div>`}
   <div class="forn-corpo">
     ${nostra}

@@ -294,10 +294,12 @@ const pOn = doc.querySelector('[data-b="CONTENT.PROMO.attivo"]');
 pOn.value = 'true'; pOn.dispatchEvent(new win.Event('change'));
 await wait(120);
 check('stato passa a «visibile ora»', /visibile ora/.test($('promoState').textContent), $('promoState').textContent);
+/* un periodo sempre lontano da oggi: con date fisse il test falliva in quei giorni */
+const lontano = String((new Date().getMonth() + 6) % 12 + 1).padStart(2, '0');
 const pDal = doc.querySelector('[data-b="CONTENT.PROMO.dal"]');
-pDal.value = '01-01'; pDal.dispatchEvent(new win.Event('input'));
+pDal.value = lontano + '-01'; pDal.dispatchEvent(new win.Event('input'));
 const pAl = doc.querySelector('[data-b="CONTENT.PROMO.al"]');
-pAl.value = '01-02'; pAl.dispatchEvent(new win.Event('input'));
+pAl.value = lontano + '-02'; pAl.dispatchEvent(new win.Event('input'));
 await wait(120);
 check('fuori periodo la fascia risulta non visibile', /fuori periodo/.test($('promoState').textContent), $('promoState').textContent);
 check('la promo entra in bozza da pubblicare', pendingHas('content'));

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "INGLY — Lettore forniture",
+  "version": "1.0.0",
+  "description": "Legge la pagina di un prodotto (Amazon.it, Temu, AliExpress, xTool) e compila la scheda nel pannello INGLY.",
+  "minimum_chrome_version": "111",
+  "icons": { "48": "icone/48.png", "128": "icone/128.png" },
+  "action": { "default_title": "Manda questo prodotto al pannello INGLY", "default_icon": { "48": "icone/48.png" } },
+  "background": { "service_worker": "sfondo.js", "type": "module" },
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://*.amazon.it/*", "https://amzn.eu/*", "https://amzn.to/*", "https://a.co/*", "https://*.temu.com/*", "https://temu.to/*", "https://*.aliexpress.com/*", "https://*.xtool.com/*",
+    "https://*.media-amazon.com/*", "https://*.ssl-images-amazon.com/*", "https://*.alicdn.com/*", "https://*.aliexpress-media.com/*", "https://*.kwcdn.com/*", "https://cdn.shopify.com/*",
+    "https://inglydesign.it/*", "https://www.inglydesign.it/*"
+  ],
+  "content_scripts": [{ "matches": ["https://inglydesign.it/admin*", "https://www.inglydesign.it/admin*"], "js": ["ponte.js"], "run_at": "document_start" }]
+}

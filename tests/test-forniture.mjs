@@ -97,7 +97,8 @@ const LAB = await import('../assets/js/lab.js');
 const catMx = JSON.parse(readFileSync('data/macchine.json', 'utf8')).catalogo;
 t('le macchine consigliate sono in vendita e portano alla pagina giusta', F.MACCHINE.every(m => { const x = catMx.find(y => y.id === m.id); return x && x.stato === 'pubblicato' && !x.fuoriProduzione && LAB.segmentoMacchina(x) === m.slug && existsSync('macchine/' + m.slug + '/index.html') && existsSync(m.img); }));
 t('ogni articolo indica solo macchine esistenti, senza doppioni', D.articoli.every(a => (a.macchine || []).every(F.macchinaValida) && new Set(a.macchine || []).size === (a.macchine || []).length));
-t('ogni link diretto compare una volta sola', new Set(D.articoli.filter(a => a.url).map(a => a.url)).size === D.articoli.filter(a => a.url).length);
+/* i link li scrive il titolare dal pannello: un doppione si segnala, non ferma il sito */
+t('due articoli con lo stesso link vengono segnalati, senza bloccare', (() => { const x = { ...D.articoli.find(a => a.url), id: 'doppio' }; const p = F.problemi({ ...D, articoli: [...D.articoli, x] }).filter(q => /^doppio: stesso link/.test(q.testo)); return p.length === 1 && !p[0].grave; })());
 t('ogni immagine indicata esiste nel sito', D.articoli.filter(a => a.img).every(a => F.foto(a) && existsSync(a.img)));
 const mxDi = id => (art(id) || {}).macchine || [];
 t('acrilico trasparente mai con il diodo (M2, F2)', ['acrilico-colato-3mm', 'targhe-acrilico-esagonali-6'].every(id => !mxDi(id).some(m => ['m2', 'f2', 'f2-ultra'].includes(m))));

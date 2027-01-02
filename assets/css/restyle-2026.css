@@ -574,6 +574,10 @@
 :root[data-mode][data-mode] .forn-foto--piu img{flex:0 0 100%;scroll-snap-align:start}
 :root[data-mode][data-mode] .forn-foto--piu:focus-visible{outline:3px solid var(--rs-focus);outline-offset:-3px}
 :root[data-mode][data-mode] .forn-nfoto{padding:.45rem 1.1rem 0;font-size:.76rem;color:var(--rs-muted)}
+:root[data-mode][data-mode] .forn-video{margin:.2rem 0 .6rem}
+:root[data-mode][data-mode] .forn-video summary{cursor:pointer;padding:.5rem 0;font-weight:600;color:var(--rs-ink)}
+:root[data-mode][data-mode] .forn-video video,:root[data-mode][data-mode] .forn-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+:root[data-mode][data-mode] .forn-video iframe.alto{aspect-ratio:9/16}
 :root[data-mode][data-mode] .forn-corpo{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem 1.2rem;flex:1}
 :root[data-mode][data-mode] .forn-card .forn-corpo h3{font-size:1.18rem!important;line-height:1.25!important;margin:0;letter-spacing:-.005em}
 :root[data-mode][data-mode] .forn-corpo p{margin:0;color:var(--rs-muted);font-size:.93rem;line-height:1.5}

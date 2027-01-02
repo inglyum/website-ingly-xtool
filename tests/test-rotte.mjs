@@ -136,7 +136,8 @@ console.log('\n=== LA VERSIONE DEI DATI SI MUOVE ===');
    non si alzava e chi era già passato riceveva i dati vecchi */
 check('il build aggiorna version.json quando i dati cambiano', /impronta/.test(build));
 const ver = JSON.parse(readFileSync('data/version.json', 'utf8'));
-check('version.json porta l\'impronta dei dati', Number.isFinite(ver.impronta));
+/* pubblicando dal pannello l'impronta non c'è: la versione si è già alzata e il build la rimette */
+check('version.json ha la versione e, dopo un build, l\'impronta dei dati', Number.isFinite(ver.v) && (ver.impronta === undefined || Number.isFinite(ver.impronta)));
 check('version.json ha una versione', Number.isFinite(ver.v) && ver.v > 0);
 
 console.log('\n=== OGNI ROTTA HA LA SUA PAGINA STATICA ===');

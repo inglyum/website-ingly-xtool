@@ -13,10 +13,11 @@
      è il negozio.
    - Accanto a OGNI pulsante con commissione c'è scritto «Link affiliato»: la
      politica affiliati di Temu lo vuole vicino al link, non in fondo pagina.
-   - Niente prezzi e niente foto prese dai negozi (i termini di Temu chiedono il
-     consenso del proprietario, verificato il 2026-12-28): cambiano ogni giorno e i
-     programmi li permettono solo tramite le loro API. Le schede usano le
-     tinte dei materiali del sito.
+   - Niente prezzi: cambiano ogni giorno. Le foto dei negozi restano nel pannello
+     (a.rif, mai sul sito) finché il titolare non dichiara di avere il permesso:
+     per negozio (negozio.fotoOk) o per singola foto. I termini di Temu chiedono
+     il consenso del proprietario (verificato il 2026-12-28). Quelle usate sono
+     segnate in a.fotoNegozio e l'avviso in pagina lo dice.
    - Un link esce SOLO verso i domini dichiarati per quel negozio, in https.
      Un indirizzo scritto male nell'Admin non diventa un link.
    - «Lo usiamo in laboratorio» compare solo se il titolare lo ha spuntato.
@@ -180,6 +181,16 @@ export const foto = a => fotoBuona(a && a.img);
 /** Tutte le foto dell'articolo: la principale (img) e poi la gallery. */
 export const fotoTutte = a => [...new Set([a && a.img, ...(a && Array.isArray(a.gallery) ? a.gallery : [])].map(fotoBuona).filter(Boolean))];
 
+/** Il video dell'articolo: YouTube, TikTok o un nostro file. null se l'indirizzo non è uno di questi. */
+export function videoDi(a) {
+  const v = String((a && a.video) || '').trim();
+  let m = v.match(/^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/);
+  if (m) return { tipo: 'iframe', src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0', alto: /\/shorts\//.test(v) };
+  m = v.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/video\/(\d+)/);
+  if (m) return { tipo: 'iframe', src: 'https://www.tiktok.com/embed/v2/' + m[1], alto: true };
+  return /^assets\/videos\/[A-Za-z0-9._-]+\.(mp4|webm)$/.test(v) ? { tipo: 'file', src: v, alto: false } : null;
+}
+
 /* ---- Il circuito macchina ↔ prodotto (2026-12-28) ----
    Ogni articolo dice con quale xTool lavorarlo: a.macchine = ['p3','x1','m2'],
    la prima è la più adatta, le altre vanno bene. Senza macchine è un accessorio
@@ -259,7 +270,9 @@ export function avviso(F, L = 'it') {
   const amazon = usati.some(n => n.id === 'amazon' && codiceValido(n.codice))
     ? (L === 'en' ? ' As an Amazon Associate INGLY DESIGN earns from qualifying purchases.' : ' In qualità di Affiliato Amazon, INGLY DESIGN riceve un guadagno dagli acquisti idonei.')
     : '';
-  const disegni = articoli(F).some(foto) ? (L === 'en' ? ' Pictures are INGLY illustrations: check exact shape, size and availability on the store page.' : ' Le immagini sono illustrazioni INGLY: forma, misure e disponibilità esatte sono nella pagina del negozio.') : '';
+  const delNegozio = articoli(F).some(a => Array.isArray(a.fotoNegozio) && a.fotoNegozio.length);
+  const disegni = delNegozio ? (L === 'en' ? ' Pictures are INGLY illustrations or photos supplied by the seller: check exact shape, size and availability on the store page.' : ' Le immagini sono illustrazioni INGLY o foto del venditore: forma, misure e disponibilità esatte sono nella pagina del negozio.')
+    : articoli(F).some(foto) ? (L === 'en' ? ' Pictures are INGLY illustrations: check exact shape, size and availability on the store page.' : ' Le immagini sono illustrazioni INGLY: forma, misure e disponibilità esatte sono nella pagina del negozio.') : '';
   return base + amazon + disegni;
 }
 
@@ -302,6 +315,7 @@ export function problemi(F) {
     }
     if (a.stato === 'attivo' && a.daCompletare) out.push({ grave: true, testo: a.id + ': articolo aggiunto dal link e ancora da completare' });
     if ([a.img, ...(Array.isArray(a.gallery) ? a.gallery : [])].some(p => p && !fotoBuona(p))) out.push({ grave: true, testo: a.id + ': la foto deve essere un file del sito (img/…)' });
+    if (a.video && !videoDi(a)) out.push({ grave: true, testo: a.id + ': il video deve essere YouTube, TikTok o un file caricato dal pannello' });
     if (!lingua(a.n, 'it')) out.push({ grave: true, testo: a.id + ': manca il nome' });
     if (a.n && !a.n.en) out.push({ grave: false, testo: a.id + ': manca il nome in inglese' });
     (a.macchine || []).filter(x => !macchinaValida(x)).forEach(x => out.push({ grave: false, testo: a.id + ': macchina sconosciuta (' + x + ')' }));
@@ -324,6 +338,9 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
   const consiglio = lingua(a.consiglio, L);
   /* nella versione compatta basta la principale */
   const foti = compatta ? fotoTutte(a).slice(0, 1) : fotoTutte(a);
+  /* il video sta chiuso: il lettore esterno si carica solo se il cliente lo apre */
+  const vd = compatta ? null : videoDi(a), titoloV = 'Video: ' + lingua(a.n, L);
+  const video = vd ? `<details class="forn-video"><summary>${L === 'en' ? 'Watch the video' : 'Guarda il video'}</summary>${vd.tipo === 'file' ? `<video src="${e(vd.src)}" controls preload="none" playsinline aria-label="${e(titoloV)}"></video>` : `<iframe${vd.alto ? ' class="alto"' : ''} src="${e(vd.src)}" title="${e(titoloV)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</details>` : '';
   /* la macchina ideale, con il link alla sua scheda: è il giunto del circuito */
   const [ideale, ...altre] = macchineDi(a);
   const lk = m => `<a href="${e(viaMacchina(m, base))}">${e(m.n)}</a>`;
@@ -336,7 +353,7 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
     <h3>${e(lingua(a.n, L))}</h3>
     ${lingua(a.desc, L) ? `<p>${e(lingua(a.desc, L))}</p>` : ''}
     ${consiglio && !compatta ? `<p class="forn-consiglio"><b>${L === 'en' ? 'INGLY tip' : 'Il consiglio INGLY'}</b> ${e(consiglio)}</p>` : ''}
-    ${conMacchina}
+    ${video ? video + '\n    ' : ''}${conMacchina}
     <a class="btn btn-ghost forn-vai" href="${e(href)}" target="_blank" rel="sponsored nofollow noopener" data-forn="${e(evento(a))}">${vai}${e(nomeNegozio(a, F))} <span aria-hidden="true">↗</span></a>${affiliato(a, F) ? `
     <small class="forn-aff">${L === 'en' ? 'Affiliate link: we may earn a commission' : 'Link affiliato: possiamo ricevere una commissione'}</small>` : ''}
   </div>

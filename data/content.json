@@ -4688,6 +4688,91 @@
   ],
   "img/xtool-metalfab.webp": [
    400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp": [
+   400,
+   800
+  ],
+  "img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp": [
+   400
+  ],
+  "img/forn-targhe-legno-corda-10x20-myej5vu8.webp": [
+   400,
+   800
+  ],
+  "img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-legno-corda-10x20-myej5vyp.webp": [
+   400,
+   800
+  ],
+  "img/forn-tavolette-legno-corda-18-myej5w2f.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-legno-corda-10x20-myej5w42.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-legno-corda-10x20-myej5w9b.webp": [
+   400,
+   800
+  ],
+  "img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp": [
+   400
+  ],
+  "img/forn-tavolette-legno-corda-18-myej5wg5.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp": [
+   400,
+   800
+  ],
+  "img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp": [
+   400
+  ],
+  "img/forn-targhe-acrilico-esagonali-6-myej5wod.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp": [
+   400,
+   800
+  ],
+  "img/forn-tavolette-legno-corda-18-myej5x0b.webp": [
+   400,
+   800
+  ],
+  "img/forn-tavolette-legno-corda-18-myej5xl8.webp": [
+   400,
+   800
   ]
  },
  "FOCAL": {
@@ -6623,7 +6708,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "▭",
-    "img": "img/forn-portachiavi-legno-rettangolari-70.webp",
+    "img": "img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp",
     "n": {
      "it": "Portachiavi rettangolari in legno, 70 pezzi",
      "en": "Rectangular wooden keychains, 70 pcs"
@@ -6656,6 +6741,17 @@
      "https://img.kwcdn.com/product/fancy/8ee3da90-a1f4-47e3-8047-11fa53080b7c.jpg",
      "https://img.kwcdn.com/product/fancyalgo/toaster-api/toaster-processor-image-cm2in/a57162c6-04a1-11f0-b8a1-0a580a632787.jpg",
      "https://img.kwcdn.com/product/fancy/0d30f9be-29a2-4854-8ec5-9214e4f9b750.jpg"
+    ],
+    "fotoNegozio": [
+     "img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp",
+     "img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp",
+     "img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp",
+     "img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp"
+    ],
+    "gallery": [
+     "img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp",
+     "img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp",
+     "img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp"
     ]
    },
    {
@@ -6667,7 +6763,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "▭",
-    "img": "img/forn-portachiavi-legno-rettangolari-60.webp",
+    "img": "img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp",
     "n": {
      "it": "Portachiavi rettangolari in legno con anello, 60 pezzi",
      "en": "Rectangular wooden keychains with ring, 60 pcs"
@@ -6700,6 +6796,17 @@
      "https://img.kwcdn.com/product/open/0aa29ef2774949958d2e5981574e1d79-goods.jpeg",
      "https://img.kwcdn.com/product/open/1d359bc3a1ad48e3b887abf3dab46f69-goods.jpeg",
      "https://img.kwcdn.com/product/open/32f1125422a24bb8bb880b619fb0893a-goods.jpeg"
+    ],
+    "fotoNegozio": [
+     "img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp",
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp",
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp",
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp"
+    ],
+    "gallery": [
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp",
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp",
+     "img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp"
     ]
    },
    {
@@ -6711,7 +6818,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "▭",
-    "img": "img/forn-portachiavi-legno-rettangolari-30.webp",
+    "img": "img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp",
     "n": {
      "it": "Portachiavi rettangolari in legno, 30 pezzi",
      "en": "Rectangular wooden keychains, 30 pcs"
@@ -6744,6 +6851,17 @@
      "https://img.kwcdn.com/product/fancy/957d1e13-76bf-42aa-a338-b0fe848f2930.jpg",
      "https://img.kwcdn.com/product/fancy/abedda42-7a2d-444a-9e2e-77c3cb96abce.jpg",
      "https://img.kwcdn.com/product/fancy/bf5dd3e9-0b87-48f4-be59-2e566774c8ed.jpg"
+    ],
+    "fotoNegozio": [
+     "img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp",
+     "img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp",
+     "img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp",
+     "img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp"
+    ],
+    "gallery": [
+     "img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp",
+     "img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp",
+     "img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp"
     ]
    },
    {
@@ -7438,7 +7556,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "▯",
-    "img": "img/forn-tavolette-legno-corda-18.webp",
+    "img": "img/forn-tavolette-legno-corda-18-myej5w2f.webp",
     "n": {
      "it": "Taglieri decorativi in legno 30 × 16 cm, 18 pezzi",
      "en": "Decorative wooden paddle boards 30 × 16 cm, 18 pcs"
@@ -7469,6 +7587,17 @@
      "https://img.kwcdn.com/product/fancy/cb6675ac-fca8-4d54-ae36-a17171677ca3.jpg",
      "https://img.kwcdn.com/product/fancy/d1254f85-4b9a-4d6d-a716-a17a8926520b.jpg",
      "https://img.kwcdn.com/product/fancy/dd670266-682b-4222-9ab3-7df097953485.jpg"
+    ],
+    "fotoNegozio": [
+     "img/forn-tavolette-legno-corda-18-myej5w2f.webp",
+     "img/forn-tavolette-legno-corda-18-myej5wg5.webp",
+     "img/forn-tavolette-legno-corda-18-myej5x0b.webp",
+     "img/forn-tavolette-legno-corda-18-myej5xl8.webp"
+    ],
+    "gallery": [
+     "img/forn-tavolette-legno-corda-18-myej5wg5.webp",
+     "img/forn-tavolette-legno-corda-18-myej5x0b.webp",
+     "img/forn-tavolette-legno-corda-18-myej5xl8.webp"
     ]
    },
    {
@@ -7480,7 +7609,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "▯",
-    "img": "img/forn-targhe-legno-corda-10x20.webp",
+    "img": "img/forn-targhe-legno-corda-10x20-myej5vu8.webp",
     "n": {
      "it": "Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi",
      "en": "Wooden signs 10 × 20 cm with rope, 10 or 20 pcs"
@@ -7512,6 +7641,17 @@
      "https://img.kwcdn.com/product/fancy/5dd2c212-5cef-4653-802f-16ab4f3347bf.jpg",
      "https://img.kwcdn.com/product/fancy/bb0101bb-59e3-4901-b77d-8d8b4a8ed654.jpg",
      "https://img.kwcdn.com/product/fancy/06e4fd42-58c9-41c9-925f-a7202a153f4c.jpg"
+    ],
+    "fotoNegozio": [
+     "img/forn-targhe-legno-corda-10x20-myej5vu8.webp",
+     "img/forn-targhe-legno-corda-10x20-myej5vyp.webp",
+     "img/forn-targhe-legno-corda-10x20-myej5w42.webp",
+     "img/forn-targhe-legno-corda-10x20-myej5w9b.webp"
+    ],
+    "gallery": [
+     "img/forn-targhe-legno-corda-10x20-myej5vyp.webp",
+     "img/forn-targhe-legno-corda-10x20-myej5w42.webp",
+     "img/forn-targhe-legno-corda-10x20-myej5w9b.webp"
     ]
    },
    {
@@ -7571,7 +7711,7 @@
     "affiliato": true,
     "tinta": "Plexiglass",
     "icona": "⬡",
-    "img": "img/forn-targhe-acrilico-esagonali-6.webp",
+    "img": "img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp",
     "n": {
      "it": "Targhe da tavolo esagonali in acrilico, 6 pezzi",
      "en": "Hexagonal acrylic table signs, 6 pcs"
@@ -7603,6 +7743,17 @@
      "https://img.kwcdn.com/product/fancy/e56ffe2c-0fe5-4e26-8ec9-7ec4ee148023.jpg",
      "https://img.kwcdn.com/product/fancy/b340d342-05dc-48c6-896d-1a9dd898f6be.jpg",
      "https://img.kwcdn.com/product/fancy/a7d5e8e4-8034-473c-b36a-bda825aec2e3.jpg"
+    ],
+    "fotoNegozio": [
+     "img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp",
+     "img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp",
+     "img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp",
+     "img/forn-targhe-acrilico-esagonali-6-myej5wod.webp"
+    ],
+    "gallery": [
+     "img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp",
+     "img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp",
+     "img/forn-targhe-acrilico-esagonali-6-myej5wod.webp"
     ]
    },
    {

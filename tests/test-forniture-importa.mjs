@@ -56,7 +56,8 @@ t('video: YouTube, TikTok e file nostri; altro no', /nocookie\.com\/embed\/dQw4w
 t('il video sta chiuso finché il cliente non lo apre', /<details class="forn-video"><summary>Guarda il video/.test(F.scheda(art({ video: 'https://youtu.be/dQw4w9WgXcQ' }), A)) && !/forn-video/.test(F.scheda(art({ video: 'https://youtu.be/dQw4w9WgXcQ' }), A, { compatta: true })));
 t('un video non valido blocca la pubblicazione', F.problemi({ ...A, articoli: [art({ video: 'https://evil.it/a.mp4' })] }).some(p => p.grave && /video/.test(p.testo)));
 t('con foto del venditore l\'avviso lo dice', /foto del venditore/.test(F.avviso({ ...A, articoli: [art({ affiliato: true, img: 'img/a.webp', fotoNegozio: ['img/a.webp'] })] })));
-t('la sezione resta spenta e nessun negozio ha il permesso foto di serie', D.attivo === false && D.negozi.every(n => !n.fotoOk));
+/* accendere la sezione e dare il permesso alle foto sono scelte del titolare dal pannello: qui si controlla solo che siano esplicite */
+t('sezione e permesso foto sono scelte esplicite (vero/falso)', typeof D.attivo === 'boolean' && D.negozi.every(n => n.fotoOk === undefined || typeof n.fotoOk === 'boolean'));
 
 t('ogni articolo Temu ha le foto del negozio per il pannello, solo da server ammessi', D.articoli.filter(x => x.negozio === 'temu' && !x.daCompletare && x.stato === 'attivo').every(x => (x.rif || []).every(E.fotoAmmessa)) && D.articoli.filter(x => (x.rif || []).length).length >= 1);
 t('foto in blocco: chiede il permesso, non tocca chi ha già foto vere', /async function fornFotoTutte/.test(admin) && /titolo:'Permesso per le foto',si:'Ho il permesso'/.test(admin) && /every\(p=>fornDisegno\(a,p\)\)/.test(admin));

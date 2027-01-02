@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prova link Temu | INGLY DESIGN</title>
+<style>
+:root{--carta:#f7f2ea;--ink:#141830;--bordo:#8a5516;--bianco:#fff}
+body{margin:0;background:var(--carta);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 18px 60px}
+h1{font-size:26px;line-height:1.2;margin:0 0 10px}
+li{margin:0 0 18px}ol{list-style:none;padding:0;margin:24px 0}
+a.prova{display:block;padding:16px 18px;border:2px solid var(--bordo);border-radius:14px;background:var(--bianco);color:var(--ink);font-weight:700;text-decoration:none}
+a.prova small{display:block;font-weight:400}
+#avviso{padding:12px 14px;border-left:4px solid var(--bordo);background:var(--bianco)}
+</style>
+</head>
+<body>
+<main>
+<h1>Prova dei link Temu</h1>
+<p>Tocca un pulsante alla volta, poi torna qui. Deve aprirsi: <b>Dofiki 24/48 sottobicchieri in ardesia</b>. Segna i numeri che funzionano.</p>
+<p id="avviso" hidden>Questa prova serve su un telefono Android con l’app Temu installata.</p>
+<ol id="prove"></ol>
+</main>
+<script>
+(() => {
+  const ID = '606430874689251';
+  const AFF = '_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=4098382423kol_affiliate&_x_vst_scene=adg&_x_ads_csite=affiliate_goods_share';
+  const LOC = '&locale_override=98~it~EUR';
+  const WEB = `https://www.temu.com/it/kuiper/uk1.html?subj=bundle-un&_bg_fs=1&_p_mat2_type=a1005&_p_jump_id=1261&_p_rfs=1&${AFF}&g_site=107&g_lg=it&g_region=98&g_ccy=EUR&aff_goods_share_page=1&goods_id=${ID}`;
+  const APP = 'com.einnovation.temu';
+  // App se installata, altrimenti la pagina affiliata italiana nel browser.
+  const intent = (dove, schema, pacchetto) => `intent://${dove}#Intent;scheme=${schema};package=${pacchetto};S.browser_fallback_url=${encodeURIComponent(WEB)};end`;
+  const prove = [
+    ['Scheda del prodotto nell’app', 'App Temu, Italia', intent(`${APP}/goods.html?goods_id=${ID}&${AFF}${LOC}`, 'temu', APP)],
+    ['Pagina affiliata nell’app', 'Lo stesso indirizzo che usa Temu', intent(`${APP}/kuiper/k3.html?_p_rfs=1&tmpl=k3&goods_id=${ID}&aff_poor=0&_p_jump_id=874&aff_goods_share_page=1&_bg_fs=1&subj=kol-cps-main-lp&dwp=5-1&${AFF}${LOC}&launch_step=enter`, 'temu', APP)],
+    ['Scheda del prodotto, indirizzo web nell’app', 'App Temu, link normale', intent(`www.temu.com/it/goods.html?goods_id=${ID}&${AFF}`, 'https', APP)],
+    ['Come chi non ha l’app', 'Deve aprirsi nel browser', intent(`${APP}/goods.html?goods_id=${ID}`, 'temu', 'it.inglydesign.nessuna')],
+    ['Link di adesso', 'Per confronto: è quello che dà errore', 'https://temu.to/k/e6nu6xs3ajz'],
+  ];
+  document.getElementById('avviso').hidden = /Android/i.test(navigator.userAgent);
+  document.getElementById('prove').innerHTML = prove.map(([t, s], i) => `<li><a class="prova" rel="sponsored nofollow noopener">${i + 1}. ${t}<small>${s}</small></a></li>`).join('');
+  document.querySelectorAll('a.prova').forEach((a, i) => { a.href = prove[i][2]; });
+})();
+</script>
+</body>
+</html>

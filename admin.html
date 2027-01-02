@@ -7199,7 +7199,8 @@ function fornAnteprima(){
   /* finché manca il link la scheda si vede lo stesso, con il pulsante finto */
   const a=url?FE.v:{...FE.v,url:'https://esempio.invalid/'},D2=url?D:{...D,negozi:[{id:a.negozio,nome:((D.negozi.find(n=>n.id===a.negozio)||{}).nome)||'negozio',domini:['esempio.invalid'],attivo:true}]};
   doc.body.innerHTML=FORN_MOD.scheda({...a,n:{it:a.n.it||'Nome dell\'articolo',en:a.n.en}},D2,{L:FE.lang,esc,tinta:fornTinta(a)});
-  doc.querySelectorAll('img').forEach(i=>{i.loading='eager';i.src=imgPreviewSrc(i.getAttribute('src'))});
+  doc.querySelectorAll('.forn-mini button').forEach(b=>b.onclick=()=>FORN_MOD.cambiaFoto(b,imgPreviewSrc(b.dataset.src)));
+  doc.querySelectorAll('img').forEach(i=>{i.loading='eager';i.removeAttribute('srcset');i.src=imgPreviewSrc(i.getAttribute('src'))});
   fr.style.height=Math.max(300,doc.body.scrollHeight)+'px';doc.querySelectorAll('img').forEach(i=>i.onload=()=>{fr.style.height=Math.max(300,doc.body.scrollHeight)+'px'});
 }
 function fornSalva(){

@@ -134,7 +134,7 @@ var url=base.replace(/\/$/,'')+p+(rest?'?'+rest:'');history.replaceState(null,''
 <!-- caratteri principali annunciati subito: niente testo che salta (CLS) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant/assistant-latin-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/ingly.min.css?v=4289c35508">
+<link rel="stylesheet" href="assets/css/ingly.min.css?v=a1c73e72c7">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Dati: caricati dal data-loader (JSON con versioning; fallback data/*.js su file://) -->
@@ -322,7 +322,8 @@ setTimeout(function(){
   </div>
 </article>
 <h2>Oggetti pronti da personalizzare</h2><article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Taglieri decorativi in legno 30 × 16 cm, 18 pezzi"><img src="img/forn-tavolette-legno-corda-18-myej5w2f.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-tavolette-legno-corda-18-myej5wg5.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-tavolette-legno-corda-18-myej5x0b.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-tavolette-legno-corda-18-myej5xl8.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Taglieri decorativi in legno 30 × 16 cm, 18 pezzi"><img src="img/forn-tavolette-legno-corda-18-myej5w2f.webp" srcset="img/forn-tavolette-legno-corda-18-myej5w2f-400.webp 400w, img/forn-tavolette-legno-corda-18-myej5w2f-800.webp 800w, img/forn-tavolette-legno-corda-18-myej5w2f.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Taglieri decorativi in legno 30 × 16 cm, 18 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-tavolette-legno-corda-18-myej5w2f.webp" data-srcset="img/forn-tavolette-legno-corda-18-myej5w2f-400.webp 400w, img/forn-tavolette-legno-corda-18-myej5w2f-800.webp 800w, img/forn-tavolette-legno-corda-18-myej5w2f.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-tavolette-legno-corda-18-myej5w2f-400.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-tavolette-legno-corda-18-myej5wg5.webp" data-srcset="img/forn-tavolette-legno-corda-18-myej5wg5-400.webp 400w, img/forn-tavolette-legno-corda-18-myej5wg5-800.webp 800w, img/forn-tavolette-legno-corda-18-myej5wg5.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-tavolette-legno-corda-18-myej5wg5-400.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-tavolette-legno-corda-18-myej5x0b.webp" data-srcset="img/forn-tavolette-legno-corda-18-myej5x0b-400.webp 400w, img/forn-tavolette-legno-corda-18-myej5x0b-800.webp 800w, img/forn-tavolette-legno-corda-18-myej5x0b.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-tavolette-legno-corda-18-myej5x0b-400.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-tavolette-legno-corda-18-myej5xl8.webp" data-srcset="img/forn-tavolette-legno-corda-18-myej5xl8-400.webp 400w, img/forn-tavolette-legno-corda-18-myej5xl8-800.webp 800w, img/forn-tavolette-legno-corda-18-myej5xl8.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-tavolette-legno-corda-18-myej5xl8-400.webp" alt="Taglieri decorativi in legno 30 × 16 cm, 18 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     
     <h3>Taglieri decorativi in legno 30 × 16 cm, 18 pezzi</h3>
@@ -334,7 +335,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi"><img src="img/forn-targhe-legno-corda-10x20-myej5vu8.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-legno-corda-10x20-myej5vyp.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-legno-corda-10x20-myej5w42.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-legno-corda-10x20-myej5w9b.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi"><img src="img/forn-targhe-legno-corda-10x20-myej5vu8.webp" srcset="img/forn-targhe-legno-corda-10x20-myej5vu8-400.webp 400w, img/forn-targhe-legno-corda-10x20-myej5vu8-800.webp 800w, img/forn-targhe-legno-corda-10x20-myej5vu8.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-targhe-legno-corda-10x20-myej5vu8.webp" data-srcset="img/forn-targhe-legno-corda-10x20-myej5vu8-400.webp 400w, img/forn-targhe-legno-corda-10x20-myej5vu8-800.webp 800w, img/forn-targhe-legno-corda-10x20-myej5vu8.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-targhe-legno-corda-10x20-myej5vu8-400.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-legno-corda-10x20-myej5vyp.webp" data-srcset="img/forn-targhe-legno-corda-10x20-myej5vyp-400.webp 400w, img/forn-targhe-legno-corda-10x20-myej5vyp-800.webp 800w, img/forn-targhe-legno-corda-10x20-myej5vyp.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-targhe-legno-corda-10x20-myej5vyp-400.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-legno-corda-10x20-myej5w42.webp" data-srcset="img/forn-targhe-legno-corda-10x20-myej5w42-400.webp 400w, img/forn-targhe-legno-corda-10x20-myej5w42-800.webp 800w, img/forn-targhe-legno-corda-10x20-myej5w42.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-targhe-legno-corda-10x20-myej5w42-400.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-legno-corda-10x20-myej5w9b.webp" data-srcset="img/forn-targhe-legno-corda-10x20-myej5w9b-400.webp 400w, img/forn-targhe-legno-corda-10x20-myej5w9b-800.webp 800w, img/forn-targhe-legno-corda-10x20-myej5w9b.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-targhe-legno-corda-10x20-myej5w9b-400.webp" alt="Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     
     <h3>Targhe in legno 10 × 20 cm con corda, 10 o 20 pezzi</h3>
@@ -346,7 +348,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="3 foto di Penne a sfera in bambù, 100 pezzi"><img src="img/forn-penne-bambu-100-nero-myed5d3d.webp" alt="Penne a sfera in bambù, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-penne-bambu-100-nero-myed1zwr.webp" alt="Penne a sfera in bambù, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-penne-bambu-100-nero-myed19dg.webp" alt="Penne a sfera in bambù, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">3 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Penne a sfera in bambù, 100 pezzi"><img src="img/forn-penne-bambu-100-nero-myed5d3d.webp" srcset="img/forn-penne-bambu-100-nero-myed5d3d-400.webp 400w, img/forn-penne-bambu-100-nero-myed5d3d.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Penne a sfera in bambù, 100 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Penne a sfera in bambù, 100 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-penne-bambu-100-nero-myed5d3d.webp" data-srcset="img/forn-penne-bambu-100-nero-myed5d3d-400.webp 400w, img/forn-penne-bambu-100-nero-myed5d3d.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 3"><img src="img/forn-penne-bambu-100-nero-myed5d3d-400.webp" alt="Penne a sfera in bambù, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-penne-bambu-100-nero-myed1zwr.webp" data-srcset="img/forn-penne-bambu-100-nero-myed1zwr-400.webp 400w, img/forn-penne-bambu-100-nero-myed1zwr-800.webp 800w, img/forn-penne-bambu-100-nero-myed1zwr.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 3"><img src="img/forn-penne-bambu-100-nero-myed1zwr-400.webp" alt="Penne a sfera in bambù, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-penne-bambu-100-nero-myed19dg.webp" data-srcset="img/forn-penne-bambu-100-nero-myed19dg-400.webp 400w, img/forn-penne-bambu-100-nero-myed19dg.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 3"><img src="img/forn-penne-bambu-100-nero-myed19dg-400.webp" alt="Penne a sfera in bambù, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     <span class="forn-prova">Lo usiamo in laboratorio</span>
     <h3>Penne a sfera in bambù, 100 pezzi</h3>
@@ -358,7 +361,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Targhe da tavolo esagonali in acrilico, 6 pezzi"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wod.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Targhe da tavolo esagonali in acrilico, 6 pezzi"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp" srcset="img/forn-targhe-acrilico-esagonali-6-myej5wdu-400.webp 400w, img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Targhe da tavolo esagonali in acrilico, 6 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp" data-srcset="img/forn-targhe-acrilico-esagonali-6-myej5wdu-400.webp 400w, img/forn-targhe-acrilico-esagonali-6-myej5wdu.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wdu-400.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp" data-srcset="img/forn-targhe-acrilico-esagonali-6-myej5wgy-400.webp 400w, img/forn-targhe-acrilico-esagonali-6-myej5wgy-800.webp 800w, img/forn-targhe-acrilico-esagonali-6-myej5wgy.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wgy-400.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp" data-srcset="img/forn-targhe-acrilico-esagonali-6-myej5wkw-400.webp 400w, img/forn-targhe-acrilico-esagonali-6-myej5wkw.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wkw-400.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-targhe-acrilico-esagonali-6-myej5wod.webp" data-srcset="img/forn-targhe-acrilico-esagonali-6-myej5wod-400.webp 400w, img/forn-targhe-acrilico-esagonali-6-myej5wod.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-targhe-acrilico-esagonali-6-myej5wod-400.webp" alt="Targhe da tavolo esagonali in acrilico, 6 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     
     <h3>Targhe da tavolo esagonali in acrilico, 6 pezzi</h3>
@@ -370,7 +374,8 @@ setTimeout(function(){
   </div>
 </article>
 <h2>Portachiavi da incidere</h2><article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="3 foto di Portachiavi tondi in legno, 100 pezzi"><img src="img/forn-portachiavi-legno-tondi-100-myecdy09.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-tondi-100-myecc6ld.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-tondi-100-myecdxw5.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">3 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi tondi in legno, 100 pezzi"><img src="img/forn-portachiavi-legno-tondi-100-myecdy09.webp" srcset="img/forn-portachiavi-legno-tondi-100-myecdy09-400.webp 400w, img/forn-portachiavi-legno-tondi-100-myecdy09.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Portachiavi tondi in legno, 100 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Portachiavi tondi in legno, 100 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-tondi-100-myecdy09.webp" data-srcset="img/forn-portachiavi-legno-tondi-100-myecdy09-400.webp 400w, img/forn-portachiavi-legno-tondi-100-myecdy09.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 3"><img src="img/forn-portachiavi-legno-tondi-100-myecdy09-400.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-tondi-100-myecc6ld.webp" data-srcset="img/forn-portachiavi-legno-tondi-100-myecc6ld-400.webp 400w, img/forn-portachiavi-legno-tondi-100-myecc6ld-800.webp 800w, img/forn-portachiavi-legno-tondi-100-myecc6ld.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 3"><img src="img/forn-portachiavi-legno-tondi-100-myecc6ld-400.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-tondi-100-myecdxw5.webp" data-srcset="img/forn-portachiavi-legno-tondi-100-myecdxw5-400.webp 400w, img/forn-portachiavi-legno-tondi-100-myecdxw5.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 3"><img src="img/forn-portachiavi-legno-tondi-100-myecdxw5-400.webp" alt="Portachiavi tondi in legno, 100 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     <span class="forn-prova">Lo usiamo in laboratorio</span>
     <h3>Portachiavi tondi in legno, 100 pezzi</h3>
@@ -382,7 +387,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Portachiavi rettangolari in legno, 70 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in legno, 70 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp" srcset="img/forn-portachiavi-legno-rettangolari-70-myej5vja-400.webp 400w, img/forn-portachiavi-legno-rettangolari-70-myej5vja-800.webp 800w, img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Portachiavi rettangolari in legno, 70 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Portachiavi rettangolari in legno, 70 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-70-myej5vja-400.webp 400w, img/forn-portachiavi-legno-rettangolari-70-myej5vja-800.webp 800w, img/forn-portachiavi-legno-rettangolari-70-myej5vja.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5vja-400.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-70-myej5vuh-400.webp 400w, img/forn-portachiavi-legno-rettangolari-70-myej5vuh-800.webp 800w, img/forn-portachiavi-legno-rettangolari-70-myej5vuh.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5vuh-400.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-70-myej5w86-400.webp 400w, img/forn-portachiavi-legno-rettangolari-70-myej5w86-800.webp 800w, img/forn-portachiavi-legno-rettangolari-70-myej5w86.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5w86-400.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-70-myej5wma-400.webp 400w, img/forn-portachiavi-legno-rettangolari-70-myej5wma-800.webp 800w, img/forn-portachiavi-legno-rettangolari-70-myej5wma.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-portachiavi-legno-rettangolari-70-myej5wma-400.webp" alt="Portachiavi rettangolari in legno, 70 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     
     <h3>Portachiavi rettangolari in legno, 70 pezzi</h3>
@@ -394,7 +400,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Portachiavi rettangolari in legno con anello, 60 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in legno con anello, 60 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp" srcset="img/forn-portachiavi-legno-rettangolari-60-myej5ve5-400.webp 400w, img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Portachiavi rettangolari in legno con anello, 60 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-60-myej5ve5-400.webp 400w, img/forn-portachiavi-legno-rettangolari-60-myej5ve5.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5ve5-400.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-60-myej5vhh-400.webp 400w, img/forn-portachiavi-legno-rettangolari-60-myej5vhh.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vhh-400.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-60-myej5vlo-400.webp 400w, img/forn-portachiavi-legno-rettangolari-60-myej5vlo.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vlo-400.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-60-myej5vq7-400.webp 400w, img/forn-portachiavi-legno-rettangolari-60-myej5vq7.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-portachiavi-legno-rettangolari-60-myej5vq7-400.webp" alt="Portachiavi rettangolari in legno con anello, 60 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     <span class="forn-prova">Lo usiamo in laboratorio</span>
     <h3>Portachiavi rettangolari in legno con anello, 60 pezzi</h3>
@@ -406,7 +413,8 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto forn-foto--piu" tabindex="0" role="group" aria-label="4 foto di Portachiavi rettangolari in legno, 30 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="640" height="360" loading="lazy" decoding="async"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="640" height="360" loading="lazy" decoding="async"></div><small class="forn-nfoto">4 foto · scorri →</small>
+  <button type="button" class="forn-foto" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in legno, 30 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp" srcset="img/forn-portachiavi-legno-rettangolari-30-myej5veu-400.webp 400w, img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp 1600w" sizes="(max-width:640px) 92vw, 400px" alt="Portachiavi rettangolari in legno, 30 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
+  <div class="forn-mini" role="group" aria-label="Foto di Portachiavi rettangolari in legno, 30 pezzi"><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-30-myej5veu-400.webp 400w, img/forn-portachiavi-legno-rettangolari-30-myej5veu.webp 1600w" data-dis="" aria-pressed="true" aria-label="Foto 1 di 4"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5veu-400.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-30-myej5vhr-400.webp 400w, img/forn-portachiavi-legno-rettangolari-30-myej5vhr.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 2 di 4"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5vhr-400.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-30-myej5vle-400.webp 400w, img/forn-portachiavi-legno-rettangolari-30-myej5vle.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 3 di 4"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5vle-400.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="120" height="120" loading="lazy" decoding="async"></button><button type="button" data-action="forn-foto" data-src="img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp" data-srcset="img/forn-portachiavi-legno-rettangolari-30-myej5voz-400.webp 400w, img/forn-portachiavi-legno-rettangolari-30-myej5voz.webp 1600w" data-dis="" aria-pressed="false" aria-label="Foto 4 di 4"><img src="img/forn-portachiavi-legno-rettangolari-30-myej5voz-400.webp" alt="Portachiavi rettangolari in legno, 30 pezzi" width="120" height="120" loading="lazy" decoding="async"></button></div>
   <div class="forn-corpo">
     
     <h3>Portachiavi rettangolari in legno, 30 pezzi</h3>
@@ -418,7 +426,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-legno-rettangolari-20-50.webp" alt="Portachiavi rettangolari in legno, 20 o 50 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in legno, 20 o 50 pezzi"><img src="img/forn-portachiavi-legno-rettangolari-20-50.webp" alt="Portachiavi rettangolari in legno, 20 o 50 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi rettangolari in legno, 20 o 50 pezzi</h3>
@@ -430,7 +438,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-faggio-rettangolari.webp" alt="Portachiavi rettangolari in faggio, 23, 49 o 99 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in faggio, 23, 49 o 99 pezzi"><img src="img/forn-portachiavi-faggio-rettangolari.webp" alt="Portachiavi rettangolari in faggio, 23, 49 o 99 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi rettangolari in faggio, 23, 49 o 99 pezzi</h3>
@@ -442,7 +450,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-faggio-45x32.webp" alt="Portachiavi in faggio 4,5 × 3,2 cm, 50 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi in faggio 4,5 × 3,2 cm, 50 pezzi"><img src="img/forn-portachiavi-faggio-45x32.webp" alt="Portachiavi in faggio 4,5 × 3,2 cm, 50 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi in faggio 4,5 × 3,2 cm, 50 pezzi</h3>
@@ -454,7 +462,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-faggio-100.webp" alt="Portachiavi tondi in faggio 4 cm, 100 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi tondi in faggio 4 cm, 100 pezzi"><img src="img/forn-portachiavi-faggio-100.webp" alt="Portachiavi tondi in faggio 4 cm, 100 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi tondi in faggio 4 cm, 100 pezzi</h3>
@@ -466,7 +474,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-legno-ovali-50.webp" alt="Portachiavi ovali in legno, 50 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi ovali in legno, 50 pezzi"><img src="img/forn-portachiavi-legno-ovali-50.webp" alt="Portachiavi ovali in legno, 50 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi ovali in legno, 50 pezzi</h3>
@@ -478,7 +486,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-legno-casetta-10.webp" alt="Portachiavi a casetta in legno, 10 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi a casetta in legno, 10 pezzi"><img src="img/forn-portachiavi-legno-casetta-10.webp" alt="Portachiavi a casetta in legno, 10 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi a casetta in legno, 10 pezzi</h3>
@@ -490,7 +498,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-legno-set-grezzo.webp" alt="Set di portachiavi in legno grezzo" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Set di portachiavi in legno grezzo"><img src="img/forn-portachiavi-legno-set-grezzo.webp" alt="Set di portachiavi in legno grezzo" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Set di portachiavi in legno grezzo</h3>
@@ -502,7 +510,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-pu-rettangolari-30.webp" alt="Portachiavi rettangolari in PU, 30 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi rettangolari in PU, 30 pezzi"><img src="img/forn-portachiavi-pu-rettangolari-30.webp" alt="Portachiavi rettangolari in PU, 30 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi rettangolari in PU, 30 pezzi</h3>
@@ -514,7 +522,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-similpelle-tondi-rettangolari-50.webp" alt="Portachiavi in similpelle tondi e rettangolari, 50 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi in similpelle tondi e rettangolari, 50 pezzi"><img src="img/forn-portachiavi-similpelle-tondi-rettangolari-50.webp" alt="Portachiavi in similpelle tondi e rettangolari, 50 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi in similpelle tondi e rettangolari, 50 pezzi</h3>
@@ -526,7 +534,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-sublimazione-tondi-100.webp" alt="Portachiavi tondi per sublimazione, 100 set" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi tondi per sublimazione, 100 set"><img src="img/forn-portachiavi-sublimazione-tondi-100.webp" alt="Portachiavi tondi per sublimazione, 100 set" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi tondi per sublimazione, 100 set</h3>
@@ -538,7 +546,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-portachiavi-cuore-multicolore.webp" alt="Portachiavi a cuore in similpelle, 3 o 30 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Portachiavi a cuore in similpelle, 3 o 30 pezzi"><img src="img/forn-portachiavi-cuore-multicolore.webp" alt="Portachiavi a cuore in similpelle, 3 o 30 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Portachiavi a cuore in similpelle, 3 o 30 pezzi</h3>
@@ -550,7 +558,7 @@ setTimeout(function(){
   </div>
 </article>
 <h2>Sottobicchieri e taglieri</h2><article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-sottobicchieri-sughero-tondi-99.webp" alt="Sottobicchieri tondi in sughero 9 cm, 99 o 199 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Sottobicchieri tondi in sughero 9 cm, 99 o 199 pezzi"><img src="img/forn-sottobicchieri-sughero-tondi-99.webp" alt="Sottobicchieri tondi in sughero 9 cm, 99 o 199 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Sottobicchieri tondi in sughero 9 cm, 99 o 199 pezzi</h3>
@@ -562,7 +570,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-sottobicchieri-ardesia-tondi-quadrati.webp" alt="Sottobicchieri in ardesia tondi e quadrati, 24 o 48 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Sottobicchieri in ardesia tondi e quadrati, 24 o 48 pezzi"><img src="img/forn-sottobicchieri-ardesia-tondi-quadrati.webp" alt="Sottobicchieri in ardesia tondi e quadrati, 24 o 48 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Sottobicchieri in ardesia tondi e quadrati, 24 o 48 pezzi</h3>
@@ -574,7 +582,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-sottobicchieri-legno-tondi-quadrati-100.webp" alt="Sottobicchieri in legno 10 cm, 50 tondi e 50 quadrati" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Sottobicchieri in legno 10 cm, 50 tondi e 50 quadrati"><img src="img/forn-sottobicchieri-legno-tondi-quadrati-100.webp" alt="Sottobicchieri in legno 10 cm, 50 tondi e 50 quadrati" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Sottobicchieri in legno 10 cm, 50 tondi e 50 quadrati</h3>
@@ -586,7 +594,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-sottobicchieri-ardesia-cuore-23.webp" alt="Sottobicchieri a cuore effetto ardesia, 23 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Sottobicchieri a cuore effetto ardesia, 23 pezzi"><img src="img/forn-sottobicchieri-ardesia-cuore-23.webp" alt="Sottobicchieri a cuore effetto ardesia, 23 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Sottobicchieri a cuore effetto ardesia, 23 pezzi</h3>
@@ -598,7 +606,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-taglieri-bambu-set-4.webp" alt="Set di taglieri in bambù con base, 4 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Set di taglieri in bambù con base, 4 pezzi"><img src="img/forn-taglieri-bambu-set-4.webp" alt="Set di taglieri in bambù con base, 4 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Set di taglieri in bambù con base, 4 pezzi</h3>
@@ -621,7 +629,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-dischi-inox-25mm-50.webp" alt="Dischi in acciaio inox 25 mm, 50 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Dischi in acciaio inox 25 mm, 50 pezzi"><img src="img/forn-dischi-inox-25mm-50.webp" alt="Dischi in acciaio inox 25 mm, 50 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Dischi in acciaio inox 25 mm, 50 pezzi</h3>
@@ -633,7 +641,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-anelli-catenelle-portachiavi-450.webp" alt="Anelli, catenelle e occhielli per portachiavi, 450 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Anelli, catenelle e occhielli per portachiavi, 450 pezzi"><img src="img/forn-anelli-catenelle-portachiavi-450.webp" alt="Anelli, catenelle e occhielli per portachiavi, 450 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Anelli, catenelle e occhielli per portachiavi, 450 pezzi</h3>
@@ -645,7 +653,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-magneti-tondi-272.webp" alt="Magneti tondi da 3, 4 e 5 mm, 272 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Magneti tondi da 3, 4 e 5 mm, 272 pezzi"><img src="img/forn-magneti-tondi-272.webp" alt="Magneti tondi da 3, 4 e 5 mm, 272 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Magneti tondi da 3, 4 e 5 mm, 272 pezzi</h3>
@@ -657,7 +665,7 @@ setTimeout(function(){
   </div>
 </article>
 <article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-magneti-adesivi-tondi-100.webp" alt="Magneti tondi autoadesivi, 50 o 100 pezzi" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Magneti tondi autoadesivi, 50 o 100 pezzi"><img src="img/forn-magneti-adesivi-tondi-100.webp" alt="Magneti tondi autoadesivi, 50 o 100 pezzi" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Magneti tondi autoadesivi, 50 o 100 pezzi</h3>
@@ -669,7 +677,7 @@ setTimeout(function(){
   </div>
 </article>
 <h2>Laboratorio e finitura</h2><article class="forn-card">
-  <div class="forn-foto"><img src="img/forn-pinze-taglio-diagonale.webp" alt="Pinze a taglio diagonale in acciaio" width="640" height="360" loading="lazy" decoding="async"></div>
+  <button type="button" class="forn-foto forn-foto--dis" data-action="forn-zoom" aria-label="Ingrandisci: Pinze a taglio diagonale in acciaio"><img src="img/forn-pinze-taglio-diagonale.webp" alt="Pinze a taglio diagonale in acciaio" width="800" height="800" loading="lazy" decoding="async"></button>
   <div class="forn-corpo">
     
     <h3>Pinze a taglio diagonale in acciaio</h3>

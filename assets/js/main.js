@@ -859,6 +859,8 @@ const actions={
   'pd-esempio':el=>PD.mostraEsempio(el,window.INGLY.PORT,{L,mv:window.INGLY.MV||{},testi:window.INGLY.PRIMADOPO}),
   'pd-progetto':el=>prod.openProject(+el.dataset.arg),
   'forn-cat':el=>FORNUI.filtra(el.dataset.arg),
+  'forn-foto':el=>FORNUI.cambiaFoto(el),
+  'forn-zoom':el=>{const z=FORNUI.fotoZoom(el);prod.openSeries(z.lista,z.da,z.alt)},
   'forn-mx':el=>FORNUI.scegliMacchina(el.dataset.arg),
   'demo-slide':(el,e)=>{e.preventDefault();LABUI.scorriDemo(el)},
   'open-product':el=>prod.openProduct(+el.dataset.id),

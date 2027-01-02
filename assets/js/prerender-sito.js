@@ -147,7 +147,7 @@ export function generaSito(dati, guscio){
     if (pg === 'forniture') {
       const DF = FORN.dati(contenuti);
       const sez = FORN.categorieVive(DF).map(c => '<h2>' + esc(FORN.lingua(c.n, L)) + '</h2>' +
-        FORN.articoli(DF, { cat: c.id }).map(a => FORN.scheda(a, DF, { L, esc, base })).join('\n')).join('\n');
+        FORN.articoli(DF, { cat: c.id }).map(a => FORN.scheda(a, DF, { L, esc, base, mv: contenuti.MV })).join('\n')).join('\n');
       const av = FORN.avviso(DF, L);
       const perMx = '\n<h2>Scegli in base alla tua macchina</h2><ul>' + FORN.macchineVive(DF).map(m =>
         `<li><a href="${esc(FORN.viaMacchina(m, base))}">xTool ${esc(m.n)}</a> (${esc(FORN.lingua(m.tipo, L))}): ${esc(FORN.lingua(m.per, L))}</li>`).join('') +

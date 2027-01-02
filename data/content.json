@@ -7559,50 +7559,6 @@
     ]
    },
    {
-    "id": "penne-bambu-dofiki-100",
-    "cat": "oggetti",
-    "negozio": "temu",
-    "ricerca": "",
-    "url": "https://temu.to/k/ewcqva50h8b",
-    "affiliato": true,
-    "tinta": "Bamboo",
-    "icona": "✎",
-    "img": "img/forn-penne-bambu-dofiki-100.webp",
-    "n": {
-     "it": "Penne in bambù Dofiki 1,0 mm, 100 pezzi",
-     "en": "Dofiki bamboo pens 1.0 mm, 100 pcs"
-    },
-    "desc": {
-     "it": "Penne a scatto con punta da 1,0 mm, da personalizzare con nome o logo. Lunghe 14 cm, inchiostro nero.",
-     "en": "Retractable pens with a 1.0 mm tip, to personalise with a name or logo. 14 cm long, black ink."
-    },
-    "consiglio": {
-     "it": "Prepara una dima con le sedi affiancate e incidi tutte le clip dallo stesso lato: il lavoro in serie riesce più ordinato.",
-     "en": "Make a jig with side-by-side slots and keep every clip on the same side: the batch comes out tidier."
-    },
-    "materiali": [
-     "bamboo"
-    ],
-    "generatori": [],
-    "macchine": [
-     "f2",
-     "m2",
-     "x1",
-     "p3"
-    ],
-    "stato": "attivo",
-    "provato": false,
-    "ordine": 43,
-    "rif": [
-     "https://img.kwcdn.com/product/open/175f72e06d574348bce86c6edb663333-goods.jpeg",
-     "https://img.kwcdn.com/product/open/666aca2f2e0f45cfbc4a50a935538bd6-goods.jpeg",
-     "https://img.kwcdn.com/product/open/bacf16708db7453e82451416acc66a8f-goods.jpeg",
-     "https://img.kwcdn.com/product/open/bd0eae1070304474ad6cdcca87c77cf2-goods.jpeg",
-     "https://img.kwcdn.com/product/open/47109168cb0b43cca0ac00bad2526beb-goods.jpeg",
-     "https://img.kwcdn.com/product/open/cbf4b4b123674efaa2f6fd3e3313a760-goods.jpeg"
-    ]
-   },
-   {
     "id": "targhe-acrilico-esagonali-6",
     "cat": "oggetti",
     "negozio": "temu",

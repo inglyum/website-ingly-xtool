@@ -57,6 +57,8 @@ t('la sezione resta spenta e nessun negozio ha il permesso foto di serie', D.att
 console.log('\n=== ESTENSIONE E PANNELLO ===');
 const m = JSON.parse(readFileSync('tools/estensione-lettore/manifest.json', 'utf8')), sf = readFileSync('tools/estensione-lettore/sfondo.js', 'utf8');
 t('permessi minimi: solo i negozi, le loro foto e il pannello', m.permissions.join() === 'scripting' && !m.host_permissions.some(h => /<all|^\*|\/\/\*\//.test(h)) && m.content_scripts[0].matches.every(x => /inglydesign\.it\/admin/.test(x)));
+t('pannello ed estensione hanno la stessa versione', admin.includes("const FORN_LETTORE='" + m.version + "'"));
+t('link corto Amazon: accettato solo con il lettore', F.riconosci('https://amzn.eu/d/abc', D, { lettore: true }).ok && !F.riconosci('https://amzn.eu/d/abc', D).ok && !F.link({ negozio: 'amazon', url: 'https://amzn.eu/d/abc' }, D));
 t('risponde solo al pannello', /inglydesign\\\.it\\\/admin/.test(sf) && /fotoAmmessa\(url\)/.test(sf) && /ammesso\(url\)/.test(sf));
 let z = ''; try { z = execFileSync('node', ['scripts/estensione-forniture.mjs', '--verifica']).toString(); } catch (e) { z = ''; }
 t('lo zip da scaricare è aggiornato', /aggiornata/.test(z));

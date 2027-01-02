@@ -9,7 +9,7 @@
   "background": { "service_worker": "sfondo.js", "type": "module" },
   "permissions": ["scripting"],
   "host_permissions": [
-    "https://*.amazon.it/*", "https://*.temu.com/*", "https://temu.to/*", "https://*.aliexpress.com/*", "https://*.xtool.com/*",
+    "https://*.amazon.it/*", "https://amzn.eu/*", "https://amzn.to/*", "https://a.co/*", "https://*.temu.com/*", "https://temu.to/*", "https://*.aliexpress.com/*", "https://*.xtool.com/*",
     "https://*.media-amazon.com/*", "https://*.ssl-images-amazon.com/*", "https://*.alicdn.com/*", "https://*.aliexpress-media.com/*", "https://*.kwcdn.com/*", "https://cdn.shopify.com/*",
     "https://inglydesign.it/*", "https://www.inglydesign.it/*"
   ],

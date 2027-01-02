@@ -2,7 +2,7 @@
    dichiarati nel manifest; non invia niente a nessuno tranne il pannello. */
 import { estrai, fotoAmmessa } from './estrai.js';
 
-const NEGOZI = ['amazon.it', 'temu.com', 'temu.to', 'aliexpress.com', 'xtool.com'];
+const NEGOZI = ['amazon.it', 'amzn.eu', 'amzn.to', 'a.co', 'temu.com', 'temu.to', 'aliexpress.com', 'xtool.com'];
 const ADMIN = ['https://inglydesign.it/admin*', 'https://www.inglydesign.it/admin*'];
 const attesa = ms => new Promise(r => setTimeout(r, ms));
 const ammesso = url => { try { const u = new URL(url); return u.protocol === 'https:' && NEGOZI.some(d => u.hostname === d || u.hostname.endsWith('.' + d)); } catch (e) { return false; } };
@@ -14,7 +14,7 @@ const schedaTemu = url => { try { const u = new URL(url), g = u.searchParams.get
 async function leggi(url, pannello) {
   if (!ammesso(url)) return { errore: 'Negozio non previsto dal lettore.' };
   const tab = await chrome.tabs.create({ url, active: false, ...(pannello ? { windowId: pannello.windowId, index: pannello.index + 1 } : {}) });
-  let davanti = false, portato = false, programma = false, fine = Date.now() + 40000, prima = '', ultimo = null;
+  let davanti = false, portato = false, programma = false, verifica = false, fine = Date.now() + 40000, prima = '', ultimo = null;
   const inizio = Date.now();
   const mostra = async () => { if (!davanti) { davanti = true; await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); } };
   try {
@@ -30,7 +30,8 @@ async function leggi(url, pannello) {
       try { r = await leggiScheda(tab.id); } catch (e) { /* pagina ancora in caricamento o reindirizzata */ }
       if (r && r.finito) return { errore: 'Il negozio dice che l’articolo non è più disponibile.' };
       /* controllo anti-robot o accesso: lo risolve la persona, il lettore aspetta */
-      if (r && r.blocco && !davanti) { await mostra(); fine = Date.now() + 120000; }
+      verifica = !!(r && r.blocco);
+      if (verifica && !davanti) { await mostra(); fine = Date.now() + 180000; }
       if (r && r.ok) {
         ultimo = { ...r, affiliato: programma };
         const firma = r.titolo + '|' + r.immagini.length;
@@ -40,7 +41,8 @@ async function leggi(url, pannello) {
         else if (Date.now() - inizio > 24000) return { dati: ultimo };
       } else if (Date.now() - inizio > 12000) await mostra();
     }
-    return ultimo ? { dati: ultimo } : { errore: 'La pagina non ha mostrato un prodotto. Aprila tu e premi l’icona INGLY.' };
+    if (!ultimo && verifica) return { errore: 'Il negozio chiede l’accesso o una verifica: completala nel tuo Chrome e premi Riprova.' };
+    return ultimo ? { dati: ultimo } : { errore: 'Non è la pagina di un prodotto (forse una ricerca o una home). Apri il prodotto e copia quel link, oppure premi lì l’icona INGLY.' };
   } finally {
     await chrome.tabs.remove(tab.id).catch(() => {});
     if (davanti && pannello) await chrome.tabs.update(pannello.id, { active: true }).catch(() => {});

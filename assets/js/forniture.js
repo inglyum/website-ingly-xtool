@@ -135,13 +135,19 @@ const CORTI = ['amzn.eu', 'amzn.to', 'a.co'];
  * Dal link incollato al negozio giusto.
  * { ok, negozio, url, nome, affiliato, messaggio }
  */
-export function riconosci(testo, F) {
+export const linkCorto = url => CORTI.includes(hostDi(url));
+export function riconosci(testo, F, { lettore = false } = {}) {
   const grezzo = String(testo || '').trim();
   const no = messaggio => ({ ok: false, negozio: '', url: '', nome: '', affiliato: false, messaggio });
   let u;
   try { u = new URL(grezzo); } catch (e) { return no('Non è un indirizzo valido: copialo intero, con https://'); }
   if (u.protocol !== 'https:') return no('Il link deve iniziare con https://');
-  if (CORTI.includes(u.hostname.toLowerCase())) return no('È un link corto di Amazon: aprilo nel browser e copia l’indirizzo lungo (amazon.it/…/dp/…), così il tuo codice viene aggiunto');
+  /* con il lettore il link corto si apre da solo e diventa quello lungo */
+  if (lettore && linkCorto(grezzo)) {
+    const am = (F.negozi || []).find(n => n.id === 'amazon' && n.attivo !== false);
+    if (am) return { ok: true, negozio: 'amazon', url: u.href, nome: '', affiliato: codiceValido(am.codice), messaggio: am.nome + ': link corto, il lettore trova quello completo' };
+  }
+  if (linkCorto(grezzo)) return no('È un link corto di Amazon: aprilo nel browser e copia l’indirizzo lungo (amazon.it/…/dp/…), così il tuo codice viene aggiunto');
   const neg = (F.negozi || []).find(n => dominioAmmesso(grezzo, n));
   if (!neg) return no('Negozio non riconosciuto (' + u.hostname + '): aggiungilo tra i negozi oppure controlla il link');
   if (neg.attivo === false) return no(neg.nome + ' è spento: riaccendilo tra i negozi');
@@ -158,10 +164,10 @@ export function riconosci(testo, F) {
 }
 
 /** Più link insieme, uno per riga. Segnala i doppi, anche con quelli già presenti. */
-export function riconosciTutti(testo, F) {
+export function riconosciTutti(testo, F, opz = {}) {
   const visti = new Set((F.articoli || []).filter(a => a.url).map(a => pulisci(a.url)));
   return [...new Set(String(testo || '').split(/\s+/).filter(Boolean))].slice(0, 50).map(riga => {
-    const x = { riga, ...riconosci(riga, F) };
+    const x = { riga, ...riconosci(riga, F, opz) };
     if (x.ok && visti.has(pulisci(x.url))) return { ...x, ok: false, messaggio: 'Già presente tra gli articoli' };
     if (x.ok) visti.add(pulisci(x.url));
     return x;
@@ -301,8 +307,10 @@ export function completaNegozi(negozi) {
 /** Problemi da mostrare nell'Admin prima di pubblicare. */
 export function problemi(F) {
   const out = [];
-  const ids = new Set();
+  const ids = new Set(), visti = new Map();
   for (const a of F.articoli || []) {
+    if (a.url && visti.has(a.url)) out.push({ grave: false, testo: a.id + ': stesso link di ' + visti.get(a.url) + ', controlla quale dei due è giusto' });
+    else if (a.url) visti.set(a.url, a.id);
     if (ids.has(a.id)) out.push({ grave: true, testo: 'Articolo ripetuto: ' + a.id });
     ids.add(a.id);
     if (!negozio(F, a.negozio)) out.push({ grave: true, testo: a.id + ': negozio sconosciuto o spento (' + a.negozio + ')' });

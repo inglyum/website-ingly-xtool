@@ -6827,6 +6827,8 @@ function fornFiltra(){
    sito: ci pensa l'estensione (tools/estensione-lettore) o il pulsante dei preferiti. ---- */
 let FORN_IMP=null,FORN_CODA=[],FORN_LAVORA=false;
 import('./assets/js/admin/forn-estrai.js').then(m=>{FORN_IMP=m}).catch(e=>console.warn('[INGLY] forn-estrai.js non caricato',e));
+/* versione minima dell'estensione: si alza quando cambia il lettore */
+const FORN_LETTORE='1.0.0';
 const fornLettore=()=>document.documentElement.dataset.inglyLettore||'';
 const FORN_PORTALI={amazon:['https://programma-affiliazione.amazon.it/','Incolla il link normale: il tuo codice si aggiunge da solo.'],aliexpress:['https://portals.aliexpress.com/','Crea il link nel portale affiliati e incolla quello.'],temu:['https://www.temu.com/it/affiliate_recruit.html','Incolla il link «Condividi» del programma affiliati.'],xtool:['','Lettura diretta: basta il link, senza estensione.']};
 function fornChiedi(op,url,ms){return new Promise(ok=>{const id=Math.random().toString(36).slice(2);
@@ -6839,7 +6841,7 @@ async function fornLeggiLink(url){
   const j=FORN_IMP.indirizzoShopify(url);
   if(j){try{const r=await fetch(j);if(r.status===404)return {errore:'L\'xTool Store non ha più questo prodotto.'};if(r.ok){const d=FORN_IMP.controlla(FORN_IMP.daShopify(await r.json(),url));if(d&&d.ok)return {dati:d}}}catch(_){/* si prova con l'estensione */}}
   if(!fornLettore())return {senza:true,errore:'Per leggere questo negozio serve il lettore (qui sotto, una volta sola). Il link è salvato.'};
-  const r=await fornChiedi('leggi',url,170000);if(r.errore)return {errore:String(r.errore)};
+  const r=await fornChiedi('leggi',url,240000);if(r.errore)return {errore:String(r.errore)};
   const d=FORN_IMP.controlla(r.dati);return d&&d.ok?{dati:d}:{errore:'La pagina non mostra un prodotto leggibile.'};
 }
 async function fornFotoFile(url){
@@ -6867,6 +6869,7 @@ async function fornApplica(F,a,r,avvisa){
   if(!(a.materiali||[]).length)a.materiali=c.materiali;
   if(nuovo&&!(a.macchine||[]).length)a.macchine=c.macchine;
   if(r.affiliato&&!neg.parametro)a.affiliato=true;
+  if(FORN_MOD.linkCorto(a.url)&&r.negozio===a.negozio)a.url=r.url;
   a.rif=r.immagini.slice(0,6);if(!a.rif.length)delete a.rif;
   if(nuovo&&a.n.it){const base=genSlug(a.n.it).slice(0,50)||a.id;let id=base,k=2;while(F.articoli.some(x=>x!==a&&x.id===id))id=base+'-'+k++;a.id=id}
   let foto=0;if(neg.fotoOk===true&&!fornFoto(a).length&&a.rif){avvisa&&avvisa('Scarico le foto…');foto=await fornPrendiFoto(a,a.rif.slice(0,4))}
@@ -6889,7 +6892,7 @@ function fornCodaVedi(){
 async function fornLavora(){
   if(FORN_LAVORA)return;FORN_LAVORA=true;let x;
   try{while((x=FORN_CODA.find(y=>y.stato==='attesa'))){
-    const F=fornDati(),di=m=>{x.msg=m;fornCodaVedi()};x.stato='leggo';di('Apro la pagina del negozio…');
+    const F=fornDati(),di=m=>{x.msg=m;fornCodaVedi()};x.stato='leggo';di('Apro la pagina del negozio… Se si apre una scheda con verifica o accesso, completala: poi continuo da solo.');
     try{
       if(!F.articoli.includes(x.a)){x.stato='no';x.msg='Articolo eliminato';continue}
       const r=await fornLeggiLink(x.a.url);
@@ -6914,7 +6917,7 @@ function fornNuovoDaLink(F,x){
 }
 function fornIncollaInit(F){
   const ta=$('fornIncolla'),bt=$('fornAggiungi'),sub=$('fornSubito');
-  const leggi=()=>FORN_MOD?FORN_MOD.riconosciTutti(ta.value,FORN_MOD.dati({FORNITURE:F})):[];
+  const leggi=()=>FORN_MOD?FORN_MOD.riconosciTutti(ta.value,FORN_MOD.dati({FORNITURE:F}),{lettore:!!fornLettore()}):[];
   const mostra=()=>{const L=leggi(),n=L.filter(x=>x.ok).length;
     $('fornEsito').innerHTML=L.map(x=>'<span class="chip forn-esito '+(!x.ok?'err':x.affiliato?'ok':'warn')+'">'+(x.ok?(x.affiliato?'✔ ':'⚠ '):'⛔ ')+esc(x.messaggio)+(x.nome?' · '+esc(x.nome):'')+'<br><small class="mono">'+esc((x.url||x.riga).slice(0,110))+'</small></span>').join('');
     bt.disabled=!n;bt.textContent=n>1?'⚡ Leggi e aggiungi '+n+' prodotti':'⚡ Leggi e aggiungi'};
@@ -6925,8 +6928,8 @@ function fornIncollaInit(F){
     if(!FORN_LAVORA)FORN_CODA=[];
     const nuovi=buoni.map(x=>fornNuovoDaLink(F,x));ta.value='';ta.blur();markDirty();renderForn();fornAccoda(nuovi,sub.checked)};
   const l=$('fornLettore'),v=fornLettore();
-  $('fornLettoreStato').innerHTML=v?'<span class="chip ok">✔ Lettore attivo</span>':'<span class="chip warn">Lettore da installare</span>';
-  l.hidden=!!v&&!l.open;
+  $('fornLettoreStato').innerHTML=v===FORN_LETTORE?'<span class="chip ok">✔ Lettore attivo</span>':v?'<span class="chip warn">Lettore da aggiornare: scaricalo di nuovo</span>':'<span class="chip warn">Lettore da installare</span>';
+  l.hidden=v===FORN_LETTORE&&!l.open;
   if(FORN_IMP){const p=$('fornPulsante'),js=FORN_IMP.pulsante(location.origin+location.pathname);p.href=js;p.onclick=e=>{e.preventDefault();toast('Non cliccarlo qui: trascinalo nella barra dei preferiti')};
     $('fornPulsanteCopia').onclick=()=>navigator.clipboard.writeText(js).then(()=>toast('Copiato: incollalo come indirizzo di un preferito')).catch(()=>toast('Copia non riuscita: trascina il pulsante'))}
   else setTimeout(()=>{if(FORN_IMP&&VIEW==='forn')fornIncollaInit(F)},400);
@@ -7066,7 +7069,7 @@ function fornScheda(){
     if(neg.fotoOk!==true&&!confirm('Hai il permesso di usare questa foto di '+(neg.nome||'questo negozio')+' sul sito?'))return;
     b.disabled=true;try{const n=await fornPrendiFoto(mia.v,[u]);if(FE!==mia)return;if(!n){b.disabled=false;toast('Foto non scaricabile da qui: salvala e trascinala nella scheda');return}fornScheda();toast('Foto aggiunta: premi «Salva articolo»')}catch(e){b.disabled=false;toast('Errore: '+(e.message||e))}});
   $('fa_leggi').onclick=async()=>{fornLeggi();const mia=FE,b=$('fa_leggi'),u=mia.v.url;if(!u){toast('Scrivi prima il link del prodotto');return}
-    const x=FORN_MOD.riconosci(u,FORN_MOD.dati({FORNITURE:F}));if(!x.ok){toast(x.messaggio);return}
+    const x=FORN_MOD.riconosci(u,FORN_MOD.dati({FORNITURE:F}),{lettore:!!fornLettore()});if(!x.ok){toast(x.messaggio);return}
     b.disabled=true;b.textContent='Leggo la pagina…';const r=await fornLeggiLink(x.url);if(FE!==mia)return;
     if(!r.dati){b.disabled=false;b.textContent='⚡ Riprova la lettura';toast(r.errore);return}
     fornLeggi();const id=mia.v.id;mia.v.negozio=x.negozio;if(mia.nuovo&&!mia.v.n.it)mia.v.daCompletare=true;if(x.affiliato&&!(F.negozi.find(n=>n.id===x.negozio)||{}).parametro)mia.v.affiliato=true;

@@ -4665,6 +4665,26 @@
   "img/190-g1.webp": [
    400,
    800
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecc6ld.webp": [
+   400,
+   800
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecdxw5.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecdy09.webp": [
+   400
+  ],
+  "img/forn-penne-bambu-100-nero-myed19dg.webp": [
+   400
+  ],
+  "img/forn-penne-bambu-100-nero-myed1zwr.webp": [
+   400,
+   800
+  ],
+  "img/forn-penne-bambu-100-nero-myed5d3d.webp": [
+   400
   ]
  },
  "FOCAL": {
@@ -6549,7 +6569,7 @@
     "affiliato": true,
     "tinta": "Legno",
     "icona": "◎",
-    "img": "img/forn-portachiavi-legno-tondi.webp",
+    "img": "img/forn-portachiavi-legno-tondi-100-myecdy09.webp",
     "n": {
      "it": "Portachiavi tondi in legno, 100 pezzi",
      "en": "Round wooden keychains, 100 pieces"
@@ -6569,13 +6589,17 @@
      "portachiavi"
     ],
     "stato": "attivo",
-    "provato": false,
+    "provato": true,
     "ordine": 20,
     "macchine": [
      "p3",
      "x1",
      "m2",
      "f2"
+    ],
+    "gallery": [
+     "img/forn-portachiavi-legno-tondi-100-myecc6ld.webp",
+     "img/forn-portachiavi-legno-tondi-100-myecdxw5.webp"
     ]
    },
    {
@@ -7319,18 +7343,18 @@
     "cat": "oggetti",
     "negozio": "temu",
     "ricerca": "",
-    "url": "https://temu.to/k/ewec48qnq28",
+    "url": "https://temu.to/k/ewcqva50h8b",
     "affiliato": true,
     "tinta": "Bamboo",
     "icona": "✎",
-    "img": "img/forn-penne-bambu-100-nero.webp",
+    "img": "img/forn-penne-bambu-100-nero-myed5d3d.webp",
     "n": {
      "it": "Penne a sfera in bambù, 100 pezzi",
      "en": "Bamboo ballpoint pens, 100 pcs"
     },
     "desc": {
-     "it": "Penne a scatto AGDUKE con fusto in bambù e inchiostro nero, per aziende, scuole ed eventi.",
-     "en": "AGDUKE retractable pens with bamboo barrel and black ink, for companies, schools and events."
+     "it": "Dofiki Confezione da 100 penne in bambù, penne a sfera retrattili in legno, penna a sfera in bambù, penna a sfera con inchiostro da 1,0 mm, penna a sfera in legno per diario, scuola e ufficio.",
+     "en": "Dofiki 100pcs Bamboo Pens Bulk, Wooden Retractable Ballpoint Pens, Bamboo Ballpoint Pen, 1.0Mm Ink Pens Wood Ballpoint Pen for Journal School Office Supplies"
     },
     "consiglio": {
      "it": "La F2 è la più rapida sui pezzi piccoli e stretti. Il fusto è curvo: tieni il logo stretto e lungo, così resta a fuoco.",
@@ -7347,8 +7371,12 @@
      "p3"
     ],
     "stato": "attivo",
-    "provato": false,
-    "ordine": 42
+    "provato": true,
+    "ordine": 42,
+    "gallery": [
+     "img/forn-penne-bambu-100-nero-myed1zwr.webp",
+     "img/forn-penne-bambu-100-nero-myed19dg.webp"
+    ]
    },
    {
     "id": "penne-bambu-dofiki-100",

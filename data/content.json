@@ -3914,8 +3914,119 @@
   "img/15.webp": [
    400
   ],
+  "img/155-g1.webp": [
+   400,
+   800
+  ],
+  "img/155-g2.webp": [
+   400,
+   800
+  ],
+  "img/155.webp": [
+   400,
+   800
+  ],
+  "img/156-g1.webp": [
+   400,
+   800
+  ],
+  "img/156.webp": [
+   400,
+   800
+  ],
+  "img/157-g1.webp": [
+   400,
+   800
+  ],
+  "img/157-g2.webp": [
+   400,
+   800
+  ],
+  "img/157.webp": [
+   400,
+   800
+  ],
+  "img/158-g1.webp": [
+   400,
+   800
+  ],
+  "img/158-g2.webp": [
+   400,
+   800
+  ],
+  "img/158-g3.webp": [
+   400,
+   800
+  ],
+  "img/158.webp": [
+   400,
+   800
+  ],
   "img/16.webp": [
    400
+  ],
+  "img/161-g1.webp": [
+   400,
+   800
+  ],
+  "img/161-g2.webp": [
+   400,
+   800
+  ],
+  "img/161-g3.webp": [
+   400,
+   800
+  ],
+  "img/161.webp": [
+   400,
+   800
+  ],
+  "img/162-g1.webp": [
+   400,
+   800
+  ],
+  "img/162-g2.webp": [
+   400,
+   800
+  ],
+  "img/162-g3.webp": [
+   400,
+   800
+  ],
+  "img/162-g4.webp": [
+   400,
+   800
+  ],
+  "img/162-g5.webp": [
+   400,
+   800
+  ],
+  "img/162-g6.webp": [
+   400,
+   800
+  ],
+  "img/162.webp": [
+   400,
+   800
+  ],
+  "img/163-g1.webp": [
+   400,
+   800
+  ],
+  "img/163-g2.webp": [
+   400,
+   800
+  ],
+  "img/163-g3.webp": [
+   400
+  ],
+  "img/163-g4.webp": [
+   400,
+   800
+  ],
+  "img/163.webp": [
+   400,
+   800
   ],
   "img/17-g1.webp": [
    400,
@@ -3926,6 +4037,50 @@
    800
   ],
   "img/17.webp": [
+   400,
+   800
+  ],
+  "img/170-g1.webp": [
+   400,
+   800
+  ],
+  "img/170-g2.webp": [
+   400,
+   800
+  ],
+  "img/170-g3.webp": [
+   400,
+   800
+  ],
+  "img/170.webp": [
+   400,
+   800
+  ],
+  "img/171-g1.webp": [
+   400
+  ],
+  "img/171-g2.webp": [
+   400
+  ],
+  "img/171-g3.webp": [
+   400,
+   800
+  ],
+  "img/171-g4.webp": [
+   400,
+   800
+  ],
+  "img/171.webp": [
+   400
+  ],
+  "img/172-g1.webp": [
+   400,
+   800
+  ],
+  "img/172-g2.webp": [
+   400
+  ],
+  "img/172.webp": [
    400,
    800
   ],
@@ -3951,8 +4106,64 @@
    400,
    800
   ],
+  "img/185-g1.webp": [
+   400,
+   800
+  ],
+  "img/185-g2.webp": [
+   400,
+   800
+  ],
+  "img/185-g3.webp": [
+   400,
+   800
+  ],
+  "img/185.webp": [
+   400,
+   800
+  ],
+  "img/186-g1.webp": [
+   400,
+   800
+  ],
+  "img/186.webp": [
+   400,
+   800
+  ],
+  "img/187-g1.webp": [
+   400,
+   800
+  ],
+  "img/187.webp": [
+   400,
+   800
+  ],
+  "img/188-g1.webp": [
+   400,
+   800
+  ],
+  "img/188.webp": [
+   400,
+   800
+  ],
+  "img/189-g1.webp": [
+   400,
+   800
+  ],
+  "img/189.webp": [
+   400,
+   800
+  ],
   "img/19.webp": [
    400
+  ],
+  "img/190-g1.webp": [
+   400,
+   800
+  ],
+  "img/190.webp": [
+   400,
+   800
   ],
   "img/2.webp": [
    400,
@@ -4200,6 +4411,10 @@
    400,
    800
   ],
+  "img/cat-portachiavi-personalizzati.webp": [
+   400,
+   800
+  ],
   "img/cat-stagionale.webp": [
    400,
    800
@@ -4211,6 +4426,26 @@
   "img/cat-tecnologie.webp": [
    400,
    800
+  ],
+  "img/forn-penne-bambu-100-nero-myed19dg.webp": [
+   400
+  ],
+  "img/forn-penne-bambu-100-nero-myed1zwr.webp": [
+   400,
+   800
+  ],
+  "img/forn-penne-bambu-100-nero-myed5d3d.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecc6ld.webp": [
+   400,
+   800
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecdxw5.webp": [
+   400
+  ],
+  "img/forn-portachiavi-legno-tondi-100-myecdy09.webp": [
+   400
   ],
   "img/hero-anteprima-3d-en.webp": [
    400,
@@ -4451,239 +4686,7 @@
   "img/sponsor-3.webp": [
    400
   ],
-  "img/172.webp": [
-   400,
-   800
-  ],
-  "img/172-g1.webp": [
-   400,
-   800
-  ],
-  "img/172-g2.webp": [
-   400
-  ],
-  "img/170.webp": [
-   400,
-   800
-  ],
-  "img/170-g1.webp": [
-   400,
-   800
-  ],
-  "img/170-g2.webp": [
-   400,
-   800
-  ],
-  "img/170-g3.webp": [
-   400,
-   800
-  ],
-  "img/171.webp": [
-   400
-  ],
-  "img/171-g1.webp": [
-   400
-  ],
-  "img/171-g2.webp": [
-   400
-  ],
-  "img/171-g3.webp": [
-   400,
-   800
-  ],
-  "img/171-g4.webp": [
-   400,
-   800
-  ],
-  "img/162.webp": [
-   400,
-   800
-  ],
-  "img/162-g1.webp": [
-   400,
-   800
-  ],
-  "img/162-g2.webp": [
-   400,
-   800
-  ],
-  "img/162-g3.webp": [
-   400,
-   800
-  ],
-  "img/162-g4.webp": [
-   400,
-   800
-  ],
-  "img/162-g5.webp": [
-   400,
-   800
-  ],
-  "img/162-g6.webp": [
-   400,
-   800
-  ],
-  "img/161.webp": [
-   400,
-   800
-  ],
-  "img/161-g1.webp": [
-   400,
-   800
-  ],
-  "img/161-g2.webp": [
-   400,
-   800
-  ],
-  "img/161-g3.webp": [
-   400,
-   800
-  ],
-  "img/156.webp": [
-   400,
-   800
-  ],
-  "img/156-g1.webp": [
-   400,
-   800
-  ],
-  "img/155.webp": [
-   400,
-   800
-  ],
-  "img/155-g1.webp": [
-   400,
-   800
-  ],
-  "img/155-g2.webp": [
-   400,
-   800
-  ],
-  "img/158.webp": [
-   400,
-   800
-  ],
-  "img/158-g1.webp": [
-   400,
-   800
-  ],
-  "img/158-g2.webp": [
-   400,
-   800
-  ],
-  "img/158-g3.webp": [
-   400,
-   800
-  ],
-  "img/163.webp": [
-   400,
-   800
-  ],
-  "img/163-g1.webp": [
-   400,
-   800
-  ],
-  "img/163-g2.webp": [
-   400,
-   800
-  ],
-  "img/163-g3.webp": [
-   400
-  ],
-  "img/163-g4.webp": [
-   400,
-   800
-  ],
-  "img/157.webp": [
-   400,
-   800
-  ],
-  "img/157-g1.webp": [
-   400,
-   800
-  ],
-  "img/157-g2.webp": [
-   400,
-   800
-  ],
-  "img/185.webp": [
-   400,
-   800
-  ],
-  "img/185-g1.webp": [
-   400,
-   800
-  ],
-  "img/185-g2.webp": [
-   400,
-   800
-  ],
-  "img/185-g3.webp": [
-   400,
-   800
-  ],
-  "img/cat-portachiavi-personalizzati.webp": [
-   400,
-   800
-  ],
-  "img/186.webp": [
-   400,
-   800
-  ],
-  "img/186-g1.webp": [
-   400,
-   800
-  ],
-  "img/187.webp": [
-   400,
-   800
-  ],
-  "img/187-g1.webp": [
-   400,
-   800
-  ],
-  "img/188.webp": [
-   400,
-   800
-  ],
-  "img/188-g1.webp": [
-   400,
-   800
-  ],
-  "img/189.webp": [
-   400,
-   800
-  ],
-  "img/189-g1.webp": [
-   400,
-   800
-  ],
-  "img/190.webp": [
-   400,
-   800
-  ],
-  "img/190-g1.webp": [
-   400,
-   800
-  ],
-  "img/forn-portachiavi-legno-tondi-100-myecc6ld.webp": [
-   400,
-   800
-  ],
-  "img/forn-portachiavi-legno-tondi-100-myecdxw5.webp": [
-   400
-  ],
-  "img/forn-portachiavi-legno-tondi-100-myecdy09.webp": [
-   400
-  ],
-  "img/forn-penne-bambu-100-nero-myed19dg.webp": [
-   400
-  ],
-  "img/forn-penne-bambu-100-nero-myed1zwr.webp": [
-   400,
-   800
-  ],
-  "img/forn-penne-bambu-100-nero-myed5d3d.webp": [
+  "img/xtool-metalfab.webp": [
    400
   ]
  },
@@ -5791,7 +5794,7 @@
  ],
  "FORNITURE": {
   "_nota": "Vetrina dei consumabili con link di affiliazione. Il codice affiliato (es. il tag Amazon) è pubblico e si imposta dall'Admin. Ogni articolo indica il negozio che vende e spedisce. Vedi assets/js/forniture.js.",
-  "attivo": false,
+  "attivo": true,
   "titolo": {
    "it": "Forniture per il laser",
    "en": "Laser supplies"
@@ -5845,7 +5848,8 @@
     "codice": "",
     "ricerca": "",
     "affiliato": false,
-    "attivo": true
+    "attivo": true,
+    "fotoOk": true
    },
    {
     "id": "xtool",
@@ -5946,7 +5950,7 @@
      "orecchini",
      "test-materiali"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 1,
     "macchine": [
@@ -5985,7 +5989,7 @@
      "ingranaggio",
      "puzzle"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 2,
     "macchine": [
@@ -6061,7 +6065,7 @@
      "orecchini",
      "ornamento"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 4,
     "macchine": [
@@ -6097,7 +6101,7 @@
      "ornamento",
      "orecchini"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 5,
     "macchine": [
@@ -6132,7 +6136,7 @@
      "rosetta",
      "sottobicchiere"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 6,
     "macchine": [
@@ -6166,7 +6170,7 @@
      "sottobicchiere",
      "rosetta"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 7,
     "macchine": [
@@ -6202,7 +6206,7 @@
      "sottobicchiere",
      "rosetta"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 8,
     "macchine": [
@@ -6238,7 +6242,7 @@
      "portachiavi",
      "segnalibro"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 9,
     "macchine": [
@@ -6274,7 +6278,7 @@
     "generatori": [
      "portachiavi"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 10,
     "macchine": [
@@ -6308,7 +6312,7 @@
      "metallo"
     ],
     "generatori": [],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 11,
     "macchine": [
@@ -6348,7 +6352,7 @@
      "cake-topper",
      "rosetta"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 12
    },
@@ -6381,7 +6385,7 @@
      "segnalibro",
      "puzzle"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 13
    },
@@ -6410,7 +6414,7 @@
      "portachiavi",
      "ornamento"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 14
    },
@@ -6438,7 +6442,7 @@
     "generatori": [
      "orecchini"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 15
    },
@@ -6466,7 +6470,7 @@
     "generatori": [
      "segnalibro"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 16
    },
@@ -6524,7 +6528,7 @@
      "scatola-incastri",
      "living-hinge"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 18
    },
@@ -6556,7 +6560,7 @@
     "generatori": [
      "test-materiali"
     ],
-    "stato": "attivo",
+    "stato": "bozza",
     "provato": false,
     "ordine": 19
    },

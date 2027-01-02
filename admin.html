@@ -6735,6 +6735,8 @@ async function fornCarica(a,files){
     catch(e){toast('File non accettato: '+(f.name||'')+' — '+(e.message||e))}}
   return fatti;
 }
+/* il disegno INGLY di partenza (img/forn-<id>.webp): le foto vere lo sostituiscono */
+const fornDisegno=(a,p)=>p==='img/forn-'+a.id+'.webp';
 async function fornMettiFoto(a,proc){
   const base='img/forn-'+(genSlug(a.id||fornNome(a))||'articolo').slice(0,50)+'-'+Date.now().toString(36);let p=base+'.'+proc.ext,k=2;
   while(hasStaged(p))p=base+'-'+(k++)+'.'+proc.ext;
@@ -6747,10 +6749,10 @@ function fornScriviFoto(a,lista){const L=[...new Set(lista.filter(Boolean))];
   if(a.altFoto){Object.keys(a.altFoto).forEach(k=>{if(!L.includes(k))delete a.altFoto[k]});if(!Object.keys(a.altFoto).length)delete a.altFoto}}
 function fornCarta(a,i,F,D){
   const on=a.stato==='attivo',url=D?FORN_MOD.link(a,D):'',ok=!D||!!url,comm=!!(D&&ok&&FORN_MOD.affiliato(a,D));
-  const cat=(F.categorie.find(c=>c.id===a.cat)||{}).n,neg=(F.negozi.find(n=>n.id===a.negozio)||{}).nome||a.negozio,foto=fornFoto(a),nome=fornNome(a);
+  const cat=(F.categorie.find(c=>c.id===a.cat)||{}).n,neg=(F.negozi.find(n=>n.id===a.negozio)||{}).nome||a.negozio,foto=fornFoto(a),nome=fornNome(a),rif=a.rif&&a.rif[0]&&foto.every(p=>fornDisegno(a,p))?a.rif[0]:'';
   return '<article class="pcarta fcarta'+(on?'':' off')+(FORN_SEL.has(a.id)?' scelta':'')+'" draggable="true" data-fa-riga="'+i+'" data-stato="'+(on?'attivo':'bozza')+'" data-comm="'+(comm?1:0)+'" data-foto="'+foto.length+'" data-cat="'+esc(a.cat||'')+'" data-neg="'+esc(a.negozio||'')+'" data-testo="'+esc((nome+' '+((a.n&&a.n.en)||'')+' '+a.id+' '+neg+' '+((cat&&cat.it)||'')+' '+((a.desc&&a.desc.it)||'')).toLowerCase())+'">'
     +'<div class="fcarta-sopra"><button type="button" class="pcarta-foto" data-fa-edit="'+i+'" aria-label="Modifica '+esc(nome)+'">'
-    +(foto.length?'<img src="'+esc(imgPreviewSrc(foto[0]))+'" alt="" loading="lazy" onerror="this.style.opacity=.15">':'<span class="fcarta-tinta" style="background:'+esc(fornTinta(a))+'"><span>'+esc(a.icona||'◇')+'</span><small>Senza foto · clicca o trascinala qui</small></span>'+(a.rif&&a.rif[0]?'<img class="fcarta-rif" src="'+esc(a.rif[0])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="fcarta-solo">Foto del negozio · solo qui</span>':''))+'</button>'
+    +(foto.length?'<img src="'+esc(imgPreviewSrc(foto[0]))+'" alt="" loading="lazy" onerror="this.style.opacity=.15">':'<span class="fcarta-tinta" style="background:'+esc(fornTinta(a))+'"><span>'+esc(a.icona||'◇')+'</span><small>Senza foto · clicca o trascinala qui</small></span>')+(rif?'<img class="fcarta-rif" src="'+esc(rif)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="fcarta-solo">Foto del negozio · solo qui</span>':'')+'</button>'
     +'<span class="pcarta-stato '+(on&&ok?'ok':'off')+'">'+(on?(ok?'● Attivo':'⛔ Link non valido'):'○ Bozza')+'</span>'
     +(foto.length>1?'<span class="pcarta-nfoto">📷 '+foto.length+'</span>':'')
     +'<label class="fcarta-sel" title="Seleziona"><input type="checkbox" data-fa-sel="'+i+'" aria-label="Seleziona '+esc(nome)+'"'+(FORN_SEL.has(a.id)?' checked':'')+'></label></div>'
@@ -6800,12 +6802,14 @@ async function fornElimina(F,lista){if(!lista.length)return;
   lista.forEach(a=>{const i=F.articoli.indexOf(a);if(i>=0)F.articoli.splice(i,1);FORN_SEL.delete(a.id)});fornRinumera(F);markDirty();renderForn();toast(lista.length===1?'Articolo rimosso dalla bozza':lista.length+' articoli rimossi dalla bozza')}
 /* azioni su più articoli insieme */
 function fornBarra(F){
-  const b=$('fornBarra'),sel=F.articoli.filter(a=>FORN_SEL.has(a.id));b.hidden=!sel.length;if(!sel.length){b.innerHTML='';return}
-  b.innerHTML='<b>'+sel.length+(sel.length===1?' selezionato':' selezionati')+'</b><button type="button" class="btn sm" data-fb="attivo">👁 Attiva</button><button type="button" class="btn sm" data-fb="bozza">🚫 Metti in bozza</button><button type="button" class="btn sm" data-fb="leggi">⚡ Completa dal negozio</button>'
+  const b=$('fornBarra'),sel=F.articoli.filter(a=>FORN_SEL.has(a.id)),vis=document.querySelectorAll('[data-fa-riga]:not([hidden])').length;b.hidden=!sel.length;if(!sel.length){b.innerHTML='';return}
+  b.innerHTML='<b>'+sel.length+(sel.length===1?' selezionato':' selezionati')+'</b><button type="button" class="btn sm" data-fb="attivo">👁 Attiva</button><button type="button" class="btn sm" data-fb="bozza">🚫 Metti in bozza</button><button type="button" class="btn sm" data-fb="leggi">⚡ Completa dal negozio</button>'+(sel.some(a=>(a.rif||[]).length)?'<button type="button" class="btn sm pri" data-fb="foto">📷 Metti le foto sul sito</button>':'')+(vis>sel.length?'<button type="button" class="btn sm" data-fb="tutti">Seleziona tutti i visibili ('+vis+')</button>':'')
     +'<select id="fornBCat" aria-label="Sposta nella categoria"><option value="">Sposta in…</option>'+F.categorie.map(c=>'<option value="'+esc(c.id)+'">'+esc((c.n&&c.n.it)||c.id)+'</option>').join('')+'</select>'
     +'<button type="button" class="btn sm err" data-fb="elimina">🗑 Elimina</button><button type="button" class="btn sm" data-fb="niente">Deseleziona</button>';
   b.querySelectorAll('[data-fb]').forEach(x=>x.onclick=()=>{const k=x.dataset.fb;
     if(k==='elimina')return fornElimina(F,sel);
+    if(k==='foto')return fornFotoTutte(F,sel,b);
+    if(k==='tutti'){document.querySelectorAll('[data-fa-riga]:not([hidden])').forEach(r=>FORN_SEL.add(F.articoli[+r.dataset.faRiga].id));return renderForn()}
     if(k==='leggi'){const L=sel.filter(a=>a.url);FORN_SEL.clear();if(!L.length)toast('Questi articoli non hanno un link diretto al prodotto');renderForn();if(L.length){if(!FORN_LAVORA)FORN_CODA=[];fornAccoda(L);$('fornCoda').scrollIntoView({block:'center'})}return}
     if(k!=='niente'){const salta=k==='attivo'?sel.filter(a=>a.daCompletare):[];sel.filter(a=>!salta.includes(a)).forEach(a=>a.stato=k);markDirty();
       toast(salta.length?salta.length+' da completare prima di attivarli':'Fatto (in bozza)')}
@@ -6828,7 +6832,7 @@ function fornFiltra(){
 let FORN_IMP=null,FORN_CODA=[],FORN_LAVORA=false;
 import('./assets/js/admin/forn-estrai.js').then(m=>{FORN_IMP=m}).catch(e=>console.warn('[INGLY] forn-estrai.js non caricato',e));
 /* versione minima dell'estensione: si alza quando cambia il lettore */
-const FORN_LETTORE='1.0.0';
+const FORN_LETTORE='1.1.0';
 const fornLettore=()=>document.documentElement.dataset.inglyLettore||'';
 const FORN_PORTALI={amazon:['https://programma-affiliazione.amazon.it/','Incolla il link normale: il tuo codice si aggiunge da solo.'],aliexpress:['https://portals.aliexpress.com/','Crea il link nel portale affiliati e incolla quello.'],temu:['https://www.temu.com/it/affiliate_recruit.html','Incolla il link «Condividi» del programma affiliati.'],xtool:['','Lettura diretta: basta il link, senza estensione.']};
 function fornChiedi(op,url,ms){return new Promise(ok=>{const id=Math.random().toString(36).slice(2);
@@ -6854,8 +6858,20 @@ async function fornFotoFile(url){
 /* scarica le foto del negozio e le mette nella scheda, segnandone la provenienza */
 async function fornPrendiFoto(a,urls){
   const fatte=[];for(const u of urls){try{fatte.push(await fornMettiFoto(a,await processImage(await fornFotoFile(u))))}catch(e){console.warn('[INGLY] foto non presa',u,e)}}
-  if(fatte.length){a.fotoNegozio=[...(Array.isArray(a.fotoNegozio)?a.fotoNegozio:[]),...fatte];fornScriviFoto(a,[...fornFoto(a),...fatte])}
+  if(fatte.length){a.fotoNegozio=[...(Array.isArray(a.fotoNegozio)?a.fotoNegozio:[]),...fatte];fornScriviFoto(a,[...fornFoto(a).filter(p=>!fornDisegno(a,p)),...fatte])}
   return fatte.length;
+}
+/* le foto viste nel negozio sul sito, per più articoli insieme: chi ha già foto vere non si tocca */
+async function fornFotoTutte(F,sel,b){
+  const L=sel.filter(a=>(a.rif||[]).length&&fornFoto(a).every(p=>fornDisegno(a,p)));
+  if(!L.length){toast('Questi articoli hanno già foto vere, o nessuna foto letta dal negozio');return}
+  const nomi=[...new Set(L.map(a=>(F.negozi.find(n=>n.id===a.negozio)||{}).nome||a.negozio))].join(', ');
+  if(L.some(a=>(F.negozi.find(n=>n.id===a.negozio)||{}).fotoOk!==true)&&!await chiedi('Metto fino a 4 foto di '+nomi+' in '+L.length+' articoli, al posto dei disegni INGLY. Restano in bozza finché non pubblichi.\n\nConferma solo se il programma affiliati o il venditore ti autorizza: la responsabilità delle foto sul sito è tua.',{titolo:'Permesso per le foto',si:'Ho il permesso',no:'Annulla'}))return;
+  b.querySelectorAll('button,select').forEach(x=>x.disabled=true);const t=b.querySelector('b');let ok=0,coda=[...L],n=0;
+  const uno=async()=>{for(let a;a=coda.shift();){if(await fornPrendiFoto(a,a.rif.slice(0,4)))ok++;n++;if(t)t.textContent='Foto: '+n+' di '+L.length}};
+  await Promise.all([uno(),uno(),uno()]);
+  FORN_SEL.clear();if(ok)markDirty();renderForn();
+  toast(ok===L.length?'Foto messe in '+ok+' articoli (in bozza)':ok+' articoli con foto, '+(L.length-ok)+' non riusciti: '+(fornLettore()?'riprova tra poco':'serve il lettore installato'));
 }
 /* scrive i dati letti SOLO nei campi vuoti: il lavoro fatto a mano non si tocca */
 async function fornApplica(F,a,r,avvisa){
@@ -6872,7 +6888,7 @@ async function fornApplica(F,a,r,avvisa){
   if(FORN_MOD.linkCorto(a.url)&&r.negozio===a.negozio)a.url=r.url;
   a.rif=r.immagini.slice(0,6);if(!a.rif.length)delete a.rif;
   if(nuovo&&a.n.it){const base=genSlug(a.n.it).slice(0,50)||a.id;let id=base,k=2;while(F.articoli.some(x=>x!==a&&x.id===id))id=base+'-'+k++;a.id=id}
-  let foto=0;if(neg.fotoOk===true&&!fornFoto(a).length&&a.rif){avvisa&&avvisa('Scarico le foto…');foto=await fornPrendiFoto(a,a.rif.slice(0,4))}
+  let foto=0;if(neg.fotoOk===true&&a.rif&&fornFoto(a).every(p=>fornDisegno(a,p))){avvisa&&avvisa('Scarico le foto…');foto=await fornPrendiFoto(a,a.rif.slice(0,4))}
   if(nuovo&&(c.sicuro||conAI)&&a.n.it)delete a.daCompletare;
   return {foto,completo:!a.daCompletare};
 }

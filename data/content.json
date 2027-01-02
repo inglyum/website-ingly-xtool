@@ -6600,6 +6600,14 @@
     "gallery": [
      "img/forn-portachiavi-legno-tondi-100-myecc6ld.webp",
      "img/forn-portachiavi-legno-tondi-100-myecdxw5.webp"
+    ],
+    "rif": [
+     "https://img.kwcdn.com/product/open/e799ce8ca19242e2a1e3f00d288058fa-goods.jpeg",
+     "https://img.kwcdn.com/product/open/8a69ea5e791143daaed23a8985cb95c9-goods.jpeg",
+     "https://img.kwcdn.com/product/fancy/df1bcd50-1c71-462d-8100-f5299c050f5c.jpg",
+     "https://img.kwcdn.com/product/fancy/560a344a-7200-473e-8b72-9c45c8697e4e.jpg",
+     "https://img.kwcdn.com/product/fancy/a9834bd8-906e-4fea-86b5-7a56ba68f341.jpg",
+     "https://img.kwcdn.com/product/fancy/83d77116-b472-460e-851a-ca2255dd69e1.jpg"
     ]
    },
    {
@@ -6617,8 +6625,8 @@
      "en": "Rectangular wooden keychains, 70 pcs"
     },
     "desc": {
-     "it": "Basi in legno grezzo già sagomate, da incidere con nome, logo o data.",
-     "en": "Unfinished wooden blanks, already shaped, ready for a name, logo or date."
+     "it": "Basi in legno grezzo già sagomate, da incidere con nome, logo o data. Misurano 3,2 × 5,1 cm, spessi 7 mm, con gli angoli molto stondati.",
+     "en": "Unfinished wooden blanks, already shaped, ready for a name, logo or date. They measure 3.2 × 5.1 cm, 7 mm thick, with generously rounded corners."
     },
     "consiglio": {
      "it": "Settanta pezzi uguali sono un lavoro da piano grande: con una dima in compensato la P3 ne incide molti in un solo passaggio.",
@@ -6636,7 +6644,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 21
+    "ordine": 21,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/04252bdb-4f6d-4ade-a5ad-8018dbae64e0.jpg",
+     "https://img.kwcdn.com/product/fancy/dbae239a-1f87-4780-9bb8-e60539ad1ee9.jpg",
+     "https://img.kwcdn.com/product/fancy/3d12993e-b5a1-4ca1-a033-54c574908daf.jpg",
+     "https://img.kwcdn.com/product/fancy/8ee3da90-a1f4-47e3-8047-11fa53080b7c.jpg",
+     "https://img.kwcdn.com/product/fancyalgo/toaster-api/toaster-processor-image-cm2in/a57162c6-04a1-11f0-b8a1-0a580a632787.jpg",
+     "https://img.kwcdn.com/product/fancy/0d30f9be-29a2-4854-8ec5-9214e4f9b750.jpg"
+    ]
    },
    {
     "id": "portachiavi-legno-rettangolari-60",
@@ -6653,8 +6669,8 @@
      "en": "Rectangular wooden keychains with ring, 60 pcs"
     },
     "desc": {
-     "it": "Targhette in legno grezzo con anello portachiavi, indicate dal venditore per incisione laser.",
-     "en": "Unfinished wooden tags with key ring, listed by the seller for laser engraving."
+     "it": "Targhette in legno grezzo con anello portachiavi, indicate dal venditore per incisione laser. Misurano 3 × 5,9 cm, spessi 7 mm.",
+     "en": "Unfinished wooden tags with key ring, listed by the seller for laser engraving. They measure 3 × 5.9 cm, 7 mm thick."
     },
     "consiglio": {
      "it": "Sposta l’anello fuori dall’area di lavoro prima di partire: se resta sotto la testa sfuoca il punto e può segnare il legno.",
@@ -6672,7 +6688,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 22
+    "ordine": 22,
+    "rif": [
+     "https://img.kwcdn.com/product/algo_check/auto/4cd135e9212e76dee37e50b0a3007f3c_1763560728659.jpg",
+     "https://img.kwcdn.com/product/fancy/acde3481-be0f-46e6-8dc1-2b7e9b8a0563.jpg",
+     "https://img.kwcdn.com/product/open/0b503dfccc7f4e47bcba9c2ae6a302c5-goods.jpeg",
+     "https://img.kwcdn.com/product/open/0aa29ef2774949958d2e5981574e1d79-goods.jpeg",
+     "https://img.kwcdn.com/product/open/1d359bc3a1ad48e3b887abf3dab46f69-goods.jpeg",
+     "https://img.kwcdn.com/product/open/32f1125422a24bb8bb880b619fb0893a-goods.jpeg"
+    ]
    },
    {
     "id": "portachiavi-legno-rettangolari-30",
@@ -6708,7 +6732,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 23
+    "ordine": 23,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/3000f5d6-8a18-4628-9031-94b872d8f827.jpg",
+     "https://img.kwcdn.com/product/fancy/03d3bfa2-482d-46c5-a2a1-1222e03bfbc7.jpg",
+     "https://img.kwcdn.com/product/fancy/ead3a856-783c-4949-a585-928d61bc0805.jpg",
+     "https://img.kwcdn.com/product/fancy/957d1e13-76bf-42aa-a338-b0fe848f2930.jpg",
+     "https://img.kwcdn.com/product/fancy/abedda42-7a2d-444a-9e2e-77c3cb96abce.jpg",
+     "https://img.kwcdn.com/product/fancy/bf5dd3e9-0b87-48f4-be59-2e566774c8ed.jpg"
+    ]
    },
    {
     "id": "portachiavi-legno-rettangolari-20-50",
@@ -6725,8 +6757,8 @@
      "en": "Rectangular wooden keychains, 20 or 50 pcs"
     },
     "desc": {
-     "it": "Basi in legno grezzo in due formati di confezione: scegli la quantità nella pagina del negozio.",
-     "en": "Unfinished wooden blanks in two pack sizes: choose the quantity on the store page."
+     "it": "Basi in legno grezzo in due formati di confezione: scegli la quantità nella pagina del negozio. Misurano 3,2 × 5,3 cm, spessi 7 mm.",
+     "en": "Unfinished wooden blanks in two pack sizes: choose the quantity on the store page. They measure 3.2 × 5.3 cm, 7 mm thick."
     },
     "consiglio": {
      "it": "Prendi sempre qualche pezzo in più del necessario: servono per trovare potenza e velocità su quel legno.",
@@ -6744,7 +6776,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 24
+    "ordine": 24,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/9429bd13-6beb-4ca6-bcd9-c4c28b2bb398.jpg",
+     "https://img.kwcdn.com/product/fancy/2913c6ab-685a-474a-9eda-e9674ee8739c.jpg",
+     "https://img.kwcdn.com/product/open/2024-04-09/1712644891184-1b938d11624847858f43e742e621bda5-goods.jpeg",
+     "https://img.kwcdn.com/product/open/2024-04-09/1712644889616-7ef6e40badb1463384b15c558d97006e-goods.jpeg",
+     "https://img.kwcdn.com/product/algo_check/auto/d1fa9876033f5b047c70f02d07a03b01_1761816549626.jpg",
+     "https://img.kwcdn.com/product/open/2024-04-09/1712644892328-8ffac732d430406b989eee71ccb87b24-goods.jpeg"
+    ]
    },
    {
     "id": "portachiavi-faggio-rettangolari",
@@ -6780,7 +6820,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 25
+    "ordine": 25,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/96bbcb05-a5fc-4412-9b42-f6a958aba6bd.jpg",
+     "https://img.kwcdn.com/product/fancy/c8aa8950-daaa-45c7-90bd-f25c5083339b.jpg",
+     "https://img.kwcdn.com/product/fancy/2c19360b-e2b9-4cb2-867d-0d6d380ece4a.jpg",
+     "https://img.kwcdn.com/product/fancy/4986f021-feda-4139-ae2a-c09b3160b9e8.jpg",
+     "https://img.kwcdn.com/product/fancy/05e2fad0-d1af-4042-85ca-3100d34c0127.jpg",
+     "https://img.kwcdn.com/product/fancy/47e41a04-d085-4c8f-ae61-3bc0e58bd56b.jpg"
+    ]
    },
    {
     "id": "portachiavi-faggio-45x32",
@@ -6797,8 +6845,8 @@
      "en": "Beech keychains 4.5 × 3.2 cm, 50 pcs"
     },
     "desc": {
-     "it": "Con anello in metallo: per bomboniere, targhette aziendali o medagliette per animali.",
-     "en": "With metal ring: for wedding favours, business tags or pet tags."
+     "it": "Con anello in metallo: per bomboniere, targhette aziendali o medagliette per animali. Spessi circa 6 mm.",
+     "en": "With metal ring: for wedding favours, business tags or pet tags. About 6 mm thick."
     },
     "consiglio": {
      "it": "In 4,5 × 3,2 cm sta bene un nome su una riga oppure un logo semplice. Per un QR fai prima una prova di lettura con il telefono.",
@@ -6816,7 +6864,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 26
+    "ordine": 26,
+    "rif": [
+     "https://img.kwcdn.com/product/open/fa33baef6e7b48baa06009fc3d0f8e60-goods.jpeg",
+     "https://img.kwcdn.com/product/open/aa50a4d66eb648fb83bcc1d2ab1459f7-goods.jpeg",
+     "https://img.kwcdn.com/product/fancy/fd6b7351-a5b5-4524-964d-4c85f5658660.jpg",
+     "https://img.kwcdn.com/product/open/bd52e0db55fd41a6bb4dd6a55e9ceece-goods.jpeg",
+     "https://img.kwcdn.com/product/open/f4ec56297bc04afea1b774ae6d76f11a-goods.jpeg",
+     "https://img.kwcdn.com/product/open/ad1e083ee1884565b9298351c13c1643-goods.jpeg"
+    ]
    },
    {
     "id": "portachiavi-faggio-100",
@@ -6852,7 +6908,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 27
+    "ordine": 27,
+    "rif": [
+     "https://img.kwcdn.com/product/open/813016c28e594d8480dbae4f6d97e966-goods.jpeg",
+     "https://img.kwcdn.com/product/open/7e419bb10b8c401fa0bc42daf3931fba-goods.jpeg",
+     "https://img.kwcdn.com/product/open/0d0ddd92022949649021d91d50ea195f-goods.jpeg",
+     "https://img.kwcdn.com/product/open/6403dae49f574de2bd5ae905cdaaf447-goods.jpeg",
+     "https://img.kwcdn.com/product/open/bdbab347a81f4cefabbc6be0386c6baf-goods.jpeg",
+     "https://img.kwcdn.com/product/open/d97477fe359f4d56a54ef0db903793c9-goods.jpeg"
+    ]
    },
    {
     "id": "portachiavi-legno-ovali-50",
@@ -6869,8 +6933,8 @@
      "en": "Oval wooden keychains, 50 pcs"
     },
     "desc": {
-     "it": "Targhette ovali grezze, adatte a incisione e pittura.",
-     "en": "Unfinished oval tags, suitable for engraving and painting."
+     "it": "Targhette ovali grezze, adatte a incisione e pittura. Misurano 3,2 × 5 cm, spesse 7 mm.",
+     "en": "Unfinished oval tags, suitable for engraving and painting. They measure 3.2 × 5 cm, 7 mm thick."
     },
     "consiglio": {
      "it": "La forma è allungata con i lati corti tondi: centra il testo e lascia qualche millimetro dal bordo stondato.",
@@ -6888,7 +6952,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 28
+    "ordine": 28,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/17a7040a-e220-4dea-80e8-3856e0b6d6bb.jpg",
+     "https://img.kwcdn.com/product/fancy/5097da7a-6553-4556-84af-102cdd6b5b56.jpg",
+     "https://img.kwcdn.com/product/fancy/65b42730-6a6f-4d01-9e46-bac7d9c3d8a9.jpg",
+     "https://img.kwcdn.com/product/fancy/55cdcf6f-9d9d-43fb-a5d6-5f1e23850f1e.jpg",
+     "https://img.kwcdn.com/product/fancy/f77de37c-bf0f-4a93-8f63-895c61f0d243.jpg",
+     "https://img.kwcdn.com/product/fancy/21e113b0-37b0-4fb3-8d41-f6809b148047.jpg"
+    ]
    },
    {
     "id": "portachiavi-legno-casetta-10",
@@ -6905,8 +6977,8 @@
      "en": "House-shaped wooden keychains, 10 pcs"
     },
     "desc": {
-     "it": "La forma giusta per agenzie immobiliari, case vacanza, B&B e regali per la casa nuova.",
-     "en": "A natural fit for estate agents, holiday homes, B&Bs and housewarming gifts."
+     "it": "La forma giusta per agenzie immobiliari, case vacanza, B&B e regali per la casa nuova. Larghi 3,5 cm, alti 8,5 cm con l’anello, spessi 7 mm.",
+     "en": "A natural fit for estate agents, holiday homes, B&Bs and housewarming gifts. 3.5 cm wide, 8.5 cm tall including the ring, 7 mm thick."
     },
     "consiglio": {
      "it": "Incidi il numero della camera o il nome della casa: per i B&B aggiungi sul retro un recapito, così le chiavi perse tornano.",
@@ -6924,7 +6996,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 29
+    "ordine": 29,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/85d15bb1-2b9b-407e-bcb9-6b64b8c3be29.jpg",
+     "https://img.kwcdn.com/product/fancy/0763421d-9306-4d43-819e-d1bc43016eed.jpg",
+     "https://img.kwcdn.com/product/fancy/d92aa742-cc69-4773-b6a2-c08e2d122292.jpg",
+     "https://img.kwcdn.com/product/fancy/ff61f4d9-936c-47d2-883d-1d0eedfd3d38.jpg",
+     "https://img.kwcdn.com/product/fancy/138260cb-c901-4c7e-9390-25f804e68d0e.jpg",
+     "https://img.kwcdn.com/product/fancy/0457e0fe-bad1-4df3-8bb2-4b9b41c0c079.jpg"
+    ]
    },
    {
     "id": "portachiavi-legno-set-grezzo",
@@ -6960,7 +7040,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 30
+    "ordine": 30,
+    "rif": [
+     "https://img.kwcdn.com/product/algo_check/auto/f8f6e8a397d26b7cee9883003292001f_1774792593084.jpg",
+     "https://img.kwcdn.com/product/fancy/a8b1b94f-94d0-492e-acc1-bb9b30fd0e4c.jpg",
+     "https://img.kwcdn.com/product/fancy/df29fc69-ab4a-41ef-be09-24fe56107186.jpg",
+     "https://img.kwcdn.com/product/fancy/0aefddd5-9cba-4a0d-92e3-b1443590b103.jpg",
+     "https://img.kwcdn.com/product/fancy/1cc884f0-74d7-4940-86d5-bd0bf0cf07ad.jpg",
+     "https://img.kwcdn.com/product/fancy/447b8d32-2092-4ca5-860f-aaafdf2f06eb.jpg"
+    ]
    },
    {
     "id": "portachiavi-pu-rettangolari-30",
@@ -6977,8 +7065,8 @@
      "en": "Rectangular PU keychains, 30 pcs"
     },
     "desc": {
-     "it": "Targhette in similpelle PU con anelli, indicate dal venditore per incisione laser.",
-     "en": "PU leatherette tags with rings, listed by the seller for laser engraving."
+     "it": "Targhette in similpelle PU con anelli, indicate dal venditore per incisione laser. Misurano 4 × 6,5 cm, in sei colori da cinque pezzi.",
+     "en": "PU leatherette tags with rings, listed by the seller for laser engraving. They measure 4 × 6.5 cm, in six colours of five pieces each."
     },
     "consiglio": {
      "it": "Potenza bassa e aspirazione accesa. Verifica che sia davvero PU e non PVC: il PVC al laser libera cloro, tossico per te e dannoso per la macchina.",
@@ -6994,7 +7082,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 31
+    "ordine": 31,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/261ef673-c49f-40a2-a328-6b4cb49a2e42.jpg",
+     "https://img.kwcdn.com/product/fancy/a50407b4-86e4-4611-8512-b16b308f6ff8.jpg",
+     "https://img.kwcdn.com/product/fancy/90f2d016-ddff-4fd4-b8b5-ccfd0656a55c.jpg",
+     "https://img.kwcdn.com/product/fancy/23c370d0-7e4c-471c-9142-f520ea379428.jpg",
+     "https://img.kwcdn.com/product/fancy/024c2fcd-29ef-43d0-9b8e-5dc38d31cc84.jpg",
+     "https://img.kwcdn.com/product/fancy/4e9d7626-ca1d-4d8b-bb2e-9ff5de877a07.jpg"
+    ]
    },
    {
     "id": "portachiavi-similpelle-tondi-rettangolari-50",
@@ -7028,7 +7124,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 32
+    "ordine": 32,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/f083bcfb-de25-426d-8a3d-62d9494775c8.jpg",
+     "https://img.kwcdn.com/product/fancy/3eb55502-cea2-4373-8bf4-a2f5c27fcdce.jpg",
+     "https://img.kwcdn.com/product/fancy/48b2c540-f00c-4823-9b04-bb37e5999b77.jpg",
+     "https://img.kwcdn.com/product/fancy/d638dd45-4493-4883-867c-feb9800dc5bf.jpg",
+     "https://img.kwcdn.com/product/fancy/09be19b7-90af-4ebb-b56f-01b199f8ed45.jpg",
+     "https://img.kwcdn.com/product/fancy/31d24274-24b6-4092-a1d9-2942554a839f.jpg"
+    ]
    },
    {
     "id": "portachiavi-sublimazione-tondi-100",
@@ -7045,8 +7149,8 @@
      "en": "Round sublimation keychains, 100 sets"
     },
     "desc": {
-     "it": "Piastre stampabili fronte e retro, cornici e fibbie in plastica: per foto, eventi e ricordi.",
-     "en": "Double-sided printable plates, frames and plastic buckles: for photos, events and keepsakes."
+     "it": "Piastre stampabili fronte e retro, cornici e fibbie in plastica: per foto, eventi e ricordi. Diametro 5 cm, spessore 3 mm, anello da 2 cm.",
+     "en": "Double-sided printable plates, frames and plastic buckles: for photos, events and keepsakes. 5 cm diameter, 3 mm thick, 2 cm ring."
     },
     "consiglio": {
      "it": "Qui non serve il laser ma una pressa a caldo, più una stampa con inchiostri per sublimazione. Pressa solo la piastra, mai le parti in plastica.",
@@ -7059,7 +7163,14 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 33
+    "ordine": 33,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/93962bd3-d94f-44d0-92c1-df5c36004469.jpg",
+     "https://img.kwcdn.com/product/fancy/f61304d2-6768-4e7c-b497-23541d789602.jpg",
+     "https://img.kwcdn.com/product/fancy/3f113619-41e5-4403-8d19-781f998d050b.jpg",
+     "https://img.kwcdn.com/product/fancy/176b3ad0-dafb-4d08-b8bb-4e58ffda64a9.jpg",
+     "https://img.kwcdn.com/product/fancy/12c79369-1579-47a9-938f-604b8972b546.jpg"
+    ]
    },
    {
     "id": "portachiavi-cuore-multicolore",
@@ -7093,7 +7204,14 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 34
+    "ordine": 34,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/4d8f31c6-6f2a-4fca-b2a1-2c8f316c1fad.jpg",
+     "https://img.kwcdn.com/product/fancy/8051ba30-75ca-4190-8427-ce87bba41b7f.jpg",
+     "https://img.kwcdn.com/product/fancy/91df5cb9-cba5-4fc1-8c00-31721c754969.jpg",
+     "https://img.kwcdn.com/product/fancy/928dfc37-ee3d-4672-afb8-1e3e6c502bab.jpg",
+     "https://img.kwcdn.com/product/fancy/806205eb-14cd-4777-b616-9cb0019c208e.jpg"
+    ]
    },
    {
     "id": "sottobicchieri-sughero-tondi-99",
@@ -7126,7 +7244,14 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 35
+    "ordine": 35,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/1dfa6396-d27e-4c4a-a023-0506fe4d0ef6.jpg",
+     "https://img.kwcdn.com/product/fancy/637324a6-cfb8-474e-99b1-274672bc9afa.jpg",
+     "https://img.kwcdn.com/product/fancy/fd044ff2-948b-43ec-b01f-c90b2d41cdcc.jpg",
+     "https://img.kwcdn.com/product/fancy/c16f6b64-8997-40e3-ba71-f60eab818434.jpg",
+     "https://img.kwcdn.com/product/fancy/e317aefa-366b-4c25-b0c2-450b3a3c521c.jpg"
+    ]
    },
    {
     "id": "sottobicchieri-ardesia-tondi-quadrati",
@@ -7161,7 +7286,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 36
+    "ordine": 36,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/68334c1f-d3d4-4669-aa38-ce26e81ab27e.jpg",
+     "https://img.kwcdn.com/product/open/21533590a8db4fb28c6e49fd84b92956-goods.jpeg",
+     "https://img.kwcdn.com/product/open/98aa4fbfd9aa4648971451e00798bd42-goods.jpeg",
+     "https://img.kwcdn.com/product/open/8feed8fc7d4340cabde685e9d3d8353b-goods.jpeg",
+     "https://img.kwcdn.com/product/open/052d9f838e4b4d02ae9baced5db8dc27-goods.jpeg",
+     "https://img.kwcdn.com/product/open/676ea6c13b164a93af0350c56eb48fbf-goods.jpeg"
+    ]
    },
    {
     "id": "sottobicchieri-legno-tondi-quadrati-100",
@@ -7196,7 +7329,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 37
+    "ordine": 37,
+    "rif": [
+     "https://img.kwcdn.com/product/open/6f83961b191c47088c0afc517c038c74-goods.jpeg",
+     "https://img.kwcdn.com/product/fancy/9fe7fcf4-70b4-480c-b298-42e83472cd76.jpg",
+     "https://img.kwcdn.com/product/open/c0e1e0eb518648edb09cb1e0296329b5-goods.jpeg",
+     "https://img.kwcdn.com/product/open/3c5935b66c034ac8828a5c274e0d740f-goods.jpeg",
+     "https://img.kwcdn.com/product/open/3726a72dd8dd4d5bba8694cc12e82bc7-goods.jpeg",
+     "https://img.kwcdn.com/product/fancy/59f500b8-9f9f-4aea-846f-96b115737ec9.jpg"
+    ]
    },
    {
     "id": "sottobicchieri-ardesia-cuore-23",
@@ -7231,7 +7372,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 38
+    "ordine": 38,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/78bf741f-3089-4a66-9b53-ef802fd21ee6.jpg",
+     "https://img.kwcdn.com/product/fancy/989a3243-53da-4814-9066-2049a2cd5e03.jpg",
+     "https://img.kwcdn.com/product/fancy/0e6c5186-a300-4ff8-97e5-ca79c8e073b4.jpg",
+     "https://img.kwcdn.com/product/fancy/b895a588-a2ca-4ced-af9f-88430621d818.jpg",
+     "https://img.kwcdn.com/product/fancy/f4df386b-a55f-4457-ae61-70a2ea4ff7cc.jpg",
+     "https://img.kwcdn.com/product/fancy/7637a07b-fbb8-4ba9-a403-6d9c50ce648a.jpg"
+    ]
    },
    {
     "id": "taglieri-bambu-set-4",
@@ -7248,8 +7397,8 @@
      "en": "Bamboo cutting board set with stand, 4 pcs"
     },
     "desc": {
-     "it": "Tre taglieri di misure diverse con scanalature per i succhi, più la base che li tiene in piedi.",
-     "en": "Three boards in different sizes with juice grooves, plus the stand that holds them."
+     "it": "Tre taglieri di misure diverse con scanalature per i succhi, più la base che li tiene in piedi. Misure: 38 × 25,5, 30,5 × 20,5 e 23 × 15,5 cm.",
+     "en": "Three boards in different sizes with juice grooves, plus the stand that holds them. Sizes: 38 × 25.5, 30.5 × 20.5 and 23 × 15.5 cm."
     },
     "consiglio": {
      "it": "Incidi il bordo o il retro, non la zona dove si taglia. Dopo pulisci bene la fuliggine e usa solo olio adatto al contatto con gli alimenti.",
@@ -7266,7 +7415,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 39
+    "ordine": 39,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/08e77593-7fc5-4a74-acd9-939f2752dd8a.jpg",
+     "https://img.kwcdn.com/product/fancy/7ba61fbc-70cd-4977-9875-80a5beb067c3.jpg",
+     "https://img.kwcdn.com/product/fancy/8ccbf8cd-0de1-4ee4-a789-0ecb20885bc8.jpg",
+     "https://img.kwcdn.com/product/fancy/c2a38aa2-c81f-4bae-9d7f-b81a6bbd26f7.jpg",
+     "https://img.kwcdn.com/product/fancy/8ecdae01-f43a-4679-a99c-36bd097674d9.jpg",
+     "https://img.kwcdn.com/product/fancy/89489cc2-4958-4bbc-832e-9cec2a2168e9.jpg"
+    ]
    },
    {
     "id": "tavolette-legno-corda-18",
@@ -7301,7 +7458,14 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 40
+    "ordine": 40,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/f8204c53-bb91-4411-b37b-4577c26be9c8.jpg",
+     "https://img.kwcdn.com/product/fancy/3fbac591-0dd0-407d-933c-b1fbfd8a1ee5.jpg",
+     "https://img.kwcdn.com/product/fancy/cb6675ac-fca8-4d54-ae36-a17171677ca3.jpg",
+     "https://img.kwcdn.com/product/fancy/d1254f85-4b9a-4d6d-a716-a17a8926520b.jpg",
+     "https://img.kwcdn.com/product/fancy/dd670266-682b-4222-9ab3-7df097953485.jpg"
+    ]
    },
    {
     "id": "targhe-legno-corda-10x20",
@@ -7336,7 +7500,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 41
+    "ordine": 41,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/4b0b5bea-18ed-4477-91eb-e3bc572ef452.jpg",
+     "https://img.kwcdn.com/product/fancy/1c0e78f6-701a-4a69-9ffe-c49e72e5c20d.jpg",
+     "https://img.kwcdn.com/product/fancy/cab411ca-0e6d-45f4-af59-2bcd4e24a925.jpg",
+     "https://img.kwcdn.com/product/fancy/5dd2c212-5cef-4653-802f-16ab4f3347bf.jpg",
+     "https://img.kwcdn.com/product/fancy/bb0101bb-59e3-4901-b77d-8d8b4a8ed654.jpg",
+     "https://img.kwcdn.com/product/fancy/06e4fd42-58c9-41c9-925f-a7202a153f4c.jpg"
+    ]
    },
    {
     "id": "penne-bambu-100-nero",
@@ -7376,6 +7548,14 @@
     "gallery": [
      "img/forn-penne-bambu-100-nero-myed1zwr.webp",
      "img/forn-penne-bambu-100-nero-myed19dg.webp"
+    ],
+    "rif": [
+     "https://img.kwcdn.com/product/open/175f72e06d574348bce86c6edb663333-goods.jpeg",
+     "https://img.kwcdn.com/product/open/666aca2f2e0f45cfbc4a50a935538bd6-goods.jpeg",
+     "https://img.kwcdn.com/product/open/bacf16708db7453e82451416acc66a8f-goods.jpeg",
+     "https://img.kwcdn.com/product/open/bd0eae1070304474ad6cdcca87c77cf2-goods.jpeg",
+     "https://img.kwcdn.com/product/open/47109168cb0b43cca0ac00bad2526beb-goods.jpeg",
+     "https://img.kwcdn.com/product/open/cbf4b4b123674efaa2f6fd3e3313a760-goods.jpeg"
     ]
    },
    {
@@ -7393,8 +7573,8 @@
      "en": "Dofiki bamboo pens 1.0 mm, 100 pcs"
     },
     "desc": {
-     "it": "Penne a scatto con punta da 1,0 mm, da personalizzare con nome o logo.",
-     "en": "Retractable pens with a 1.0 mm tip, to personalise with a name or logo."
+     "it": "Penne a scatto con punta da 1,0 mm, da personalizzare con nome o logo. Lunghe 14 cm, inchiostro nero.",
+     "en": "Retractable pens with a 1.0 mm tip, to personalise with a name or logo. 14 cm long, black ink."
     },
     "consiglio": {
      "it": "Prepara una dima con le sedi affiancate e incidi tutte le clip dallo stesso lato: il lavoro in serie riesce più ordinato.",
@@ -7412,7 +7592,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 43
+    "ordine": 43,
+    "rif": [
+     "https://img.kwcdn.com/product/open/175f72e06d574348bce86c6edb663333-goods.jpeg",
+     "https://img.kwcdn.com/product/open/666aca2f2e0f45cfbc4a50a935538bd6-goods.jpeg",
+     "https://img.kwcdn.com/product/open/bacf16708db7453e82451416acc66a8f-goods.jpeg",
+     "https://img.kwcdn.com/product/open/bd0eae1070304474ad6cdcca87c77cf2-goods.jpeg",
+     "https://img.kwcdn.com/product/open/47109168cb0b43cca0ac00bad2526beb-goods.jpeg",
+     "https://img.kwcdn.com/product/open/cbf4b4b123674efaa2f6fd3e3313a760-goods.jpeg"
+    ]
    },
    {
     "id": "targhe-acrilico-esagonali-6",
@@ -7429,8 +7617,8 @@
      "en": "Hexagonal acrylic table signs, 6 pcs"
     },
     "desc": {
-     "it": "Acrilico trasparente con base in legno: segnatavolo, menu, matrimoni e reception.",
-     "en": "Clear acrylic with wooden base: table numbers, menus, weddings and reception desks."
+     "it": "Acrilico trasparente con base in legno: segnatavolo, menu, matrimoni e reception. Larghe 10 cm, alte 8,6 cm con la base.",
+     "en": "Clear acrylic with wooden base: table numbers, menus, weddings and reception desks. 10 cm wide, 8.6 cm tall including the base."
     },
     "consiglio": {
      "it": "Sull’acrilico trasparente il diodo blu non lascia segno: serve una CO₂ (P3, X1) o un laser UV. Per il colore c’è la stampa UV della O1 Omni.",
@@ -7448,7 +7636,14 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 44
+    "ordine": 44,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/bef402a9-6062-44a6-88d1-7eddb38d6aa0.jpg",
+     "https://img.kwcdn.com/product/fancy/28fe0a8c-dc3c-4205-912f-e28b04691dbd.jpg",
+     "https://img.kwcdn.com/product/fancy/e56ffe2c-0fe5-4e26-8ec9-7ec4ee148023.jpg",
+     "https://img.kwcdn.com/product/fancy/b340d342-05dc-48c6-896d-1a9dd898f6be.jpg",
+     "https://img.kwcdn.com/product/fancy/a7d5e8e4-8034-473c-b36a-bda825aec2e3.jpg"
+    ]
    },
    {
     "id": "dischi-inox-25mm-50",
@@ -7483,7 +7678,15 @@
     ],
     "stato": "attivo",
     "provato": false,
-    "ordine": 45
+    "ordine": 45,
+    "rif": [
+     "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/d3650139d8316e42f71079f1df7d4c7a.jpg",
+     "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/c6a888cbe0c8cff90fba2b8ca98b2490.jpg",
+     "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/4379b09714c5cf4034496a5245208460.jpg",
+     "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/5a7d47b3b19ec6dddabfc5c8bcd8e44e.jpg",
+     "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/5a68d44d92544c6d24ea62aeb2165ee4.jpg",
+     "https://img.kwcdn.com/product/fancy/9429bd13-6beb-4ca6-bcd9-c4c28b2bb398.jpg"
+    ]
    },
    {
     "id": "anelli-catenelle-portachiavi-450",
@@ -7514,7 +7717,15 @@
     "macchine": [],
     "stato": "attivo",
     "provato": false,
-    "ordine": 46
+    "ordine": 46,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/fa031f60-19ce-4dc2-a615-86a26a428345.jpg",
+     "https://img.kwcdn.com/product/fancy/094d3345-0f7b-4bf6-ba9c-7dd613baca96.jpg",
+     "https://img.kwcdn.com/product/fancy/a5b04c90-c442-4f22-ac40-d89f305506b2.jpg",
+     "https://img.kwcdn.com/product/fancy/88765327-7e45-4f88-ad14-c76ead7e75e6.jpg",
+     "https://img.kwcdn.com/product/fancy/5e2c75cc-86ed-4c3f-a201-40152b034ac8.jpg",
+     "https://img.kwcdn.com/product/fancy/a62697c8-031d-49ff-af07-cbbaa658c585.jpg"
+    ]
    },
    {
     "id": "magneti-tondi-272",
@@ -7531,8 +7742,8 @@
      "en": "Round magnets 3, 4 and 5 mm, 272 pcs"
     },
     "desc": {
-     "it": "Cilindretti spessi 2 mm: si incassano in un foro cieco o tra due strati di legno, per chiusure e calamite piccole.",
-     "en": "Tiny 2 mm thick cylinders: set them in a pocket or between two layers of wood, for closures and small magnets."
+     "it": "Cilindretti spessi 2 mm: si incassano in un foro cieco o tra due strati di legno, per chiusure e calamite piccole. Nella confezione: 104 da 3 mm, 68 da 4 mm e 100 da 5 mm.",
+     "en": "Tiny 2 mm thick cylinders: set them in a pocket or between two layers of wood, for closures and small magnets. In the pack: 104 of 3 mm, 68 of 4 mm and 100 of 5 mm."
     },
     "consiglio": {
      "it": "Sono minuscoli e molto pericolosi se ingeriti: mai in oggetti per bambini o lasciati in giro. Incollali a lavoro finito, lontano dal laser.",
@@ -7543,7 +7754,15 @@
     "macchine": [],
     "stato": "attivo",
     "provato": false,
-    "ordine": 47
+    "ordine": 47,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/6e7d35d9-9698-4881-bb55-d088a460c488.jpg",
+     "https://img.kwcdn.com/product/fancy/a2986923-e391-4603-8742-b0698de681fc.jpg",
+     "https://img.kwcdn.com/product/fancy/2cd3e074-1486-4ffe-a2f4-00bbb74668b4.jpg",
+     "https://img.kwcdn.com/product/fancy/bc32373a-c661-422d-99fc-dd8fb4d5cbdd.jpg",
+     "https://img.kwcdn.com/product/fancy/4fed23c9-d0b8-480e-8279-cfd2c43972f1.jpg",
+     "https://img.kwcdn.com/product/fancy/9429bd13-6beb-4ca6-bcd9-c4c28b2bb398.jpg"
+    ]
    },
    {
     "id": "magneti-adesivi-tondi-100",
@@ -7572,7 +7791,15 @@
     "macchine": [],
     "stato": "attivo",
     "provato": false,
-    "ordine": 48
+    "ordine": 48,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/c36a15b2-df07-4251-b585-106f8f13f120.jpg",
+     "https://img.kwcdn.com/product/fancy/ace2983b-f583-41bc-b71e-f37d38be980c.jpg",
+     "https://img.kwcdn.com/product/fancy/299ec5de-1abc-4940-b6ba-5b0f61dfc244.jpg",
+     "https://img.kwcdn.com/product/fancy/942c2b55-c971-40d7-9cf7-4ed3ddbb4663.jpg",
+     "https://img.kwcdn.com/product/fancy/21986608-0139-4c8f-b4c7-a3aa879980e7.jpg",
+     "https://img.kwcdn.com/product/fancy/4d6d1f4a-f7e4-4d08-a030-20e5ed1b6652.jpg"
+    ]
    },
    {
     "id": "pinze-taglio-diagonale",
@@ -7589,8 +7816,8 @@
      "en": "Steel diagonal cutting pliers"
     },
     "desc": {
-     "it": "Per tagliare catenelle, fili e perni quando monti portachiavi e bigiotteria.",
-     "en": "For trimming chains, wire and pins when assembling keychains and jewellery."
+     "it": "Per tagliare catenelle, fili e perni quando monti portachiavi e bigiotteria. Lunghe 13,2 cm.",
+     "en": "For trimming chains, wire and pins when assembling keychains and jewellery. 13.2 cm long."
     },
     "consiglio": {
      "it": "Usa occhiali protettivi: i pezzetti di metallo tagliati saltano via.",
@@ -7601,7 +7828,15 @@
     "macchine": [],
     "stato": "attivo",
     "provato": false,
-    "ordine": 49
+    "ordine": 49,
+    "rif": [
+     "https://img.kwcdn.com/product/fancy/e2005a54-1bd2-4611-a64c-97c876c3ed9e.jpg",
+     "https://img.kwcdn.com/product/algo_framework/ImageCm2InAlgo/2bdb5a08-7100-11f1-be35-0a580aa449f0.jpg",
+     "https://img.kwcdn.com/product/open/2024-09-10/1725948880954-ca0620a97851444188c1f6aef078c35a-goods.jpeg",
+     "https://img.kwcdn.com/product/open/2023-12-08/1702018902974-2d03a7e739bb4291b5f73159196eb9b3-goods.jpeg",
+     "https://img.kwcdn.com/product/open/2023-12-08/1702018910872-6da220ddfd8c433f9d2f0a32484bec62-goods.jpeg",
+     "https://img.kwcdn.com/product/open/2023-12-08/1702018918907-c1fc070a2b644b948aa381f98af4c24d-goods.jpeg"
+    ]
    }
   ]
  }

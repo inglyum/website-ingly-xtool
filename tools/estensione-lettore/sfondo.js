@@ -24,12 +24,13 @@ async function leggi(url, pannello) {
       if (!t) return { errore: 'La scheda del negozio è stata chiusa.' };
       /* il programma affiliati Temu si dichiara nell'indirizzo della pagina promozionale */
       if (/(^|[?&_])kol_affiliate|[?&]aff_goods_share_page=1/.test(t.url || '')) programma = true;
-      const vera = portato ? '' : schedaTemu(t.url || '');
-      if (vera) { portato = true; await chrome.tabs.update(tab.id, { url: vera }); continue; }
       let r = null;
       try { r = await leggiScheda(tab.id); } catch (e) { /* pagina ancora in caricamento o reindirizzata */ }
       if (r && r.finito) return { errore: 'Il negozio dice che l’articolo non è più disponibile.' };
       /* controllo anti-robot o accesso: lo risolve la persona, il lettore aspetta */
+      /* la pagina del link affiliato mostra già il prodotto: la scheda normale, che può chiedere l'accesso, solo se non si legge */
+      const vera = !portato && !(r && r.ok) && Date.now() - inizio > 9000 ? schedaTemu(t.url || '') : '';
+      if (vera) { portato = true; await chrome.tabs.update(tab.id, { url: vera }); continue; }
       verifica = !!(r && r.blocco);
       if (verifica && !davanti) { await mostra(); fine = Date.now() + 180000; }
       if (r && r.ok) {
@@ -39,7 +40,7 @@ async function leggi(url, pannello) {
         prima = firma;
         if (Date.now() - inizio > 15000 && !davanti) await mostra();
         else if (Date.now() - inizio > 24000) return { dati: ultimo };
-      } else if (Date.now() - inizio > 12000) await mostra();
+      } else if (Date.now() - inizio > 16000) await mostra();
     }
     if (!ultimo && verifica) return { errore: 'Il negozio chiede l’accesso o una verifica: completala nel tuo Chrome e premi Riprova.' };
     return ultimo ? { dati: ultimo } : { errore: 'Non è la pagina di un prodotto (forse una ricerca o una home). Apri il prodotto e copia quel link, oppure premi lì l’icona INGLY.' };

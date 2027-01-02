@@ -52,6 +52,15 @@ export function estrai(doc, href) {
     qq('script:not([src])').forEach(s => { const t = s.textContent; if (t.includes('colorImages')) { const g = t.match(/"hiRes":"(https:[^"]+)"/g) || t.match(/"large":"(https:[^"]+)"/g) || []; g.forEach(x => metti(x.replace(/^"[a-zA-Z]+":"|"$/g, ''))); } });
     if (foto.length < 2) qq('#altImages li.imageThumbnail img').forEach(x => metti(x.getAttribute('src')));
     const m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i); if (m) url = u.origin + '/dp/' + m[1].toUpperCase();
+  } else if (shop === 'temu' && q('[class*="goodsDetailPage"] [class*="productRow"] h3')) {
+    /* pagina del link affiliato: in cima c'è il prodotto, sotto i consigliati */
+    const riga = q('[class*="goodsDetailPage"] [class*="productRow"]'), h = riga.querySelector('h3');
+    titolo = pul((h.querySelector('[class*="text"]') || h).textContent) || pul(h.getAttribute('aria-label'));
+    riga.querySelectorAll('[class*="mainImg"],[class*="thumb"],[class*="goodsItem"]').forEach(x => [x, ...x.querySelectorAll('[style],img')].forEach(y => {
+      const s = y.tagName === 'IMG' ? y.getAttribute('src') : ((y.getAttribute('style') || '').match(/url\(["']?([^"')]+)/) || [])[1];
+      if (/kwcdn\.com\/(product|goods|thumbnail)/.test(s || '')) metti(s);
+    }));
+    const g = u.searchParams.get('goods_id'); if (g) url = 'https://www.temu.com/it/goods.html?goods_id=' + g;
   } else if (shop === 'temu' || shop === 'aliexpress') {
     titolo = testo(shop === 'temu' ? ['h1'] : ['h1[data-pl="product-title"]', '[class*="title--wrap"] h1', 'h1']);
     const cdn = shop === 'temu' ? /kwcdn\.com\/(product|goods|thumbnail)|kwcdn\.com\/.*(goods|product)/ : /(alicdn|aliexpress-media)\.com\/kf\//;
@@ -80,7 +89,7 @@ export function estrai(doc, href) {
   /* pagine che non sono un prodotto: controllo anti-robot, accesso, articolo finito */
   const corpo = pul((doc.body && doc.body.textContent) || '').slice(0, 1500);
   const blocco = !!q('form[action*="validateCaptcha"],#captchacharacters,#nc_1_n1z,.baxia-dialog,iframe[src*="captcha"],[class*="captcha" i][class*="modal" i]') || /\/(login|punish|bgn_verification|ap\/signin)/.test(u.pathname) || /inserisci i caratteri che vedi|robot check|verifica di sicurezza|security verification/i.test(corpo);
-  const finito = /item was discontinued|questo articolo non è più disponibile|articolo fuori produzione|pagina non trovata|page not found/i.test(titolo + ' ' + pul(doc.title) + ' ' + testo(['h1']));
+  const finito = (shop === 'temu' && /sold out|esaurit|non (è )?(più )?disponibile/i.test(testo(['[class*="goodsDetailPage"] [class*="productRow"] [class*="title"]']))) || /item was discontinued|questo articolo non è più disponibile|articolo fuori produzione|pagina non trovata|page not found/i.test(titolo + ' ' + pul(doc.title) + ' ' + testo(['h1']));
   const generico = !titolo || /^(temu|amazon\.it|aliexpress|xtool|robot check|sign in|accedi)\b.{0,70}$/i.test(titolo) && !ld && !/\/(products?|item|dp)\//.test(u.pathname) || /shop like a billionaire|explore the latest/i.test(titolo);
   return {
     v: 1, negozio: shop, url, ok: !!shop && !generico && !blocco && !finito, blocco, finito,
@@ -173,7 +182,11 @@ export function fatti(t) {
   const virg = (n, L) => (L === 'it' ? String(n).replace('.', ',') : String(n));
   const mis = L => (mi ? [mi[1], mi[2], mi[3]].filter(Boolean).map(n => virg(n, L)).join(' × ') + ' ' + mi[4].toLowerCase() : uno ? virg(uno[1], L) + ' ' + uno[2].toLowerCase() : '');
   const n = pz ? +pz[1] : 0;
-  return { pezzi: n > 1 && n <= 5000 ? n : 0, misura: { it: mis('it'), en: mis('en') } };
+  /* «24/48 pezzi»: più formati di confezione, si sceglie nel negozio */
+  const v = s.match(/(?:^|[^\d.,/])(\d{1,4}(?:\s*\/\s*\d{1,4}){1,3})\s*(?:pezzi|pz\b|pcs\b|sottobicchieri|portachiavi|fogli\b|pack\b)/i);
+  const scelte = v ? [...new Set(v[1].split('/').map(Number))].filter(x => x > 1 && x <= 5000) : [];
+  const elenco = o => scelte.length > 1 ? scelte.slice(0, -1).join(', ') + o + scelte[scelte.length - 1] : '';
+  return { pezzi: scelte.length > 1 ? scelte[scelte.length - 1] : n > 1 && n <= 5000 ? n : 0, scelte: { it: elenco(' o '), en: elenco(' or ') }, misura: { it: mis('it'), en: mis('en') } };
 }
 
 /** Il titolo del negozio senza la coda di parole chiave. */
@@ -200,13 +213,13 @@ export function componi(r, F = {}) {
   const inglese = r.lingua === 'en', corto = nomeCorto(r.titolo);
   /* accessori e finiture sono troppo diversi tra loro: il nome giusto è quello del negozio, accorciato */
   const comune = tipo && !['macchina', 'laboratorio'].includes(tipo[0]) && !/^(Minuterie|Oggetti da|Vinile)/.test(tipo[2]);
-  const coda = L => (f2.pezzi ? ', ' + f2.pezzi + (L === 'it' ? ' pezzi' : ' pcs') : f2.misura[L] ? ', ' + f2.misura[L] : '');
+  const coda = L => (f2.pezzi ? ', ' + (f2.scelte[L] || f2.pezzi) + (L === 'it' ? ' pezzi' : ' pcs') : f2.misura[L] ? ', ' + f2.misura[L] : '');
   const base = tipo ? { it: tipo[2].replace(/ da (incidere|personalizzare|tagliare.*)$/, ''), en: tipo[3].replace(/ to (engrave|personalise|cut.*)$/, '') } : null;
   const n = comune
     ? { it: (base.it + (mat ? ' ' + mat[2] : '') + coda('it')).slice(0, 90), en: mai((mat ? mat[3] + ' ' : '') + min(base.en)) + coda('en') }
     : { it: inglese ? '' : mai(corto), en: inglese ? mai(corto) : '' };
   if (!n.it) n.it = corto;
-  const conf = { it: [f2.pezzi && 'Confezione da ' + f2.pezzi + ' pezzi', f2.misura.it && (f2.pezzi ? 'misura indicata ' : 'Misura indicata ') + f2.misura.it].filter(Boolean).join(', '), en: [f2.pezzi && 'Pack of ' + f2.pezzi, f2.misura.en && (f2.pezzi ? 'listed size ' : 'Listed size ') + f2.misura.en].filter(Boolean).join(', ') };
+  const conf = { it: [f2.pezzi && 'Confezione da ' + (f2.scelte.it || f2.pezzi) + ' pezzi', f2.misura.it && (f2.pezzi ? 'misura indicata ' : 'Misura indicata ') + f2.misura.it].filter(Boolean).join(', '), en: [f2.pezzi && 'Pack of ' + (f2.scelte.en || f2.pezzi), f2.misura.en && (f2.pezzi ? 'listed size ' : 'Listed size ') + f2.misura.en].filter(Boolean).join(', ') };
   const dogana = ['temu', 'aliexpress'].includes(r.negozio);
   const desc = tipo ? {
     it: [tipo[5], conf.it && conf.it + '.', dogana && 'Prima di pagare controlla le eventuali spese di importazione.'].filter(Boolean).join(' '),

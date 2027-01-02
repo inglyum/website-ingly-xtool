@@ -1991,9 +1991,34 @@ const LIVE=()=>{try{if(/^https?:$/.test(location.protocol)&&/admin\.html$/.test(
 function ghH(extra){const h=Object.assign({Accept:'application/vnd.github+json'},extra||{});const t=token();if(t)h.Authorization='Bearer '+t;return h}
 async function gh(path,opt){const r=await fetch(API()+path,Object.assign({},opt||{},{headers:ghH((opt||{}).headers)}));
  if(!r.ok){const b=await r.text().catch(()=>'');
-  if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0')throw new Error('GitHub RATELIMIT su '+path);
-  throw new Error('GitHub '+r.status+' su '+path+(b?' — '+b.slice(0,140):''))}
+  const H=n=>r.headers.get(n);
+  if((r.status===403||r.status===429)&&H('x-ratelimit-remaining')==='0'){const e=new Error('GitHub RATELIMIT su '+path);e.attesa=Math.max(5,(+H('x-ratelimit-reset')||0)-Math.floor(Date.now()/1000)+2)*1000;throw e}
+  /* limite «secondario»: troppe scritture ravvicinate. GitHub risponde 403 come
+     per i permessi, ma il token va bene: basta aspettare. */
+  if(r.status===429||(r.status===403&&(H('retry-after')||/secondary rate|rate limit|abuse|too quickly/i.test(b)))){const e=new Error('GitHub LENTO su '+path);e.attesa=(+H('retry-after')||60)*1000;throw e}
+  throw new Error('GitHub '+r.status+' su '+path+(b?' — '+b.slice(0,300):''))}
  return r.status===204?null:r.json()}
+/* ============ SCRITTURE SU GITHUB A RITMO ============
+   2027-01-02: 28 articoli con 4 foto sono oltre 200 invii; GitHub ne accetta
+   circa 80 al minuto e poi rifiuta con un 403 che il pannello scambiava per
+   «permessi insufficienti». Ora: massimo 70 al minuto, se GitHub chiede di
+   aspettare si aspetta e si riprende dallo stesso punto. */
+const GH_RITMO={max:70,finestra:60000,attesaMax:300000,log:[],fermo:0};
+async function ghScrivi(path,opt,avvisa){
+ for(let t=0;;t++){
+  for(;;){const ora=Date.now();GH_RITMO.log=GH_RITMO.log.filter(x=>ora-x<GH_RITMO.finestra);
+   const a=Math.max(GH_RITMO.fermo-ora,GH_RITMO.log.length>=GH_RITMO.max?GH_RITMO.log[0]+GH_RITMO.finestra-ora:0);
+   if(a<=0)break;if(avvisa)avvisa(Math.ceil(a/1000));await sleep(Math.min(a+20,1000))}
+  GH_RITMO.log.push(Date.now());
+  try{return await gh(path,opt)}catch(e){const m=String(e.message||e);
+   if(e.attesa){if(e.attesa>GH_RITMO.attesaMax||t>=8)throw e;GH_RITMO.fermo=Math.max(GH_RITMO.fermo,Date.now()+e.attesa);continue}
+   if(t<3&&/Failed to fetch|NetworkError|Load failed|GitHub 50[0234] /.test(m)){await sleep(1500*(t+1));continue}
+   throw e}}}
+/* impronte delle foto già arrivate su GitHub: se la pubblicazione si ferma,
+   la volta dopo non si rispediscono */
+const INV_KEY='ingly_foto_inviate';
+function fotoInviate(){try{const d=JSON.parse(localStorage.getItem(INV_KEY)||'{}');return d.r===SET.owner+'/'+SET.repo&&Date.now()-d.t<864e5?new Set(d.s):new Set()}catch(_){return new Set()}}
+function segnaInviate(x){try{x?localStorage.setItem(INV_KEY,JSON.stringify({r:SET.owner+'/'+SET.repo,t:Date.now(),s:[...x].slice(-3000)})):localStorage.removeItem(INV_KEY)}catch(_){}}
 /* ============ GUARDIA ANTI-SOVRASCRITTURA (lost update) ============
    L'Admin carica i dati una volta e poi pubblica la propria copia in memoria.
    Se nel frattempo un file è cambiato sul repository — un commit fatto a mano,
@@ -2078,9 +2103,12 @@ async function unisciRemoto(files,ref){
  if(uniti.length&&typeof saveDraft==='function')try{saveDraft()}catch(e){}
  return {uniti,conflitti}}
 function ghErrHint(e){const m=String(e.message||e);
+ const min=Math.max(1,Math.ceil((e.attesa||60000)/60000)),tra=min===1?'un minuto':min+' minuti';
+ if(m.includes('LENTO')||(m.includes('RATELIMIT')&&token()))return 'Il token va bene: GitHub ha messo in pausa gli invii perché sono stati troppi in poco tempo. Lascia aperta questa pagina e premi di nuovo «Pubblica» tra '+tra+': le foto già inviate non vengono rispedite.';
  if(m.includes('RATELIMIT'))return 'Limite API di GitHub superato (60 richieste/ora senza token). Inserisci il token in Impostazioni: il limite sale a 5000/ora.';
  if(m.includes(' 401 '))return 'Token non valido o scaduto: creane uno nuovo (Developer settings → Fine-grained tokens).';
  if(m.includes(' 404 '))return 'Il token non vede il repository '+SET.owner+'/'+SET.repo+': rigenera il token selezionando ESATTAMENTE questo repository (controlla il nome in Impostazioni).';
+ if(m.includes(' 403 ')&&!/not accessible|must have admin|write access|permission/i.test(m)){const d=(m.match(/"message":\s*"([^"]+)/)||[])[1];return 'GitHub ha rifiutato la richiesta'+(d?': «'+d+'»':'')+'. Riprova tra un minuto; se si ripete, mandami questo messaggio.'}
  if(m.includes(' 403 '))return 'Permessi insufficienti sul repository '+SET.owner+'/'+SET.repo+': il token deve avere Contents → Read and write per QUESTO repository (o è un token di un altro repo).';
  if(m.includes('Failed to fetch'))return 'Rete non raggiungibile o richiesta bloccata dal browser.';
  return m}
@@ -2120,7 +2148,7 @@ function mostraFasciaBozza(quando,elenco){
     document.getElementById('draftKeep').onclick=()=>bar.remove();
     document.getElementById('draftDrop').onclick=async()=>{
       if(!confirm('Scartare definitivamente le modifiche non pubblicate?\n\nQuesta operazione non è annullabile.'))return;
-      clearDraft(); location.reload();
+      clearDraft(); await scartaMedia(); location.reload();
     };
   }catch(e){ console.warn('[INGLY] fascia bozza:',e) }
 }
@@ -2183,7 +2211,7 @@ let _gatherAttivo = null;
   });
 })();
 
-function markDirty(){refreshSync();saveDraft();if(VIEW==='pub')renderPub()}
+function markDirty(){refreshSync();saveDraft();salvaMedia();if(VIEW==='pub')renderPub()}
 window.addEventListener('beforeunload',e=>{if(pending()){e.preventDefault();e.returnValue=''}});
 
 /* ============ BOZZA LOCALE — nessun lavoro deve andare perso ============
@@ -2208,6 +2236,35 @@ function saveDraft(){
     localStorage.setItem(DRAFT_TS,String(Date.now()));
   }catch(e){ console.warn('[INGLY] bozza non salvata (spazio esaurito?):',e) }
 }
+/* Le foto in attesa vivevano solo in memoria: ricaricando, la bozza puntava a
+   foto sparite. Ora stanno in IndexedDB finché non si pubblica. */
+function mediaDB(){return new Promise((ok,no)=>{const q=indexedDB.open('ingly_admin',1);q.onupgradeneeded=()=>q.result.createObjectStore('media');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function mediaStore(modo,f){const d=await mediaDB();try{return await new Promise((ok,no)=>{const t=d.transaction('media',modo),q=f(t.objectStore('media'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}}
+let MEDIA_T=0,MEDIA_PRONTA=false;
+async function scartaMedia(){clearTimeout(MEDIA_T);MEDIA=[];try{await mediaStore('readwrite',o=>o.delete('coda'))}catch(_){}}
+function salvaMedia(){clearTimeout(MEDIA_T);if(!MEDIA_PRONTA)return;
+ MEDIA_T=setTimeout(()=>{const v=MEDIA.map(m=>{const c=Object.assign({},m);delete c.url;return c});
+  mediaStore('readwrite',o=>v.length?o.put({t:Date.now(),v},'coda'):o.delete('coda')).catch(e=>console.warn('[INGLY] foto in bozza non salvate:',e))},700)}
+async function ripristinaMedia(){
+ try{const r=await mediaStore('readonly',o=>o.get('coda'));
+  if(r&&Date.now()-r.t<DRAFT_MAXAGE){const usate=jstr(FILES.map(f=>S[KEY[f]]));
+   const mie=r.v.filter(m=>{const base=m.path.replace(/-(400|800)(?=\.webp$)/,'');return !MEDIA.some(x=>x.path===m.path)&&(usate.includes(m.path)||usate.includes(base))});
+   const tipo={webp:'image/webp',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',webm:'video/webm'};
+   mie.forEach(m=>{const s=atob(m.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+    m.url=URL.createObjectURL(new Blob([u],{type:tipo[m.path.split('.').pop()]||''}));MEDIA.push(m)})}
+ }catch(e){console.warn('[INGLY] foto in bozza non ripristinate:',e)}
+ MEDIA_PRONTA=true;
+ const n=fornFotoPerse();if(n){saveDraft();toast(n+' foto di forniture mai pubblicate non ci sono più: ho rimesso i disegni')}
+ salvaMedia();refreshSync()}
+/* riferimenti a foto mai arrivate su GitHub (bozze di prima di questa versione) */
+function fornFotoPerse(){const F=S.C&&S.C.FORNITURE;if(!F||!Array.isArray(F.articoli))return 0;
+ const su=new Set(((S.IMG&&S.IMG.file)||[]).map(x=>'img/'+String(x).replace(/^img\//,'')));if(!su.size)return 0;
+ const prima=String(SNAP.content||'');let n=0;
+ F.articoli.forEach(a=>{const L=fornFoto(a),ok=L.filter(p=>!/^img\//.test(p)||su.has(p)||prima.includes('"'+p+'"')||hasStaged(p));
+  if(ok.length===L.length)return;n+=L.length-ok.length;
+  const dis='img/forn-'+a.id+'.webp';fornScriviFoto(a,ok.length?ok:su.has(dis)?[dis]:[]);
+  if(Array.isArray(a.fotoNegozio)){a.fotoNegozio=a.fotoNegozio.filter(p=>ok.includes(p));if(!a.fotoNegozio.length)delete a.fotoNegozio}});
+ return n}
 function clearDraft(){
   try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(DRAFT_TS);localStorage.removeItem(DRAFT_BASE);
       localStorage.removeItem('ingly_draft_products')}catch(e){}
@@ -2445,7 +2502,7 @@ async function loadAll(){
  }
  normalize();
  FILES.forEach(f=>SNAP[f]=MISSING.includes(f)?'"__MANCANTE__"':jstr(S[KEY[f]]));
- restoreDraft();   /* dopo SNAP: le modifiche riprese restano "da pubblicare" */
+ restoreDraft();await ripristinaMedia();   /* dopo SNAP: le modifiche riprese restano "da pubblicare" */
  if(winner&&/GitHub/.test(winner.label||''))segnaVersioneCaricata();   /* la versione del sito su cui lavora il pannello */
  DATA_OK=FILES.length-MISSING.length>0&&!MISSING.includes('products')&&!MISSING.includes('categories');
  LOADED_FROM=winner?winner.label:'errore';BOOTED=true;refreshSync();
@@ -7204,12 +7261,12 @@ function renderPub(){
  $('pubChip').textContent=pending()+' file';$('pubGo').disabled=!pending();
  if(!$('pipeSteps').innerHTML)renderPipe();refreshSync()}
 $('pubReload').onclick=async()=>{if(pending()&&!confirm('Scartare TUTTE le modifiche in bozza e ricaricare dal repository?'))return;
- MEDIA=[];BOOTED=false;refreshSync();await loadAll();renderPub();go(VIEW);toast('Dati ricaricati da '+LOADED_FROM)};
+ clearDraft();await scartaMedia();BOOTED=false;refreshSync();await loadAll();renderPub();go(VIEW);toast('Dati ricaricati da '+LOADED_FROM)};
 /* Stato semplice della pubblicazione: 3 passi comprensibili. I dettagli
    tecnici restano disponibili sotto, chiusi. */
 function statoPub(fase,x){const el=$('pubStato');if(!el)return;el.hidden=false;el.dataset.s=fase;
  const passi=n=>'<div class="pub-passi">'+[1,2,3].map(i=>'<i class="'+(i<n?'on':i===n?'run':'')+'"></i>').join('')+'</div>';
- if(fase==='invio')el.innerHTML='<b>1/3 · Invio a GitHub…</b>Carico solo i file cambiati.'+passi(1);
+ if(fase==='invio')el.innerHTML='<b>1/3 · Invio a GitHub…</b>'+esc(x||'Carico solo i file cambiati.')+passi(1);
  else if(fase==='attesa')el.innerHTML='<b>2/3 · Salvato. GitHub sta mettendo online'+(x?' ('+x+' s)':'')+'…</b>Di solito serve circa un minuto. Puoi continuare a lavorare: il lavoro è già al sicuro.'+passi(2);
  else if(fase==='online')el.innerHTML='<b style="color:var(--ok)">3/3 · ✔ Online</b>Le modifiche sono sul sito. <a href="'+LIVE()+'?v='+Date.now()+'" target="_blank" rel="noopener">Apri il sito ↗</a> (se vedi la versione vecchia: Ctrl+F5).'+passi(4);
  else if(fase==='lento')el.innerHTML='<b style="color:var(--warn)">Salvato ✔ — GitHub è più lento del solito</b>Il lavoro è al sicuro. Premi «Verifica ora il sito online» nei dettagli tra un paio di minuti.'+passi(2);
@@ -7397,12 +7454,22 @@ $('pubGo').onclick=async()=>{
      si rimuovono, così non restano online e indicizzate */
   if(PAGINE_GENERATE&&remoti.size){const {CARTELLE_GENERATE}=await import('./assets/js/prerender-sito.js');
    for(const [p] of remoti){if(/\/index\.html$/.test(p)&&CARTELLE_GENERATE.some(c=>p.startsWith(c))&&!(p in files)&&!dels.includes(p))dels.push(p)}}
-  let fatti=0;const coda=daInviare.slice();
-  const lavora=async()=>{while(coda.length){const p=coda.shift();
-   const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:files[p].b64,encoding:'base64'})});
-   entries.push({path:p,mode:'100644',type:'blob',sha:blob.sha});fatti++;
-   $('psx_blob').textContent=' — immagini '+fatti+'/'+daInviare.length}};
-  await Promise.all(Array.from({length:Math.min(4,daInviare.length)},lavora));
+  /* foto: a ritmo, saltando quelle già arrivate in un tentativo precedente */
+  const giaSu=fotoInviate();const shaDi=new Map();let riprese=0,fatti=0;
+  const coda=[];for(const p of daInviare){const sha=await gitSha(b64bytes(files[p].b64)).catch(()=>null);
+   if(sha&&giaSu.has(sha)){entries.push({path:p,mode:'100644',type:'blob',sha});riprese++}else{shaDi.set(p,sha);coda.push(p)}}
+  const nFoto=coda.length;const stima=n=>{const m=Math.ceil(n/GH_RITMO.max);return m<=1?'meno di un minuto':'circa '+m+' minuti'};
+  const avanza=att=>{const r=nFoto-fatti;$('psx_blob').textContent=' — immagini '+fatti+'/'+nFoto+(att?' · pausa '+att+' s':'');
+   if(nFoto>20)statoPub('invio','Foto '+fatti+' di '+nFoto+', manca '+stima(r)+'.'+(att?' GitHub accetta poche foto al minuto: riprendo da solo tra '+att+' s.':'')+' Tieni aperta questa pagina.')};
+  let stop=null;
+  const lavora=async()=>{while(coda.length&&!stop){const p=coda.shift();
+   try{const blob=await ghScrivi('/git/blobs',{method:'POST',body:JSON.stringify({content:files[p].b64,encoding:'base64'})},avanza);
+    entries.push({path:p,mode:'100644',type:'blob',sha:blob.sha});giaSu.add(blob.sha);fatti++;if(fatti%5===0)segnaInviate(giaSu);avanza()}
+   catch(e){stop=stop||e}}};
+  await Promise.all(Array.from({length:Math.min(4,coda.length)},lavora));
+  if(nFoto)segnaInviate(giaSu);
+  if(stop)throw stop;
+  if(nFoto>20)statoPub('invio');
   const paths=entries.map(e=>e.path);
   dels.forEach(p=>entries.push({path:p,mode:'100644',type:'blob',sha:null}));
   step('blob','done',paths.length+' cambiati'+(saltati?' · '+saltati+' identici saltati':'')+(dels.length?' · '+dels.length+' rimozioni':''));
@@ -7418,14 +7485,15 @@ $('pubGo').onclick=async()=>{
   let base=head,baseTree=headC.tree.sha,commit=null;
   for(let tentativo=1;tentativo<=4;tentativo++){
    step('tree','run');
-   const tree=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:baseTree,tree:entries})});
+   let tree;try{tree=await ghScrivi('/git/trees',{method:'POST',body:JSON.stringify({base_tree:baseTree,tree:entries})})}
+   catch(er){if(riprese&&/ (404|422) /.test(String(er.message))){segnaInviate(null);return fail('tree','GitHub non trova più alcune foto inviate prima. Premi di nuovo «Pubblica»: le rimando tutte.')}throw er}
    step('tree','done');
    step('commit','run');
-   commit=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:tree.sha,parents:[base]})});
+   commit=await ghScrivi('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:tree.sha,parents:[base]})});
    step('commit','done',commit.sha.slice(0,7));
    step('ref','run');
    try{
-    await gh(`/git/refs/heads/${SET.branch}`,{method:'PATCH',body:JSON.stringify({sha:commit.sha,force:false})});
+    await ghScrivi(`/git/refs/heads/${SET.branch}`,{method:'PATCH',body:JSON.stringify({sha:commit.sha,force:false})});
     break;
    }catch(er){
     if(!/ 422 /.test(String(er.message))||tentativo===4)throw er;
@@ -7437,7 +7505,7 @@ $('pubGo').onclick=async()=>{
     base=nuovo;baseTree=(await gh(`/git/commits/${nuovo}`)).tree.sha;
    }
   }
-  step('ref','done');
+  step('ref','done');segnaInviate(null);
   /* stato pulito */
   MISSING=[];
   dels.forEach(p=>{const n=p.replace(/^img\//,'');REPO_IMG=(REPO_IMG||[]).filter(x=>x!==n);delete REPO_META[n]});
@@ -7446,7 +7514,7 @@ $('pubGo').onclick=async()=>{
   LOAD_HEAD=commit.sha;   /* da ora il pannello è allineato a questo commit */
   clearDraft();   /* pubblicato: la bozza locale non serve più */
   MEDIA.forEach(m=>{REPO_IMG=REPO_IMG||[];const n=m.path.replace(/^img\//,'');if(!REPO_IMG.includes(n))REPO_IMG.push(n)});
-  MEDIA=[];$('pubMsg').value='';renderPub();
+  MEDIA=[];salvaMedia();$('pubMsg').value='';renderPub();
   /* === DA QUI IN POI IL LAVORO È SALVO: il commit esiste su GitHub === */
   LAST_V=v;
   const okLine='<span style="color:var(--ok)">✔ Pubblicato su GitHub.</span> Commit <span class="mono">'+commit.sha.slice(0,7)+'</span> · versione <span class="mono">'+v+'</span> · <a href="'+LIVE()+'?v='+v+'" target="_blank" rel="noopener">apri il sito ↗</a>';
@@ -7551,7 +7619,12 @@ $('ckGo').onclick=async()=>{
   const push=!!(repo.permissions&&(repo.permissions.push||repo.permissions.admin));
   if(!push){riga(false,'2. Il token può leggere ma NON pubblicare','Serve Contents = <b>Read and write</b>. '+guida);return}
   try{await gh('/branches/'+encodeURIComponent(SET.branch))}catch(e){riga(false,'2. Branch «'+esc(SET.branch)+'» non trovato','In Impostazioni il branch deve essere <b>main</b>.');return}
-  riga(true,'2. Permesso di pubblicare: OK','Branch <span class="mono">'+esc(SET.branch)+'</span>');
+  /* «permissions» dice cosa può fare il proprietario, non il token: l'unica
+     prova sicura è scrivere davvero. Un blob non collegato non tocca il sito. */
+  try{await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:'prova di scrittura INGLY',encoding:'utf-8'})})}
+  catch(e){if(e.attesa)riga(null,'2. Il token va bene, ma GitHub è in pausa',esc(ghErrHint(e)));
+   else{riga(false,'2. Prova di scrittura non riuscita',esc(ghErrHint(e))+'<br>'+guida)}return}
+  riga(true,'2. Prova di scrittura riuscita','Branch <span class="mono">'+esc(SET.branch)+'</span>');
   // 3. sito online
   let v=null;try{const r=await fetch(LIVE()+'data/version.json?cb='+Date.now(),{cache:'no-store'});if(r.ok)v=(await r.json()).v}catch(_){}
   if(v)riga(true,'3. Sito online raggiungibile','Ultima versione: '+new Date(v).toLocaleString('it-IT')+' · <a href="'+LIVE()+'" target="_blank" rel="noopener">apri ↗</a>');
@@ -8053,7 +8126,7 @@ function renderSet(){
   }catch(e){out.innerHTML='<span style="color:var(--err)">✖ '+esc(e.message)+'</span>';}
  };
 }
-$('sReload').onclick=async()=>{if(pending()&&!confirm('Ci sono modifiche in bozza: ricaricando andranno perse. Continuare?'))return;MEDIA=[];BOOTED=false;refreshSync();const ok=await loadAll();renderSet();if(ok)toast('Dati caricati da '+LOADED_FROM)};
+$('sReload').onclick=async()=>{if(pending()&&!confirm('Ci sono modifiche in bozza: ricaricando andranno perse. Continuare?'))return;clearDraft();await scartaMedia();BOOTED=false;refreshSync();const ok=await loadAll();renderSet();if(ok)toast('Dati caricati da '+LOADED_FROM)};
 $('sTest').onclick=async()=>{const o=$('sTestOut');o.textContent='verifica…';
  try{const r=await gh('');if(!(r.permissions&&r.permissions.push))throw new Error('il token legge ma non scrive: aggiungi Contents → Read and write');
   o.innerHTML='<span style="color:var(--ok)">✔ Connesso a '+esc(r.full_name)+' con permesso di scrittura</span>'}

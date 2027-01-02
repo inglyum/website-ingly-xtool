@@ -89,7 +89,7 @@ const matLab = JSON.parse(readFileSync('data/materiali.json', 'utf8')).materiali
 t('i materiali citati esistono nel Lab', D.articoli.every(a => (a.materiali || []).every(m => matLab.includes(m))));
 const gens = content.GENERATORI.map(g => g.id);
 t('i generatori citati esistono nello Studio', D.articoli.every(a => (a.generatori || []).every(g => gens.includes(g))));
-t('ogni generatore del laboratorio ha almeno un materiale consigliato', ['puzzle', 'sottobicchiere', 'segnalibro', 'orecchini', 'rosetta', 'portachiavi', 'cake-topper', 'scatola-incastri'].every(g => F.articoli(D, { generatore: g }).length));
+t('ogni generatore del laboratorio ha almeno un materiale consigliato', ['puzzle', 'sottobicchiere', 'segnalibro', 'orecchini', 'rosetta', 'portachiavi', 'cake-topper', 'scatola-incastri'].every(g => F.articoli({ ...D, articoli: D.articoli.map(a => ({ ...a, stato: 'attivo' })) }, { generatore: g }).length)); // anche se il titolare ne tiene qualcuno in bozza
 t('sicurezza: pelle solo conciata al vegetale, acrilico trasparente solo CO2', /conciata al cromo/.test(JSON.stringify(D.articoli)) && /solo con laser CO2/.test(JSON.stringify(D.articoli)));
 
 console.log('\n=== CIRCUITO MACCHINA ↔ PRODOTTO ===');

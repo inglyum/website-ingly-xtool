@@ -141,7 +141,14 @@ t('interruttore «Mostra la sezione Forniture sul sito»', /id="fornAttivo"/.tes
 
 const G = { id: 'g', n: { it: 'G' }, cat: 'c', negozio: 'amazon', ricerca: 'x', stato: 'attivo', img: 'img/a.webp', gallery: ['img/b.webp', 'img/a.webp', '../no.webp'], altFoto: { 'img/b.webp': { it: 'Retro "b"' } } };
 const sG = F.scheda(G, A, { L: 'it' });
-t('più foto: principale per prima, senza doppioni né percorsi strani', F.fotoTutte(G).join() === 'img/a.webp,img/b.webp' && (sG.match(/<img /g) || []).length === 2 && /forn-foto--piu/.test(sG));
+t('più foto: principale per prima, senza doppioni né percorsi strani', F.fotoTutte(G).join() === 'img/a.webp,img/b.webp' && (sG.match(/data-action="forn-foto"/g) || []).length === 2);
+{
+  const cssF = readFileSync('assets/css/restyle-2026.css', 'utf8');
+  t('foto intere in un riquadro quadrato, niente tagli', /\.forn-foto\{[^}]*aspect-ratio:1\/1/.test(cssF) && /\.forn-foto img\{[^}]*object-fit:contain/.test(cssF));
+  t('le altre foto sono miniature visibili, senza scorrimento', /class="forn-mini"/.test(sG) && !/\.forn-(foto|mini)[^{]*\{[^}]*overflow-x/.test(cssF) && !/scorri →|swipe/.test(sG));
+  t('la foto grande si apre nello zoom', /data-action="forn-zoom"/.test(sG) && /'forn-zoom':/.test(readFileSync('assets/js/main.js', 'utf8')));
+  t('versioni leggere solo se esistono', !/srcset="img/.test(sG) && /srcset="img\/a-400\.webp 400w, img\/a\.webp 1600w"/.test(F.scheda(G, A, { L: 'it', mv: { 'img/a.webp': [400] } })));
+}
 t('ogni foto ha la sua descrizione, messa in sicurezza', /alt="Retro &quot;b&quot;"/.test(sG) && /alt="G"/.test(sG));
 t('scheda compatta: una foto sola', (F.scheda(G, A, { L: 'it', compatta: true }).match(/<img /g) || []).length === 1);
 t('una foto fuori da img/ blocca la pubblicazione', F.problemi({ ...A, articoli: [G] }).some(x => x.grave && /foto/.test(x.testo)));

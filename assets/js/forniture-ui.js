@@ -21,6 +21,9 @@ function tinta(a) {
   return (t && t.bg) || '';
 }
 
+/* le foto: miniatura → riquadro grande, riquadro grande → zoom */
+export const cambiaFoto = F.cambiaFoto, fotoZoom = F.fotoZoom;
+
 let filtro = '', macchina = '';
 const lingua = () => document.documentElement.lang === 'en' ? 'en' : 'it';
 
@@ -111,7 +114,7 @@ export function renderForniture(L = 'it') {
     const voci = con(c);
     return `<section class="forn-sez" aria-labelledby="forn-${esc(c.id)}">
       <h2 class="forn-tit" id="forn-${esc(c.id)}">${esc(F.lingua(c.n, L))} <span class="forn-conta">${voci.length}</span></h2>
-      <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), reveal: true, base: via('') })).join('')}</div>
+      <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), mv: I().MV, reveal: true, base: via('') })).join('')}</div>
     </section>`;
   }).join('');
   griglia.innerHTML = sezioni || `<p class="sub">${L === 'en' ? 'The selection is being prepared.' : 'La selezione è in preparazione.'}</p>`;
@@ -130,7 +133,7 @@ export function renderPerMacchina(id, L = 'it') {
   const box = document.createElement('section');
   box.className = 'forn-mat';
   box.innerHTML = `<h2 class="vert-tit">${L === 'en' ? 'What to make with the' : 'Cosa lavorare con la'} xTool ${esc(m.n)}</h2>
-    <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), compatta: true, base: via('') })).join('')}</div>
+    <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), mv: I().MV, compatta: true, base: via('') })).join('')}</div>
     <p class="forn-avviso">${esc(F.avviso(D, L))} <a href="${F.viaPerMacchina(m, via(''))}">${L === 'en' ? 'Everything for the' : 'Tutto per la'} ${esc(m.n)} →</a></p>`;
   pagina.appendChild(box);
 }
@@ -147,7 +150,7 @@ export function renderPerMateriale(id, L = 'it') {
   const box = document.createElement('section');
   box.className = 'forn-mat';
   box.innerHTML = `<h3 class="vert-tit">${L === 'en' ? 'Where to buy it' : 'Dove comprarlo'}</h3>
-    <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), compatta: true, base: via('') })).join('')}</div>
+    <div class="forn-grid">${voci.map(a => F.scheda(a, D, { L, esc, tinta: tinta(a), mv: I().MV, compatta: true, base: via('') })).join('')}</div>
     <p class="forn-avviso">${esc(F.avviso(D, L))} <a href="${via('/forniture')}" data-nav="forniture">${L === 'en' ? 'All supplies' : 'Tutte le forniture'} →</a></p>`;
   pagina.appendChild(box);
 }

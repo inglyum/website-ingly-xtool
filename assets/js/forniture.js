@@ -336,8 +336,42 @@ export function problemi(F) {
   return out;
 }
 
+/* ---------- le foto della scheda ----------
+   Riquadro quadrato, foto INTERA (le foto dei negozi sono quadrate e hanno
+   scritte e misure: tagliarle le rende illeggibili). Le altre foto sono
+   miniature sempre in vista: niente scorrimento. Il clic sulla grande apre lo
+   zoom. Le illustrazioni INGLY sono 16:9: il fondo del riquadro le continua. */
+const varianti = (p, mv) => (mv && Array.isArray(mv[p]) ? mv[p] : []).filter(w => w === 400 || w === 800).sort((x, y) => x - y);
+const piccola = (p, w) => p.replace(/\.webp$/i, '-' + w + '.webp');
+export const fotoSrcset = (p, mv) => { const v = varianti(p, mv); return v.length ? [...v.map(w => piccola(p, w) + ' ' + w + 'w'), p + ' 1600w'].join(', ') : ''; };
+export const disegnoIngly = (a, p) => p === 'img/forn-' + (a && a.id) + '.webp';
+function riquadroFoto(a, foti, { L, e, mv, compatta }) {
+  const en = L === 'en', nome = lingua(a.n, L), alt = p => lingua((a.altFoto || {})[p], L) || nome;
+  const img = p => { const ss = fotoSrcset(p, mv); return `<img src="${e(p)}"${ss ? ` srcset="${e(ss)}" sizes="(max-width:640px) 92vw, 400px"` : ''} alt="${e(alt(p))}" width="800" height="800" loading="lazy" decoding="async">`; };
+  const classe = 'forn-foto' + (disegnoIngly(a, foti[0]) ? ' forn-foto--dis' : '');
+  if (compatta) return `<div class="${classe}">${img(foti[0])}</div>`;
+  return `<button type="button" class="${classe}" data-action="forn-zoom" aria-label="${e((en ? 'Enlarge: ' : 'Ingrandisci: ') + alt(foti[0]))}">${img(foti[0])}</button>${foti.length > 1 ? `
+  <div class="forn-mini" role="group" aria-label="${e((en ? 'Photos of ' : 'Foto di ') + nome)}">${foti.map((p, i) => `<button type="button" data-action="forn-foto" data-src="${e(p)}" data-srcset="${e(fotoSrcset(p, mv))}" data-dis="${disegnoIngly(a, p) ? 1 : ''}" aria-pressed="${i === 0}" aria-label="${e((en ? 'Photo ' : 'Foto ') + (i + 1) + (en ? ' of ' : ' di ') + foti.length)}"><img src="${e(varianti(p, mv).includes(400) ? piccola(p, 400) : p)}" alt="${e(alt(p))}" width="120" height="120" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}`;
+}
+/** Clic su una miniatura: la foto va nel riquadro grande (sito e anteprima del pannello). */
+export function cambiaFoto(b, src) {
+  const card = b.closest('.forn-card'), g = card && card.querySelector('.forn-foto'), im = g && g.querySelector('img');
+  if (!im) return;
+  if (b.dataset.srcset && !src) im.setAttribute('srcset', b.dataset.srcset); else im.removeAttribute('srcset');
+  im.src = src || b.dataset.src; im.alt = b.querySelector('img').alt;
+  g.classList.toggle('forn-foto--dis', !!b.dataset.dis);
+  g.setAttribute('aria-label', g.getAttribute('aria-label').split(': ')[0] + ': ' + im.alt);
+  card.querySelectorAll('.forn-mini button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}
+/** Le foto da mostrare nello zoom, a partire da quella nel riquadro. */
+export function fotoZoom(g) {
+  const m = [...g.closest('.forn-card').querySelectorAll('.forn-mini button')], im = g.querySelector('img');
+  const scelta = m.find(x => x.getAttribute('aria-pressed') === 'true');
+  return { lista: m.length ? m.map(x => x.dataset.src) : [im.getAttribute('src')], da: scelta ? scelta.dataset.src : im.getAttribute('src'), alt: m.length ? m.map(x => x.querySelector('img').alt) : [im.alt] };
+}
+
 /** HTML della scheda di un articolo (sito, pagine statiche e Studio usano lo stesso). */
-export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reveal = false, base = '' } = {}) {
+export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reveal = false, base = '', mv = null } = {}) {
   const e = esc || (s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const href = link(a, F);
   if (!href) return '';
@@ -354,7 +388,7 @@ export function scheda(a, F, { L = 'it', esc, tinta = '', compatta = false, reve
   const lk = m => `<a href="${e(viaMacchina(m, base))}">${e(m.n)}</a>`;
   const conMacchina = ideale ? `<p class="forn-mx"><b>${L === 'en' ? 'Best machine' : 'Macchina ideale'}</b> <a class="forn-mx-top" href="${e(viaMacchina(ideale, base))}">xTool ${e(ideale.n)}</a>${altre.length ? `<span>${L === 'en' ? 'Also works with' : 'Va bene anche'} ${altre.map(lk).join(' · ')}</span>` : ''}</p>` : '';
   return `<article class="forn-card${compatta ? ' forn-card--mini' : ''}${reveal ? ' reveal' : ''}">
-  ${foti.length ? `<div class="forn-foto${foti.length > 1 ? ' forn-foto--piu' : ''}"${foti.length > 1 ? ` tabindex="0" role="group" aria-label="${foti.length} ${L === 'en' ? 'photos of' : 'foto di'} ${e(lingua(a.n, L))}"` : ''}>${foti.map(p => `<img src="${e(p)}" alt="${e(lingua((a.altFoto || {})[p], L) || lingua(a.n, L))}" width="640" height="360" loading="lazy" decoding="async">`).join('')}</div>${foti.length > 1 ? `<small class="forn-nfoto">${foti.length} ${L === 'en' ? 'photos · swipe' : 'foto · scorri'} →</small>` : ''}`
+  ${foti.length ? riquadroFoto(a, foti, { L, e, mv, compatta })
     : `<div class="forn-tinta" style="--forn-tinta:${e(tinta || 'var(--rs-bg-2)')}" aria-hidden="true"><span>${e(a.icona || '◇')}</span></div>`}
   <div class="forn-corpo">
     ${nostra}

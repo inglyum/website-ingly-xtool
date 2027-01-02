@@ -1631,7 +1631,7 @@ export function openPhoto(src){
   openFocusLayer(box,{initialFocus:$('lbxClose'),onEscape:closeLightbox});
 }
 export function openLightbox(startSrc){
-  LBX.list=galleryOf(cur);
+  LBX.list=galleryOf(cur); LBX.alt=null;
   if(!LBX.list.length) return;
   /* confronta i percorsi senza query (?v=) per trovare la foto giusta */
   const norm=s=>String(s||'').split('?')[0];
@@ -1645,7 +1645,7 @@ export function openLightbox(startSrc){
 }
 function paintLbx(){
   const im=$('lbxImg'); if(!im) return;
-  im.src=LBX.list[LBX.i]||''; im.alt=cur?VAR.altFoto(cur,String(LBX.list[LBX.i]||''),L):'';
+  im.src=LBX.list[LBX.i]||''; im.alt=LBX.alt?LBX.alt[LBX.i]||'':cur?VAR.altFoto(cur,String(LBX.list[LBX.i]||''),L):'';
   const multi=LBX.list.length>1;
   $('lbxPrev').style.display=multi?'':'none';
   $('lbxNext').style.display=multi?'':'none';
@@ -1737,10 +1737,10 @@ export function searchSuggest(term){
 
 
 /* Apre una serie di immagini nella lightbox partendo da quella cliccata (portfolio) */
-export function openSeries(list,startSrc){
+export function openSeries(list,startSrc,alt){
   const clean=(list||[]).filter(Boolean);
   if(!clean.length) return;
-  LBX.list=clean;
+  LBX.list=clean; LBX.alt=alt||null;
   const i=clean.findIndex(s=>String(s).split('?')[0]===String(startSrc||'').split('?')[0]);
   LBX.i=i>=0?i:0;
   const box=$('lightbox'); if(!box) return;
